@@ -1,0 +1,135 @@
+
+> @solutionbench/web@0.1.0 test:e2e D:\MyProject\shenlan-ai\SolutionBench\apps\web
+> playwright test "e2e/direct-editors.spec.ts" "--workers" "2" "--fully-parallel" "--reporter=line"
+
+
+[WebServer] (node:52076) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:60676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 2 workers
+
+
+(node:69716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:37388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/10] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 1440
+[2/10] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 1024
+  1) [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 1024 
+
+    TimeoutError: page.goto: Timeout 10000ms exceeded.
+    Call log:
+      - navigating to "http://127.0.0.1:4188/tasks/text-classification", waiting until "load"
+
+
+      23 |       page.on("request", request => { if (["POST", "PUT", "PATCH", "DELETE"].includes(request.method()) && !request.url().endsWith("/metrics/preview")) writes.push(request.url()); });
+      24 |       for (const resource of resources) {
+    > 25 |         await page.goto(resource.path);
+         |                    ^
+      26 |         const dialog = page.getByRole("dialog");
+      27 |         await expect(dialog.getByRole("heading", { name: resource.title[index], exact: true })).toBeVisible();
+      28 |         await expect(page).toHaveTitle(`${resource.title[index]} · SolutionBench`);
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\direct-editors.spec.ts:25:20
+
+    Error Context: test-results\direct-editors-direct-edit-d0731-l-without-writes-zh-CN-1024-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\direct-editors-direct-edit-d0731-l-without-writes-zh-CN-1024-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\direct-editors-direct-edit-d0731-l-without-writes-zh-CN-1024-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  2) [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 1440 
+
+    TimeoutError: page.goto: Timeout 10000ms exceeded.
+    Call log:
+      - navigating to "http://127.0.0.1:4188/tasks/text-classification", waiting until "load"
+
+
+      23 |       page.on("request", request => { if (["POST", "PUT", "PATCH", "DELETE"].includes(request.method()) && !request.url().endsWith("/metrics/preview")) writes.push(request.url()); });
+      24 |       for (const resource of resources) {
+    > 25 |         await page.goto(resource.path);
+         |                    ^
+      26 |         const dialog = page.getByRole("dialog");
+      27 |         await expect(dialog.getByRole("heading", { name: resource.title[index], exact: true })).toBeVisible();
+      28 |         await expect(page).toHaveTitle(`${resource.title[index]} · SolutionBench`);
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\direct-editors.spec.ts:25:20
+
+    Error Context: test-results\direct-editors-direct-edit-25e3a-l-without-writes-zh-CN-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\direct-editors-direct-edit-25e3a-l-without-writes-zh-CN-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\direct-editors-direct-edit-25e3a-l-without-writes-zh-CN-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:37740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:69884) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[3/10] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 320
+[4/10] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 390
+[5/10] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 1440
+[6/10] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 1024
+[7/10] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 390
+[8/10] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 320
+[9/10] [chromium] › e2e\direct-editors.spec.ts:56:1 › catalog, refresh and history open configuration directly while results remain read-only
+[10/10] [chromium] › e2e\direct-editors.spec.ts:71:1 › saving locks context and delete, failure retains the draft and success unlocks the same dataset
+  3) [chromium] › e2e\direct-editors.spec.ts:71:1 › saving locks context and delete, failure retains the draft and success unlocks the same dataset 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  getByRole('dialog').getByRole('tab', { name: '数据版本', exact: true })
+    Expected: enabled
+    Received: disabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeEnabled" getByRole('dialog').getByRole('tab', { name: '数据版本', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByRole('tab', { name: '数据版本', exact: true })
+        14 × locator resolved to <button disabled role="tab" type="button" tabindex="-1" data-disabled="" aria-selected="false" data-state="inactive" data-slot="tabs-trigger" data-orientation="horizontal" data-radix-collection-item="" id="radix-_r_f_-trigger-context" aria-controls="radix-_r_f_-content-context" class="relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium whitespace-nowrap text-foreground/60 transition-all group-data-[orient…>数据版本</button>
+           - unexpected value "disabled"
+
+
+      101 |   await expect(dialog.locator(".resource-editor-identity")).toContainText("Updated dataset");
+      102 |   await expect(name).toHaveValue("Updated dataset");
+    > 103 |   await expect(dialog.getByRole("tab", { name: "数据版本", exact: true })).toBeEnabled();
+          |                                                                        ^
+      104 |   await dialog.getByRole("tab", { name: "数据版本", exact: true }).click();
+      105 |   await expect(dialog.locator(".data-table-wrap tbody tr")).toHaveCount(12);
+      106 | });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\direct-editors.spec.ts:103:72
+
+    Error Context: test-results\direct-editors-saving-lock-ea30d-ss-unlocks-the-same-dataset-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\direct-editors-saving-lock-ea30d-ss-unlocks-the-same-dataset-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\direct-editors-saving-lock-ea30d-ss-unlocks-the-same-dataset-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  3 failed
+    [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 1440 
+    [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 1024 
+    [chromium] › e2e\direct-editors.spec.ts:71:1 › saving locks context and delete, failure retains the draft and success unlocks the same dataset 
+  7 passed (2.2m)
+ ELIFECYCLE  Command failed with exit code 1.

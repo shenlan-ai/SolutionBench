@@ -1,0 +1,155 @@
+[WebServer] (node:64516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18816) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 5 tests using 1 worker
+
+(node:36716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › e2e\workspace.spec.ts:103:1 › metric field types reject invalid numeric drafts and keep nested tryout isolated (11.7s)
+(node:18476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › e2e\workspace.spec.ts:137:5 › inline template metric field list zh-CN 1440 (8.9s)
+(node:53456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [chromium] › e2e\workspace.spec.ts:207:1 › legacy template keeps its formula entry last without creating a calculation (4.2s)
+  x  4 [chromium] › e2e\workspace.spec.ts:654:5 › deep solution template parameter editing zh-CN 1440 (30.3s)
+(node:3748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 [chromium] › e2e\workspace.spec.ts:2516:1 › keeps the Task authoring draft across field and JSON modes (30.3s)
+
+
+  1) [chromium] › e2e\workspace.spec.ts:103:1 › metric field types reject invalid numeric drafts and keep nested tryout isolated 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('dialog').locator('.template-metric-properties').first().getByRole('button', { name: '试算公式', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('dialog').locator('.template-metric-properties').first().getByRole('button', { name: '试算公式', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog').locator('.template-metric-properties').first().getByRole('button', { name: '试算公式', exact: true })
+        14 × locator resolved to <button tabindex="0" type="button" aria-expanded="false" id="react-aria4054954230-_r_54_" data-react-aria-pressable="true" class="inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-[box-shadow,_color,_background-color,_border-color,_outline-color,_text-decoration-color,_fill,_stroke] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 shrink-0 [&_svg]:shrink-0 outline-none focus-visible:border-ring focu…>…</button>
+           - unexpected value "inactive"
+
+
+      128 |   await page.keyboard.press("Escape");
+      129 |   await expect(tryout).toHaveCount(0);
+    > 130 |   await expect(first.getByRole("button", { name: "试算公式", exact: true })).toBeFocused();
+          |                                                                          ^
+      131 |   await config.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
+      132 |   expect(JSON.parse(await config.getByRole("textbox").inputValue())[0]).toEqual({ ...formulaTemplate.metrics[0], multiplier: 0 });
+      133 | });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:130:74
+
+    Error Context: test-results-inline-field-list\workspace-metric-field-typ-b62a3-keep-nested-tryout-isolated-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-field-list\workspace-metric-field-typ-b62a3-keep-nested-tryout-isolated-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-field-list\workspace-metric-field-typ-b62a3-keep-nested-tryout-isolated-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e\workspace.spec.ts:137:5 › inline template metric field list zh-CN 1440 ───────
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('dialog').locator('.template-metric-properties').first().locator(':scope > .configuration-field-list').locator(':scope > div > table > tbody > .field-list-draft input')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('dialog').locator('.template-metric-properties').first().locator(':scope > .configuration-field-list').locator(':scope > div > table > tbody > .field-list-draft input') with timeout 5000ms
+      - waiting for getByRole('dialog').locator('.template-metric-properties').first().locator(':scope > .configuration-field-list').locator(':scope > div > table > tbody > .field-list-draft input')
+        13 × locator resolved to <input value="name" data-slot="input" aria-label="字段名称" placeholder="新字段名称" aria-invalid="true" aria-describedby="_r_aj_" class="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:…/>
+           - unexpected value "inactive"
+
+
+      166 |       await expect(draft).toHaveAttribute("aria-invalid", "true");
+      167 |       await drawer.locator('[data-editor-target="advanced"]').click();
+    > 168 |       await expect(draft).toBeFocused();
+          |                           ^
+      169 |       await draft.press("Escape");
+      170 |       await expect(drawer).toBeVisible();
+      171 |       await expect(draft).toHaveValue("");
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:168:27
+
+    Error Context: test-results-inline-field-list\workspace-inline-template-metric-field-list-zh-CN-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-field-list\workspace-inline-template-metric-field-list-zh-CN-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-field-list\workspace-inline-template-metric-field-list-zh-CN-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › e2e\workspace.spec.ts:654:5 › deep solution template parameter editing zh-CN 1440 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.press: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').locator('[data-parameter-editor="base_url"]').locator('xpath=ancestor::tr/preceding-sibling::tr[1]').getByRole('textbox', { name: '参数名称', exact: true })
+
+
+      684 |       const header = (name: string) => row(name).locator("xpath=ancestor::tr/preceding-sibling::tr[1]");
+      685 |       const parameterName = header("base_url").getByRole("textbox", { name: label("参数名称", "Parameter name"), exact: true });
+    > 686 |       await parameterName.fill("endpoint"); await parameterName.press("Enter");
+          |                                                                 ^
+      687 |       await row("endpoint").getByRole("textbox", { name: label("参数说明", "Parameter description"), exact: true }).fill("可选服务地址 / optional endpoint");
+      688 |       await row("endpoint").getByText(label("必填参数", "Required parameter"), { exact: true }).click();
+      689 |       await row("endpoint").getByText(label("高级参数", "Advanced parameters"), { exact: true }).click();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:686:65
+
+    Error Context: test-results-inline-field-list\workspace-deep-solution-te-ed133-arameter-editing-zh-CN-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-field-list\workspace-deep-solution-te-ed133-arameter-editing-zh-CN-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-field-list\workspace-deep-solution-te-ed133-arameter-editing-zh-CN-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › e2e\workspace.spec.ts:2516:1 › keeps the Task authoring draft across field and JSON modes 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.fill: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').locator('.configuration-field-list').filter({ has: locator('table[aria-label="完整任务契约.input_schema.properties"]') }).last().locator(':scope > div > table > tbody > .field-list-draft .field-list-name input')
+
+
+      24 | async function appendField(list: import("@playwright/test").Locator, name: string) {
+      25 |   const input = list.locator(":scope > div > table > tbody > .field-list-draft .field-list-name input");
+    > 26 |   await input.fill(name);
+         |               ^
+      27 |   await input.press("Enter");
+      28 | }
+      29 |
+        at appendField (D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:26:15)
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:2524:9
+
+    Error Context: test-results-inline-field-list\workspace-keeps-the-Task-a-a8272-across-field-and-JSON-modes-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-field-list\workspace-keeps-the-Task-a-a8272-across-field-and-JSON-modes-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-field-list\workspace-keeps-the-Task-a-a8272-across-field-and-JSON-modes-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium] › e2e\workspace.spec.ts:103:1 › metric field types reject invalid numeric drafts and keep nested tryout isolated 
+    [chromium] › e2e\workspace.spec.ts:137:5 › inline template metric field list zh-CN 1440 ────────
+    [chromium] › e2e\workspace.spec.ts:654:5 › deep solution template parameter editing zh-CN 1440 ─
+    [chromium] › e2e\workspace.spec.ts:2516:1 › keeps the Task authoring draft across field and JSON modes 
+  1 passed (1.6m)

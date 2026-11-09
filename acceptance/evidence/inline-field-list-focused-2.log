@@ -1,0 +1,55 @@
+[WebServer] (node:35976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:8072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\workspace.spec.ts:103:1 › metric field types reject invalid numeric drafts and keep nested tryout isolated (10.7s)
+  x  2 [chromium] › e2e\workspace.spec.ts:137:5 › inline template metric field list zh-CN 1440 (10.3s)
+(node:40228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 [chromium] › e2e\workspace.spec.ts:654:5 › deep solution template parameter editing zh-CN 1440 (15.1s)
+  ok 4 [chromium] › e2e\workspace.spec.ts:2516:1 › keeps the Task authoring draft across field and JSON modes (4.1s)
+
+
+  1) [chromium] › e2e\workspace.spec.ts:137:5 › inline template metric field list zh-CN 1440 ───────
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('dialog').locator('.template-metric-properties').first().locator(':scope > .configuration-field-list').locator(':scope > div > table > tbody > .field-list-row').filter({ has: locator('input[value="extra_note"]') }).locator('.field-list-name input')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('dialog').locator('.template-metric-properties').first().locator(':scope > .configuration-field-list').locator(':scope > div > table > tbody > .field-list-row').filter({ has: locator('input[value="extra_note"]') }).locator('.field-list-name input') with timeout 5000ms
+      - waiting for getByRole('dialog').locator('.template-metric-properties').first().locator(':scope > .configuration-field-list').locator(':scope > div > table > tbody > .field-list-row').filter({ has: locator('input[value="extra_note"]') }).locator('.field-list-name input')
+        14 × locator resolved to <input data-slot="input" aria-label="字段名称" value="extra_note" placeholder="新字段名称" aria-invalid="false" class="h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-3 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none selection:bg-primary selection:text-primary-foreground file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground disabled:pointer-events-none disabled:cursor-not-allowed …/>
+           - unexpected value "inactive"
+
+
+      173 |       const addedRow = list.locator(":scope > div > table > tbody > .field-list-row").filter({ has: page.locator('input[value="extra_note"]') });
+      174 |       const fieldName = addedRow.locator(".field-list-name input");
+    > 175 |       await expect(fieldName).toBeFocused();
+          |                               ^
+      176 |       await fieldName.press("Tab");
+      177 |       await page.keyboard.press("Shift+Tab");
+      178 |       await expect(fieldName).toBeFocused();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:175:31
+
+    Error Context: test-results-inline-field-list-2\workspace-inline-template-metric-field-list-zh-CN-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-field-list-2\workspace-inline-template-metric-field-list-zh-CN-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-field-list-2\workspace-inline-template-metric-field-list-zh-CN-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e\workspace.spec.ts:137:5 › inline template metric field list zh-CN 1440 ────────
+  3 passed (49.3s)

@@ -1,0 +1,17 @@
+{
+  "api_version": "solutionbench/v1",
+  "kind": "Solution",
+  "name": "Invalid HTTP Solution",
+  "version": "1",
+  "provider": "http-json",
+  "task": {
+    "id": "text-classification",
+    "kind": "text-classification",
+    "version": "1"
+  },
+  "output": {
+    "format": "json"
+  },
+  "config": {}
+}
+

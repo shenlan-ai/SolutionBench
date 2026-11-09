@@ -1,0 +1,51 @@
+[WebServer] (node:61936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:56280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 36 tests using 3 workers
+
+(node:55388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:58984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:52676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [chromium] › e2e\workspace.spec.ts:121:1 › metric field types reject invalid numeric drafts and keep nested tryout isolated (7.5s)
+  ok  2 [chromium] › e2e\workspace.spec.ts:163:5 › inline template metric field list zh-CN 1440 (13.3s)
+  ok  1 [chromium] › e2e\workspace.spec.ts:163:5 › inline template metric field list zh-CN 960 (13.7s)
+  ok  4 [chromium] › e2e\workspace.spec.ts:163:5 › inline template metric field list zh-CN 620 (13.5s)
+  ok  5 [chromium] › e2e\workspace.spec.ts:163:5 › inline template metric field list zh-CN 375 (16.0s)
+  ok  6 [chromium] › e2e\workspace.spec.ts:163:5 › inline template metric field list zh-CN 320 (17.6s)
+  ok  7 [chromium] › e2e\workspace.spec.ts:163:5 › inline template metric field list en 1440 (15.1s)
+  ok  8 [chromium] › e2e\workspace.spec.ts:163:5 › inline template metric field list en 960 (12.3s)
+  ok  9 [chromium] › e2e\workspace.spec.ts:163:5 › inline template metric field list en 620 (12.7s)
+  ok 10 [chromium] › e2e\workspace.spec.ts:163:5 › inline template metric field list en 375 (14.0s)
+  ok 12 [chromium] › e2e\workspace.spec.ts:241:5 › inline nested array and output mapping zh-CN 1440 (9.5s)
+  ok 11 [chromium] › e2e\workspace.spec.ts:163:5 › inline template metric field list en 320 (15.0s)
+  ok 13 [chromium] › e2e\workspace.spec.ts:241:5 › inline nested array and output mapping zh-CN 320 (9.9s)
+  ok 16 [chromium] › e2e\workspace.spec.ts:286:1 › legacy template keeps its formula entry last without creating a calculation (3.7s)
+  ok 14 [chromium] › e2e\workspace.spec.ts:241:5 › inline nested array and output mapping en 1440 (10.7s)
+  ok 15 [chromium] › e2e\workspace.spec.ts:241:5 › inline nested array and output mapping en 320 (10.9s)
+  ok 17 [chromium] › e2e\workspace.spec.ts:508:1 › legacy OCR formula stays intact until edited (6.7s)
+  ok 19 [chromium] › e2e\workspace.spec.ts:582:1 › custom formulas survive visual JSON round trips (3.5s)
+  ok 18 [chromium] › e2e\workspace.spec.ts:545:1 › field and function suggestions insert at the formula caret (12.6s)
+  ok 20 [chromium] › e2e\workspace.spec.ts:625:5 › single formula editor zh-CN 1440 (9.2s)
+  ok 21 [chromium] › e2e\workspace.spec.ts:625:5 › single formula editor zh-CN 960 (9.7s)
+  ok 22 [chromium] › e2e\workspace.spec.ts:625:5 › single formula editor zh-CN 375 (9.5s)
+  ok 23 [chromium] › e2e\workspace.spec.ts:625:5 › single formula editor zh-CN 320 (9.2s)
+  ok 24 [chromium] › e2e\workspace.spec.ts:625:5 › single formula editor en 1440 (9.5s)
+  ok 25 [chromium] › e2e\workspace.spec.ts:625:5 › single formula editor en 960 (9.3s)
+  ok 26 [chromium] › e2e\workspace.spec.ts:625:5 › single formula editor en 375 (9.7s)
+  ok 27 [chromium] › e2e\workspace.spec.ts:625:5 › single formula editor en 320 (8.9s)
+  ok 28 [chromium] › e2e\workspace.spec.ts:734:5 › deep solution template parameter editing zh-CN 1440 (13.5s)
+  ok 29 [chromium] › e2e\workspace.spec.ts:734:5 › deep solution template parameter editing zh-CN 960 (13.8s)
+  ok 30 [chromium] › e2e\workspace.spec.ts:734:5 › deep solution template parameter editing zh-CN 375 (13.6s)
+  ok 31 [chromium] › e2e\workspace.spec.ts:734:5 › deep solution template parameter editing zh-CN 320 (13.5s)
+  ok 32 [chromium] › e2e\workspace.spec.ts:734:5 › deep solution template parameter editing en 1440 (13.3s)
+  ok 33 [chromium] › e2e\workspace.spec.ts:734:5 › deep solution template parameter editing en 960 (13.4s)
+  ok 36 [chromium] › e2e\workspace.spec.ts:3244:1 › keeps narrow authoring controls readable (6.0s)
+  ok 34 [chromium] › e2e\workspace.spec.ts:734:5 › deep solution template parameter editing en 375 (14.3s)
+  ok 35 [chromium] › e2e\workspace.spec.ts:734:5 › deep solution template parameter editing en 320 (12.6s)
+
+  36 passed (2.4m)

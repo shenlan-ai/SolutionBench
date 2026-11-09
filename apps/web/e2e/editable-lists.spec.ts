@@ -1,0 +1,115 @@
+import { expect, test, type Locator, type Page } from "@playwright/test";
+import { mockWorkspace, task } from "./fixtures";
+import fs from "node:fs/promises";
+
+test.use({ hasTouch: true, video: "on" });
+
+async function touchDrag(page: Page, from: Locator, to: Locator) {
+  await from.scrollIntoViewIfNeeded();
+  await to.scrollIntoViewIfNeeded();
+  const a = (await from.boundingBox())!, b = (await to.boundingBox())!;
+  const session = await page.context().newCDPSession(page);
+  const start = { x: a.x + a.width / 2, y: a.y + a.height / 2 };
+  const end = { x: b.x + b.width / 2, y: b.y + b.height / 2 };
+  await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: [start] });
+  for (let step = 1; step <= 8; step++) await session.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: [{ x: start.x + (end.x - start.x) * step / 8, y: start.y + (end.y - start.y) * step / 8 }] });
+  await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+  await session.detach();
+}
+
+for (const language of ["zh-CN", "en"] as const) {
+  for (const width of [1440, 1024, 390, 320]) {
+    test(`editable list add and drag interactions ${language} ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 1000 });
+      if (width === 320) await page.emulateMedia({ reducedMotion: "reduce" });
+      await mockWorkspace(page, true, { language });
+      const en = language === "en";
+      let writes = 0;
+      page.on("request", request => { if (["POST", "PUT", "DELETE"].includes(request.method())) writes++; });
+      await page.route("**/api/v1/evaluation-templates**", route => route.fulfill({ json: { items: [{ id: "drag", version: "1", name: "Drag template", source: "user", method_kind: "deterministic", reference_policy: "none", metrics: ["first", "second"].map(name => ({ name, version: "1", direction: "higher", scope: "aggregate" })) }] } }));
+      await page.goto("/evaluation-templates/drag%401");
+      const drawer = page.getByRole("dialog");
+      await expect(drawer.getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true })).toBeVisible();
+      await drawer.locator('[data-editor-target="metrics"]').click();
+      const list = drawer.locator(".template-metric-list");
+      const names = list.locator(".field-list-name input"), handles = list.locator(".field-list-drag-handle");
+      await expect(list.locator(".field-list-draft")).toHaveCount(0);
+      await list.getByRole("button", { name: en ? "Add metric" : "添加指标", exact: true }).click();
+      await expect(names.last()).toBeFocused();
+      await expect(names).toHaveCount(3);
+      expect(await list.locator(".field-list-add-bar").evaluate(bar => bar.getBoundingClientRect().top >= bar.previousElementSibling!.getBoundingClientRect().bottom)).toBe(true);
+      await handles.first().dragTo(list.locator(".field-list-row").nth(1));
+      await expect(names.first()).toHaveValue("second");
+      await expect(handles.nth(1)).toBeFocused();
+      await handles.nth(1).press("Space"); await handles.nth(1).press("ArrowUp"); await handles.nth(1).press("Enter");
+      await expect(names.first()).toHaveValue("first");
+      await handles.first().press("Space"); await handles.first().press("ArrowDown"); await handles.first().press("Escape");
+      await expect(drawer).toBeVisible(); await expect(names.first()).toHaveValue("first");
+      await touchDrag(page, handles.first(), handles.nth(1));
+      await expect(names.first()).toHaveValue("second");
+      await handles.first().press("Tab"); await expect(names.first()).toBeFocused();
+      await names.first().press("Home"); await names.first().pressSequentially("long_");
+      await names.first().press("Enter"); await expect(names.first()).toHaveValue("long_second");
+      expect(await drawer.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      if (process.env.INLINE_FIELD_EVIDENCE) {
+        await fs.mkdir(process.env.INLINE_FIELD_EVIDENCE, { recursive: true });
+        await page.screenshot({ path: `${process.env.INLINE_FIELD_EVIDENCE}/${language}-${width}-sorting.png` });
+      }
+      await drawer.getByRole("button", { name: en ? "Cancel" : "取消", exact: true }).click();
+      expect(writes).toBe(0);
+    });
+  }
+
+  test(`plan collection add and method drag ${language}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 1000 });
+    await mockWorkspace(page, true, { language });
+    const en = language === "en";
+    const bindings = ["First", "Second"].map(name => ({ name, template_id: "classification-evaluation", template_version: "1", parameters: {}, metrics: [] }));
+    await page.route("**/api/v1/plans", route => route.fulfill({ json: { items: [{ id: "plan-1", name: "Drag plan", version: "1", task_id: task.id, task_version: "1", dataset_version_id: "version-1", solution_revisions: [{ solution_id: "sol-1", version: "1" }], evaluation_bindings: bindings, repetitions: 1, random_seed: 42, execution_policy: { concurrency: 1 } }] } }));
+    await page.goto("/plans/plan-1");
+    const drawer = page.getByRole("dialog");
+    await expect(drawer.getByRole("heading", { name: en ? "Edit benchmark plan" : "编辑评测计划", exact: true })).toBeVisible();
+    await drawer.locator('[data-editor-target="plan-solutions"]').click();
+    const candidates = drawer.locator('[data-editor-section="plan-solutions"]');
+    await candidates.getByRole("button", { name: en ? "Remove candidate solution 1" : "移除参评方案 1", exact: true }).click();
+    await candidates.getByRole("button", { name: en ? "Add candidate solution" : "添加参评方案", exact: true }).click();
+    await expect(candidates.locator(".business-selection-row")).toHaveCount(1);
+    await expect(candidates.locator(".business-selection-row .select__trigger")).toBeFocused();
+    await drawer.locator('[data-editor-target="plan-evaluations"]').click();
+    const list = drawer.locator(".business-reorder-list"), rows = list.locator(":scope > article");
+    await expect(rows.locator("[data-slot=accordion-trigger]")).toHaveCount(0);
+    await expect(rows.nth(1).locator(".evaluation-method-body")).toBeVisible();
+    await rows.first().locator(".field-list-drag-handle").dragTo(rows.nth(1).locator(".evaluation-method-heading"));
+    await expect(rows.first().locator(".evaluation-method-heading")).toContainText("Second");
+    await expect(rows.first().locator(".evaluation-method-body")).toBeVisible();
+    await list.getByRole("button", { name: en ? "Add evaluation method" : "添加评测方法", exact: true }).click();
+    await expect(rows).toHaveCount(3);
+    await expect(rows.last().locator(".evaluation-method-heading")).toBeFocused();
+    await expect(list.getByRole("button", { name: /Move .* (up|down)|[上下]移/ })).toHaveCount(0);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await drawer.getByRole("button", { name: en ? "Cancel" : "取消", exact: true }).click();
+  });
+
+  test(`nested drag affects only its owning list ${language}`, async ({ page }) => {
+    await mockWorkspace(page, true, { language });
+    const en = language === "en";
+    await page.route("**/api/v1/solution-templates**", route => route.fulfill({ json: { items: [{ id: "nested", version: "1", name: "Nested", source: "user", parameters: [], manifest: { provider: "http", matrix: [[1, 2], [3, 4]] } }] } }));
+    await page.goto("/solution-templates/nested%401");
+    const drawer = page.getByRole("dialog");
+    await expect(drawer.getByRole("heading", { name: en ? "Edit solution template" : "编辑方案模板", exact: true })).toBeVisible();
+    await drawer.locator('[data-editor-target="advanced"]').click();
+    const path = en ? "Template manifest.matrix" : "模板清单.matrix";
+    const outer = drawer.getByRole("grid", { name: path, exact: true }).locator("xpath=../..");
+    const inner = drawer.getByRole("grid", { name: `${path}[0]`, exact: true }).locator("xpath=../..");
+    await inner.locator(".field-list-drag-handle").first().dragTo(inner.locator(".field-list-row").nth(1));
+    await expect(inner.getByRole("textbox", { name: `${path}[0][0]`, exact: true })).toHaveValue("2");
+    const outerRows = outer.locator(":scope > div > table > tbody > .field-list-row");
+    await expect(outer.locator(".field-list-expand")).toHaveCount(0);
+    await expect(outer.locator(":scope > div > table > tbody > .field-list-detail-row")).toHaveCount(2);
+    await outerRows.first().locator(".field-list-drag-handle").dragTo(outerRows.nth(1));
+    await expect(outer.getByRole("textbox", { name: `${path}[1][0]`, exact: true })).toHaveValue("2");
+    await drawer.getByRole("region", { name: en ? "Template manifest" : "模板清单", exact: true }).getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
+    expect(JSON.parse(await drawer.locator("textarea.code-editor").inputValue()).matrix).toEqual([[3, 4], [2, 1]]);
+  });
+}

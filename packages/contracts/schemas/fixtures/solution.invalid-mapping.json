@@ -1,0 +1,23 @@
+{
+  "api_version": "solutionbench/v1",
+  "kind": "Solution",
+  "name": "Invalid Mapping",
+  "version": "1",
+  "provider": "python-code",
+  "task": {
+    "id": "text-classification",
+    "kind": "text-classification",
+    "version": "1"
+  },
+  "mapping": {
+    "version": "solutionbench/mapping/v2",
+    "input": {
+      "text": "$.case.input.text"
+    },
+    "output": {
+      "label": "$.response.label"
+    }
+  },
+  "code": "def run(case): return {'label':'positive'}"
+}
+

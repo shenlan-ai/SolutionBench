@@ -1,0 +1,48 @@
+{
+  "change": "web-workbench-page-polish-v1",
+  "recorded_at": "2026-09-25T09:30:00Z",
+  "status": "verified",
+  "commands": [
+    {
+      "command": "pnpm --dir apps/web typecheck",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web lint",
+      "status": "passed",
+      "details": "0 errors and 0 warnings"
+    },
+    {
+      "command": "pnpm --dir apps/web test",
+      "status": "passed",
+      "details": "9 Vitest tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/web test:e2e",
+      "status": "passed",
+      "details": "4 Playwright tests passed, including desktop resize checks at 1440, 1280, 1100, and 960 widths"
+    },
+    {
+      "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+      "status": "passed",
+      "details": "doctor, OpenSpec strict validation, Go vet/lint, Ruff, ESLint, typecheck, race tests, Python tests, Vitest, Playwright, and govulncheck passed"
+    }
+  ],
+  "coverage": [
+    "Sidebar navigation is limited to two levels: global Tasks, Templates, and Datasets, followed by Task-scoped Overview, Candidates, Plans, Runs, Reviews, and Definition",
+    "Task content tabs and nested Results navigation were replaced with sidebar page routing",
+    "Task overview contains next action, readiness, and recent runs only",
+    "Task definition contains TaskVersion, schemas, labels, metric configuration, and linked dataset versions",
+    "Provider catalog content was removed from the Task page and remains available through the candidate authoring context",
+    "Runs and Reviews are separate pages with structured output, usage, cost, and event presentation",
+    "Dataset creation and Task creation use Sheet; Plan and Solution advanced configuration use Accordion or Select primitives",
+    "All primary task and resource pages were checked at 1440, 1280, 1100, and 960 desktop widths without horizontal page overflow",
+    "Visual inspection confirmed lightweight borders, muted grouping, compact status components, and no clipped primary controls"
+  ],
+  "archive": {
+    "archived_as": "2026-09-25-web-workbench-page-polish-v1",
+    "specs_updated": true,
+    "added_requirements": 2,
+    "modified_requirements": 0
+  }
+}

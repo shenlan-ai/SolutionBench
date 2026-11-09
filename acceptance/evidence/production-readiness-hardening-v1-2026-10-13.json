@@ -1,0 +1,227 @@
+{
+  "evidence_id": "PRODUCTION-READINESS-HARDENING-V1",
+  "status": "passed",
+  "change": "openspec/changes/production-readiness-hardening-v1",
+  "generated_at": "2026-10-12T16:36:49.814Z",
+  "checks": {
+    "compose": {
+      "project": "solutionbench-smoke-c584c272",
+      "health": "ok",
+      "database": {
+        "migration_version": 14,
+        "dirty": false,
+        "runs": 3,
+        "cases": 3,
+        "artifacts": 2,
+        "results": 5,
+        "dataset_hash": "e8ba33ab3ce17b2215b5c0a02502a470",
+        "artifact_hash": "a8e523e243e5ba9123604a222a1b1114"
+      },
+      "backup_verified": true,
+      "object_hashes_verified": true,
+      "redis_recovery_verified": true,
+      "offline_load_upgrade_rollback_verified": true,
+      "image_set": [
+        "solutionbench-hardening/api:local",
+        "quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z",
+        "redis:7-alpine",
+        "solutionbench-hardening/mock-provider:local",
+        "solutionbench-hardening/runner-code:local",
+        "postgres:16-alpine",
+        "solutionbench-hardening/web:local",
+        "solutionbench-hardening/worker:local"
+      ],
+      "completed_at": "2026-10-12T16:20:10.4173423Z",
+      "status": "passed",
+      "gateway_sse_and_reports_verified": true,
+      "sql_import_rollback_verified": true
+    },
+    "scale": {
+      "status": "passed",
+      "command": "go run ./packages/dev/cmd/solutionbench-dev scale",
+      "input_bytes_per_case": 512,
+      "heap_sampling_ms": 1,
+      "source_construction_excluded": true,
+      "cases": [
+        {
+          "count": 10000,
+          "elapsed_ms": 34.6196,
+          "total_allocation_bytes": 62448768,
+          "sampled_incremental_peak_heap_bytes": 8710424
+        },
+        {
+          "count": 100000,
+          "elapsed_ms": 350.8984,
+          "total_allocation_bytes": 618193432,
+          "sampled_incremental_peak_heap_bytes": 80469568
+        }
+      ],
+      "checkpoint_restart": "successful Case skips Provider"
+    },
+    "verify": {
+      "status": "passed",
+      "exit_code": 0,
+      "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+      "web_unit_tests": 21,
+      "web_e2e_tests": 53,
+      "python_tests": 13,
+      "go_race_tests": "passed",
+      "lint": "passed",
+      "typecheck": "passed",
+      "generated_contracts": "passed",
+      "build": "passed",
+      "govulncheck": {
+        "reachable": 0,
+        "imported_package_vulnerabilities": 0,
+        "unused_required_module_vulnerabilities": 1
+      },
+      "external_integrations": "verify 显式跳过未配置外部服务；独立 integration 已运行真实依赖"
+    },
+    "frontend_visual_review": {
+      "status": "passed",
+      "languages": [
+        "zh-CN",
+        "en"
+      ],
+      "widths": [
+        1440,
+        375,
+        320
+      ],
+      "notes": "已检查业务名称、约束理由、可用/样本不足区间与手机换行；无裁切及页面溢出，来源 Run 深链和空态/错误态回归通过。"
+    },
+    "spec_sync": {
+      "status": "passed",
+      "new_main_specs": [
+        "evaluation-templates",
+        "user-facing-process"
+      ],
+      "retired_capabilities": [
+        "provider-profiles",
+        "stage-kits"
+      ],
+      "audit": "acceptance/evidence/production-readiness-hardening-v1/archive-audit.json",
+      "capabilities_reconciled": 26,
+      "main_specs_updated_or_created": 24
+    },
+    "validate_after_archive": {
+      "status": "passed",
+      "exit_code": 0,
+      "command": "go run ./packages/dev/cmd/solutionbench-dev validate",
+      "openspec_items": 36,
+      "failed": 0,
+      "notes": "完整 verify 通过后仅修改规范同步、历史归档及验收记录；归档后的严格规范与验收追踪复核通过。"
+    },
+    "archive": {
+      "status": "passed",
+      "completed_changes": 9,
+      "incomplete_change_preserved": "web-focus-ring-composition-v1",
+      "audit": "acceptance/evidence/production-readiness-hardening-v1/archive-audit.json"
+    }
+  },
+  "limits": [
+    "供应商使用受控替身，未调用付费服务",
+    "离线升级/回滚为同版本演练，跨历史版本兼容性需单独验证",
+    "采样堆峰值不是 RSS；完整运行指标仍使用 Case/Result 集合"
+  ],
+  "tools": {
+    "go": "1.26.9",
+    "gcc": "16.1.0",
+    "golangci_lint": "2.4.0",
+    "govulncheck": "1.1.4",
+    "node": "24.21.0",
+    "pnpm": "10.10.0",
+    "python": "3.14.7",
+    "uv": "0.12.18",
+    "openspec": "1.13.1",
+    "docker": "29.8.0"
+  },
+  "artifacts": [
+    {
+      "kind": "verify",
+      "path": "acceptance/evidence/production-readiness-hardening-v1/verify.log",
+      "sha256": "9884ce80b3f5910f003e2be28b4bbdb61c750dd073703641f0003c018167febd"
+    },
+    {
+      "kind": "integration",
+      "path": "acceptance/evidence/production-readiness-hardening-v1/integration.log",
+      "sha256": "286bdbaea954bee53f219db950127c9e0aaf74328fb9fbe0631cad2f5729250d"
+    },
+    {
+      "kind": "runtime",
+      "path": "acceptance/evidence/production-readiness-hardening-v1/runtime.log",
+      "sha256": "f7f5f2e060fd610bab09a05fcf1bb6b280de22eea3d472dbd7ff6d6eb3d28ce0"
+    },
+    {
+      "kind": "scale",
+      "path": "acceptance/evidence/production-readiness-hardening-v1/scale.log",
+      "sha256": "02899cc153d53f3b50f3307732a2ea21db0e06496a6901c26d7b6dfca5acc494"
+    },
+    {
+      "kind": "validate_after_sync",
+      "path": "acceptance/evidence/production-readiness-hardening-v1/validate_after_sync.log",
+      "sha256": "1fd8dddef493ac8edf5cc03cb5ea49d3d63dcd421b84ed5bd8915d9712d51eb6"
+    },
+    {
+      "kind": "screenshot",
+      "language": "zh-CN",
+      "width": 1440,
+      "path": "acceptance/evidence/hardening-decision-zh-CN-1440.png",
+      "sha256": "4f06f3c57235ecd1523672f7dfc988e1d234b5fe1b2c76c5459b0d09e2ba1b15"
+    },
+    {
+      "kind": "screenshot",
+      "language": "zh-CN",
+      "width": 375,
+      "path": "acceptance/evidence/hardening-decision-zh-CN-375.png",
+      "sha256": "d2b98c4e1f197fe938b267c284057f7a63923c6b608bfacdd2091201ffcbf209"
+    },
+    {
+      "kind": "screenshot",
+      "language": "zh-CN",
+      "width": 320,
+      "path": "acceptance/evidence/hardening-decision-zh-CN-320.png",
+      "sha256": "1cccab38ce355d323519acc3e2eabe46edd9e03dc98e37ca37bddc57d9188b7b"
+    },
+    {
+      "kind": "screenshot",
+      "language": "en",
+      "width": 1440,
+      "path": "acceptance/evidence/hardening-decision-en-1440.png",
+      "sha256": "6c8e91a56e86b7ffe8a4e70e6787d69db29c5e959bbbcbdf5d4c2b8d495d9e11"
+    },
+    {
+      "kind": "screenshot",
+      "language": "en",
+      "width": 375,
+      "path": "acceptance/evidence/hardening-decision-en-375.png",
+      "sha256": "e91c4757274311249b9efdd9e1ceed673601017176417681f24204a77d115e01"
+    },
+    {
+      "kind": "screenshot",
+      "language": "en",
+      "width": 320,
+      "path": "acceptance/evidence/hardening-decision-en-320.png",
+      "sha256": "7780f3c8ae7d97c61358ff5d9c5e405c5760ba52e784d151da468c6a2606bd2f"
+    },
+    {
+      "kind": "validate_final",
+      "path": "acceptance/evidence/production-readiness-hardening-v1/validate_final.log",
+      "sha256": "17ae8f5a307cf310004c1f1baef300c87a65df493708f1649354767a2633f190"
+    },
+    {
+      "kind": "archive_audit",
+      "path": "acceptance/evidence/production-readiness-hardening-v1/archive-audit.json",
+      "sha256": "ecdcc09fc705cff7fbd3e0aab62950dfb34fe9154ae6f0e236c8fe4ecc5ff735"
+    }
+  ],
+  "warnings": [
+    "Vite 仍提示主 JavaScript chunk 大于 500kB；生产构建通过",
+    "govulncheck 检测到一个仅存在于 required module、未被项目调用的漏洞，未添加忽略规则"
+  ],
+  "completed_at": "2026-10-12T16:41:07.931Z",
+  "tasks": {
+    "completed": 24,
+    "total": 24
+  }
+}

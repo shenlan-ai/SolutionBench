@@ -1,0 +1,57 @@
+{
+  "evidence_id": "EVIDENCE-SAAS-WORKBENCH-VISUAL-SYSTEM-V1-2026-09-26",
+  "change": "saas-workbench-visual-system-v1",
+  "date": "2026-09-26",
+  "scope": "Neutral black-white SaaS workbench visual system and responsive verification.",
+  "tokens": {
+    "canvas": "#f5f5f5",
+    "surface": "#ffffff",
+    "text": "#111111",
+    "border": "#dddddd",
+    "radius_small": "4px",
+    "radius_medium": "6px",
+    "radius_large": "8px"
+  },
+  "breakpoints_checked": [
+    375,
+    768,
+    1024,
+    1440
+  ],
+  "text_scaling_checked": "200%",
+  "interaction_checks": [
+    "Skip link is present.",
+    "Keyboard focus remains visible.",
+    "Reduced-motion mode disables non-essential transitions.",
+    "Tables scroll inside their containers."
+  ],
+  "screenshots": [
+    "acceptance/evidence/saas-workbench-visual-system-v1/1440-overview-en.png",
+    "acceptance/evidence/saas-workbench-visual-system-v1/1440-overview.png",
+    "acceptance/evidence/saas-workbench-visual-system-v1/1440-solution-templates.png",
+    "acceptance/evidence/saas-workbench-visual-system-v1/1024-solution-templates.png",
+    "acceptance/evidence/saas-workbench-visual-system-v1/768-overview.png",
+    "acceptance/evidence/saas-workbench-visual-system-v1/375-overview.png",
+    "acceptance/evidence/saas-workbench-visual-system-v1/375-plan-detail.png",
+    "acceptance/evidence/saas-workbench-visual-system-v1/375-run-results.png",
+    "acceptance/evidence/saas-workbench-visual-system-v1/375-task-authoring-sheet.png"
+  ],
+  "observations": [
+    "Primary pages use neutral white and gray surfaces with black text and primary actions.",
+    "Overview and resource catalogs use information bands and rows rather than repeated rounded cards.",
+    "The 1024px layout retains a labeled 224px sidebar.",
+    "The 375px authoring sheet keeps its submit action visible while the form scrolls.",
+    "No page-level horizontal overflow was observed at the tested widths.",
+    "Resource directories now use HeroUI Tables and HeroUI Drawers.",
+    "SolutionTemplate and EvaluationTemplate tables support selected-row export and multi-file JSON import.",
+    "The interface switches consistently between Chinese and English."
+  ],
+  "verification": [
+    "pnpm --dir apps/web test -- --run",
+    "pnpm --dir apps/web typecheck",
+    "pnpm --dir apps/web lint",
+    "pnpm --dir apps/web test:e2e",
+    "go run ./packages/dev/cmd/solutionbench-dev verify"
+  ],
+  "verification_result": "All commands passed; Playwright completed 13 tests, the production build succeeded, and govulncheck reported no reachable vulnerabilities."
+}

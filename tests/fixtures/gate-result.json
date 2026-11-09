@@ -1,0 +1,27 @@
+{
+  "passed": false,
+  "checks": [
+    {
+      "metric": "word_error_rate",
+      "baseline_version": "transcript-v3",
+      "candidate_version": "transcript-v3",
+      "passed": false,
+      "required": true,
+      "baseline": 0.18,
+      "candidate": 0.21,
+      "delta": 0.03,
+      "reason": "threshold violated"
+    },
+    {
+      "metric": "real_time_factor",
+      "baseline_version": "tts-v3",
+      "candidate_version": "tts-v3",
+      "passed": true,
+      "required": false,
+      "baseline": 0.95,
+      "candidate": 0.92,
+      "delta": -0.03,
+      "reason": "threshold passed"
+    }
+  ]
+}

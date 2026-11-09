@@ -1,0 +1,68 @@
+
+> @solutionbench/web@0.1.0 test D:\MyProject\shenlan-ai\SolutionBench\apps\web
+> vitest run
+
+
+ RUN  v3.2.7 D:/MyProject/shenlan-ai/SolutionBench/apps/web
+
+ ✓ src/singleMetricFormula.test.ts (2 tests) 10ms
+ ✓ src/metricCalculation.test.ts (5 tests) 12ms
+ ✓ src/solutionTemplateFile.test.ts (3 tests) 8ms
+ ✓ src/solutionInstanceName.test.ts (3 tests) 10ms
+ ✓ src/templateParameterEditor.test.ts (5 tests) 16ms
+ ✓ src/labels.test.ts (5 tests) 7ms
+ ✓ src/transport.test.ts (6 tests) 55ms
+ ✓ src/useRunEvents.test.tsx (3 tests) 264ms
+ ✓ src/editorStages.test.tsx (3 tests) 2165ms
+   ✓ editor stages > changes only by buttons, preserves drafts, and excludes hidden fields from accessible queries  1398ms
+   ✓ editor stages > blocks navigation when the current stage is invalid and reveals hidden invalid stages  419ms
+   ✓ editor stages > keeps malformed JSON visible and prevents leaving its stage until corrected  346ms
+stderr | src/App.test.tsx > App > shows template definitions without Solution authoring
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > shows template definitions without Solution authoring
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > shows EvaluationTemplate methods and emitted metrics
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > shows EvaluationTemplate methods and emitted metrics
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > shows Solution parameters and execution configuration
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > shows Solution parameters and execution configuration
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > keeps Task details data-only
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > keeps Task details data-only
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+ ✓ src/App.test.tsx (6 tests) 4168ms
+   ✓ App > exposes the new public workflow without legacy resources  798ms
+   ✓ App > shows template definitions without Solution authoring  916ms
+   ✓ App > shows EvaluationTemplate methods and emitted metrics  505ms
+   ✓ App > shows Solution parameters and execution configuration  517ms
+   ✓ App > keeps Task details data-only  1000ms
+   ✓ App > switches the complete interface to English  431ms
+
+ Test Files  10 passed (10)
+      Tests  41 passed (41)
+   Start at  01:53:30
+   Duration  111.26s (transform 4.47s, setup 131.53s, collect 137.21s, tests 6.72s, environment 249.81s, prepare 12.05s)
+

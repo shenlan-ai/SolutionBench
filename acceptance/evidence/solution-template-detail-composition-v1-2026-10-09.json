@@ -1,0 +1,59 @@
+{
+  "evidence_id": "EVIDENCE-SOLUTION-TEMPLATE-DETAIL-COMPOSITION-V1-2026-10-09",
+  "generated_at": "2026-10-09T00:00:00Z",
+  "platform_version": "0.1.0",
+  "status": "blocked",
+  "verification_commands": [
+    "node scripts/check-web-design-system.mjs",
+    "node scripts/check-web-i18n.mjs",
+    "pnpm --dir apps/web test -- --run",
+    "pnpm --dir apps/web typecheck",
+    "pnpm --dir apps/web lint",
+    "pnpm --dir apps/web test:e2e",
+    "pnpm --dir apps/web build",
+    "go run ./packages/dev/cmd/solutionbench-dev verify"
+  ],
+  "capabilities": [
+    "frontend-regression-guardrails",
+    "web-evaluation-workbench"
+  ],
+  "verified_behaviors": [
+    {
+      "name": "Solution template detail presents identity, parameter count, and export in one toolbar",
+      "test": "pnpm --dir apps/web test:e2e"
+    },
+    {
+      "name": "Template parameters render as stable two-column rows and group basic and advanced values",
+      "test": "pnpm --dir apps/web test:e2e"
+    },
+    {
+      "name": "Parameter rows stack at 375px after the animated tab container settles",
+      "test": "pnpm --dir apps/web test:e2e"
+    }
+  ],
+  "blocker": {
+    "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+    "stage": "govulncheck",
+    "finding": "GO-2026-6617, GO-2026-6600, GO-2026-6599, GO-2026-6505",
+    "message": "The repository gate stops on existing Go standard library and dependency vulnerabilities in go1.26.8, golang.org/x/net v0.58.0, and OpenTelemetry v1.44.0; this frontend change did not modify those dependencies."
+  },
+  "artifacts": [
+    "openspec/changes/solution-template-detail-composition-v1",
+    "apps/web/src/workbench.tsx",
+    "apps/web/src/pages/SolutionTemplatesPage.tsx",
+    "apps/web/src/pages/EvaluationTemplatesPage.tsx",
+    "apps/web/src/styles.css",
+    "apps/web/src/i18n.tsx",
+    "apps/web/e2e/workspace.spec.ts",
+    "docs/development/web-workbench.md",
+    "acceptance/evidence/solution-template-detail-composition-v1/1440-solution-template-detail.png",
+    "acceptance/evidence/solution-template-detail-composition-v1/375-solution-template-detail.png"
+  ],
+  "revalidation": {
+    "date": "2026-10-13",
+    "status": "passed",
+    "evidence": "acceptance/evidence/production-readiness-hardening-v1-2026-10-13.json",
+    "archive_path": "openspec/changes/archive/2026-10-13-solution-template-detail-composition-v1",
+    "notes": "保留原始测试与阻断记录；本次完整门禁和适用回归通过，已同步有效合同，旧 Task 导航与方法可用性条款由 D093/本轮合同取代。"
+  }
+}

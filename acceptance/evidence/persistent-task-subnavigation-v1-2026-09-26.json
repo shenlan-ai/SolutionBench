@@ -1,0 +1,49 @@
+{
+  "change": "persistent-task-subnavigation-v1",
+  "recorded_at": "2026-09-26T05:00:00Z",
+  "status": "verified",
+  "commands": [
+    {
+      "command": "D:\\Devtools\\openspec\\openspec.cmd validate persistent-task-subnavigation-v1 --strict --type change",
+      "status": "passed",
+      "details": "Change 'persistent-task-subnavigation-v1' is valid"
+    },
+    {
+      "command": "pnpm --dir apps/web typecheck",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web lint",
+      "status": "passed",
+      "details": "0 errors and 0 warnings"
+    },
+    {
+      "command": "pnpm --dir apps/web test",
+      "status": "passed",
+      "details": "9 Vitest tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/web test:e2e",
+      "status": "passed",
+      "details": "6 Playwright tests passed, including fallback and retained Task subnavigation coverage"
+    },
+    {
+      "command": "live browser smoke at http://127.0.0.1:4174/tasks",
+      "status": "passed",
+      "details": "Seven Task records loaded; Overview, Candidates, Plans, Runs, Reviews, and Definition links were visible; Overview linked to /tasks/text-classification/overview"
+    },
+    {
+      "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+      "status": "passed",
+      "details": "OpenSpec strict validation, Go vet/lint, Ruff, Pyright, race tests, 13 Python tests, 9 Vitest tests, 6 Playwright tests, and govulncheck passed"
+    }
+  ],
+  "coverage": [
+    "The Task secondary sidebar remains visible on /tasks when at least one Task is available",
+    "The route Task takes precedence for the active navigation Task",
+    "The most recently selected Task is retained in session storage when returning to /tasks",
+    "The first available Task is used when no Task has been selected",
+    "Task search, creation, and explicit selection remain exclusive to the Task directory",
+    "The live local Web instance uses the SolutionBench API on port 18080"
+  ]
+}

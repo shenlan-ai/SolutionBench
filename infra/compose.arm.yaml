@@ -1,0 +1,9 @@
+services:
+  api:
+    environment:
+      SOLUTIONBENCH_DEPLOYMENT_PROFILE: local-arm
+  worker:
+    environment:
+      SOLUTIONBENCH_DEPLOYMENT_PROFILE: local-arm
+  runner-code:
+    platform: linux/arm64

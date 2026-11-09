@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-16",
+  "change": "unified-resource-drawer-editing-v1",
+  "deleted": [
+    {
+      "name": "文本分类 · 抽屉修订验证",
+      "id": "text-classification-drawer-edit-20261016",
+      "kind": "Task",
+      "version": "1"
+    },
+    {
+      "name": "分类评测 · 抽屉修订验证",
+      "id": "classification-evaluation",
+      "kind": "EvaluationTemplate",
+      "version": "drawer-edit-20261016"
+    }
+  ],
+  "backup": ".codex-artifacts/drawer-edit/unused-resource-backup.json",
+  "referenceCheck": "All public tables except historical audit/schema records, exact identifiers; transaction locks before recheck",
+  "unaffectedTables": 31,
+  "rowHashesUnchanged": true,
+  "preservedHashes": [
+    "artifacts|1be069a35c70a5673d50be208f1d2284",
+    "benchmark_plans|2eca6299fa4bfa3422ff44d2d39a66bd",
+    "candidate_snapshots|0f9f86c211ba03c6336174d5ba3e504f",
+    "case_results|144cae6f2c5a2d011a73119553490680",
+    "cases|5fe42686b073266e805a381d8a313f7b",
+    "dataset_versions|9fcc0b65184db9d531c462785bc7a1bf",
+    "datasets|c870dac6efeeb024e91f2e386bcf74a5",
+    "decision_reports|e2ff922bdbbb352ca541a871ecf9183b",
+    "evaluation_templates|d41d8cd98f00b204e9800998ecf8427e",
+    "gate_templates|d41d8cd98f00b204e9800998ecf8427e",
+    "import_sessions|959bb6f2d774b9121508374eabdcd4b7",
+    "judge_results|d41d8cd98f00b204e9800998ecf8427e",
+    "metric_results|8d228580ca517fa607e55397b6a1c5c4",
+    "outbox|d4a988b65a12e61401af04e40b78ab62",
+    "plan_executions|316f5421e776610c55219c733e54d631",
+    "plan_matrix_items|ba4d0d3b259c72da17b596564366a6f5",
+    "project_templates|d41d8cd98f00b204e9800998ecf8427e",
+    "regression_events|d41d8cd98f00b204e9800998ecf8427e",
+    "regression_schedules|d41d8cd98f00b204e9800998ecf8427e",
+    "review_items|d41d8cd98f00b204e9800998ecf8427e",
+    "review_sessions|d41d8cd98f00b204e9800998ecf8427e",
+    "rubrics|d41d8cd98f00b204e9800998ecf8427e",
+    "run_events|9b7d7cc1435b67e138d104106e5e41f4",
+    "run_group_members|3d8f880bfbe848c03c9f4e0c134ce99c",
+    "run_groups|b81a3361f16065ed40bddb903110e1f1",
+    "runs|93c68512d13894e39806b8f642227a2b",
+    "saved_comparisons|d41d8cd98f00b204e9800998ecf8427e",
+    "solution_templates|31452f2bd65ec0c1fd44a0c5073ce91f",
+    "solutions|0edace6ed2e61e5d93484019c41202ee",
+    "tasks|c3c4fefc33bbd401f6fa1789a5490fe1",
+    "upload_sessions|d41d8cd98f00b204e9800998ecf8427e"
+  ],
+  "retained": [
+    "dataset_1497d052-2967-45a8-b038-8637f7793574",
+    "dsv_3832a1b4-53c4-4062-ae66-77058eb37cf6",
+    "solution_6feae44e-09f4-4e50-9da3-fc903718e5b2",
+    "plan_9d5bc88d-49d4-4e4a-a87a-6591cabfbab7",
+    "run_01d7af92ece88bfd8ae14b4e7ab19675",
+    "run_e93cb7f5151485360b0409574b48d965"
+  ]
+}

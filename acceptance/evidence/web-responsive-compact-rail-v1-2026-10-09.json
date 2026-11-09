@@ -1,0 +1,44 @@
+{
+  "evidence_id": "EVIDENCE-WEB-RESPONSIVE-COMPACT-RAIL-V1-2026-10-09",
+  "generated_at": "2026-10-09T00:00:00Z",
+  "platform_version": "0.1.0",
+  "status": "verified",
+  "verification_commands": [
+    "node scripts/check-web-design-system.mjs",
+    "pnpm --dir apps/web typecheck",
+    "pnpm --dir apps/web lint",
+    "pnpm --dir apps/web build",
+    "pnpm --dir apps/web test:e2e",
+    "go run ./packages/dev/cmd/solutionbench-dev validate"
+  ],
+  "capabilities": [
+    "frontend-regression-guardrails",
+    "web-evaluation-workbench"
+  ],
+  "verified_behaviors": [
+    {
+      "name": "Desktop sidebar is compact at 200px without duplicated summary content",
+      "test": "pnpm --dir apps/web test:e2e"
+    },
+    {
+      "name": "Mobile navigation uses a bounded 264px drawer and single-column shell",
+      "test": "pnpm --dir apps/web test:e2e"
+    },
+    {
+      "name": "Primary routes remain within viewport across 11 breakpoints from 1440px to 320px",
+      "test": "pnpm --dir apps/web test:e2e"
+    },
+    {
+      "name": "Authoring Sheets remain bounded and non-overlapping across viewport matrix",
+      "test": "pnpm --dir apps/web test:e2e"
+    }
+  ],
+  "artifacts": [
+    "openspec/changes/archive/2026-10-09-web-responsive-compact-rail-v1",
+    "apps/web/src/theme.css",
+    "apps/web/e2e/workspace.spec.ts",
+    "docs/development/frontend-review-checklist.md",
+    "acceptance/evidence/web-responsive-compact-rail-v1/1440-compact-rail.png",
+    "acceptance/evidence/web-responsive-compact-rail-v1/375-mobile-rail.png"
+  ]
+}

@@ -1,0 +1,4 @@
+id,text,label
+sentiment-001,I love this product. It works perfectly and the service is excellent.,positive
+sentiment-002,This product is terrible. It broke immediately and support was unhelpful.,negative
+sentiment-003,The delivery was fast and I am very happy with the quality.,positive

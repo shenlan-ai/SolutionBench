@@ -1,0 +1,49 @@
+{
+  "change": "task-page-responsibility-isolation-v1",
+  "recorded_at": "2026-09-25T10:30:00Z",
+  "status": "verified",
+  "commands": [
+    {
+      "command": "pnpm --dir apps/web typecheck",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web lint",
+      "status": "passed",
+      "details": "0 errors and 0 warnings"
+    },
+    {
+      "command": "pnpm --dir apps/web test",
+      "status": "passed",
+      "details": "9 Vitest tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/web test:e2e",
+      "status": "passed",
+      "details": "4 Playwright tests passed, including Task-directory absence and desktop resize checks"
+    },
+    {
+      "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+      "status": "passed",
+      "details": "OpenSpec validation, Go lint/race tests, Python checks, Vitest, Playwright, and govulncheck passed"
+    }
+  ],
+  "coverage": [
+    "Top-level Tasks page owns Task directory, search, creation, and selection only",
+    "Selecting a Task enters a dedicated Task page namespace",
+    "Overview is read-only and contains no manage-candidate or create-plan controls",
+    "Candidates page contains only Candidate and provider configuration workflow",
+    "Plans page contains only Plan creation, policy, execution matrix, and decision workflow",
+    "Runs page contains only Run summary, case, usage, cost, and event content",
+    "Reviews page contains only review sessions, progress, conflicts, and adjudication",
+    "Definition page contains only TaskVersion, schema, labels, metrics, and linked dataset versions",
+    "In-app browser DOM audit confirmed all six Task secondary pages render zero Task directory cards",
+    "Desktop resize tests cover Task directory and Task pages at 1440, 1280, 1100, and 960 widths"
+  ],
+  "archive": {
+    "archived_as": "2026-09-25-task-page-responsibility-isolation-v1",
+    "specs_updated": true,
+    "added_requirements": 1,
+    "modified_requirements": 0
+  }
+}

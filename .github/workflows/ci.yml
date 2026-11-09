@@ -1,0 +1,86 @@
+name: CI
+
+on:
+  workflow_call:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.26.9"
+          cache: true
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24.21.0"
+          cache: pnpm
+          cache-dependency-path: apps/web/pnpm-lock.yaml
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.14.7"
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.18"
+          enable-cache: true
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: "10.10.0"
+          run_install: false
+
+      - name: Install Web dependencies
+        run: pnpm --dir apps/web install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: pnpm --dir apps/web exec playwright install --with-deps chromium
+
+      - name: Install OpenSpec
+        run: npm install --global @fission-ai/openspec@1.13.1
+
+      - name: Install Go analysis tools
+        run: |
+          go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.4.0
+          go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Verify generated contracts
+        shell: pwsh
+        run: |
+          ./packages/contracts/generate.ps1
+          git diff --exit-code -- packages/sdk-go/generated packages/sdk-python/src/solutionbench/_generated packages/contracts/gen apps/web/src/generated
+
+      - name: Run repository verification
+        run: go run ./packages/dev/cmd/solutionbench-dev verify
+
+      - name: Verify Compose runtime and recovery
+        run: go run ./packages/dev/cmd/solutionbench-dev integration
+
+      - name: Run scale benchmarks
+        run: go run ./packages/dev/cmd/solutionbench-dev scale
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: runtime-evidence
+          path: .codex-artifacts/hardening-*

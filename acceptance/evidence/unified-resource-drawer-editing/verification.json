@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-16",
+  "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+  "exitCode": 0,
+  "log": ".codex-artifacts/drawer-edit/unified-verify.log",
+  "logSHA256": "04C1C481A162B16E43B384FD0453F7555B620FA1CD433E189AA69DA90F439182",
+  "openSpecItemsPassed": 45,
+  "i18nKeys": 599,
+  "pythonTestsPassed": 15,
+  "vitestTestsPassed": 23,
+  "playwrightTestsPassed": 127,
+  "focusedEditorTestsPassed": 24,
+  "goRaceTests": "passed",
+  "contracts": "passed",
+  "build": "passed",
+  "vulnerabilitiesOnCalledPaths": 0,
+  "uncalledModuleVulnerabilityAdvisories": 1,
+  "externalIntegrationEnvironment": "Full gate used defaults; separate PostgreSQL metadata test and deployed UI provide additional evidence, not full infrastructure integration coverage"
+}

@@ -1,0 +1,545 @@
+
+> @solutionbench/web@0.1.0 test:e2e D:\MyProject\shenlan-ai\SolutionBench\apps\web
+> playwright test "--fully-parallel" "--workers" "4" "--max-failures" "12" "--reporter=line"
+
+
+[WebServer] (node:18684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:21356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 305 tests using 4 workers
+
+(node:15944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:58164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:13272) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:67524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/305] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages zh-CN 1440
+[2/305] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules zh-CN 960
+[3/305] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules zh-CN 1440
+[4/305] [chromium] › e2e\design-rules.spec.ts:6:1 › long contextual help supports scrolling and closes without leaving the drawer
+[5/305] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages zh-CN 960
+[6/305] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules zh-CN 620
+[7/305] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages zh-CN 620
+[8/305] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules zh-CN 375
+[9/305] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages zh-CN 375
+[10/305] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules zh-CN 320
+[11/305] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages zh-CN 320
+[12/305] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules en 1440
+[13/305] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages en 1440
+[14/305] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules en 960
+[15/305] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages en 960
+[16/305] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules en 620
+[17/305] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages en 620
+[18/305] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules en 375
+[19/305] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages en 375
+[20/305] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules en 320
+[21/305] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages en 320
+[22/305] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 1440
+[23/305] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 1024
+[24/305] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 390
+[25/305] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 320
+[26/305] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 1440
+[27/305] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 1024
+[28/305] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 390
+[29/305] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 320
+[30/305] [chromium] › e2e\direct-editors.spec.ts:55:1 › catalog, refresh and history open configuration directly while results remain read-only
+[31/305] [chromium] › e2e\direct-editors.spec.ts:70:1 › saving locks context and delete, failure retains the draft and success unlocks the same dataset
+[32/305] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 1440
+[33/305] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 375
+[34/305] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 320
+[35/305] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves en 1440
+[36/305] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves en 375
+[37/305] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves en 320
+[38/305] [chromium] › e2e\workspace.spec.ts:122:1 › metric field types reject invalid numeric drafts and keep nested tryout isolated
+[39/305] [chromium] › e2e\workspace.spec.ts:166:1 › metric dialog validates names and discards close and Escape drafts before saving a revision
+[40/305] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list zh-CN 1440
+[41/305] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list zh-CN 960
+[42/305] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list zh-CN 620
+[43/305] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list zh-CN 375
+[44/305] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list zh-CN 320
+[45/305] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list en 1440
+[46/305] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list en 960
+[47/305] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list en 620
+[48/305] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list en 375
+[49/305] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list en 320
+[50/305] [chromium] › e2e\workspace.spec.ts:315:5 › inline nested array and output mapping zh-CN 1440
+[51/305] [chromium] › e2e\workspace.spec.ts:315:5 › inline nested array and output mapping zh-CN 320
+[52/305] [chromium] › e2e\workspace.spec.ts:315:5 › inline nested array and output mapping en 1440
+[53/305] [chromium] › e2e\workspace.spec.ts:315:5 › inline nested array and output mapping en 320
+[54/305] [chromium] › e2e\workspace.spec.ts:360:1 › legacy template keeps its formula entry last without creating a calculation
+[55/305] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar zh-CN 1440
+[56/305] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors zh-CN 1440
+[57/305] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar zh-CN 960
+[58/305] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors zh-CN 960
+[59/305] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar zh-CN 620
+[60/305] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors zh-CN 620
+[61/305] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar zh-CN 375
+[62/305] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors zh-CN 375
+[63/305] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar zh-CN 320
+[64/305] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors zh-CN 320
+[65/305] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar en 1440
+[66/305] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors en 1440
+[67/305] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar en 960
+[68/305] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors en 960
+[69/305] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar en 620
+[70/305] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors en 620
+[71/305] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar en 375
+[72/305] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors en 375
+[73/305] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar en 320
+[74/305] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors en 320
+[75/305] [chromium] › e2e\workspace.spec.ts:527:1 › plan editor navigation follows editing mode without losing drafts
+[76/305] [chromium] › e2e\workspace.spec.ts:557:1 › plan metric selection preserves calculations when disabled
+[77/305] [chromium] › e2e\workspace.spec.ts:594:1 › legacy OCR formula stays intact until edited
+[78/305] [chromium] › e2e\workspace.spec.ts:636:1 › field and function suggestions insert at the formula caret
+[79/305] [chromium] › e2e\workspace.spec.ts:676:1 › custom formulas survive visual JSON round trips
+[80/305] [chromium] › e2e\workspace.spec.ts:698:1 › field sample preview submits typed values and hides stale results
+[81/305] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor zh-CN 1440
+[82/305] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor zh-CN 960
+[83/305] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor zh-CN 375
+[84/305] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor zh-CN 320
+[85/305] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor en 1440
+[86/305] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor en 960
+[87/305] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor en 375
+[88/305] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor en 320
+[89/305] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 1440
+[90/305] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 375
+[91/305] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 320
+[92/305] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 1440
+[93/305] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 375
+[94/305] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 320
+[95/305] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing zh-CN 1440
+[96/305] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing zh-CN 960
+[97/305] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing zh-CN 375
+[98/305] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing zh-CN 320
+[99/305] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing en 1440
+[100/305] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing en 960
+[101/305] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing en 375
+[102/305] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing en 320
+[103/305] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name zh-CN 1440
+[104/305] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name zh-CN 1440
+[105/305] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name zh-CN 960
+[106/305] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name zh-CN 960
+[107/305] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name zh-CN 375
+[108/305] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name zh-CN 375
+[109/305] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name zh-CN 320
+[110/305] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name zh-CN 320
+[111/305] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name en 1440
+[112/305] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name en 1440
+[113/305] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name en 960
+[114/305] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name en 960
+[115/305] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name en 375
+[116/305] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name en 375
+[117/305] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name en 320
+[118/305] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name en 320
+[119/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets zh-CN 1440
+[120/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks zh-CN 1440
+[121/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions zh-CN 1440
+[122/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans zh-CN 1440
+[123/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates zh-CN 1440
+[124/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates zh-CN 1440
+[125/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets zh-CN 375
+[126/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks zh-CN 375
+[127/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions zh-CN 375
+[128/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans zh-CN 375
+[129/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates zh-CN 375
+[130/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates zh-CN 375
+[131/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets zh-CN 320
+[132/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks zh-CN 320
+[133/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions zh-CN 320
+[134/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans zh-CN 320
+[135/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates zh-CN 320
+[136/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates zh-CN 320
+[137/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets en 1440
+[138/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks en 1440
+[139/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions en 1440
+[140/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans en 1440
+[141/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates en 1440
+[142/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates en 1440
+[143/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets en 375
+[144/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks en 375
+[145/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions en 375
+[146/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans en 375
+[147/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates en 375
+[148/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates en 375
+[149/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets en 320
+[150/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks en 320
+[151/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions en 320
+[152/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans en 320
+[153/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates en 320
+[154/305] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates en 320
+[155/305] [chromium] › e2e\workspace.spec.ts:1180:1 › resource deletion cancellation restores focus when parent dialog refocuses during exit
+[156/305] [chromium] › e2e\workspace.spec.ts:1210:1 › resource deletion preview failure empty impact and route isolation
+[157/305] [chromium] › e2e\workspace.spec.ts:1243:1 › deleted plan dependency explains disabled execution
+[158/305] [chromium] › e2e\workspace.spec.ts:1252:1 › resource deletion loading cancellation and failed apply stay recoverable
+[159/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets zh-CN 1440
+[160/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions zh-CN 1440
+[161/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans zh-CN 1440
+[162/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates zh-CN 1440
+[163/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets zh-CN 375
+[164/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions zh-CN 375
+[165/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans zh-CN 375
+[166/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates zh-CN 375
+[167/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets zh-CN 320
+[168/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions zh-CN 320
+[169/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans zh-CN 320
+[170/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates zh-CN 320
+[171/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets en 1440
+[172/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions en 1440
+[173/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans en 1440
+[174/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates en 1440
+[175/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets en 375
+[176/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions en 375
+[177/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans en 375
+[178/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates en 375
+[179/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets en 320
+[180/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions en 320
+[181/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans en 320
+[182/305] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates en 320
+[183/305] [chromium] › e2e\workspace.spec.ts:1437:3 › late edit response preserves current route /datasets
+[184/305] [chromium] › e2e\workspace.spec.ts:1437:3 › late edit response preserves current route /solutions
+[185/305] [chromium] › e2e\workspace.spec.ts:1437:3 › late edit response preserves current route /plans
+[186/305] [chromium] › e2e\workspace.spec.ts:1437:3 › late edit response preserves current route /solution-templates
+[187/305] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 1440
+[188/305] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 375
+[189/305] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 320
+[190/305] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers en 1440
+  1) [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 375 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-0\traces\b163ed09f68681248ada-70c3ccee360694e2345e-recording95.network' -> 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-0\traces\b163ed09f68681248ada-70c3ccee360694e2345e-recording95-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-0\traces\b163ed09f68681248ada-70c3ccee360694e2345e-recording94.trace'
+
+    Error: page.goto: Test ended.
+    Call log:
+      - navigating to "http://127.0.0.1:4187/evaluation-templates/classification-evaluation%401", waiting until "load"
+
+
+      1544 |       let evaluationPost: Record<string, unknown> | undefined;
+      1545 |       page.on("request", request => { if (request.method() === "POST" && request.url().endsWith("/evaluation-templates")) evaluationPost = request.postDataJSON(); });
+    > 1546 |       await page.goto("/evaluation-templates/classification-evaluation%401");
+           |                  ^
+      1547 |       dialog = page.getByRole("dialog");
+      1548 |       await expect(dialog.getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true })).toBeVisible();
+      1549 |       await expect(dialog.getByRole("textbox", { name: en ? "Version" : "版本", exact: true })).toHaveValue("2");
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1546:18
+
+    Error: ENOENT: no such file or directory, open 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-0\ae74107400dbc4f20284122bb4fa14a7.zip'
+
+
+  2) [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 1440 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-2\traces\b163ed09f68681248ada-cc97b0f5d7919364e286-recording97.network' -> 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-2\traces\b163ed09f68681248ada-cc97b0f5d7919364e286-recording97-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-2\traces\b163ed09f68681248ada-cc97b0f5d7919364e286-recording96.trace'
+
+    Error: page.reload: Test ended.
+    Call log:
+      - waiting for navigation until "load"
+        - navigated to "http://127.0.0.1:4187/tasks/text-classification-revision"
+
+
+      1539 |       expect(taskPosts.at(-1)).not.toHaveProperty("metric_config");
+      1540 |       expect(tasks[0]).toEqual(original);
+    > 1541 |       await page.reload();
+           |                  ^
+      1542 |       await expect(page.getByRole("dialog").getByRole("heading", { name: editTask, exact: true })).toBeVisible();
+      1543 |
+      1544 |       let evaluationPost: Record<string, unknown> | undefined;
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1541:18
+
+    Error: ENOENT: no such file or directory, open 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-2\b18cf95a452281e960465c8039886be3.zip'
+
+
+  3) [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 320 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-3\traces\b163ed09f68681248ada-b409f55ce6cac3a0ea5f-recording93.network' -> 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-3\traces\b163ed09f68681248ada-b409f55ce6cac3a0ea5f-recording93-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-3\traces\b163ed09f68681248ada-b409f55ce6cac3a0ea5f-recording92.network'
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByRole('dialog').getByRole('heading', { name: '编辑评测模板', exact: true })
+    Expected: visible
+    Received: undefined
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').getByRole('heading', { name: '编辑评测模板', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByRole('heading', { name: '编辑评测模板', exact: true })
+      - Protocol error (Runtime.callFunctionOn): Internal server error, session closed.
+
+
+      1546 |       await page.goto("/evaluation-templates/classification-evaluation%401");
+      1547 |       dialog = page.getByRole("dialog");
+    > 1548 |       await expect(dialog.getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true })).toBeVisible();
+           |                                                                                                                    ^
+      1549 |       await expect(dialog.getByRole("textbox", { name: en ? "Version" : "版本", exact: true })).toHaveValue("2");
+      1550 |       await expect(dialog.getByRole("textbox", { name: en ? "Name" : "名称", exact: true })).toHaveValue("分类评测");
+      1551 |       await editorStage(dialog, "metrics");
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1548:116
+
+    Error: ENOENT: no such file or directory, open 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-3\6164caf7c26fa427bf21e513b4908ec8.zip'
+
+
+
+(node:35064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:68612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[191/305] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers en 375
+[192/305] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers en 320
+
+(node:67244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+  4) [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers en 1440 
+
+    Test timeout of 30000ms exceeded.
+
+    Error: apiRequestContext._wrapApiCall: ENOENT: no such file or directory, copyfile 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-1\traces\b163ed09f68681248ada-cffcab93a9801f523f73-recording91.network' -> 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-1\traces\b163ed09f68681248ada-cffcab93a9801f523f73-recording91-pwnetcopy-1.network'
+
+    Error: browserContext._wrapApiCall: ENOENT: no such file or directory, open 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-1\traces\b163ed09f68681248ada-cffcab93a9801f523f73-recording90.trace'
+
+    Error: page.reload: Test ended.
+
+      1539 |       expect(taskPosts.at(-1)).not.toHaveProperty("metric_config");
+      1540 |       expect(tasks[0]).toEqual(original);
+    > 1541 |       await page.reload();
+           |                  ^
+      1542 |       await expect(page.getByRole("dialog").getByRole("heading", { name: editTask, exact: true })).toBeVisible();
+      1543 |
+      1544 |       let evaluationPost: Record<string, unknown> | undefined;
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1541:18
+
+    Error: ENOENT: no such file or directory, open 'D:\MyProject\shenlan-ai\SolutionBench\apps\web\test-results\.playwright-artifacts-1\b55ba4fc2957a612f319751994fd711f.zip'
+
+
+[193/305] [chromium] › e2e\workspace.spec.ts:1584:3 › preserves complete python-plugin definitions when revising a drawer
+
+(node:49020) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[194/305] [chromium] › e2e\workspace.spec.ts:1584:3 › preserves complete human-review definitions when revising a drawer
+[195/305] [chromium] › e2e\workspace.spec.ts:1649:1 › renders the actual workbench fonts in content and portals
+[196/305] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained zh-CN 1440
+[197/305] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained zh-CN 1024
+[198/305] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained zh-CN 390
+[199/305] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained zh-CN 320
+[200/305] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained en 1440
+[201/305] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained en 1024
+[202/305] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained en 390
+[203/305] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained en 320
+[204/305] [chromium] › e2e\workspace.spec.ts:1774:5 › centers shared table header content zh-CN 1440
+[205/305] [chromium] › e2e\workspace.spec.ts:1774:5 › centers shared table header content zh-CN 1024
+[206/305] [chromium] › e2e\workspace.spec.ts:1774:5 › centers shared table header content en 1440
+[207/305] [chromium] › e2e\workspace.spec.ts:1774:5 › centers shared table header content en 1024
+[208/305] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry zh-CN 1440
+[209/305] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry zh-CN 1024
+[210/305] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry zh-CN 390
+[211/305] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry zh-CN 320
+[212/305] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry en 1440
+[213/305] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry en 1024
+[214/305] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry en 390
+[215/305] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry en 320
+[216/305] [chromium] › e2e\workspace.spec.ts:1871:1 › aligns authoring fields and separates metric controls
+[217/305] [chromium] › e2e\workspace.spec.ts:1894:1 › keeps one plan title with metadata and execution action
+[218/305] [chromium] › e2e\workspace.spec.ts:1913:1 › hardening follows resource cursors and opens independent deep links
+[219/305] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 1440
+[220/305] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 375
+[221/305] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 320
+[222/305] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 1440
+[223/305] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 375
+[224/305] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 320
+[225/305] [chromium] › e2e\workspace.spec.ts:1979:1 › hardening decision empty and failed states remain distinguishable
+[226/305] [chromium] › e2e\workspace.spec.ts:1995:3 › classification evidence preserves input, reference and unknown cost zh-CN
+[227/305] [chromium] › e2e\workspace.spec.ts:1995:3 › classification evidence preserves input, reference and unknown cost en
+[228/305] [chromium] › e2e\workspace.spec.ts:2031:1 › classification execution waits for completion and refreshes terminal matrix
+[229/305] [chromium] › e2e\workspace.spec.ts:2282:1 › exposes the public resource workflow
+[230/305] [chromium] › e2e\workspace.spec.ts:2314:1 › browses, exports and imports a Solution template without creating a Solution
+[231/305] [chromium] › e2e\workspace.spec.ts:2404:1 › shows a Solution source, parameters, and fixed execution configuration
+[232/305] [chromium] › e2e\workspace.spec.ts:2428:1 › labels a legacy Solution without parameter snapshots
+[233/305] [chromium] › e2e\workspace.spec.ts:2484:1 › creates a Solution template with a valid default manifest
+[234/305] [chromium] › e2e\workspace.spec.ts:2499:1 › renders one run detail title inside the results drawer
+[235/305] [chromium] › e2e\workspace.spec.ts:2508:1 › keeps Task detail data-only
+[236/305] [chromium] › e2e\workspace.spec.ts:2525:1 › opens and closes the resource navigation on mobile
+[237/305] [chromium] › e2e\workspace.spec.ts:2554:1 › does not duplicate visible navigation labels in tooltips
+[238/305] [chromium] › e2e\workspace.spec.ts:2568:1 › keeps the desktop sidebar compact without duplicated summary content
+[239/305] [chromium] › e2e\workspace.spec.ts:2591:1 › collapses desktop navigation to accessible icon tabs and remembers the choice
+[240/305] [chromium] › e2e\workspace.spec.ts:2625:3 › aligns sidebar branding, controls and active tabs in zh-CN
+[241/305] [chromium] › e2e\workspace.spec.ts:2625:3 › aligns sidebar branding, controls and active tabs in en
+[242/305] [chromium] › e2e\workspace.spec.ts:2658:1 › keeps mobile navigation labels and touch targets after desktop collapse
+[243/305] [chromium] › e2e\workspace.spec.ts:2681:1 › defaults a new browser profile to English
+[244/305] [chromium] › e2e\workspace.spec.ts:2691:1 › keeps the Task authoring draft across field and JSON modes
+[245/305] [chromium] › e2e\workspace.spec.ts:2729:1 › does not substitute unrelated resources for unknown detail URLs
+[246/305] [chromium] › e2e\workspace.spec.ts:2742:1 › closes direct detail routes back to their catalog
+[247/305] [chromium] › e2e\workspace.spec.ts:2760:1 › writes catalog selections to detail routes and restores them through history
+[248/305] [chromium] › e2e\workspace.spec.ts:2794:1 › restores the exact template revision from its detail URL
+[249/305] [chromium] › e2e\workspace.spec.ts:2836:1 › links recent overview resources to their exact details
+[250/305] [chromium] › e2e\workspace.spec.ts:2850:1 › separates filtered-empty state and row action semantics
+[251/305] [chromium] › e2e\workspace.spec.ts:2870:1 › localizes known dataset and review enums
+[252/305] [chromium] › e2e\workspace.spec.ts:2878:1 › keeps drawer actions outside the scrollable form layer
+[253/305] [chromium] › e2e\workspace.spec.ts:2939:1 › normalizes active workbench geometry and keeps catalog IDs private
+[254/305] [chromium] › e2e\workspace.spec.ts:2983:1 › keeps resource row hover readable and free of descendant backgrounds
+[255/305] [chromium] › e2e\workspace.spec.ts:3068:5 › keeps hover and selected text readable zh-CN 1440
+[256/305] [chromium] › e2e\workspace.spec.ts:3068:5 › keeps hover and selected text readable zh-CN 375
+[257/305] [chromium] › e2e\workspace.spec.ts:3068:5 › keeps hover and selected text readable zh-CN 320
+[258/305] [chromium] › e2e\workspace.spec.ts:3068:5 › keeps hover and selected text readable en 1440
+[259/305] [chromium] › e2e\workspace.spec.ts:3068:5 › keeps hover and selected text readable en 375
+[260/305] [chromium] › e2e\workspace.spec.ts:3068:5 › keeps hover and selected text readable en 320
+[261/305] [chromium] › e2e\workspace.spec.ts:3117:1 › keeps interactive descendant contrast readable on hover
+[262/305] [chromium] › e2e\workspace.spec.ts:3198:1 › keeps section headers spaced and removes redundant catalog explanations
+[263/305] [chromium] › e2e\workspace.spec.ts:3270:1 › keeps every primary route within the monochrome token palette
+[264/305] [chromium] › e2e\workspace.spec.ts:3339:1 › keeps narrow authoring controls readable
+[265/305] [chromium] › e2e\workspace.spec.ts:3370:1 › renders plan solution choices without undefined metadata
+[266/305] [chromium] › e2e\workspace.spec.ts:3380:1 › uses HeroUI controls for every visible search and select field
+[267/305] [chromium] › e2e\workspace.spec.ts:3448:1 › keeps Select values centered and ordinary structure quiet
+[268/305] [chromium] › e2e\workspace.spec.ts:3539:1 › keeps composite controls to one focus boundary
+[269/305] [chromium] › e2e\workspace.spec.ts:3615:1 › preserves active catalog state across language switches
+[270/305] [chromium] › e2e\workspace.spec.ts:3630:1 › keeps user-authored template metadata verbatim
+[271/305] [chromium] › e2e\workspace.spec.ts:3671:1 › waits for dependent workspace data before showing conclusions
+[272/305] [chromium] › e2e\workspace.spec.ts:3683:1 › keeps catalog counts hidden until workspace data settles
+[273/305] [chromium] › e2e\workspace.spec.ts:3725:1 › synchronizes late SolutionTemplate options with the controlled value
+[274/305] [chromium] › e2e\workspace.spec.ts:3744:1 › groups advanced template parameters behind a disclosure
+[275/305] [chromium] › e2e\workspace.spec.ts:3819:1 › keeps filtered template details aligned with the visible catalog
+[276/305] [chromium] › e2e\workspace.spec.ts:3827:1 › selects template rows and exports them as a batch
+[277/305] [chromium] › e2e\workspace.spec.ts:3864:1 › imports and exports evaluation templates in batch
+[278/305] [chromium] › e2e\workspace.spec.ts:3916:1 › switches every visible interface string to English
+[279/305] [chromium] › e2e\workspace.spec.ts:3942:1 › matches the inspected SaaS drawer composition across languages and widths
+[280/305] [chromium] › e2e\workspace.spec.ts:4007:1 › keeps short import actions clear and resolved parameter groups readable
+[281/305] [chromium] › e2e\workspace.spec.ts:4070:1 › renders populated resource and detail pages without errors or clipping
+[282/305] [chromium] › e2e\workspace.spec.ts:4132:3 › quiet workbench interaction evidence › preserves compact summaries and fixed drawer identity
+  5) [chromium] › e2e\workspace.spec.ts:3942:1 › matches the inspected SaaS drawer composition across languages and widths 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 640
+    Received: 720
+
+      3950 |     await waitForDrawerSettled(page);
+      3951 |     const bounds = await dialog.boundingBox();
+    > 3952 |     expect(bounds!.width).toBe(width > 620 ? 640 : width);
+           |                           ^
+      3953 |     await expect(dialog.locator(".drawer-topbar .drawer-title")).toHaveCSS(
+      3954 |       "font-size", width > 620 ? "24px" : "22px"
+      3955 |     );
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:3952:27
+
+    Error Context: test-results\workspace-matches-the-insp-a2e1a-across-languages-and-widths-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-matches-the-insp-a2e1a-across-languages-and-widths-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-matches-the-insp-a2e1a-across-languages-and-widths-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:19780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[283/305] [chromium] › e2e\workspace.spec.ts:4196:1 › keeps primary routes within desktop and mobile viewports
+[284/305] [chromium] › e2e\workspace.spec.ts:4230:1 › keeps authoring sheets responsive across the breakpoint matrix
+[285/305] [chromium] › e2e\workspace.spec.ts:4270:1 › uses the monochrome palette and survives 200% text scaling
+(node:63712) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[286/305] [chromium] › e2e\disclosure.spec.ts:19:5 › unified disclosures preserve drafts and keyboard state zh-CN 1440
+[287/305] [chromium] › e2e\disclosure.spec.ts:19:5 › unified disclosures preserve drafts and keyboard state zh-CN 960
+[288/305] [chromium] › e2e\disclosure.spec.ts:19:5 › unified disclosures preserve drafts and keyboard state zh-CN 320
+[289/305] [chromium] › e2e\disclosure.spec.ts:19:5 › unified disclosures preserve drafts and keyboard state en 1440
+[290/305] [chromium] › e2e\disclosure.spec.ts:19:5 › unified disclosures preserve drafts and keyboard state en 960
+[291/305] [chromium] › e2e\disclosure.spec.ts:19:5 › unified disclosures preserve drafts and keyboard state en 320
+[292/305] [chromium] › e2e\disclosure.spec.ts:110:3 › readonly computation disclosure wraps long titles 1440
+[293/305] [chromium] › e2e\disclosure.spec.ts:110:3 › readonly computation disclosure wraps long titles 320
+[294/305] [chromium] › e2e\editable-lists.spec.ts:22:5 › editable list add and drag interactions zh-CN 1440
+[295/305] [chromium] › e2e\editable-lists.spec.ts:22:5 › editable list add and drag interactions zh-CN 1024
+[296/305] [chromium] › e2e\editable-lists.spec.ts:22:5 › editable list add and drag interactions zh-CN 390
+[297/305] [chromium] › e2e\editable-lists.spec.ts:22:5 › editable list add and drag interactions zh-CN 320
+[298/305] [chromium] › e2e\editable-lists.spec.ts:64:3 › plan collection add and method drag zh-CN
+[299/305] [chromium] › e2e\editable-lists.spec.ts:22:5 › editable list add and drag interactions en 1024
+(node:48292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:4168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[300/305] [chromium] › e2e\editable-lists.spec.ts:22:5 › editable list add and drag interactions en 1440
+[301/305] [chromium] › e2e\editable-lists.spec.ts:94:3 › nested drag affects only its owning list zh-CN
+[302/305] [chromium] › e2e\editable-lists.spec.ts:22:5 › editable list add and drag interactions en 390
+[303/305] [chromium] › e2e\editable-lists.spec.ts:22:5 › editable list add and drag interactions en 320
+[304/305] [chromium] › e2e\editable-lists.spec.ts:64:3 › plan collection add and method drag en
+[305/305] [chromium] › e2e\editable-lists.spec.ts:94:3 › nested drag affects only its owning list en
+  6) [chromium] › e2e\workspace.spec.ts:4070:1 › renders populated resource and detail pages without errors or clipping 
+
+    Test timeout of 120000ms exceeded.
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.loading-state')
+    Expected: 0
+    Received: 1
+
+    Call log:
+      - Expect "toHaveCount" locator('.loading-state') with timeout 5000ms
+      - waiting for locator('.loading-state')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+      - Test timeout of 120000ms exceeded.
+
+
+      4111 |         await expect(page.locator("h1").filter({ hasText: heading }).first()).toBeVisible();
+      4112 |       }
+    > 4113 |       await expect(page.locator(".loading-state")).toHaveCount(0);
+           |                                                    ^
+      4114 |       const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+      4115 |       expect(scrollWidth, `${path} overflows at ${width}px`).toBeLessThanOrEqual(width + 1);
+      4116 |       for (const action of await page.locator(".page-header-actions > *").all()) {
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:4113:52
+
+    Error Context: test-results\workspace-renders-populate-cd531--without-errors-or-clipping-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-renders-populate-cd531--without-errors-or-clipping-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-renders-populate-cd531--without-errors-or-clipping-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  6 failed
+    [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 1440 
+    [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 375 
+    [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 320 
+    [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers en 1440 ─
+    [chromium] › e2e\workspace.spec.ts:3942:1 › matches the inspected SaaS drawer composition across languages and widths 
+    [chromium] › e2e\workspace.spec.ts:4070:1 › renders populated resource and detail pages without errors or clipping 
+  299 passed (14.1m)
+ ELIFECYCLE  Command failed with exit code 1.

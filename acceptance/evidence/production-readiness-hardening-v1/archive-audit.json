@@ -1,0 +1,877 @@
+{
+  "date": "2026-10-13",
+  "status": "passed",
+  "method": "按已批准变更顺序同步全部有效要求；保留稳定标题与场景身份，正文恢复中文；最后以 production-readiness-hardening-v1 覆盖冲突合同。",
+  "superseding_decision": "D093",
+  "changes": [
+    {
+      "change": "human-review-evaluation-template-v1",
+      "artifact_status": "done",
+      "task_status": "complete",
+      "historical_evidence": "acceptance/evidence/human-review-evaluation-template-v1-2026-09-26.json",
+      "historical_status": "passed",
+      "revalidation": "passed",
+      "archive_path": "openspec/changes/archive/2026-10-13-human-review-evaluation-template-v1",
+      "archive_mode": "skip-specs-after-reviewed-sync",
+      "requirements": [
+        {
+          "capability": "agent-access",
+          "operation": "ADDED",
+          "name": "Human review publication through agent interfaces",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "dataset-import",
+          "operation": "ADDED",
+          "name": "Derived DatasetVersion lineage",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "dataset-import",
+          "operation": "ADDED",
+          "name": "Reference output validation",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "evaluation-plans",
+          "operation": "ADDED",
+          "name": "Reference policy compatibility",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "evaluation-plans",
+          "operation": "ADDED",
+          "name": "Review configuration snapshot",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "human-review",
+          "operation": "ADDED",
+          "name": "Template-driven human review sessions",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "human-review",
+          "operation": "ADDED",
+          "name": "Structured human review output",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "human-review",
+          "operation": "ADDED",
+          "name": "Reference-free human review",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "human-review",
+          "operation": "ADDED",
+          "name": "Review adjudication and completion",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "human-review",
+          "operation": "ADDED",
+          "name": "Publish review results as a derived DatasetVersion",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "platform-api",
+          "operation": "ADDED",
+          "name": "Structured review and publication API",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "Human review configuration and publication UI",
+          "resolution": "synced_chinese_contract"
+        }
+      ],
+      "metadata_present": true,
+      "status": "archived"
+    },
+    {
+      "change": "redesign-user-facing-process-v1",
+      "artifact_status": "done",
+      "task_status": "complete",
+      "historical_evidence": "acceptance/evidence/redesign-user-facing-process-v1-2026-09-26.json",
+      "historical_status": "verified",
+      "revalidation": "passed",
+      "archive_path": "openspec/changes/archive/2026-10-13-redesign-user-facing-process-v1",
+      "archive_mode": "skip-specs-after-reviewed-sync",
+      "requirements": [
+        {
+          "capability": "agent-access",
+          "operation": "ADDED",
+          "name": "Unified public workflow through agent interfaces",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "agent-access",
+          "operation": "REMOVED",
+          "name": "Selection workflows through agent interfaces",
+          "resolution": "removed"
+        },
+        {
+          "capability": "agent-access",
+          "operation": "REMOVED",
+          "name": "Stage kit agent workflows",
+          "resolution": "removed"
+        },
+        {
+          "capability": "agent-access",
+          "operation": "REMOVED",
+          "name": "Provider template agent access",
+          "resolution": "removed"
+        },
+        {
+          "capability": "agent-access",
+          "operation": "REMOVED",
+          "name": "Extended provider capability access",
+          "resolution": "removed"
+        },
+        {
+          "capability": "agent-access",
+          "operation": "REMOVED",
+          "name": "User template agent workflows",
+          "resolution": "removed"
+        },
+        {
+          "capability": "built-in-templates",
+          "operation": "ADDED",
+          "name": "Built-in typed template catalog",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "built-in-templates",
+          "operation": "REMOVED",
+          "name": "内置模板发现",
+          "resolution": "removed"
+        },
+        {
+          "capability": "built-in-templates",
+          "operation": "REMOVED",
+          "name": "内置模板查看",
+          "resolution": "removed"
+        },
+        {
+          "capability": "built-in-templates",
+          "operation": "REMOVED",
+          "name": "用户配置优先",
+          "resolution": "removed"
+        },
+        {
+          "capability": "built-in-templates",
+          "operation": "REMOVED",
+          "name": "Stage kit template discovery",
+          "resolution": "removed"
+        },
+        {
+          "capability": "built-in-templates",
+          "operation": "REMOVED",
+          "name": "Template source separation",
+          "resolution": "removed"
+        },
+        {
+          "capability": "evaluation-plans",
+          "operation": "ADDED",
+          "name": "Public resource Plan composition",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "evaluation-plans",
+          "operation": "ADDED",
+          "name": "Evaluation binding validation",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "evaluation-plans",
+          "operation": "REMOVED",
+          "name": "Versioned benchmark plans",
+          "resolution": "removed"
+        },
+        {
+          "capability": "evaluation-plans",
+          "operation": "REMOVED",
+          "name": "Stage kit source metadata",
+          "resolution": "removed"
+        },
+        {
+          "capability": "evaluation-templates",
+          "operation": "ADDED",
+          "name": "EvaluationTemplate identity and revision",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "evaluation-templates",
+          "operation": "ADDED",
+          "name": "Evaluation methods emit metrics",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "evaluation-templates",
+          "operation": "ADDED",
+          "name": "Supported evaluation method kinds",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "evaluation-templates",
+          "operation": "ADDED",
+          "name": "Evaluation template discovery",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "evaluation-templates",
+          "operation": "ADDED",
+          "name": "Evaluation template package safety",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "evaluation-templates",
+          "operation": "ADDED",
+          "name": "EvaluationBinding compatibility",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "evaluation-templates",
+          "operation": "ADDED",
+          "name": "Evaluation provenance",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "generic-task-contract",
+          "operation": "ADDED",
+          "name": "Task contract only",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "generic-task-contract",
+          "operation": "REMOVED",
+          "name": "Schema-driven single-stage tasks",
+          "resolution": "removed"
+        },
+        {
+          "capability": "generic-task-contract",
+          "operation": "REMOVED",
+          "name": "Built-in evaluator composition",
+          "resolution": "removed"
+        },
+        {
+          "capability": "platform-api",
+          "operation": "ADDED",
+          "name": "Public workflow API",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "platform-api",
+          "operation": "ADDED",
+          "name": "Public workflow validation",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "platform-api",
+          "operation": "REMOVED",
+          "name": "Selection platform API",
+          "resolution": "removed"
+        },
+        {
+          "capability": "platform-api",
+          "operation": "REMOVED",
+          "name": "Stage kit API",
+          "resolution": "removed"
+        },
+        {
+          "capability": "platform-api",
+          "operation": "REMOVED",
+          "name": "Provider template API",
+          "resolution": "removed"
+        },
+        {
+          "capability": "platform-api",
+          "operation": "REMOVED",
+          "name": "User template API",
+          "resolution": "removed"
+        },
+        {
+          "capability": "project-authoring",
+          "operation": "ADDED",
+          "name": "Public workflow project files",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "project-authoring",
+          "operation": "REMOVED",
+          "name": "Git 项目文件",
+          "resolution": "removed"
+        },
+        {
+          "capability": "project-authoring",
+          "operation": "REMOVED",
+          "name": "Selection project files",
+          "resolution": "removed"
+        },
+        {
+          "capability": "project-authoring",
+          "operation": "REMOVED",
+          "name": "Stage kit project provenance",
+          "resolution": "removed"
+        },
+        {
+          "capability": "project-authoring",
+          "operation": "REMOVED",
+          "name": "Template provenance in project export",
+          "resolution": "removed"
+        },
+        {
+          "capability": "provider-pipeline",
+          "operation": "ADDED",
+          "name": "Template-scoped pipeline configuration",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "provider-profiles",
+          "operation": "REMOVED",
+          "name": "Communication protocol templates",
+          "resolution": "capability_retired"
+        },
+        {
+          "capability": "provider-profiles",
+          "operation": "REMOVED",
+          "name": "Orthogonal HTTP profile",
+          "resolution": "capability_retired"
+        },
+        {
+          "capability": "provider-profiles",
+          "operation": "REMOVED",
+          "name": "Removed provider presets",
+          "resolution": "capability_retired"
+        },
+        {
+          "capability": "provider-profiles",
+          "operation": "REMOVED",
+          "name": "Extended HTTP template",
+          "resolution": "capability_retired"
+        },
+        {
+          "capability": "provider-protocols",
+          "operation": "ADDED",
+          "name": "Internal HTTP execution capability",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "provider-protocols",
+          "operation": "REMOVED",
+          "name": "Provider 能力发现",
+          "resolution": "removed"
+        },
+        {
+          "capability": "provider-protocols",
+          "operation": "REMOVED",
+          "name": "Provider 配置预检",
+          "resolution": "removed"
+        },
+        {
+          "capability": "provider-protocols",
+          "operation": "REMOVED",
+          "name": "Protocol catalog and template parameters",
+          "resolution": "removed"
+        },
+        {
+          "capability": "solution-execution",
+          "operation": "ADDED",
+          "name": "Template-origin immutable Solutions",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "solution-execution",
+          "operation": "REMOVED",
+          "name": "Solution Manifest",
+          "resolution": "removed"
+        },
+        {
+          "capability": "solution-execution",
+          "operation": "REMOVED",
+          "name": "首版 Provider 类型",
+          "resolution": "removed"
+        },
+        {
+          "capability": "solution-execution",
+          "operation": "REMOVED",
+          "name": "Canonical HTTP communication configuration",
+          "resolution": "removed"
+        },
+        {
+          "capability": "solution-execution",
+          "operation": "REMOVED",
+          "name": "Declarative cloud API adaptation",
+          "resolution": "removed"
+        },
+        {
+          "capability": "stage-kits",
+          "operation": "REMOVED",
+          "name": "Built-in stage kit registry",
+          "resolution": "capability_retired"
+        },
+        {
+          "capability": "stage-kits",
+          "operation": "REMOVED",
+          "name": "Complete stage contract",
+          "resolution": "capability_retired"
+        },
+        {
+          "capability": "stage-kits",
+          "operation": "REMOVED",
+          "name": "Parameterized instantiation",
+          "resolution": "capability_retired"
+        },
+        {
+          "capability": "stage-kits",
+          "operation": "REMOVED",
+          "name": "Stage kit provenance",
+          "resolution": "capability_retired"
+        },
+        {
+          "capability": "task-centric-workspace",
+          "operation": "ADDED",
+          "name": "Resource-oriented workspace",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "task-centric-workspace",
+          "operation": "REMOVED",
+          "name": "Task-first navigation",
+          "resolution": "removed"
+        },
+        {
+          "capability": "task-centric-workspace",
+          "operation": "REMOVED",
+          "name": "Task-scoped resources",
+          "resolution": "removed"
+        },
+        {
+          "capability": "task-centric-workspace",
+          "operation": "REMOVED",
+          "name": "Task template reuse",
+          "resolution": "removed"
+        },
+        {
+          "capability": "user-facing-process",
+          "operation": "ADDED",
+          "name": "Public authoring surface",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-facing-process",
+          "operation": "ADDED",
+          "name": "Versioned public resources",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-facing-process",
+          "operation": "ADDED",
+          "name": "Task data contract",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-facing-process",
+          "operation": "ADDED",
+          "name": "Template-bound Solution instances",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-facing-process",
+          "operation": "ADDED",
+          "name": "Global versioned dataset library",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-facing-process",
+          "operation": "ADDED",
+          "name": "BenchmarkPlan composition and snapshot",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-facing-process",
+          "operation": "ADDED",
+          "name": "Plan validation before execution",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-facing-process",
+          "operation": "ADDED",
+          "name": "Execution result chain",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-facing-process",
+          "operation": "ADDED",
+          "name": "Legacy public concept migration",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-facing-process",
+          "operation": "ADDED",
+          "name": "Consistent entry points",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-template-library",
+          "operation": "ADDED",
+          "name": "Typed user template library",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-template-library",
+          "operation": "REMOVED",
+          "name": "Versioned user templates",
+          "resolution": "removed"
+        },
+        {
+          "capability": "user-template-library",
+          "operation": "REMOVED",
+          "name": "Safe template package",
+          "resolution": "removed"
+        },
+        {
+          "capability": "user-template-library",
+          "operation": "REMOVED",
+          "name": "Parameterized instantiation",
+          "resolution": "removed"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "Public workflow navigation",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "Task contract authoring",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "Typed template and instance authoring",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "Plan builder with evaluation bindings",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "Execution and result access",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "Legacy workflow migration in Web",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "REMOVED",
+          "name": "Guided evaluation workflow",
+          "resolution": "replaced_by_production_readiness_hardening_v1"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "REMOVED",
+          "name": "Task and Solution authoring",
+          "resolution": "removed"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "REMOVED",
+          "name": "Template reuse and customization",
+          "resolution": "removed"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "REMOVED",
+          "name": "Plan construction and execution",
+          "resolution": "removed"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "REMOVED",
+          "name": "Full-page visual audit",
+          "resolution": "removed"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "REMOVED",
+          "name": "Two-level workspace navigation",
+          "resolution": "replaced_by_production_readiness_hardening_v1"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "REMOVED",
+          "name": "Page-level information hierarchy",
+          "resolution": "replaced_by_production_readiness_hardening_v1"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "REMOVED",
+          "name": "Independent Task page responsibilities",
+          "resolution": "removed"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "REMOVED",
+          "name": "Route-backed Task pages and compact context",
+          "resolution": "removed"
+        }
+      ],
+      "metadata_present": true,
+      "status": "archived"
+    },
+    {
+      "change": "reference-shell-layout-v1",
+      "artifact_status": "done",
+      "task_status": "complete",
+      "historical_evidence": "acceptance/evidence/reference-shell-layout-v1-2026-10-10.json",
+      "historical_status": "blocked",
+      "revalidation": "passed",
+      "archive_path": "openspec/changes/archive/2026-10-13-reference-shell-layout-v1",
+      "archive_mode": "skip-specs-after-reviewed-sync",
+      "requirements": [
+        {
+          "capability": "frontend-regression-guardrails",
+          "operation": "ADDED",
+          "name": "Protected reference shell layout",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "frontend-visual-system",
+          "operation": "ADDED",
+          "name": "Reference-informed shell rhythm",
+          "resolution": "synced_chinese_contract"
+        }
+      ],
+      "metadata_present": true,
+      "status": "archived"
+    },
+    {
+      "change": "remove-solution-template-kind-v1",
+      "artifact_status": "done",
+      "task_status": "complete",
+      "historical_evidence": "acceptance/evidence/remove-solution-template-kind-v1-2026-10-09.json",
+      "historical_status": "blocked",
+      "revalidation": "passed",
+      "archive_path": "openspec/changes/archive/2026-10-13-remove-solution-template-kind-v1",
+      "archive_mode": "skip-specs-after-reviewed-sync",
+      "requirements": [
+        {
+          "capability": "built-in-templates",
+          "operation": "ADDED",
+          "name": "Built-in SolutionTemplates use Manifest Provider",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "platform-api",
+          "operation": "REMOVED",
+          "name": "SolutionTemplate kind is part of the public API",
+          "resolution": "removed"
+        },
+        {
+          "capability": "platform-api",
+          "operation": "ADDED",
+          "name": "SolutionTemplate provider is the execution identity",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "user-template-library",
+          "operation": "ADDED",
+          "name": "Template exchange uses Manifest Provider",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "SolutionTemplate UI uses Manifest Provider",
+          "resolution": "synced_chinese_contract"
+        }
+      ],
+      "metadata_present": false,
+      "status": "archived"
+    },
+    {
+      "change": "solution-instance-parameter-detail-v1",
+      "artifact_status": "done",
+      "task_status": "complete",
+      "historical_evidence": "acceptance/evidence/solution-instance-parameter-detail-v1-2026-10-10.json",
+      "historical_status": "blocked",
+      "revalidation": "passed",
+      "archive_path": "openspec/changes/archive/2026-10-13-solution-instance-parameter-detail-v1",
+      "archive_mode": "skip-specs-after-reviewed-sync",
+      "requirements": [
+        {
+          "capability": "frontend-regression-guardrails",
+          "operation": "ADDED",
+          "name": "Solution instance detail hierarchy",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "Solution instance parameter detail",
+          "resolution": "synced_chinese_contract"
+        }
+      ],
+      "metadata_present": true,
+      "status": "archived"
+    },
+    {
+      "change": "solution-template-catalog-management-v1",
+      "artifact_status": "done",
+      "task_status": "complete",
+      "historical_evidence": "acceptance/evidence/solution-template-catalog-management-v1-2026-09-26.json",
+      "historical_status": "passed",
+      "revalidation": "passed",
+      "archive_path": "openspec/changes/archive/2026-10-13-solution-template-catalog-management-v1",
+      "archive_mode": "skip-specs-after-reviewed-sync",
+      "requirements": [
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "SolutionTemplate catalog management",
+          "resolution": "synced"
+        }
+      ],
+      "metadata_present": true,
+      "status": "archived"
+    },
+    {
+      "change": "solution-template-detail-composition-v1",
+      "artifact_status": "done",
+      "task_status": "complete",
+      "historical_evidence": "acceptance/evidence/solution-template-detail-composition-v1-2026-10-09.json",
+      "historical_status": "blocked",
+      "revalidation": "passed",
+      "archive_path": "openspec/changes/archive/2026-10-13-solution-template-detail-composition-v1",
+      "archive_mode": "skip-specs-after-reviewed-sync",
+      "requirements": [
+        {
+          "capability": "frontend-regression-guardrails",
+          "operation": "ADDED",
+          "name": "Protected template parameter row layout",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "Template detail drawer composition",
+          "resolution": "synced_chinese_contract"
+        }
+      ],
+      "metadata_present": false,
+      "status": "archived"
+    },
+    {
+      "change": "web-select-alignment-and-quiet-structure-v1",
+      "artifact_status": "done",
+      "task_status": "complete",
+      "historical_evidence": "acceptance/evidence/web-select-alignment-and-quiet-structure-v1-2026-10-09.json",
+      "historical_status": "blocked",
+      "revalidation": "passed",
+      "archive_path": "openspec/changes/archive/2026-10-13-web-select-alignment-and-quiet-structure-v1",
+      "archive_mode": "skip-specs-after-reviewed-sync",
+      "requirements": [
+        {
+          "capability": "frontend-regression-guardrails",
+          "operation": "ADDED",
+          "name": "Shared Select values remain vertically centered",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "frontend-regression-guardrails",
+          "operation": "ADDED",
+          "name": "Structural lines use the shared quiet hierarchy",
+          "resolution": "synced_chinese_contract"
+        },
+        {
+          "capability": "frontend-visual-system",
+          "operation": "ADDED",
+          "name": "Quiet structural boundary hierarchy",
+          "resolution": "synced_chinese_contract"
+        }
+      ],
+      "metadata_present": false,
+      "status": "archived"
+    },
+    {
+      "change": "web-workbench-visual-redesign-v1",
+      "artifact_status": "done",
+      "task_status": "complete",
+      "historical_evidence": "acceptance/evidence/web-workbench-visual-redesign-v1-2026-10-12.json",
+      "historical_status": "verified_with_repository_gate_blocker",
+      "revalidation": "passed",
+      "archive_path": "openspec/changes/archive/2026-10-13-web-workbench-visual-redesign-v1",
+      "archive_mode": "skip-specs-after-reviewed-sync",
+      "requirements": [
+        {
+          "capability": "frontend-regression-guardrails",
+          "operation": "ADDED",
+          "name": "Visual redesign preserves interaction baselines",
+          "resolution": "synced"
+        },
+        {
+          "capability": "frontend-regression-guardrails",
+          "operation": "ADDED",
+          "name": "Responsive visual evidence",
+          "resolution": "synced"
+        },
+        {
+          "capability": "frontend-visual-system",
+          "operation": "ADDED",
+          "name": "Shared quiet workbench composition",
+          "resolution": "synced"
+        },
+        {
+          "capability": "frontend-visual-system",
+          "operation": "ADDED",
+          "name": "Right drawer visual chrome",
+          "resolution": "synced"
+        },
+        {
+          "capability": "frontend-visual-system",
+          "operation": "ADDED",
+          "name": "Calm navigation hierarchy",
+          "resolution": "synced"
+        },
+        {
+          "capability": "frontend-visual-system",
+          "operation": "ADDED",
+          "name": "Compact catalog comparison summaries",
+          "resolution": "synced"
+        },
+        {
+          "capability": "web-evaluation-workbench",
+          "operation": "ADDED",
+          "name": "Consistent visual entry points for evaluation workflow",
+          "resolution": "synced"
+        }
+      ],
+      "metadata_present": true,
+      "status": "archived"
+    }
+  ],
+  "excluded": [
+    {
+      "change": "web-focus-ring-composition-v1",
+      "reason": "任务 0/6，未具备归档条件"
+    }
+  ],
+  "archived_changes": 9,
+  "archive_validation": "openspec archive --skip-specs --yes；未使用 --no-validate",
+  "warnings": [
+    "两个历史 proposal 的 delta 数量大于 10，CLI 给出非阻断拆分建议；原始 proposal 保留。"
+  ]
+}

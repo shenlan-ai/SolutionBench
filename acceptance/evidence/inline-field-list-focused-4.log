@@ -1,0 +1,17 @@
+[WebServer] (node:45508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:41148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:10780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\workspace.spec.ts:137:5 › inline template metric field list zh-CN 1440 (11.2s)
+  ok 2 [chromium] › e2e\workspace.spec.ts:137:5 › inline template metric field list zh-CN 320 (9.6s)
+  ok 3 [chromium] › e2e\workspace.spec.ts:655:5 › deep solution template parameter editing zh-CN 1440 (14.4s)
+  ok 4 [chromium] › e2e\workspace.spec.ts:655:5 › deep solution template parameter editing zh-CN 320 (13.8s)
+  ok 5 [chromium] › e2e\workspace.spec.ts:1675:1 › aligns authoring fields and separates metric controls (4.3s)
+  ok 6 [chromium] › e2e\workspace.spec.ts:2517:1 › keeps the Task authoring draft across field and JSON modes (3.0s)
+
+  6 passed (1.0m)

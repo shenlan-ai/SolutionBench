@@ -1,0 +1,84 @@
++ node.exe scripts\check-web-i18n.mjs
+All 557 Web translation keys are mapped.
++ node.exe scripts\check-web-design-system.mjs
+Web design-system checks passed.
++ openspec.cmd validate --all --strict
+- Validating...
+✓ spec/agent-access
+✓ spec/built-in-templates
+✓ spec/candidate-snapshots
+✓ spec/continuous-regression
+✓ spec/dataset-import
+✓ spec/engineering-workflow
+✓ spec/evaluation-plans
+✓ spec/evaluation-results
+✓ spec/evaluation-templates
+✓ spec/frontend-regression-guardrails
+✓ spec/frontend-visual-system
+✓ spec/generic-task-contract
+✓ spec/human-review
+✓ change/human-review-evaluation-template-v1
+  ℹ [INFO] agent-access/spec.md: Archive would refuse this delta: agent-access ADDED failed for header "### Requirement: Human review publication through agent interfaces" - already exists
+✓ spec/llm-judge
+✓ spec/local-operations
+✓ spec/media-metrics-v2
+✓ spec/media-transport-security
+  ℹ [INFO] dataset-import/spec.md: Archive would refuse this delta: dataset-import ADDED failed for header "### Requirement: Derived DatasetVersion lineage" - already exists
+✓ spec/multimodal-evaluation
+✓ spec/platform-api
+  ℹ [INFO] evaluation-plans/spec.md: Archive would refuse this delta: evaluation-plans ADDED failed for header "### Requirement: Reference policy compatibility" - already exists
+✓ spec/platform-observability
+✓ change/production-readiness-hardening-v1
+  ℹ [INFO] human-review/spec.md: Archive would refuse this delta: human-review ADDED failed for header "### Requirement: Template-driven human review sessions" - already exists
+  ℹ [INFO] platform-api/spec.md: Archive would refuse this delta: platform-api ADDED failed for header "### Requirement: Structured review and publication API" - already exists
+  ℹ [INFO] web-evaluation-workbench/spec.md: Archive would refuse this delta: web-evaluation-workbench ADDED failed for header "### Requirement: Human review configuration and publication UI" - already exists
+✓ spec/production-realism
+✓ spec/project-authoring
+✓ spec/provider-pipeline
+✓ spec/provider-protocols
+✓ change/redesign-user-facing-process-v1
+  ℹ [INFO] agent-access/spec.md: Archive would refuse this delta: agent-access ADDED failed for header "### Requirement: Unified public workflow through agent interfaces" - already exists
+  ℹ [INFO] built-in-templates/spec.md: Archive would refuse this delta: built-in-templates ADDED failed for header "### Requirement: Built-in typed template catalog" - already exists
+  ℹ [INFO] evaluation-plans/spec.md: Archive would refuse this delta: evaluation-plans ADDED failed for header "### Requirement: Public resource Plan composition" - already exists
+  ℹ [INFO] evaluation-templates/spec.md: Archive would refuse this delta: evaluation-templates ADDED failed for header "### Requirement: EvaluationTemplate identity and revision" - already exists
+  ℹ [INFO] generic-task-contract/spec.md: Archive would refuse this delta: generic-task-contract ADDED failed for header "### Requirement: Task contract only" - already exists
+✓ change/reference-shell-layout-v1
+✓ change/remove-solution-template-kind-v1
+✓ spec/run-orchestration
+  ℹ [INFO] platform-api/spec.md: Archive would refuse this delta: platform-api ADDED failed for header "### Requirement: Public workflow API" - already exists
+  ℹ [INFO] project-authoring/spec.md: Archive would refuse this delta: project-authoring ADDED failed for header "### Requirement: Public workflow project files" - already exists
+  ℹ [INFO] provider-pipeline/spec.md: Archive would refuse this delta: provider-pipeline ADDED failed for header "### Requirement: Template-scoped pipeline configuration" - already exists
+  ℹ [INFO] provider-protocols/spec.md: Archive would refuse this delta: provider-protocols ADDED failed for header "### Requirement: Internal HTTP execution capability" - already exists
+  ℹ [INFO] solution-execution/spec.md: Archive would refuse this delta: solution-execution ADDED failed for header "### Requirement: Template-origin immutable Solutions" - already exists
+✓ spec/run-reports
+✓ spec/selection-decisions
+✓ spec/solution-execution
+✓ change/solution-instance-parameter-detail-v1
+✓ spec/solution-mapping
+✓ change/solution-template-catalog-management-v1
+✓ change/solution-template-detail-composition-v1
+  ℹ [INFO] task-centric-workspace/spec.md: Archive would refuse this delta: task-centric-workspace ADDED failed for header "### Requirement: Resource-oriented workspace" - already exists
+  ℹ [INFO] user-facing-process/spec.md: Archive would refuse this delta: user-facing-process ADDED failed for header "### Requirement: Public authoring surface" - already exists
+  ℹ [INFO] user-template-library/spec.md: Archive would refuse this delta: user-template-library ADDED failed for header "### Requirement: Typed user template library" - already exists
+  ℹ [INFO] web-evaluation-workbench/spec.md: Archive would refuse this delta: web-evaluation-workbench ADDED failed for header "### Requirement: Public workflow navigation" - already exists
+  ℹ [INFO] frontend-regression-guardrails/spec.md: Archive would refuse this delta: frontend-regression-guardrails ADDED failed for header "### Requirement: Protected reference shell layout" - already exists
+✓ spec/streaming-upload
+✓ spec/task-centric-workspace
+✓ spec/user-facing-process
+✓ spec/user-template-library
+✓ spec/web-evaluation-workbench
+✓ change/web-focus-ring-composition-v1
+✓ change/web-select-alignment-and-quiet-structure-v1
+✓ change/web-workbench-visual-redesign-v1
+  ℹ [INFO] frontend-visual-system/spec.md: Archive would refuse this delta: frontend-visual-system ADDED failed for header "### Requirement: Reference-informed shell rhythm" - already exists
+  ℹ [INFO] built-in-templates/spec.md: Archive would refuse this delta: built-in-templates ADDED failed for header "### Requirement: Built-in SolutionTemplates use Manifest Provider" - already exists
+  ℹ [INFO] platform-api/spec.md: Archive would refuse this delta: platform-api ADDED failed for header "### Requirement: SolutionTemplate provider is the execution identity" - already exists
+  ℹ [INFO] user-template-library/spec.md: Archive would refuse this delta: user-template-library ADDED failed for header "### Requirement: Template exchange uses Manifest Provider" - already exists
+  ℹ [INFO] web-evaluation-workbench/spec.md: Archive would refuse this delta: web-evaluation-workbench ADDED failed for header "### Requirement: SolutionTemplate UI uses Manifest Provider" - already exists
+Totals: 45 passed, 0 failed (45 items)
+  ℹ [INFO] frontend-regression-guardrails/spec.md: Archive would refuse this delta: frontend-regression-guardrails ADDED failed for header "### Requirement: Solution instance detail hierarchy" - already exists
+  ℹ [INFO] web-evaluation-workbench/spec.md: Archive would refuse this delta: web-evaluation-workbench ADDED failed for header "### Requirement: Solution instance parameter detail" - already exists
+  ℹ [INFO] frontend-regression-guardrails/spec.md: Archive would refuse this delta: frontend-regression-guardrails ADDED failed for header "### Requirement: Protected template parameter row layout" - already exists
+  ℹ [INFO] web-evaluation-workbench/spec.md: Archive would refuse this delta: web-evaluation-workbench ADDED failed for header "### Requirement: Template detail drawer composition" - already exists
+  ℹ [INFO] frontend-regression-guardrails/spec.md: Archive would refuse this delta: frontend-regression-guardrails ADDED failed for header "### Requirement: Shared Select values remain vertically centered" - already exists
+  ℹ [INFO] frontend-visual-system/spec.md: Archive would refuse this delta: frontend-visual-system ADDED failed for header "### Requirement: Quiet structural boundary hierarchy" - already exists

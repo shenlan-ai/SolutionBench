@@ -1,0 +1,66 @@
+schema: spec-driven
+
+context: |
+  Language: zh-CN
+  All artifacts must be written in zh-CN.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  Product: SolutionBench
+  Purpose: Open-source, self-hosted benchmarking and selection platform for
+  evaluating local models, cloud services, and custom business solutions.
+
+  Architecture:
+  - Go control plane: Platform API, Core, scheduling, workers, runner control,
+    aggregation, OpenAI Compatible and generic HTTP providers.
+  - Python execution runtime: isolated code runner, metric plugins, and
+    Python-only provider integrations.
+  - TypeScript Web UI.
+  - Go CLI and MCP, Go client SDK, and Python user SDK.
+  - Gin, GORM, Swagger/OpenAPI, PostgreSQL, Redis with asynq, MinIO, and
+    golang-migrate.
+  - GORM AutoMigrate is prohibited; explicit SQL migrations own the schema.
+
+  Repository rules:
+  - Behavior changes require an OpenSpec change before implementation.
+  - Every user-requested implementation, configuration, UI, style, copy, or
+    documentation change requires an OpenSpec change before repository edits.
+  - The foundation and earlier extension changes are archived under
+    openspec/changes/archive/.
+  - Active proposed changes, if any, are listed under openspec/changes/.
+  - Current behavior lives in openspec/specs/.
+  - Acceptance criteria live in acceptance/registry.yaml.
+  - Traceability lives in acceptance/traceability.yaml.
+  - Confirmed architecture decisions are recorded in
+    docs/decisions/technical-decision-register.md.
+  - Repository commands are exposed through the Go solutionbench-dev CLI.
+  - The first milestone is a text-classification vertical slice.
+  - The first release excludes authentication, multi-tenancy, GPU scheduling,
+    direct model loading, and Jev integration.
+  - The Go control plane and Go development CLI are the supported
+    implementation path.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+rules:
+  proposal:
+    - Keep the capability paths aligned with existing openspec/specs/ paths.
+    - Explicitly list non-goals when the change affects multiple capabilities.
+  specs:
+    - Every requirement must have at least one executable or observable scenario.
+    - Use stable behavior names instead of implementation class or function names.
+  design:
+    - Record the alternatives that were considered for cross-cutting choices.
+    - List unresolved questions only when they do not change the task breakdown.
+  tasks:
+    - Every task must state its verification method.
+    - Keep each task small enough to complete and review in one session.
+
+operations:
+  apply:
+    guidance:
+      - Run the repository development CLI before reporting implementation success.
+      - Record acceptance evidence for behavior-level changes.
+  archive:
+    guidance:
+      - Confirm all tasks and required evidence are complete before archiving.
+      - Update acceptance traceability when the archived behavior changes.

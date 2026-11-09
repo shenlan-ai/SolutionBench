@@ -1,0 +1,158 @@
+[WebServer] (node:3880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:52548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret (13.9s)
+(node:48724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret (10.7s)
+(node:34188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret (10.4s)
+(node:63472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret (10.7s)
+
+
+  1) [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first()
+    Expected substring: "Token total"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first() with timeout 5000ms
+      - waiting for getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first()
+
+
+      554 |   await expect(expression).toHaveValue("sum()");
+      555 |   await expression.type("[output.total");
+    > 556 |   await expect(editor.locator(".formula-candidate").first()).toContainText("Token total");
+          |                                                              ^
+      557 |   await expression.press("Enter");
+      558 |   await expect(expression).toHaveValue(/sum\(\[输出字段 · Token total/);
+      559 |   await expression.press("End");
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:556:62
+
+    Error Context: test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first()
+    Expected substring: "Token total"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first() with timeout 5000ms
+      - waiting for getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first()
+
+
+      554 |   await expect(expression).toHaveValue("sum()");
+      555 |   await expression.type("[output.total");
+    > 556 |   await expect(editor.locator(".formula-candidate").first()).toContainText("Token total");
+          |                                                              ^
+      557 |   await expression.press("Enter");
+      558 |   await expect(expression).toHaveValue(/sum\(\[输出字段 · Token total/);
+      559 |   await expression.press("End");
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:556:62
+
+    Error Context: test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium-repeat1\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium-repeat1\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium-repeat1\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first()
+    Expected substring: "Token total"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first() with timeout 5000ms
+      - waiting for getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first()
+
+
+      554 |   await expect(expression).toHaveValue("sum()");
+      555 |   await expression.type("[output.total");
+    > 556 |   await expect(editor.locator(".formula-candidate").first()).toContainText("Token total");
+          |                                                              ^
+      557 |   await expression.press("Enter");
+      558 |   await expect(expression).toHaveValue(/sum\(\[输出字段 · Token total/);
+      559 |   await expression.press("End");
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:556:62
+
+    Error Context: test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium-repeat2\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium-repeat2\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium-repeat2\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first()
+    Expected substring: "Token total"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first() with timeout 5000ms
+      - waiting for getByRole('dialog').locator('.metric-calculation-form').first().locator('.formula-candidate').first()
+
+
+      554 |   await expect(expression).toHaveValue("sum()");
+      555 |   await expression.type("[output.total");
+    > 556 |   await expect(editor.locator(".formula-candidate").first()).toContainText("Token total");
+          |                                                              ^
+      557 |   await expression.press("Enter");
+      558 |   await expect(expression).toHaveValue(/sum\(\[输出字段 · Token total/);
+      559 |   await expression.press("End");
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:556:62
+
+    Error Context: test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium-repeat3\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium-repeat3\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-formula\workspace-field-and-functi-0211a-insert-at-the-formula-caret-chromium-repeat3\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret 
+    [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret 
+    [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret 
+    [chromium] › e2e\workspace.spec.ts:538:1 › field and function suggestions insert at the formula caret 

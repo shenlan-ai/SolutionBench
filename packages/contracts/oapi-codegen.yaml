@@ -1,0 +1,6 @@
+package: generated
+output: packages/sdk-go/generated/client.gen.go
+generate:
+  models: true
+  client: true
+  embedded-spec: true

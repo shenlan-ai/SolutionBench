@@ -1,0 +1,89 @@
+{
+  "evidence_id": "EVIDENCE-REFERENCE-SHELL-LAYOUT-V1-2026-10-10",
+  "generated_at": "2026-10-10T04:00:00Z",
+  "platform_version": "0.1.0",
+  "status": "blocked",
+  "verification_commands": [
+    "pnpm --dir apps/web test -- --run",
+    "pnpm --dir apps/web typecheck",
+    "pnpm --dir apps/web lint",
+    "pnpm --dir apps/web test:e2e",
+    "pnpm --dir apps/web build",
+    "node scripts/check-web-design-system.mjs",
+    "openspec validate reference-shell-layout-v1 --strict",
+    "go run ./packages/dev/cmd/solutionbench-dev verify"
+  ],
+  "capabilities": [
+    "frontend-visual-system",
+    "frontend-regression-guardrails"
+  ],
+  "verified_behaviors": [
+    "The workbench shell uses a grouped left rail with stable 200px width and clearer vertical rhythm.",
+    "The top toolbar and main workspace use increased spacing, constrained content width, and consistent page-header rhythm.",
+    "Overview and catalog pages use light 8px surfaces with larger section spacing and compact but less cramped tables.",
+    "The Solution detail Drawer now uses an identity summary plus Parameters and Execution configuration tabs.",
+    "Catalogs and details use light bordered white surfaces with 8px geometry instead of dense stacked lines.",
+    "Playwright validates the full responsive route matrix and detail drawers without page-level horizontal overflow.",
+    "OpenSpec strict validation passes for reference-shell-layout-v1."
+  ],
+  "verification_results": [
+    {
+      "command": "node scripts/check-web-i18n.mjs",
+      "status": "passed",
+      "summary": "541 translation keys mapped"
+    },
+    {
+      "command": "node scripts/check-web-design-system.mjs",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web test -- --run",
+      "status": "passed",
+      "summary": "3 files, 14 tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/web typecheck",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web lint",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web test:e2e",
+      "status": "passed",
+      "summary": "44 Playwright tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/web build",
+      "status": "passed"
+    },
+    {
+      "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+      "status": "blocked",
+      "summary": "doctor, validate, lint, typecheck, Go/Python/Web tests, 14 Vitest tests, and 44 Playwright tests passed; govulncheck failed on existing Go 1.26.8, golang.org/x/net@v0.58.0, and OpenTelemetry v1.44.0 vulnerabilities."
+    }
+  ],
+  "blocking_findings": [
+    {
+      "gate": "govulncheck",
+      "summary": "Existing toolchain and dependency vulnerabilities block the release gate; fixed versions include Go 1.26.9, golang.org/x/net v0.60.0, and OpenTelemetry v1.45.0 or newer."
+    }
+  ],
+  "artifacts": [
+    "openspec/changes/reference-shell-layout-v1",
+    "apps/web/src/styles.css",
+    "docs/development/web-workbench.md",
+    "apps/web/e2e/workspace.spec.ts",
+    "acceptance/evidence/reference-shell-layout-v1-2026-10-10/overview-1440.png",
+    "acceptance/evidence/reference-shell-layout-v1-2026-10-10/templates-1440.png",
+    "acceptance/evidence/reference-shell-layout-v1-2026-10-10/overview-375.png"
+  ],
+  "revalidation": {
+    "date": "2026-10-13",
+    "status": "passed",
+    "evidence": "acceptance/evidence/production-readiness-hardening-v1-2026-10-13.json",
+    "archive_path": "openspec/changes/archive/2026-10-13-reference-shell-layout-v1",
+    "notes": "保留原始测试与阻断记录；本次完整门禁和适用回归通过，已同步有效合同，旧 Task 导航与方法可用性条款由 D093/本轮合同取代。"
+  }
+}

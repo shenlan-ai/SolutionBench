@@ -1,0 +1,20 @@
+
+> @solutionbench/web@0.1.0 test:e2e D:\MyProject\shenlan-ai\SolutionBench\apps\web
+> playwright test "--grep" "renders populated|switches every visible interface" "--reporter=line"
+
+
+[WebServer] (node:58644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:37012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+
+(node:56184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/2] [chromium] › e2e\workspace.spec.ts:1885:1 › switches every visible interface string to English
+[2/2] [chromium] › e2e\workspace.spec.ts:1909:1 › renders populated resource and detail pages without errors or clipping
+  2 passed (1.2m)

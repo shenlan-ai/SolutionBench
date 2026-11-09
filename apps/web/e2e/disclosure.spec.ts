@@ -1,0 +1,113 @@
+import { expect, test, type Locator } from "@playwright/test";
+import { mockWorkspace } from "./fixtures";
+test.use({ video: "on" });
+
+async function inspectTrigger(trigger: Locator, size: number) {
+  await expect(trigger).toHaveCSS("font-size", `${size}px`);
+  const geometry = await trigger.evaluate(element => {
+    const target = element.getBoundingClientRect(), arrow = element.querySelector("svg")!.getBoundingClientRect();
+    return { height: target.height, arrowWidth: arrow.width, right: Math.abs(target.right - arrow.right), textFits: element.scrollWidth <= element.clientWidth + 1 };
+  });
+  expect(geometry.height).toBeGreaterThanOrEqual(44);
+  expect(geometry.arrowWidth).toBe(18);
+  expect(geometry.right).toBeLessThan(18);
+  expect(geometry.textFits).toBe(true);
+}
+
+for (const language of ["zh-CN", "en"] as const) {
+  for (const width of [1440, 960, 320]) {
+    test(`unified disclosures preserve drafts and keyboard state ${language} ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 1000 });
+      if (width === 320) await page.emulateMedia({ reducedMotion: "reduce" });
+      await mockWorkspace(page, true, { language });
+      const en = language === "en";
+      let writes = 0;
+      page.on("request", request => { if (["POST", "PUT", "DELETE"].includes(request.method())) writes++; });
+      await page.route("**/api/v1/evaluation-templates**", route => route.fulfill({ json: { items: [{ id: "classification-evaluation", version: "1", name: "分类评测", method_kind: "deterministic", reference_policy: "required", source: "user", metrics: [{ name: "accuracy", version: "1", direction: "higher", scope: "aggregate", extension: { count: 0, enabled: false } }] }] } }));
+      await page.goto("/evaluation-templates/classification-evaluation%401");
+      const dialog = page.getByRole("dialog");
+      await expect(dialog.getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true })).toBeVisible();
+      const disclosure = dialog.locator(".business-advanced").first();
+      const trigger = disclosure.locator('[data-slot="accordion-trigger"]');
+      await inspectTrigger(trigger, 18);
+      await expect(trigger).toHaveAttribute("aria-expanded", "false");
+      await trigger.press("Enter");
+      await expect(trigger).toBeFocused();
+      const id = disclosure.locator("input");
+      await id.fill("draft-id");
+      await trigger.press("Space");
+      await expect(id).toBeHidden();
+      await trigger.press("Tab");
+      expect(await id.evaluate(element => element === document.activeElement)).toBe(false);
+      await trigger.press("Enter");
+      await expect(id).toHaveValue("draft-id");
+      await expect(page.locator("details, summary")).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      if (width === 320) await expect(disclosure.locator('[data-slot="accordion-content"]')).toHaveCSS("animation-name", "none");
+      await dialog.locator('[data-editor-target="metrics"]').click();
+      const editMetric = dialog.getByRole("button", { name: en ? "Edit metric accuracy" : "编辑指标 accuracy", exact: true });
+      await editMetric.click();
+      const modal = page.getByRole("dialog", { name: en ? "Edit metric" : "编辑指标", exact: true });
+      await expect(modal).toBeVisible();
+      await expect(modal.locator(".field-list-expand, [data-slot=accordion-content] table")).toHaveCount(0);
+      const extension = modal.locator(".template-metric-properties > .configuration-field-list .field-list-detail-row").first();
+      await expect(extension).toBeVisible();
+      await expect(extension.getByRole("textbox").first()).toBeVisible();
+      await expect(modal.locator(".field-list-preview").first()).toHaveCSS("font-size", "16px");
+      await modal.getByRole("button", { name: en ? "Close metric editor" : "关闭指标编辑", exact: true }).press("Escape");
+      await expect(modal).toHaveCount(0);
+      await expect(editMetric).toBeFocused();
+      await dialog.getByRole("button", { name: en ? "Cancel" : "取消", exact: true }).click();
+      expect(writes).toBe(0);
+
+      await page.route("**/api/v1/solution-templates**", route => route.fulfill({ json: { items: [{ id: "advanced", version: "1", name: "Advanced template", source: "user", parameters: [{ name: "settings", type: "object", advanced: true, default: { nested: { enabled: false } } }], manifest: { provider: "http" } }] } }));
+      await page.goto("/solutions");
+      await page.getByRole("button", { name: en ? "Create Solution" : "创建方案", exact: true }).click();
+      await dialog.getByRole("textbox", { name: en ? "Solution instance name" : "方案实例名称", exact: true }).fill("Disclosure QA");
+      await dialog.locator('[data-editor-target="parameters"]').click();
+      const advanced = dialog.locator(".parameter-advanced");
+      await expect(advanced.locator('[data-slot="accordion-trigger"]')).toHaveCount(0);
+      await expect(advanced.getByRole("heading", { name: /高级设置|Advanced settings/ })).toHaveCSS("font-size", "18px");
+      const json = advanced.locator("textarea.code-editor");
+      await expect(json).toBeVisible();
+      await json.fill('{"nested":{"enabled":true}}');
+      await json.press("Tab");
+      expect(JSON.parse(await json.inputValue())).toEqual({ nested: { enabled: true } });
+      const jsonDisclosure = dialog.locator(".json-disclosure");
+      const jsonToggle = jsonDisclosure.locator('[data-slot="accordion-trigger"]');
+      await inspectTrigger(jsonToggle, 18);
+      await jsonToggle.click();
+      await jsonDisclosure.locator("textarea").fill("{");
+      await jsonToggle.click();
+      await expect(jsonDisclosure.locator("textarea")).toBeFocused();
+      await expect(jsonDisclosure.getByRole("alert")).toHaveCount(1);
+      await expect(dialog.getByRole("alert")).toHaveCount(1);
+      await jsonDisclosure.locator("textarea").fill("{}");
+      await expect(page.locator("details, summary")).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      await dialog.getByRole("button", { name: en ? "Close" : "关闭", exact: true }).click();
+      expect(writes).toBe(0);
+    });
+  }
+}
+
+for (const width of [1440, 320]) {
+  test(`readonly computation disclosure wraps long titles ${width}`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1000 });
+    await mockWorkspace(page, true, { language: width === 320 ? "zh-CN" : "en" });
+    await page.route("**/api/v1/runs/run-1", route => route.fulfill({ json: {
+      id: "run-1", task_id: "text-classification", solution_id: "sol-1", dataset_version_id: "version-1", status: "succeeded", total_cases: 1, completed_cases: 1, failed_cases: 0, created_at: "2026-10-21T00:00:00Z",
+      summary: { metrics: [], usage: {}, computations: [{ name: "长计算名称LongUnbrokenMetricName".repeat(6), binding_name: "method", total: 1, evaluated: 1, skipped: 0, error_count: 0, calculation: { engine: "metric-formula/v2", expression: "mean([record.latency_ms])", missing: "skip" } }] }
+    } }));
+    await page.goto("/runs/run-1");
+    const disclosure = page.locator(".result-computations .content-disclosure");
+    const trigger = disclosure.locator('[data-slot="accordion-trigger"]');
+    await inspectTrigger(trigger, 18);
+    await trigger.press("Space");
+    await expect(disclosure.locator("pre")).toBeVisible();
+    await trigger.press("Enter");
+    await expect(disclosure.locator("pre")).toBeHidden();
+    await expect(trigger).toBeFocused();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}

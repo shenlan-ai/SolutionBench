@@ -1,0 +1,19 @@
+[WebServer] (node:49780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:67400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 8 tests using 1 worker
+
+(node:67176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 1440 (9.9s)
+  ok 2 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 375 (8.1s)
+  ok 3 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 320 (10.1s)
+  ok 4 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 1440 (10.4s)
+  ok 5 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 375 (8.3s)
+  ok 6 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 320 (9.6s)
+  ok 7 [chromium] › e2e\workspace.spec.ts:1317:3 › preserves complete python-plugin definitions when revising a drawer (4.0s)
+  ok 8 [chromium] › e2e\workspace.spec.ts:1317:3 › preserves complete human-review definitions when revising a drawer (4.7s)
+
+  8 passed (1.1m)

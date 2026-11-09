@@ -1,0 +1,40 @@
+{
+  "evidence_id": "EVIDENCE-WEB-DENSITY-COPY-REFINEMENT-V1-2026-10-08",
+  "generated_at": "2026-10-08T00:00:00Z",
+  "platform_version": "0.1.0",
+  "status": "verified",
+  "verification_commands": [
+    "openspec validate web-density-copy-refinement-v1 --strict",
+    "node scripts/check-web-i18n.mjs",
+    "pnpm --dir apps/web typecheck",
+    "pnpm --dir apps/web lint",
+    "pnpm --dir apps/web test:e2e",
+    "pnpm --dir apps/web build"
+  ],
+  "capabilities": [
+    "frontend-visual-system",
+    "web-evaluation-workbench"
+  ],
+  "verified_behaviors": [
+    {
+      "name": "Workbench section title, optional description, boundary, and body keep stable vertical spacing",
+      "test": "pnpm --dir apps/web test:e2e"
+    },
+    {
+      "name": "Redundant catalog explanations are removed while risk and history notes remain",
+      "test": "pnpm --dir apps/web test:e2e"
+    },
+    {
+      "name": "Desktop and mobile resource pages remain readable and unclipped",
+      "test": "pnpm --dir apps/web test:e2e"
+    }
+  ],
+  "artifacts": [
+    "openspec/changes/archive/2026-10-08-web-density-copy-refinement-v1",
+    "apps/web/src/theme.css",
+    "apps/web/src/workbench.tsx",
+    "docs/design/frontend-visual-system.md",
+    "acceptance/evidence/web-density-copy-refinement-v1/1440-datasets-density.png",
+    "acceptance/evidence/web-density-copy-refinement-v1/375-datasets-density.png"
+  ]
+}

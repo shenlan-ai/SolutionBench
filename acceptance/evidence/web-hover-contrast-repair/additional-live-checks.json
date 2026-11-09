@@ -1,0 +1,48 @@
+[
+  {
+    "name": "All3",
+    "entries": [
+      {
+        "text": "All 3",
+        "tag": "BUTTON",
+        "cls": "selected",
+        "fg": [
+          23,
+          23,
+          23
+        ],
+        "bg": [
+          235,
+          235,
+          235
+        ],
+        "ratio": 15.038
+      }
+    ]
+  },
+  {
+    "name": "Failed0",
+    "entries": [
+      {
+        "text": "Failed 0",
+        "tag": "BUTTON",
+        "cls": "",
+        "fg": [
+          0,
+          0,
+          0
+        ],
+        "bg": [
+          243,
+          243,
+          243
+        ],
+        "ratio": 18.925
+      }
+    ]
+  },
+  {
+    "name": "populated search clear",
+    "entries": []
+  }
+]

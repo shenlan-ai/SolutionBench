@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-16",
+  "change": "web-resource-drawer-editing-v1",
+  "releaseGate": {
+    "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+    "exitCode": 0,
+    "openSpecValidated": 44,
+    "webE2ETests": 99,
+    "webUnitTests": 23,
+    "pythonTests": 15,
+    "translationKeys": 576,
+    "reachableVulnerabilities": 0,
+    "uncalledModuleVulnerabilities": 1,
+    "skippedExternalIntegration": ["database", "minio", "api"],
+    "warnings": ["existing large bundle chunks", "existing PressResponder warnings"]
+  },
+  "deployment": {
+    "url": "http://127.0.0.1:5173",
+    "healthyServices": 8,
+    "liveEvidence": "live-verification.json",
+    "browser": "Local Playwright Edge; real deployed API, no request mocks",
+    "builtInBrowserControl": false
+  }
+}

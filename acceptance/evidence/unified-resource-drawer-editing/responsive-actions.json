@@ -1,0 +1,151 @@
+{
+  "browser": "Playwright Microsoft Edge",
+  "requestsIntercepted": false,
+  "mutationRequests": 0,
+  "checks": [
+    {
+      "width": 1440,
+      "resource": "dataset",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 1440,
+      "resource": "task",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 1440,
+      "resource": "solution",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 1440,
+      "resource": "plan",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 1440,
+      "resource": "solution-template",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 1440,
+      "resource": "evaluation-template",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 1024,
+      "resource": "dataset",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 1024,
+      "resource": "task",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 1024,
+      "resource": "solution",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 1024,
+      "resource": "plan",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 1024,
+      "resource": "solution-template",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 1024,
+      "resource": "evaluation-template",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 375,
+      "resource": "dataset",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 375,
+      "resource": "task",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 375,
+      "resource": "solution",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 375,
+      "resource": "plan",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 375,
+      "resource": "solution-template",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 375,
+      "resource": "evaluation-template",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 320,
+      "resource": "dataset",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 320,
+      "resource": "task",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 320,
+      "resource": "solution",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 320,
+      "resource": "plan",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 320,
+      "resource": "solution-template",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    },
+    {
+      "width": 320,
+      "resource": "evaluation-template",
+      "saveAndCancelFullyVisible": true,
+      "closeFullyVisible": true
+    }
+  ]
+}

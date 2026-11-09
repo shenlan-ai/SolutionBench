@@ -1,0 +1,511 @@
++ pwsh.exe -NoProfile -File scripts/compose-smoke.ps1
+ Volume solutionbench-smoke-c584c272_postgres-data Creating 
+ Network solutionbench-smoke-c584c272_default Creating 
+ Volume solutionbench-smoke-c584c272_redis-data Creating 
+ Volume solutionbench-smoke-c584c272_runner-socket Creating 
+ Volume solutionbench-smoke-c584c272_minio-data Creating 
+ Volume solutionbench-smoke-c584c272_minio-data Creating 
+ Volume solutionbench-smoke-c584c272_postgres-data Creating 
+ Volume solutionbench-smoke-c584c272_runner-socket Creating 
+ Volume solutionbench-smoke-c584c272_redis-data Creating 
+ Network solutionbench-smoke-c584c272_default Creating 
+ Volume solutionbench-smoke-c584c272_minio-data Created 
+ Volume solutionbench-smoke-c584c272_minio-data Created 
+ Volume solutionbench-smoke-c584c272_runner-socket Created 
+ Volume solutionbench-smoke-c584c272_runner-socket Created 
+ Container solutionbench-smoke-c584c272-runner-code-1 Creating 
+ Volume solutionbench-smoke-c584c272_postgres-data Created 
+ Volume solutionbench-smoke-c584c272_postgres-data Created 
+ Volume solutionbench-smoke-c584c272_redis-data Created 
+ Volume solutionbench-smoke-c584c272_redis-data Created 
+ Network solutionbench-smoke-c584c272_default Created 
+ Network solutionbench-smoke-c584c272_default Created 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Creating 
+ Container solutionbench-smoke-c584c272-postgres-1 Creating 
+ Container solutionbench-smoke-c584c272-minio-1 Creating 
+ Container solutionbench-smoke-c584c272-redis-1 Creating 
+ Container solutionbench-smoke-c584c272-runner-code-1 Created 
+ Container solutionbench-smoke-c584c272-minio-1 Created 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Created 
+ Container solutionbench-smoke-c584c272-redis-1 Created 
+ Container solutionbench-smoke-c584c272-postgres-1 Created 
+ Container solutionbench-smoke-c584c272-api-1 Creating 
+ Container solutionbench-smoke-c584c272-api-1 Created 
+ Container solutionbench-smoke-c584c272-web-1 Creating 
+ Container solutionbench-smoke-c584c272-worker-1 Creating 
+ Container solutionbench-smoke-c584c272-worker-1 Created 
+ Container solutionbench-smoke-c584c272-web-1 Created 
+ Container solutionbench-smoke-c584c272-minio-1 Starting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Starting 
+ Container solutionbench-smoke-c584c272-postgres-1 Starting 
+ Container solutionbench-smoke-c584c272-redis-1 Starting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Starting 
+ Container solutionbench-smoke-c584c272-minio-1 Started 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Started 
+ Container solutionbench-smoke-c584c272-postgres-1 Started 
+ Container solutionbench-smoke-c584c272-redis-1 Started 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-minio-1 Waiting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Started 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-minio-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Starting 
+ Container solutionbench-smoke-c584c272-api-1 Started 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-runner-code-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-web-1 Starting 
+ Container solutionbench-smoke-c584c272-worker-1 Starting 
+ Container solutionbench-smoke-c584c272-web-1 Started 
+ Container solutionbench-smoke-c584c272-worker-1 Started 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-minio-1 Waiting 
+ Container solutionbench-smoke-c584c272-worker-1 Waiting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-web-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-runner-code-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-minio-1 Healthy 
+ Container solutionbench-smoke-c584c272-web-1 Healthy 
+ Container solutionbench-smoke-c584c272-worker-1 Healthy 
+ Container solutionbench-smoke-c584c272-worker-1 Stopping 
+ Container solutionbench-smoke-c584c272-worker-1 Stopped 
+=== RUN   TestMemoryRunLifecycle
+=== PAUSE TestMemoryRunLifecycle
+=== RUN   TestMemoryConfirmImportIsImmutable
+=== PAUSE TestMemoryConfirmImportIsImmutable
+=== RUN   TestOutboxClaimsFenceConcurrentAndStaleOwners
+=== PAUSE TestOutboxClaimsFenceConcurrentAndStaleOwners
+=== RUN   TestPageCursorStableAndScoped
+--- PASS: TestPageCursorStableAndScoped (0.00s)
+=== RUN   TestPostgresRepositoryVerticalSlice
+
+2026/10/13 00:16:37 D:/MyProject/shenlan-ai/SolutionBench/packages/core/store/postgres.go:212 record not found
+[1.541ms] [rows:0] SELECT * FROM "dataset_versions" WHERE id = 'dsv_20261012161637.042163700-rollback' ORDER BY "dataset_versions"."id" LIMIT 1
+    postgres_integration_test.go:359: SQL concurrent Outbox, schedule leases, expiry recovery and execution idempotence passed
+--- PASS: TestPostgresRepositoryVerticalSlice (0.20s)
+=== RUN   TestMemoryTypedTemplateRevisions
+=== PAUSE TestMemoryTypedTemplateRevisions
+=== RUN   TestSolutionTemplateHashIsIndependentOfRuntimeMetadata
+=== PAUSE TestSolutionTemplateHashIsIndependentOfRuntimeMetadata
+=== CONT  TestMemoryRunLifecycle
+=== CONT  TestMemoryTypedTemplateRevisions
+=== CONT  TestOutboxClaimsFenceConcurrentAndStaleOwners
+=== CONT  TestSolutionTemplateHashIsIndependentOfRuntimeMetadata
+--- PASS: TestMemoryRunLifecycle (0.00s)
+--- PASS: TestOutboxClaimsFenceConcurrentAndStaleOwners (0.00s)
+=== CONT  TestMemoryConfirmImportIsImmutable
+--- PASS: TestMemoryConfirmImportIsImmutable (0.00s)
+--- PASS: TestSolutionTemplateHashIsIndependentOfRuntimeMetadata (0.00s)
+--- PASS: TestMemoryTypedTemplateRevisions (0.00s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	1.010s
+=== RUN   TestMinIOStoreLargeObjectRoundTrip
+--- PASS: TestMinIOStoreLargeObjectRoundTrip (0.35s)
+=== RUN   TestMemoryStorePutGetDelete
+=== PAUSE TestMemoryStorePutGetDelete
+=== RUN   TestMemoryStoreChecksDeclaredSize
+=== PAUSE TestMemoryStoreChecksDeclaredSize
+=== CONT  TestMemoryStorePutGetDelete
+=== CONT  TestMemoryStoreChecksDeclaredSize
+--- PASS: TestMemoryStorePutGetDelete (0.00s)
+--- PASS: TestMemoryStoreChecksDeclaredSize (0.00s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/artifact	1.917s
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-minio-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-minio-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-runner-code-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-runner-code-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-worker-1 Starting 
+ Container solutionbench-smoke-c584c272-worker-1 Started 
+=== RUN   TestComposeRuntimeSmoke
+    compose_runtime_test.go:122: http real worker execution and authenticated report/SSE passed: run_b77db8b79cf744c6c0ed5df89cb93497
+    compose_runtime_test.go:122: python-code real worker execution and authenticated report/SSE passed: run_f5f6d5a8207efcf1bad93fcd36e05166
+--- PASS: TestComposeRuntimeSmoke (2.89s)
+=== RUN   TestComposeRecoveryArtifacts
+    recovery_test.go:56: verified 1 durable artifact hashes
+--- PASS: TestComposeRecoveryArtifacts (0.08s)
+=== RUN   TestRunLifecycleEventsAndMetrics
+--- PASS: TestRunLifecycleEventsAndMetrics (0.10s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	5.742s
+OK
+ Container solutionbench-smoke-c584c272-web-1 Stopping 
+ Container solutionbench-smoke-c584c272-worker-1 Stopping 
+ Container solutionbench-smoke-c584c272-web-1 Stopped 
+ Container solutionbench-smoke-c584c272-worker-1 Stopped 
+ Container solutionbench-smoke-c584c272-runner-code-1 Stopping 
+ Container solutionbench-smoke-c584c272-api-1 Stopping 
+ Container solutionbench-smoke-c584c272-api-1 Stopped 
+ Container solutionbench-smoke-c584c272-runner-code-1 Stopped 
+ solutionbench-smoke-c584c272-postgres-1 Copying solutionbench-smoke-c584c272-postgres-1:/tmp/solutionbench.dump to D:\MyProject\shenlan-ai\SolutionBench\.codex-artifacts\solutionbench-smoke-c584c272-backups\solutionbench-backup-20261012T161655-3da8379a\database.dump
+ solutionbench-smoke-c584c272-postgres-1 Copied solutionbench-smoke-c584c272-postgres-1:/tmp/solutionbench.dump to D:\MyProject\shenlan-ai\SolutionBench\.codex-artifacts\solutionbench-smoke-c584c272-backups\solutionbench-backup-20261012T161655-3da8379a\database.dump
+ Container solutionbench-smoke-c584c272-redis-1 Stopping 
+ Container solutionbench-smoke-c584c272-minio-1 Stopping 
+ Container solutionbench-smoke-c584c272-minio-1 Stopped 
+ Container solutionbench-smoke-c584c272-redis-1 Stopped 
+D:\MyProject\shenlan-ai\SolutionBench\.codex-artifacts\solutionbench-smoke-c584c272-backups\solutionbench-backup-20261012T161655-3da8379a.zip
+ Container solutionbench-smoke-c584c272-minio-1 Starting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Starting 
+ Container solutionbench-smoke-c584c272-redis-1 Starting 
+ Container solutionbench-smoke-c584c272-minio-1 Started 
+ Container solutionbench-smoke-c584c272-runner-code-1 Started 
+ Container solutionbench-smoke-c584c272-redis-1 Started 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-minio-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-minio-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Starting 
+ Container solutionbench-smoke-c584c272-api-1 Started 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-runner-code-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-web-1 Starting 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-worker-1 Starting 
+ Container solutionbench-smoke-c584c272-web-1 Started 
+ Container solutionbench-smoke-c584c272-worker-1 Started 
+UPDATE 2
+OK
+=== RUN   TestComposeRecoveryArtifacts
+    recovery_test.go:56: verified 0 durable artifact hashes
+--- PASS: TestComposeRecoveryArtifacts (0.02s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	1.988s
+ Container solutionbench-smoke-c584c272-web-1 Stopping 
+ Container solutionbench-smoke-c584c272-worker-1 Stopping 
+ Container solutionbench-smoke-c584c272-web-1 Stopped 
+ Container solutionbench-smoke-c584c272-worker-1 Stopped 
+ Container solutionbench-smoke-c584c272-runner-code-1 Stopping 
+ Container solutionbench-smoke-c584c272-api-1 Stopping 
+ Container solutionbench-smoke-c584c272-api-1 Stopped 
+ Container solutionbench-smoke-c584c272-redis-1 Stopping 
+ Container solutionbench-smoke-c584c272-minio-1 Stopping 
+ Container solutionbench-smoke-c584c272-minio-1 Stopped 
+ Container solutionbench-smoke-c584c272-redis-1 Stopped 
+ Container solutionbench-smoke-c584c272-runner-code-1 Stopped 
+ Container solutionbench-smoke-c584c272-postgres-1 Running 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ solutionbench-smoke-c584c272-postgres-1 Copying C:\Users\yaolan\AppData\Local\Temp\solutionbench-restore-0f4ebd50-7e00-4ad6-80a9-c2b4d6e63b56\database.dump to solutionbench-smoke-c584c272-postgres-1:/tmp/solutionbench.dump
+ solutionbench-smoke-c584c272-postgres-1 Copied C:\Users\yaolan\AppData\Local\Temp\solutionbench-restore-0f4ebd50-7e00-4ad6-80a9-c2b4d6e63b56\database.dump to solutionbench-smoke-c584c272-postgres-1:/tmp/solutionbench.dump
+State restored and database evidence verified. Services remain stopped for review.
+ Container solutionbench-smoke-c584c272-postgres-1 Running 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Running 
+ Container solutionbench-smoke-c584c272-redis-1 Starting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Starting 
+ Container solutionbench-smoke-c584c272-minio-1 Starting 
+ Container solutionbench-smoke-c584c272-redis-1 Started 
+ Container solutionbench-smoke-c584c272-runner-code-1 Started 
+ Container solutionbench-smoke-c584c272-minio-1 Started 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-minio-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-minio-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Starting 
+ Container solutionbench-smoke-c584c272-api-1 Started 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-runner-code-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-worker-1 Starting 
+ Container solutionbench-smoke-c584c272-web-1 Starting 
+ Container solutionbench-smoke-c584c272-worker-1 Started 
+ Container solutionbench-smoke-c584c272-web-1 Started 
+ Container solutionbench-smoke-c584c272-runner-code-1 Waiting 
+ Container solutionbench-smoke-c584c272-minio-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-worker-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-web-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-minio-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-runner-code-1 Healthy 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-worker-1 Healthy 
+ Container solutionbench-smoke-c584c272-web-1 Healthy 
+=== RUN   TestComposeRecoveryArtifacts
+    recovery_test.go:56: verified 1 durable artifact hashes
+--- PASS: TestComposeRecoveryArtifacts (0.02s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	1.872s
+D:\MyProject\shenlan-ai\SolutionBench\.codex-artifacts\solutionbench-smoke-c584c272-offline\solutionbench-images.tar
+ Container solutionbench-smoke-c584c272-worker-1 Stopping 
+ Container solutionbench-smoke-c584c272-web-1 Stopping 
+ Container solutionbench-smoke-c584c272-web-1 Stopped 
+ Container solutionbench-smoke-c584c272-worker-1 Stopped 
+ Container solutionbench-smoke-c584c272-api-1 Stopping 
+ Container solutionbench-smoke-c584c272-runner-code-1 Stopping 
+ Container solutionbench-smoke-c584c272-api-1 Stopped 
+ Container solutionbench-smoke-c584c272-runner-code-1 Stopped 
+ solutionbench-smoke-c584c272-postgres-1 Copying solutionbench-smoke-c584c272-postgres-1:/tmp/solutionbench.dump to D:\MyProject\shenlan-ai\SolutionBench\.codex-artifacts\solutionbench-smoke-c584c272-backups\solutionbench-backup-20261012T161827-fe5e70ca\database.dump
+ solutionbench-smoke-c584c272-postgres-1 Copied solutionbench-smoke-c584c272-postgres-1:/tmp/solutionbench.dump to D:\MyProject\shenlan-ai\SolutionBench\.codex-artifacts\solutionbench-smoke-c584c272-backups\solutionbench-backup-20261012T161827-fe5e70ca\database.dump
+ Container solutionbench-smoke-c584c272-minio-1 Stopping 
+ Container solutionbench-smoke-c584c272-redis-1 Stopping 
+ Container solutionbench-smoke-c584c272-minio-1 Stopped 
+ Container solutionbench-smoke-c584c272-redis-1 Stopped 
+D:\MyProject\shenlan-ai\SolutionBench\.codex-artifacts\solutionbench-smoke-c584c272-backups\solutionbench-backup-20261012T161827-fe5e70ca.zip
+ Container solutionbench-smoke-c584c272-redis-1 Starting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Starting 
+ Container solutionbench-smoke-c584c272-minio-1 Starting 
+ Container solutionbench-smoke-c584c272-redis-1 Started 
+ Container solutionbench-smoke-c584c272-runner-code-1 Started 
+ Container solutionbench-smoke-c584c272-minio-1 Started 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-minio-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-minio-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Starting 
+ Container solutionbench-smoke-c584c272-api-1 Started 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-runner-code-1 Healthy 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-web-1 Starting 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-worker-1 Starting 
+ Container solutionbench-smoke-c584c272-web-1 Started 
+ Container solutionbench-smoke-c584c272-worker-1 Started 
+Loaded image: postgres:16-alpine
+Loaded image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+Loaded image: redis:7-alpine
+Loaded image: solutionbench-hardening/api:local
+Loaded image: solutionbench-hardening/mock-provider:local
+Loaded image: solutionbench-hardening/runner-code:local
+Loaded image: solutionbench-hardening/web:local
+Loaded image: solutionbench-hardening/worker:local
+ Container solutionbench-smoke-c584c272-mock-provider-1 Running 
+ Container solutionbench-smoke-c584c272-runner-code-1 Running 
+ Container solutionbench-smoke-c584c272-redis-1 Running 
+ Container solutionbench-smoke-c584c272-worker-1 Running 
+ Container solutionbench-smoke-c584c272-minio-1 Running 
+ Container solutionbench-smoke-c584c272-postgres-1 Running 
+ Container solutionbench-smoke-c584c272-web-1 Running 
+ Container solutionbench-smoke-c584c272-api-1 Running 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-minio-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-minio-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-runner-code-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-worker-1 Waiting 
+ Container solutionbench-smoke-c584c272-minio-1 Waiting 
+ Container solutionbench-smoke-c584c272-web-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-minio-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-runner-code-1 Healthy 
+ Container solutionbench-smoke-c584c272-worker-1 Healthy 
+ Container solutionbench-smoke-c584c272-web-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+Offline upgrade is healthy; image set and migration state verified.
+Loaded image: postgres:16-alpine
+Loaded image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+Loaded image: redis:7-alpine
+Loaded image: solutionbench-hardening/api:local
+Loaded image: solutionbench-hardening/mock-provider:local
+Loaded image: solutionbench-hardening/runner-code:local
+Loaded image: solutionbench-hardening/web:local
+Loaded image: solutionbench-hardening/worker:local
+ Container solutionbench-smoke-c584c272-web-1 Stopping 
+ Container solutionbench-smoke-c584c272-worker-1 Stopping 
+ Container solutionbench-smoke-c584c272-web-1 Stopped 
+ Container solutionbench-smoke-c584c272-worker-1 Stopped 
+ Container solutionbench-smoke-c584c272-runner-code-1 Stopping 
+ Container solutionbench-smoke-c584c272-api-1 Stopping 
+ Container solutionbench-smoke-c584c272-api-1 Stopped 
+ Container solutionbench-smoke-c584c272-redis-1 Stopping 
+ Container solutionbench-smoke-c584c272-minio-1 Stopping 
+ Container solutionbench-smoke-c584c272-minio-1 Stopped 
+ Container solutionbench-smoke-c584c272-redis-1 Stopped 
+ Container solutionbench-smoke-c584c272-runner-code-1 Stopped 
+ Container solutionbench-smoke-c584c272-postgres-1 Running 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ solutionbench-smoke-c584c272-postgres-1 Copying C:\Users\yaolan\AppData\Local\Temp\solutionbench-restore-2c5b92b8-77fa-4aa2-8609-e562284e6136\database.dump to solutionbench-smoke-c584c272-postgres-1:/tmp/solutionbench.dump
+ solutionbench-smoke-c584c272-postgres-1 Copied C:\Users\yaolan\AppData\Local\Temp\solutionbench-restore-2c5b92b8-77fa-4aa2-8609-e562284e6136\database.dump to solutionbench-smoke-c584c272-postgres-1:/tmp/solutionbench.dump
+State restored and database evidence verified. Services remain stopped for review.
+ Container solutionbench-smoke-c584c272-mock-provider-1 Running 
+ Container solutionbench-smoke-c584c272-postgres-1 Running 
+ Container solutionbench-smoke-c584c272-redis-1 Starting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Starting 
+ Container solutionbench-smoke-c584c272-minio-1 Starting 
+ Container solutionbench-smoke-c584c272-redis-1 Started 
+ Container solutionbench-smoke-c584c272-runner-code-1 Started 
+ Container solutionbench-smoke-c584c272-minio-1 Started 
+ Container solutionbench-smoke-c584c272-minio-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-minio-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Starting 
+ Container solutionbench-smoke-c584c272-api-1 Started 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-runner-code-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-web-1 Starting 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-worker-1 Starting 
+ Container solutionbench-smoke-c584c272-web-1 Started 
+ Container solutionbench-smoke-c584c272-worker-1 Started 
+ Container solutionbench-smoke-c584c272-redis-1 Waiting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Waiting 
+ Container solutionbench-smoke-c584c272-postgres-1 Waiting 
+ Container solutionbench-smoke-c584c272-api-1 Waiting 
+ Container solutionbench-smoke-c584c272-web-1 Waiting 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Waiting 
+ Container solutionbench-smoke-c584c272-worker-1 Waiting 
+ Container solutionbench-smoke-c584c272-minio-1 Waiting 
+ Container solutionbench-smoke-c584c272-runner-code-1 Healthy 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Healthy 
+ Container solutionbench-smoke-c584c272-postgres-1 Healthy 
+ Container solutionbench-smoke-c584c272-minio-1 Healthy 
+ Container solutionbench-smoke-c584c272-redis-1 Healthy 
+ Container solutionbench-smoke-c584c272-api-1 Healthy 
+ Container solutionbench-smoke-c584c272-web-1 Healthy 
+ Container solutionbench-smoke-c584c272-worker-1 Healthy 
+ Container solutionbench-smoke-c584c272-worker-1 Stopping 
+ Container solutionbench-smoke-c584c272-web-1 Stopping 
+ Container solutionbench-smoke-c584c272-web-1 Stopped 
+ Container solutionbench-smoke-c584c272-web-1 Removing 
+ Container solutionbench-smoke-c584c272-web-1 Removed 
+ Container solutionbench-smoke-c584c272-worker-1 Stopped 
+ Container solutionbench-smoke-c584c272-worker-1 Removing 
+ Container solutionbench-smoke-c584c272-worker-1 Removed 
+ Container solutionbench-smoke-c584c272-runner-code-1 Stopping 
+ Container solutionbench-smoke-c584c272-api-1 Stopping 
+ Container solutionbench-smoke-c584c272-api-1 Stopped 
+ Container solutionbench-smoke-c584c272-api-1 Removing 
+ Container solutionbench-smoke-c584c272-api-1 Removed 
+ Container solutionbench-smoke-c584c272-minio-1 Stopping 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Stopping 
+ Container solutionbench-smoke-c584c272-postgres-1 Stopping 
+ Container solutionbench-smoke-c584c272-redis-1 Stopping 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Stopped 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Removing 
+ Container solutionbench-smoke-c584c272-mock-provider-1 Removed 
+ Container solutionbench-smoke-c584c272-minio-1 Stopped 
+ Container solutionbench-smoke-c584c272-minio-1 Removing 
+ Container solutionbench-smoke-c584c272-minio-1 Removed 
+ Container solutionbench-smoke-c584c272-redis-1 Stopped 
+ Container solutionbench-smoke-c584c272-redis-1 Removing 
+ Container solutionbench-smoke-c584c272-redis-1 Removed 
+ Container solutionbench-smoke-c584c272-postgres-1 Stopped 
+ Container solutionbench-smoke-c584c272-postgres-1 Removing 
+ Container solutionbench-smoke-c584c272-postgres-1 Removed 
+ Container solutionbench-smoke-c584c272-runner-code-1 Stopped 
+ Container solutionbench-smoke-c584c272-runner-code-1 Removing 
+ Container solutionbench-smoke-c584c272-runner-code-1 Removed 
+ Volume solutionbench-smoke-c584c272_redis-data Removing 
+ Volume solutionbench-smoke-c584c272_minio-data Removing 
+ Volume solutionbench-smoke-c584c272_postgres-data Removing 
+ Network solutionbench-smoke-c584c272_default Removing 
+ Volume solutionbench-smoke-c584c272_minio-data Removed 
+ Volume solutionbench-smoke-c584c272_runner-socket Removing 
+ Volume solutionbench-smoke-c584c272_redis-data Removed 
+ Volume solutionbench-smoke-c584c272_postgres-data Removed 
+ Volume solutionbench-smoke-c584c272_runner-socket Removed 
+ Network solutionbench-smoke-c584c272_default Removed 

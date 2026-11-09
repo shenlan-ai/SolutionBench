@@ -1,0 +1,127 @@
+{
+  "id": "anthropic-messages-sync",
+  "version": "1",
+  "name": "Anthropic Messages",
+  "description": "通过同步 Messages API 输出文本，读取 input_tokens/output_tokens 并按配置计算成本。",
+  "source": "user",
+  "parameters": [
+    {
+      "name": "name",
+      "description": "Solution instance name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "url",
+      "description": "Anthropic Messages 端点",
+      "type": "string",
+      "required": false,
+      "default": "https://api.anthropic.com/v1/messages"
+    },
+    {
+      "name": "api_key",
+      "description": "仅填写 Secret 引用",
+      "type": "string",
+      "required": false,
+      "default": "secret://anthropic-api-key"
+    },
+    {
+      "name": "request_body",
+      "description": "模型、输出上限与消息模板",
+      "type": "object",
+      "required": false,
+      "default": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 1024,
+        "messages": [
+          {
+            "role": "user",
+            "content": "{{input.text}}"
+          }
+        ]
+      }
+    },
+    {
+      "name": "input_cost_per_million_tokens",
+      "description": "百万输入 token 成本（美元，请按当前价格填写）",
+      "type": "number",
+      "required": false,
+      "default": 0
+    },
+    {
+      "name": "output_cost_per_million_tokens",
+      "description": "百万输出 token 成本（美元，请按当前价格填写）",
+      "type": "number",
+      "required": false,
+      "default": 0
+    },
+    {
+      "name": "allow_network",
+      "description": "允许访问的额外主机",
+      "type": "string-list",
+      "required": false,
+      "default": []
+    }
+  ],
+  "manifest": {
+    "api_version": "solutionbench/v1",
+    "kind": "Solution",
+    "name": "{{name}}",
+    "version": "1",
+    "provider": "http",
+    "task": {
+      "id": "placeholder",
+      "version": "1"
+    },
+    "mapping": {
+      "version": "solutionbench/mapping/v1",
+      "input": {
+        "text": "$.case.input.text"
+      },
+      "output": {
+        "text": "$.response.text"
+      }
+    },
+    "config": {
+      "url": "{{url}}",
+      "method": "POST",
+      "headers": {
+        "x-api-key": "{{api_key}}",
+        "anthropic-version": "2023-06-01"
+      },
+      "request_body": "{{request_body}}",
+      "request": {
+        "encoding": "json"
+      },
+      "response": {
+        "encoding": "json",
+        "pipeline": [
+          {
+            "op": "select",
+            "path": "$.content[*]"
+          },
+          {
+            "op": "filter",
+            "path": "$.type",
+            "equals": "text"
+          },
+          {
+            "op": "project",
+            "path": "$.text"
+          },
+          {
+            "op": "join",
+            "separator": "\n",
+            "target": "text"
+          }
+        ]
+      },
+      "input_cost_per_million_tokens": "{{input_cost_per_million_tokens}}",
+      "output_cost_per_million_tokens": "{{output_cost_per_million_tokens}}"
+    },
+    "runtime": {
+      "timeout_seconds": 60,
+      "allow_network": []
+    }
+  }
+}

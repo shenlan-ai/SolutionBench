@@ -1,0 +1,331 @@
+[SKIP] external integration: SOLUTIONBENCH_TEST_DATABASE_URL is unset; run solutionbench-dev integration for Compose coverage
+[SKIP] external integration: SOLUTIONBENCH_TEST_MINIO_ENDPOINT is unset; run solutionbench-dev integration for Compose coverage
+[SKIP] external integration: SOLUTIONBENCH_TEST_API_URL is unset; run solutionbench-dev integration for Compose coverage
++ go.exe test -race ./...
+?   	github.com/shenlan-ai/SolutionBench/apps/api	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/api/server	(cached)
+?   	github.com/shenlan-ai/SolutionBench/apps/mcp/cmd/solutionbench-mcp	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/mcp/internal/mcp	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/agent	[no test files]
+?   	github.com/shenlan-ai/SolutionBench/packages/cli/cmd/solutionbench	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/cli/internal/cli	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/contracts	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/contracts/gen/runner/v1	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/artifact	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cancellation	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/candidate	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cmd/solutionbench-migrate	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/common	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/dataset	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/decision	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/evaluators	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/execution	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/formula	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/judge	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/mapping	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/media	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/metrics	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/migrations	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/model	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/netpolicy	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/outbox	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/plans	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/process	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/regression	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/report	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/resource	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/schema	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/secrets	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/stagekits	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/statistics	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/telemetry	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/templates	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/core/version	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/dev/cmd/solutionbench-dev	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/dev/internal/devcli	28.408s
+ok  	github.com/shenlan-ai/SolutionBench/packages/sdk-go	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/sdk-go/generated	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/runners/code	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/runners/http	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/runners/local	(cached)
+?   	github.com/shenlan-ai/SolutionBench/runners/local/cmd/solutionbench-runner	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	(cached)
+?   	github.com/shenlan-ai/SolutionBench/tests/mock-provider	[no test files]
++ uv.exe sync --all-packages --dev --frozen
+Checked 23 packages in 207ms
++ uv.exe run pytest -q
+................                                                         [100%]
+16 passed in 3.94s
++ pnpm.cmd --dir apps/web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Already up to date
+
+Done in 2.8s using pnpm v10.10.0
++ pnpm.cmd --dir apps/web test -- run
+
+> @solutionbench/web@0.1.0 test D:\MyProject\shenlan-ai\SolutionBench\apps\web
+> vitest run "--" "run"
+
+
+ RUN  v3.2.7 D:/MyProject/shenlan-ai/SolutionBench/apps/web
+
+ ✓ src/singleMetricFormula.test.ts (2 tests) 8ms
+ ✓ src/metricCalculation.test.ts (5 tests) 9ms
+ ✓ src/solutionTemplateFile.test.ts (3 tests) 8ms
+ ✓ src/solutionInstanceName.test.ts (3 tests) 9ms
+ ✓ src/templateParameterEditor.test.ts (5 tests) 13ms
+ ✓ src/labels.test.ts (5 tests) 6ms
+ ✓ src/transport.test.ts (6 tests) 40ms
+ ✓ src/useRunEvents.test.tsx (3 tests) 252ms
+ ✓ src/editorStages.test.tsx (3 tests) 909ms
+   ✓ editor stages > changes only by buttons, preserves drafts, and excludes hidden fields from accessible queries  475ms
+stderr | src/App.test.tsx > App > shows template definitions without Solution authoring
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > shows template definitions without Solution authoring
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > shows EvaluationTemplate methods and emitted metrics
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > shows EvaluationTemplate methods and emitted metrics
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > shows Solution parameters and execution configuration
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > shows Solution parameters and execution configuration
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > keeps Task details data-only
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > keeps Task details data-only
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+A PressResponder was rendered without a pressable child. Either call the usePress hook, or wrap your DOM node with <Pressable> component.
+
+stderr | src/App.test.tsx > App > keeps Task details data-only
+TypeError: Cannot read properties of undefined (reading 'inlineSize')
+    at ResizeObserverMock.callback (file:///D:/MyProject/shenlan-ai/SolutionBench/apps/web/node_modules/.pnpm/@radix-ui+react-use-size@1._ec2cc53205bf3811cb0d111f4cb21e48/node_modules/@radix-ui/react-use-size/src/use-size.tsx:31:19)
+    at ResizeObserverMock.observe (D:\MyProject\shenlan-ai\SolutionBench\apps\web\src\test\setup.ts:19:10)
+    at file:///D:/MyProject/shenlan-ai/SolutionBench/apps/web/node_modules/.pnpm/@radix-ui+react-use-size@1._ec2cc53205bf3811cb0d111f4cb21e48/node_modules/@radix-ui/react-use-size/src/use-size.tsx:43:22
+    at Object.react_stack_bottom_frame (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:13748:29)
+    at commitHookLayoutEffects (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:13712:11)
+    at commitLayoutEffectOnFiber (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:15041:13)
+    at recursivelyTraverseLayoutEffects (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:16482:11)
+    at commitLayoutEffectOnFiber (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:15039:11) {
+  [stack]: [Getter/Setter],
+  [message]: "Cannot read properties of undefined (reading 'inlineSize')"
+}
+
+The above error occurred in the <ForwardRef(PopperContent)> component.
+
+React will try to recreate this component tree from scratch using the error boundary you provided, CatchBoundary.
+
+Warning: The following error wasn't caught by any route! At the very least, consider setting an 'errorComponent' in your RootRoute!
+Warning: TypeError: Cannot read properties of undefined (reading 'inlineSize')
+    at ResizeObserverMock.callback (file:///D:/MyProject/shenlan-ai/SolutionBench/apps/web/node_modules/.pnpm/@radix-ui+react-use-size@1._ec2cc53205bf3811cb0d111f4cb21e48/node_modules/@radix-ui/react-use-size/src/use-size.tsx:31:19)
+    at ResizeObserverMock.observe (D:\MyProject\shenlan-ai\SolutionBench\apps\web\src\test\setup.ts:19:10)
+    at file:///D:/MyProject/shenlan-ai/SolutionBench/apps/web/node_modules/.pnpm/@radix-ui+react-use-size@1._ec2cc53205bf3811cb0d111f4cb21e48/node_modules/@radix-ui/react-use-size/src/use-size.tsx:43:22
+    at Object.react_stack_bottom_frame (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:28656:20)
+    at runWithFiberInDEV (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:1048:13)
+    at commitHookEffectListMount (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:13748:29)
+    at commitHookLayoutEffects (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:13712:11)
+    at commitLayoutEffectOnFiber (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:15041:13)
+    at recursivelyTraverseLayoutEffects (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:16482:11)
+    at commitLayoutEffectOnFiber (D:\MyProject\shenlan-ai\SolutionBench\apps\web\node_modules\.pnpm\react-dom@19.3.0_react@19.3.0\node_modules\react-dom\cjs\react-dom-client.development.js:15039:11)
+
+ ❯ src/App.test.tsx (6 tests | 1 failed) 2826ms
+   ✓ App > exposes the new public workflow without legacy resources  395ms
+   ✓ App > shows template definitions without Solution authoring  501ms
+   ✓ App > shows EvaluationTemplate methods and emitted metrics 249ms
+   ✓ App > shows Solution parameters and execution configuration 266ms
+   × App > keeps Task details data-only 1286ms
+     → Unable to find role="tooltip"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mstyle[39m=[32m"padding: 0.5rem; max-width: 100%;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"display: flex; align-items: center; gap: .5rem;"[39m
+      [36m>[39m
+        [36m<strong[39m
+          [33mstyle[39m=[32m"font-size: 1rem;"[39m
+        [36m>[39m
+          [0mSomething went wrong![0m
+        [36m</strong>[39m
+        [36m<button[39m
+          [33mstyle[39m=[32m"appearance: none; font-size: 0.6em; border: 1px solid; padding: 0.1rem 0.2rem; font-weight: bold; border-radius: .25rem;"[39m
+        [36m>[39m
+          [0mHide Error[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"height: 0.25rem;"[39m
+      [36m/>[39m
+      [36m<div>[39m
+        [36m<pre[39m
+          [33mstyle[39m=[32m"font-size: 0.7em; border: 1px solid red; border-radius: .25rem; padding: 0.3rem; color: red; overflow: auto;"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mCannot read properties of undefined (reading 'inlineSize')[0m
+          [36m</code>[39m
+        [36m</pre>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mstyle[39m=[32m"padding: 0.5rem; max-width: 100%;"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"display: flex; align-items: center; gap: .5rem;"[39m
+      [36m>[39m
+        [36m<strong[39m
+          [33mstyle[39m=[32m"font-size: 1rem;"[39m
+        [36m>[39m
+          [0mSomething went wrong![0m
+        [36m</strong>[39m
+        [36m<button[39m
+          [33mstyle[39m=[32m"appearance: none; font-size: 0.6em; border: 1px solid; padding: 0.1rem 0.2rem; font-weight: bold; border-radius: .25rem;"[39m
+        [36m>[39m
+          [0mHide Error[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"height: 0.25rem;"[39m
+      [36m/>[39m
+      [36m<div>[39m
+        [36m<pre[39m
+          [33mstyle[39m=[32m"font-size: 0.7em; border: 1px solid red; border-radius: .25rem; padding: 0.3rem; color: red; overflow: auto;"[39m
+        [36m>[39m
+          [36m<code>[39m
+            [0mCannot read properties of undefined (reading 'inlineSize')[0m
+          [36m</code>[39m
+        [36m</pre>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   ✓ App > switches the complete interface to English 129ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App > keeps Task details data-only
+TestingLibraryElementError: Unable to find role="tooltip"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      style="padding: 0.5rem; max-width: 100%;"
+    >
+      <div
+        style="display: flex; align-items: center; gap: .5rem;"
+      >
+        <strong
+          style="font-size: 1rem;"
+        >
+          Something went wrong!
+        </strong>
+        <button
+          style="appearance: none; font-size: 0.6em; border: 1px solid; padding: 0.1rem 0.2rem; font-weight: bold; border-radius: .25rem;"
+        >
+          Hide Error
+        </button>
+      </div>
+      <div
+        style="height: 0.25rem;"
+      />
+      <div>
+        <pre
+          style="font-size: 0.7em; border: 1px solid red; border-radius: .25rem; padding: 0.3rem; color: red; overflow: auto;"
+        >
+          <code>
+            Cannot read properties of undefined (reading 'inlineSize')
+          </code>
+        </pre>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      style="padding: 0.5rem; max-width: 100%;"
+    >
+      <div
+        style="display: flex; align-items: center; gap: .5rem;"
+      >
+        <strong
+          style="font-size: 1rem;"
+        >
+          Something went wrong!
+        </strong>
+        <button
+          style="appearance: none; font-size: 0.6em; border: 1px solid; padding: 0.1rem 0.2rem; font-weight: bold; border-radius: .25rem;"
+        >
+          Hide Error
+        </button>
+      </div>
+      <div
+        style="height: 0.25rem;"
+      />
+      <div>
+        <pre
+          style="font-size: 0.7em; border: 1px solid red; border-radius: .25rem; padding: 0.3rem; color: red; overflow: auto;"
+        >
+          <code>
+            Cannot read properties of undefined (reading 'inlineSize')
+          </code>
+        </pre>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/.pnpm/@testing-library+dom@10.4.2/node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:242:25
+    240|     expect(within(dialog).queryByText(/实际参考输出保存在数据集中/)).not.toBeInTheD…
+    241|     fireEvent.click(within(dialog).getByRole("button", { name: "帮助：参考输…
+    242|     expect(await screen.findByRole("tooltip")).toHaveTextContent(/实际参考…
+       |                         ^
+    243|     fireEvent.click(within(dialog).getByRole("button", { name: "帮助：资源附…
+    244|     expect((await screen.findAllByRole("tooltip")).some(tooltip => too…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 9 passed (10)
+      Tests  1 failed | 40 passed (41)
+   Start at  00:31:31
+   Duration  74.27s (transform 2.29s, setup 95.81s, collect 81.41s, tests 4.08s, environment 203.68s, prepare 9.57s)
+
+ ELIFECYCLE  Test failed. See above for more details.
+pnpm.cmd failed: exit status 1
+exit status 1

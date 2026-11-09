@@ -1,0 +1,14 @@
+DROP TABLE IF EXISTS outbox;
+DROP TABLE IF EXISTS audit_events;
+DROP TABLE IF EXISTS run_events;
+DROP TABLE IF EXISTS metric_results;
+DROP TABLE IF EXISTS case_results;
+DROP TABLE IF EXISTS runs;
+DROP TABLE IF EXISTS solutions;
+DROP TABLE IF EXISTS cases;
+DROP TABLE IF EXISTS dataset_versions;
+DROP TABLE IF EXISTS import_sessions;
+DROP TABLE IF EXISTS artifacts;
+DROP TABLE IF EXISTS datasets;
+DROP TABLE IF EXISTS tasks;
+

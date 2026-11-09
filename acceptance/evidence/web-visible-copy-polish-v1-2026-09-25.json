@@ -1,0 +1,42 @@
+{
+  "change": "web-visible-copy-polish-v1",
+  "recorded_at": "2026-09-25T00:00:00Z",
+  "status": "verified",
+  "commands": [
+    {
+      "command": "pnpm --dir apps/web typecheck",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web test",
+      "status": "passed",
+      "details": "9 Vitest tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/web test:e2e",
+      "status": "passed",
+      "details": "Desktop workflow, Plan execution, and mobile overflow checks passed across primary navigation"
+    },
+    {
+      "command": "pnpm --dir apps/web build",
+      "status": "passed"
+    },
+    {
+      "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+      "status": "passed",
+      "details": "doctor, OpenSpec strict validation, Go vet/lint, Ruff, ESLint, typecheck, race tests, Python tests, 9 Vitest tests, 3 Playwright tests, and govulncheck passed"
+    }
+  ],
+  "coverage": [
+    "Internal IDs removed from normal Overview, Dataset, Task, Solution, Template, Plan, Run, Case, Review, Usage, and Event views",
+    "Friendly labels for task kind, provider, metric name, metric direction, event type, Solution name, dataset version, and template name",
+    "Business external Case ID retained for review and case traceability",
+    "All primary pages opened in the integrated browser at desktop and mobile widths",
+    "Mobile horizontal overflow defects corrected for resource tabs and results layout"
+  ],
+  "archive": {
+    "archived_as": "2026-09-25-web-visible-copy-polish-v1",
+    "specs_updated": true,
+    "added_requirements": 2
+  }
+}

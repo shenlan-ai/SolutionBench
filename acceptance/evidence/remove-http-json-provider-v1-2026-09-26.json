@@ -1,0 +1,53 @@
+{
+  "change": "remove-http-json-provider-v1",
+  "recorded_at": "2026-09-26T13:42:46+08:00",
+  "status": "verified",
+  "archive": {
+    "archived_as": "2026-09-26-remove-http-json-provider-v1",
+    "specs_updated": true,
+    "modified_requirements": 5
+  },
+  "commands": [
+    {
+      "command": "D:\\Devtools\\openspec\\openspec.cmd validate remove-http-json-provider-v1 --strict --type change",
+      "status": "passed",
+      "details": "Change 'remove-http-json-provider-v1' is valid"
+    },
+    {
+      "command": "powershell -ExecutionPolicy Bypass -File packages/contracts/generate.ps1",
+      "status": "passed",
+      "details": "Go and Python SDKs regenerated from OpenAPI; generated provider enums contain only http, openai-compatible, and python-code"
+    },
+    {
+      "command": "go test ./packages/core/model ./packages/contracts ./runners/http ./apps/api/server ./apps/worker",
+      "status": "passed",
+      "details": "Focused ProviderType, contract, runner, API rejection, and worker tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/web typecheck",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web test",
+      "status": "passed",
+      "details": "9 Vitest tests passed"
+    },
+    {
+      "command": "go test ./...",
+      "status": "passed",
+      "details": "All Go packages and acceptance artifact validation passed"
+    },
+    {
+      "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+      "status": "passed",
+      "details": "OpenSpec strict validation, Go vet/lint, Ruff, Pyright, race tests, 13 Python tests, 9 Vitest tests, 6 Playwright tests, and govulncheck passed"
+    }
+  ],
+  "coverage": [
+    "Solution ProviderType is limited to openai-compatible, http, and python-code",
+    "The removed http-json alias is rejected before Run creation with migration guidance to canonical provider: http configuration",
+    "OpenAPI, Solution JSON Schema, Go SDK, and Python SDK no longer publish http-json",
+    "Generic JSON, form, multipart, and response pipeline HTTP execution remain available through provider: http",
+    "OpenAI Compatible remains a separate ProviderType and execution implementation"
+  ]
+}

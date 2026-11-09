@@ -1,0 +1,107 @@
+[WebServer] (node:60252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:39292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 22 tests using 1 worker
+
+(node:41668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\workspace.spec.ts:638:5 › deep solution template parameter editing zh-CN 320 (19.5s)
+  ok  2 [chromium] › e2e\workspace.spec.ts:760:5 › required solution instance name zh-CN 1440 (9.0s)
+  ok  3 [chromium] › e2e\workspace.spec.ts:760:5 › required solution instance name zh-CN 960 (8.4s)
+  ok  4 [chromium] › e2e\workspace.spec.ts:760:5 › required solution instance name zh-CN 375 (9.0s)
+  ok  5 [chromium] › e2e\workspace.spec.ts:760:5 › required solution instance name zh-CN 320 (8.8s)
+  ok  6 [chromium] › e2e\workspace.spec.ts:760:5 › required solution instance name en 1440 (9.4s)
+  ok  7 [chromium] › e2e\workspace.spec.ts:760:5 › required solution instance name en 960 (9.2s)
+  ok  8 [chromium] › e2e\workspace.spec.ts:760:5 › required solution instance name en 375 (9.1s)
+  ok  9 [chromium] › e2e\workspace.spec.ts:760:5 › required solution instance name en 320 (9.3s)
+  ok 10 [chromium] › e2e\workspace.spec.ts:1083:7 › unified drawer editing solutions zh-CN 1440 (5.3s)
+  ok 11 [chromium] › e2e\workspace.spec.ts:1662:1 › aligns authoring fields and separates metric controls (3.7s)
+  ok 12 [chromium] › e2e\workspace.spec.ts:2097:1 › browses, exports and imports a Solution template without creating a Solution (2.7s)
+  ok 13 [chromium] › e2e\workspace.spec.ts:2243:1 › labels a legacy Solution without parameter snapshots (1.8s)
+  x  14 [chromium] › e2e\workspace.spec.ts:2298:1 › creates a Solution template with a valid default manifest (8.0s)
+(node:68476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 15 [chromium] › e2e\workspace.spec.ts:2321:1 › keeps Task detail data-only (1.6s)
+  ok 16 [chromium] › e2e\workspace.spec.ts:2801:1 › keeps resource row hover readable and free of descendant backgrounds (9.5s)
+  ok 17 [chromium] › e2e\workspace.spec.ts:3016:1 › keeps section headers spaced and removes redundant catalog explanations (7.0s)
+  ok 18 [chromium] › e2e\workspace.spec.ts:3444:1 › keeps user-authored template metadata verbatim (1.0s)
+  x  19 [chromium] › e2e\workspace.spec.ts:3539:1 › synchronizes late SolutionTemplate options with the controlled value (6.4s)
+(node:6564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 20 [chromium] › e2e\workspace.spec.ts:3557:1 › groups advanced template parameters behind a disclosure (2.2s)
+  ok 21 [chromium] › e2e\workspace.spec.ts:3640:1 › selects template rows and exports them as a batch (1.7s)
+  ok 22 [chromium] › e2e\workspace.spec.ts:3677:1 › imports and exports evaluation templates in batch (1.7s)
+
+
+  1) [chromium] › e2e\workspace.spec.ts:2298:1 › creates a Solution template with a valid default manifest 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByRole('dialog').getByRole('textbox', { name: '模板 Manifest' })
+    Expected pattern: /solutionbench\/mapping\/v1/
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" getByRole('dialog').getByRole('textbox', { name: '模板 Manifest' }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByRole('textbox', { name: '模板 Manifest' })
+
+
+      2305 |   await editorStage(dialog, "advanced");
+      2306 |   await dialog.getByRole("tab", {name:"JSON 编辑",exact:true}).click();
+    > 2307 |   await expect(dialog.getByRole("textbox", { name: "模板 Manifest" })).toHaveValue(/solutionbench\/mapping\/v1/);
+           |                                                                      ^
+      2308 |   await dialog.getByRole("button", { name: "保存模板" }).click();
+      2309 |   await expect(page.getByRole("heading", { name: "Custom HTTP" })).toBeVisible();
+      2310 | });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:2307:70
+
+    Error Context: test-results-regression-final\workspace-creates-a-Soluti-c6438-th-a-valid-default-manifest-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-regression-final\workspace-creates-a-Soluti-c6438-th-a-valid-default-manifest-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-regression-final\workspace-creates-a-Soluti-c6438-th-a-valid-default-manifest-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e\workspace.spec.ts:3539:1 › synchronizes late SolutionTemplate options with the controlled value 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: getByRole('dialog').getByRole('textbox', { name: /^base_url/ })
+    Expected: "https://api.example.com/v1"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" getByRole('dialog').getByRole('textbox', { name: /^base_url/ }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByRole('textbox', { name: /^base_url/ })
+
+
+      3550 |     "OpenAI Compatible Chat"
+      3551 |   );
+    > 3552 |   await expect(dialog.getByRole("textbox", { name: /^base_url/ })).toHaveValue(
+           |                                                                    ^
+      3553 |     "https://api.example.com/v1"
+      3554 |   );
+      3555 | });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:3552:68
+
+    Error Context: test-results-regression-final\workspace-synchronizes-lat-ad70b-s-with-the-controlled-value-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-regression-final\workspace-synchronizes-lat-ad70b-s-with-the-controlled-value-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-regression-final\workspace-synchronizes-lat-ad70b-s-with-the-controlled-value-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › e2e\workspace.spec.ts:2298:1 › creates a Solution template with a valid default manifest 
+    [chromium] › e2e\workspace.spec.ts:3539:1 › synchronizes late SolutionTemplate options with the controlled value 
+  20 passed (2.6m)

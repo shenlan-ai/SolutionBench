@@ -1,0 +1,32 @@
+{
+  "api_version": "solutionbench/v1",
+  "kind": "Task",
+  "id": "asr-depth",
+  "name": "ASR depth metrics",
+  "version": "1",
+  "task_kind": "asr",
+  "metric_config": {
+    "version": "media-metrics/v2",
+    "text_normalization": "unicode-default",
+    "confidence_threshold": 0.8,
+    "tts": {
+      "silence_dbfs": -45,
+      "clipping_amplitude": 0.999
+    }
+  },
+  "input_schema": {
+    "type": "object",
+    "required": ["audio_url"],
+    "properties": {
+      "audio_url": {"type": "string"}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["text"],
+    "properties": {
+      "text": {"type": "string"},
+      "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+    }
+  }
+}

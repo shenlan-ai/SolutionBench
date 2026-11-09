@@ -1,0 +1,27 @@
+{
+  "change": "provider-profile-v2",
+  "recorded_at": "2026-09-25T00:00:00Z",
+  "status": "verified",
+  "archive": {
+    "archived_as": "2026-09-25-provider-profile-v2",
+    "specs_updated": true,
+    "added_requirements": 7
+  },
+  "commands": [
+    {
+      "command": "go test ./runners/http/... ./apps/api/server/... ./packages/cli/internal/cli/...",
+      "status": "passed"
+    },
+    {
+      "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+      "status": "passed",
+      "details": "doctor, OpenSpec strict validation, Go vet/lint, Ruff, ESLint, typecheck, race tests, Python tests, Vitest, Playwright, and govulncheck passed"
+    }
+  ],
+  "coverage": [
+    "Removed all eight combined Provider Presets",
+    "One HTTP communication template with orthogonal request encoding, interaction, authentication, and response decoding",
+    "Explicit provider_preset_removed validation for legacy configurations",
+    "Updated provider catalog, API, SDK, CLI, templates, fixtures, and documentation"
+  ]
+}

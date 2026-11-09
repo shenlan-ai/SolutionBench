@@ -1,0 +1,5 @@
+case_id,question,answer,slice
+1,2+2,4,arithmetic
+2,capital of France,paris,geography
+3,3*3,9,arithmetic
+4,largest planet,jupiter,geography

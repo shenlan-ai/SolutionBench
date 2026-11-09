@@ -1,0 +1,82 @@
+[
+  {
+    "text": "文本分类 · sentiment-classification-chatEligibility Eligible · ParetoSuccess rate 100.0% · $0.0000 · P95 6769.0 msConfidence interval: minimum_samples · unsupported_statistic · unsupported_statistic · unsupported_statistic · unsupported_statistic · minimum_samples · unsupported_statistic · unsupported_statistic · unsupported_statistic · unsupported_statistic · unsupported_statistic · unsupported_statistic · unsupported_statistic · unsupported_statistic · unsupported_statistic · unsupported_statistic · unsupported_statistic · unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "accuracy: minimum_samples",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "availability: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "cost_per_successful_case: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "cost_usd_total: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "failure_rate: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "invalid_output_rate: minimum_samples",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "latency_ms_p50: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "latency_ms_p95: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "latency_ms_p99: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "macro_f1: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "macro_precision: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "macro_recall: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "quality_per_dollar: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "rate_limit_rate: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "retry_recovered_rate: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "success_rate: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "throughput_cases_per_second: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  },
+  {
+    "text": "timeout_rate: unsupported_statistic",
+    "color": "rgb(23, 23, 23)"
+  }
+]

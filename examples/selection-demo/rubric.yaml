@@ -1,0 +1,31 @@
+name: answer-quality
+version: "1"
+task_id: selection-demo
+dimensions:
+  - key: correctness
+    description: 输出是否与参考答案语义一致
+    scale_min: 0
+    scale_max: 5
+    weight: 3
+    hard_fail_below: 2
+  - key: concision
+    description: 输出是否简洁且没有无关内容
+    scale_min: 0
+    scale_max: 5
+    weight: 1
+prompt_template: |
+  根据 Rubric 评估候选输出，返回 JSON。
+  输入：{{input}}
+  参考答案：{{reference}}
+  候选输出：{{candidate}}
+  维度：{{dimensions}}
+  返回结构：
+  {
+    "dimensions": {"correctness": 0-5, "concision": 0-5},
+    "verdict": "pass|fail|uncertain",
+    "confidence": 0-1,
+    "rationale": "解释"
+  }
+output_schema:
+  type: object
+  required: [dimensions, verdict, confidence, rationale]

@@ -1,0 +1,321 @@
+[WebServer] (node:23960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:39576) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:46468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping zh-CN 1440 (30.6s)
+(node:60156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping zh-CN 320 (30.3s)
+(node:54452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping en 1440 (30.5s)
+(node:61204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping en 320 (30.6s)
+
+
+  1) [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping zh-CN 1440 ──
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.check: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').locator('.parameter-output-mapping').getByRole('checkbox', { name: '字段缺失时省略', exact: true }).last()
+        - locator resolved to <input title="" tabindex="0" type="checkbox" aria-label="字段缺失时省略" data-react-aria-pressable="true"/>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+        - retrying click action
+          - waiting 100ms
+        46 × waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+
+
+      243 |       await page.getByRole("option", { name: "tokens · tokens", exact: true }).click();
+      244 |       await mapping.getByRole("textbox", { name: en ? "Provider response path or mapping expression" : "服务响应路径或映射表达式", exact: true }).last().fill("$.response.tokens");
+    > 245 |       await mapping.getByRole("checkbox", { name: en ? "Omit when missing" : "字段缺失时省略", exact: true }).last().check();
+          |                                                                                                               ^
+      246 |       await mapping.getByRole("button", { name: en ? "Remove label" : "移除 label", exact: true }).click();
+      247 |       await dialog.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
+      248 |       expect(JSON.parse(await dialog.locator("textarea.code-editor").inputValue()).output_mapping).toEqual({ tokens: "$.response.tokens | optional" });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:245:111
+
+    Error Context: test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-zh-CN-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-zh-CN-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-zh-CN-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping zh-CN 320 ───
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.check: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').locator('.parameter-output-mapping').getByRole('checkbox', { name: '字段缺失时省略', exact: true }).last()
+        - locator resolved to <input title="" tabindex="0" type="checkbox" aria-label="字段缺失时省略" data-react-aria-pressable="true"/>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <label data-rac="" data-hovered="true" class="checkbox__content" data-slot="checkbox-content" data-react-aria-pressable="true">…</label> intercepts pointer events
+      11 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <label data-rac="" data-hovered="true" class="checkbox__content" data-slot="checkbox-content" data-react-aria-pressable="true">…</label> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <label data-rac="" data-hovered="true" class="checkbox__content" data-slot="checkbox-content" data-react-aria-pressable="true">…</label> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      243 |       await page.getByRole("option", { name: "tokens · tokens", exact: true }).click();
+      244 |       await mapping.getByRole("textbox", { name: en ? "Provider response path or mapping expression" : "服务响应路径或映射表达式", exact: true }).last().fill("$.response.tokens");
+    > 245 |       await mapping.getByRole("checkbox", { name: en ? "Omit when missing" : "字段缺失时省略", exact: true }).last().check();
+          |                                                                                                               ^
+      246 |       await mapping.getByRole("button", { name: en ? "Remove label" : "移除 label", exact: true }).click();
+      247 |       await dialog.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
+      248 |       expect(JSON.parse(await dialog.locator("textarea.code-editor").inputValue()).output_mapping).toEqual({ tokens: "$.response.tokens | optional" });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:245:111
+
+    Error Context: test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-zh-CN-320-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-zh-CN-320-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-zh-CN-320-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping en 1440 ─────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.check: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').locator('.parameter-output-mapping').getByRole('checkbox', { name: 'Omit when missing', exact: true }).last()
+        - locator resolved to <input title="" tabindex="0" type="checkbox" aria-label="Omit when missing" data-react-aria-pressable="true"/>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <label data-rac="" class="checkbox__content" data-slot="checkbox-content" data-react-aria-pressable="true">…</label> intercepts pointer events
+      11 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <label data-rac="" class="checkbox__content" data-slot="checkbox-content" data-react-aria-pressable="true">…</label> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <label data-rac="" class="checkbox__content" data-slot="checkbox-content" data-react-aria-pressable="true">…</label> intercepts pointer events
+      2 × retrying click action
+          - waiting 500ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      243 |       await page.getByRole("option", { name: "tokens · tokens", exact: true }).click();
+      244 |       await mapping.getByRole("textbox", { name: en ? "Provider response path or mapping expression" : "服务响应路径或映射表达式", exact: true }).last().fill("$.response.tokens");
+    > 245 |       await mapping.getByRole("checkbox", { name: en ? "Omit when missing" : "字段缺失时省略", exact: true }).last().check();
+          |                                                                                                               ^
+      246 |       await mapping.getByRole("button", { name: en ? "Remove label" : "移除 label", exact: true }).click();
+      247 |       await dialog.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
+      248 |       expect(JSON.parse(await dialog.locator("textarea.code-editor").inputValue()).output_mapping).toEqual({ tokens: "$.response.tokens | optional" });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:245:111
+
+    Error Context: test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-en-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-en-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-en-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping en 320 ──────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.check: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').locator('.parameter-output-mapping').getByRole('checkbox', { name: 'Omit when missing', exact: true }).last()
+        - locator resolved to <input title="" tabindex="0" type="checkbox" aria-label="Omit when missing" data-react-aria-pressable="true"/>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+        - retrying click action
+        - waiting 20ms
+        - waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+      2 × retrying click action
+          - waiting 100ms
+          - waiting for element to be visible, enabled and stable
+          - element is visible, enabled and stable
+          - scrolling into view if needed
+          - done scrolling
+          - <label data-rac="" data-hovered="true" class="checkbox__content" data-slot="checkbox-content" data-react-aria-pressable="true">…</label> intercepts pointer events
+      11 × retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <span class="checkbox__control" data-slot="checkbox-control">…</span> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <label data-rac="" data-hovered="true" class="checkbox__content" data-slot="checkbox-content" data-react-aria-pressable="true">…</label> intercepts pointer events
+         - retrying click action
+           - waiting 500ms
+           - waiting for element to be visible, enabled and stable
+           - element is visible, enabled and stable
+           - scrolling into view if needed
+           - done scrolling
+           - <label data-rac="" data-hovered="true" class="checkbox__content" data-slot="checkbox-content" data-react-aria-pressable="true">…</label> intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+
+      243 |       await page.getByRole("option", { name: "tokens · tokens", exact: true }).click();
+      244 |       await mapping.getByRole("textbox", { name: en ? "Provider response path or mapping expression" : "服务响应路径或映射表达式", exact: true }).last().fill("$.response.tokens");
+    > 245 |       await mapping.getByRole("checkbox", { name: en ? "Omit when missing" : "字段缺失时省略", exact: true }).last().check();
+          |                                                                                                               ^
+      246 |       await mapping.getByRole("button", { name: en ? "Remove label" : "移除 label", exact: true }).click();
+      247 |       await dialog.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
+      248 |       expect(JSON.parse(await dialog.locator("textarea.code-editor").inputValue()).output_mapping).toEqual({ tokens: "$.response.tokens | optional" });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:245:111
+
+    Error Context: test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-en-320-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-en-320-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results-inline-field-list-mapping\workspace-inline-nested-array-and-output-mapping-en-320-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping zh-CN 1440 ───
+    [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping zh-CN 320 ────
+    [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping en 1440 ──────
+    [chromium] › e2e\workspace.spec.ts:210:5 › inline nested array and output mapping en 320 ───────

@@ -1,0 +1,263 @@
+[WebServer] (node:67004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 18 tests using 1 worker
+
+(node:39872) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 1440 (15.8s)
+(node:63212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 375 (13.7s)
+(node:26424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   3 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 320 (13.7s)
+(node:65880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   4 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 1440 (13.8s)
+(node:20496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   5 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 375 (12.7s)
+(node:59796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 320 (12.7s)
+(node:29716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [chromium] › e2e\workspace.spec.ts:111:5 › template metric field manager zh-CN 1440 (8.0s)
+  ok  8 [chromium] › e2e\workspace.spec.ts:111:5 › template metric field manager zh-CN 960 (7.0s)
+  ok  9 [chromium] › e2e\workspace.spec.ts:111:5 › template metric field manager zh-CN 620 (6.5s)
+  ok 10 [chromium] › e2e\workspace.spec.ts:111:5 › template metric field manager zh-CN 375 (6.7s)
+  ok 11 [chromium] › e2e\workspace.spec.ts:111:5 › template metric field manager zh-CN 320 (6.3s)
+  ok 12 [chromium] › e2e\workspace.spec.ts:111:5 › template metric field manager en 1440 (6.4s)
+  ok 13 [chromium] › e2e\workspace.spec.ts:111:5 › template metric field manager en 960 (6.7s)
+  ok 14 [chromium] › e2e\workspace.spec.ts:111:5 › template metric field manager en 620 (6.3s)
+  ok 15 [chromium] › e2e\workspace.spec.ts:111:5 › template metric field manager en 375 (6.1s)
+  ok 16 [chromium] › e2e\workspace.spec.ts:111:5 › template metric field manager en 320 (7.0s)
+  ok 17 [chromium] › e2e\workspace.spec.ts:1317:3 › preserves complete python-plugin definitions when revising a drawer (3.6s)
+  ok 18 [chromium] › e2e\workspace.spec.ts:1317:3 › preserves complete human-review definitions when revising a drawer (4.4s)
+
+
+  1) [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 1440 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('option')
+    Expected: 0
+    Received: 4
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('option') with timeout 5000ms
+      - waiting for getByRole('option')
+        14 × locator resolved to 4 elements
+           - unexpected value "4"
+
+
+      63 |       await expect(page.getByRole("option", { name: en ? "Performance and cost" : "性能与成本", exact: true })).toHaveCount(0);
+      64 |       await page.keyboard.press("Escape");
+    > 65 |       await expect(page.getByRole("option")).toHaveCount(0);
+         |                                              ^
+      66 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      67 |       expect(await drawer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      68 |     });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:65:46
+
+    Error Context: test-results\workspace-concise-evaluati-2d842-and-plugin-saves-zh-CN-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-concise-evaluati-2d842-and-plugin-saves-zh-CN-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-concise-evaluati-2d842-and-plugin-saves-zh-CN-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 375 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('option')
+    Expected: 0
+    Received: 4
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('option') with timeout 5000ms
+      - waiting for getByRole('option')
+        14 × locator resolved to 4 elements
+           - unexpected value "4"
+
+
+      63 |       await expect(page.getByRole("option", { name: en ? "Performance and cost" : "性能与成本", exact: true })).toHaveCount(0);
+      64 |       await page.keyboard.press("Escape");
+    > 65 |       await expect(page.getByRole("option")).toHaveCount(0);
+         |                                              ^
+      66 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      67 |       expect(await drawer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      68 |     });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:65:46
+
+    Error Context: test-results\workspace-concise-evaluati-92e28--and-plugin-saves-zh-CN-375-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-concise-evaluati-92e28--and-plugin-saves-zh-CN-375-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-concise-evaluati-92e28--and-plugin-saves-zh-CN-375-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 320 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('option')
+    Expected: 0
+    Received: 4
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('option') with timeout 5000ms
+      - waiting for getByRole('option')
+        14 × locator resolved to 4 elements
+           - unexpected value "4"
+
+
+      63 |       await expect(page.getByRole("option", { name: en ? "Performance and cost" : "性能与成本", exact: true })).toHaveCount(0);
+      64 |       await page.keyboard.press("Escape");
+    > 65 |       await expect(page.getByRole("option")).toHaveCount(0);
+         |                                              ^
+      66 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      67 |       expect(await drawer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      68 |     });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:65:46
+
+    Error Context: test-results\workspace-concise-evaluati-6ce34--and-plugin-saves-zh-CN-320-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-concise-evaluati-6ce34--and-plugin-saves-zh-CN-320-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-concise-evaluati-6ce34--and-plugin-saves-zh-CN-320-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 1440 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('option')
+    Expected: 0
+    Received: 4
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('option') with timeout 5000ms
+      - waiting for getByRole('option')
+        14 × locator resolved to 4 elements
+           - unexpected value "4"
+
+
+      63 |       await expect(page.getByRole("option", { name: en ? "Performance and cost" : "性能与成本", exact: true })).toHaveCount(0);
+      64 |       await page.keyboard.press("Escape");
+    > 65 |       await expect(page.getByRole("option")).toHaveCount(0);
+         |                                              ^
+      66 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      67 |       expect(await drawer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      68 |     });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:65:46
+
+    Error Context: test-results\workspace-concise-evaluati-a0dda-cy-and-plugin-saves-en-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-concise-evaluati-a0dda-cy-and-plugin-saves-en-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-concise-evaluati-a0dda-cy-and-plugin-saves-en-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 375 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('option')
+    Expected: 0
+    Received: 4
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('option') with timeout 5000ms
+      - waiting for getByRole('option')
+        14 × locator resolved to 4 elements
+           - unexpected value "4"
+
+
+      63 |       await expect(page.getByRole("option", { name: en ? "Performance and cost" : "性能与成本", exact: true })).toHaveCount(0);
+      64 |       await page.keyboard.press("Escape");
+    > 65 |       await expect(page.getByRole("option")).toHaveCount(0);
+         |                                              ^
+      66 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      67 |       expect(await drawer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      68 |     });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:65:46
+
+    Error Context: test-results\workspace-concise-evaluati-9541a-acy-and-plugin-saves-en-375-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-concise-evaluati-9541a-acy-and-plugin-saves-en-375-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-concise-evaluati-9541a-acy-and-plugin-saves-en-375-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 320 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('option')
+    Expected: 0
+    Received: 4
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('option') with timeout 5000ms
+      - waiting for getByRole('option')
+        14 × locator resolved to 4 elements
+           - unexpected value "4"
+
+
+      63 |       await expect(page.getByRole("option", { name: en ? "Performance and cost" : "性能与成本", exact: true })).toHaveCount(0);
+      64 |       await page.keyboard.press("Escape");
+    > 65 |       await expect(page.getByRole("option")).toHaveCount(0);
+         |                                              ^
+      66 |       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      67 |       expect(await drawer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      68 |     });
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:65:46
+
+    Error Context: test-results\workspace-concise-evaluati-48e01-acy-and-plugin-saves-en-320-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-concise-evaluati-48e01-acy-and-plugin-saves-en-320-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-concise-evaluati-48e01-acy-and-plugin-saves-en-320-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 1440 
+    [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 375 
+    [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 320 
+    [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 1440 
+    [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 375 
+    [chromium] › e2e\workspace.spec.ts:10:5 › concise evaluation methods preserve legacy and plugin saves en 320 
+  12 passed (2.8m)
+undefined
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "playwright" not found
+
+Did you mean "pnpm exec playwright"?

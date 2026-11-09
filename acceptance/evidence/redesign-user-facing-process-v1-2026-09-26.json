@@ -1,0 +1,112 @@
+{
+  "change": "redesign-user-facing-process-v1",
+  "recorded_at": "2026-09-26T00:00:00Z",
+  "status": "verified",
+  "public_resources": [
+    "SolutionTemplate",
+    "EvaluationTemplate",
+    "Dataset",
+    "Task",
+    "Solution",
+    "BenchmarkPlan"
+  ],
+  "execution_records": [
+    "PlanExecution",
+    "Run",
+    "Results",
+    "Reports",
+    "Reviews"
+  ],
+  "commands": [
+    {
+      "command": "openspec validate redesign-user-facing-process-v1 --type change --strict",
+      "status": "passed"
+    },
+    {
+      "command": "go test ./packages/core/model/... ./packages/core/process/... ./packages/core/store/... ./packages/core/migrations/...",
+      "status": "passed"
+    },
+    {
+      "command": "go test ./apps/api/server/... ./packages/cli/... ./apps/mcp/... ./packages/sdk-go/...",
+      "status": "passed"
+    },
+    {
+      "command": "go test ./tests/integration/...",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web typecheck",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web lint",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web test -- --run",
+      "status": "passed"
+    },
+    {
+      "command": "uv run pytest packages/sdk-python/tests -q",
+      "status": "passed"
+    },
+    {
+      "command": "docker compose -f infra/compose.yaml --env-file infra/.env.example up -d --build",
+      "status": "passed"
+    },
+    {
+      "command": "CLI + Compose public workflow",
+      "status": "passed",
+      "details": "Task -> DatasetVersion -> EvaluationTemplate -> Solution -> BenchmarkPlan -> PlanExecution completed with 1 successful Run and accuracy=1 across 6 cases"
+    },
+    {
+      "command": "golang-migrate up -> down 1 -> up on solutionbench_rollback",
+      "status": "passed"
+    },
+    {
+      "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+      "status": "passed",
+      "details": "doctor, OpenSpec strict validation, Go vet/lint, Ruff, ESLint without warnings, typecheck, race tests, 13 Python tests, 7 Vitest tests, 7 Playwright tests, and govulncheck passed"
+    }
+  ],
+  "web_redesign": {
+    "routes": [
+      "/overview",
+      "/tasks",
+      "/solution-templates",
+      "/evaluation-templates",
+      "/datasets",
+      "/solutions",
+      "/plans",
+      "/runs"
+    ],
+    "tests": [
+      "vitest: 7 tests passed",
+      "playwright: 7 tests passed, including mobile menu, invalid detail URLs, template filtering, populated resource pages, and viewport checks",
+      "visual audit: 13 resource and detail routes reviewed with populated fixtures at 1440px and 390px; 320px action bounds and horizontal overflow also checked"
+    ],
+    "notes": [
+      "Typed parameter forms replace JSON-only input for SolutionTemplate and EvaluationBinding authoring",
+      "BenchmarkPlan builder exposes TaskRevision, DatasetVersion, Solution revisions, EvaluationBindings, and execution parameters in one ordered flow",
+      "Provider, Stage Kit, Rubric, and generic template navigation is absent from the redesigned shell",
+      "Animate UI buttons, tooltips, tabs, progress, and counting numbers use a monochrome visual system with reduced-motion support"
+    ]
+  },
+  "coverage": [
+    "Typed SolutionTemplate and EvaluationTemplate revisions with deterministic hashes and reserved built-in IDs",
+    "Task data-only contracts with migration guidance for legacy metric_config",
+    "Solution instances bound to immutable TaskRevision and SolutionTemplate provenance",
+    "BenchmarkPlan snapshots that resolve EvaluationBindings and preserve exact resource revisions",
+    "Public API, CLI, MCP, Go SDK, and Python SDK use of the public workflow",
+    "Web resource-oriented navigation for Tasks, SolutionTemplates, EvaluationTemplates, Datasets, and BenchmarkPlans",
+    "Provider, Stage Kit, Rubric, generic template, and legacy Task metric API migration errors",
+    "Worker dispatch for deterministic, performance/cost, human review, Judge, and Python plugin Plan bindings"
+  ],
+  "revalidation": {
+    "date": "2026-10-13",
+    "status": "passed",
+    "evidence": "acceptance/evidence/production-readiness-hardening-v1-2026-10-13.json",
+    "archive_path": "openspec/changes/archive/2026-10-13-redesign-user-facing-process-v1",
+    "notes": "保留原始测试与阻断记录；本次完整门禁和适用回归通过，已同步有效合同，旧 Task 导航与方法可用性条款由 D093/本轮合同取代。"
+  }
+}

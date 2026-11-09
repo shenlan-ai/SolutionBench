@@ -1,0 +1,15 @@
++ go.exe test ./packages/core/dataset -run ^$ -bench BenchmarkStreamingCases -benchmem -benchtime=1x -count=1
+goos: windows
+goarch: amd64
+pkg: github.com/shenlan-ai/SolutionBench/packages/core/dataset
+cpu: Intel(R) Core(TM) i7-14700
+BenchmarkStreamingCases/10000-28         	       1	  34619600 ns/op	 152.19 MB/s	   8710424 peak-heap-B	62448768 B/op	  390419 allocs/op
+BenchmarkStreamingCases/100000-28        	       1	 350898400 ns/op	 150.44 MB/s	  80469568 peak-heap-B	618193432 B/op	 3901322 allocs/op
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/dataset	2.682s
++ go.exe test ./packages/core/worker -run Checkpoint -v -count=1
+=== RUN   TestCheckpointRestartSkipsSuccessfulCases
+    checkpoint_test.go:55: restart retained the successful Case and called Provider only for the unfinished Case
+--- PASS: TestCheckpointRestartSkipsSuccessfulCases (0.00s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	3.379s

@@ -1,0 +1,19 @@
+import { HelpTooltip } from "./help-tooltip";
+import { t } from "../i18n";
+import { Field } from "../ui";
+import { Input } from "./ui/input";
+import { TemplateParameterReference } from "../workbench";
+import { instanceNameParameter } from "../solutionInstanceName";
+
+export function SolutionInstanceNameField({ value, onChange }: { value: unknown; onChange: (value: string) => void }) {
+  return <Field label={`${t("方案实例名称")} · ${t("必填")}`} hint={t("必填，用于标识创建的方案实例。") } width="long">
+    <Input ref={element => { element?.setCustomValidity(typeof value === "string" && value.trim() ? "" : t("方案实例名称必须是非空文本")); }} aria-label={t("方案实例名称")} data-required-message={t("方案实例名称必须是非空文本")} required value={typeof value === "string" ? value : ""} onChange={event => onChange(event.target.value)} />
+  </Field>;
+}
+
+export function SolutionInstanceNameDefinition() {
+  return <section aria-label={t("方案实例名称")}>
+    <div className="help-heading"><strong>{t("方案实例名称")}</strong><HelpTooltip label={t("方案实例名称")}>{t("方案实例名称是固定的必填首字段，创建方案时填写。")}</HelpTooltip></div>
+    <TemplateParameterReference parameters={[instanceNameParameter()]} source="builtin" />
+  </section>;
+}

@@ -1,0 +1,59 @@
+version: 2
+
+project_name: solutionbench
+
+before:
+  hooks:
+    - go mod tidy
+    - go test ./...
+
+builds:
+  - id: solutionbench
+    main: ./packages/cli/cmd/solutionbench
+    binary: solutionbench
+    env:
+      - CGO_ENABLED=0
+    goos: [windows, linux, darwin]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+  - id: solutionbench-mcp
+    main: ./apps/mcp/cmd/solutionbench-mcp
+    binary: solutionbench-mcp
+    env:
+      - CGO_ENABLED=0
+    goos: [windows, linux, darwin]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w -X main.version={{.Version}}
+
+archives:
+  - id: native
+    formats: [tar.gz]
+    files:
+      - LICENSE
+      - README.md
+      - src: packages/agent/skills/solutionbench/SKILL.md
+        dst: skills/solutionbench
+        strip_parent: true
+      - src: packages/agent/skills/solutionbench/references/*.md
+        dst: skills/solutionbench/references
+        strip_parent: true
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+
+checksum:
+  name_template: checksums.txt
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - "^docs:"
+      - "^test:"
+
+release:
+  draft: false
+  prerelease: auto
+

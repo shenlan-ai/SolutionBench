@@ -1,0 +1,1112 @@
+
+> @solutionbench/web@0.1.0 test:e2e D:\MyProject\shenlan-ai\SolutionBench\apps\web
+> playwright test "--fully-parallel" "--workers" "4" "--max-failures" "20" "--reporter=line"
+
+
+[WebServer] (node:12760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:68636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 304 tests using 4 workers
+
+
+(node:60600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:50244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:37416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:28608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/304] [chromium] › e2e\design-rules.spec.ts:6:1 › long contextual help supports scrolling and closes without leaving the drawer
+[2/304] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages zh-CN 1440
+[3/304] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules zh-CN 960
+[4/304] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules zh-CN 1440
+[5/304] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages zh-CN 960
+[6/304] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules zh-CN 620
+[7/304] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages zh-CN 620
+[8/304] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules zh-CN 375
+[9/304] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages zh-CN 375
+[10/304] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules zh-CN 320
+[11/304] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages zh-CN 320
+[12/304] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules en 1440
+[13/304] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages en 1440
+[14/304] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules en 960
+[15/304] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages en 960
+[16/304] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules en 620
+[17/304] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages en 620
+[18/304] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules en 375
+[19/304] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages en 375
+[20/304] [chromium] › e2e\design-rules.spec.ts:51:5 › global design rules en 320
+[21/304] [chromium] › e2e\design-rules.spec.ts:115:5 › creator stages en 320
+[22/304] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 1440
+[23/304] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 1024
+[24/304] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 390
+[25/304] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes zh-CN 320
+[26/304] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 1440
+[27/304] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 1024
+[28/304] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 390
+[29/304] [chromium] › e2e\direct-editors.spec.ts:15:5 › direct editors keep drafts and cancel without writes en 320
+[30/304] [chromium] › e2e\direct-editors.spec.ts:55:1 › catalog, refresh and history open configuration directly while results remain read-only
+[31/304] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 1440
+[32/304] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 375
+[33/304] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves zh-CN 320
+[34/304] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves en 1440
+[35/304] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves en 375
+[36/304] [chromium] › e2e\workspace.spec.ts:54:5 › concise evaluation methods preserve legacy and plugin saves en 320
+[37/304] [chromium] › e2e\workspace.spec.ts:122:1 › metric field types reject invalid numeric drafts and keep nested tryout isolated
+[38/304] [chromium] › e2e\workspace.spec.ts:166:1 › metric dialog validates names and discards close and Escape drafts before saving a revision
+[39/304] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list zh-CN 1440
+[40/304] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list zh-CN 960
+[41/304] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list zh-CN 620
+[42/304] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list zh-CN 375
+[43/304] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list zh-CN 320
+[44/304] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list en 1440
+[45/304] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list en 960
+[46/304] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list en 620
+[47/304] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list en 375
+[48/304] [chromium] › e2e\workspace.spec.ts:215:5 › inline template metric field list en 320
+[49/304] [chromium] › e2e\workspace.spec.ts:315:5 › inline nested array and output mapping zh-CN 1440
+[50/304] [chromium] › e2e\workspace.spec.ts:315:5 › inline nested array and output mapping zh-CN 320
+[51/304] [chromium] › e2e\workspace.spec.ts:315:5 › inline nested array and output mapping en 1440
+[52/304] [chromium] › e2e\workspace.spec.ts:315:5 › inline nested array and output mapping en 320
+[53/304] [chromium] › e2e\workspace.spec.ts:360:1 › legacy template keeps its formula entry last without creating a calculation
+[54/304] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar zh-CN 1440
+[55/304] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors zh-CN 1440
+[56/304] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar zh-CN 960
+[57/304] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors zh-CN 960
+[58/304] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar zh-CN 620
+[59/304] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors zh-CN 620
+[60/304] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar zh-CN 375
+[61/304] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors zh-CN 375
+[62/304] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar zh-CN 320
+[63/304] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors zh-CN 320
+[64/304] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar en 1440
+[65/304] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors en 1440
+[66/304] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar en 960
+[67/304] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors en 960
+[68/304] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar en 620
+[69/304] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors en 620
+[70/304] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar en 375
+[71/304] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors en 375
+[72/304] [chromium] › e2e\workspace.spec.ts:381:5 › configuration mode toolbar en 320
+[73/304] [chromium] › e2e\workspace.spec.ts:448:5 › refined sidebar editors en 320
+[74/304] [chromium] › e2e\workspace.spec.ts:527:1 › plan editor navigation follows editing mode without losing drafts
+[75/304] [chromium] › e2e\workspace.spec.ts:557:1 › plan metric selection preserves calculations when disabled
+[76/304] [chromium] › e2e\workspace.spec.ts:594:1 › legacy OCR formula stays intact until edited
+[77/304] [chromium] › e2e\workspace.spec.ts:636:1 › field and function suggestions insert at the formula caret
+[78/304] [chromium] › e2e\workspace.spec.ts:676:1 › custom formulas survive visual JSON round trips
+[79/304] [chromium] › e2e\workspace.spec.ts:698:1 › field sample preview submits typed values and hides stale results
+[80/304] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor zh-CN 1440
+[81/304] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor zh-CN 960
+[82/304] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor zh-CN 375
+[83/304] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor zh-CN 320
+[84/304] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor en 1440
+[85/304] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor en 960
+[86/304] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor en 375
+[87/304] [chromium] › e2e\workspace.spec.ts:726:5 › single formula editor en 320
+[88/304] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 1440
+[89/304] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 375
+[90/304] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 320
+[91/304] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 1440
+  1) [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 1440 ─────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').getByRole('button', { name: '帮助：参考输出结构', exact: true })
+
+
+      805 |       await expect(dialog.getByText(reference, { exact: true }).first()).toBeVisible();
+      806 |       await expect(dialog.getByText(attachment, { exact: true }).first()).toBeVisible();
+    > 807 |       await dialog.getByRole("button", { name: en ? `Help: ${reference}` : "帮助：参考输出结构", exact: true }).click();
+          |                                                                                                        ^
+      808 |       await expect(page.getByRole("tooltip")).toContainText(en ? /Actual reference outputs belong/ : /实际参考输出保存在数据集中/);
+      809 |       await page.keyboard.press("Escape");
+      810 |       await dialog.getByRole("button", { name: en ? `Help: ${attachment}` : "帮助：资源附件结构", exact: true }).click();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:807:104
+
+    Error Context: test-results\workspace-readable-Task-schema-labels-zh-CN-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-readable-Task-schema-labels-zh-CN-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-readable-Task-schema-labels-zh-CN-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  2) [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 375 ──────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').getByRole('button', { name: '帮助：参考输出结构', exact: true })
+
+
+      805 |       await expect(dialog.getByText(reference, { exact: true }).first()).toBeVisible();
+      806 |       await expect(dialog.getByText(attachment, { exact: true }).first()).toBeVisible();
+    > 807 |       await dialog.getByRole("button", { name: en ? `Help: ${reference}` : "帮助：参考输出结构", exact: true }).click();
+          |                                                                                                        ^
+      808 |       await expect(page.getByRole("tooltip")).toContainText(en ? /Actual reference outputs belong/ : /实际参考输出保存在数据集中/);
+      809 |       await page.keyboard.press("Escape");
+      810 |       await dialog.getByRole("button", { name: en ? `Help: ${attachment}` : "帮助：资源附件结构", exact: true }).click();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:807:104
+
+    Error Context: test-results\workspace-readable-Task-schema-labels-zh-CN-375-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-readable-Task-schema-labels-zh-CN-375-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-readable-Task-schema-labels-zh-CN-375-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:65320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[92/304] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 375
+  3) [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 320 ──────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').getByRole('button', { name: '帮助：参考输出结构', exact: true })
+
+
+      805 |       await expect(dialog.getByText(reference, { exact: true }).first()).toBeVisible();
+      806 |       await expect(dialog.getByText(attachment, { exact: true }).first()).toBeVisible();
+    > 807 |       await dialog.getByRole("button", { name: en ? `Help: ${reference}` : "帮助：参考输出结构", exact: true }).click();
+          |                                                                                                        ^
+      808 |       await expect(page.getByRole("tooltip")).toContainText(en ? /Actual reference outputs belong/ : /实际参考输出保存在数据集中/);
+      809 |       await page.keyboard.press("Escape");
+      810 |       await dialog.getByRole("button", { name: en ? `Help: ${attachment}` : "帮助：资源附件结构", exact: true }).click();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:807:104
+
+    Error Context: test-results\workspace-readable-Task-schema-labels-zh-CN-320-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-readable-Task-schema-labels-zh-CN-320-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-readable-Task-schema-labels-zh-CN-320-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+
+(node:45720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[93/304] [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 320
+  4) [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 1440 ────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').getByRole('button', { name: 'Help: Reference output schema', exact: true })
+
+
+      805 |       await expect(dialog.getByText(reference, { exact: true }).first()).toBeVisible();
+      806 |       await expect(dialog.getByText(attachment, { exact: true }).first()).toBeVisible();
+    > 807 |       await dialog.getByRole("button", { name: en ? `Help: ${reference}` : "帮助：参考输出结构", exact: true }).click();
+          |                                                                                                        ^
+      808 |       await expect(page.getByRole("tooltip")).toContainText(en ? /Actual reference outputs belong/ : /实际参考输出保存在数据集中/);
+      809 |       await page.keyboard.press("Escape");
+      810 |       await dialog.getByRole("button", { name: en ? `Help: ${attachment}` : "帮助：资源附件结构", exact: true }).click();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:807:104
+
+    Error Context: test-results\workspace-readable-Task-schema-labels-en-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-readable-Task-schema-labels-en-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-readable-Task-schema-labels-en-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:3792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[94/304] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing zh-CN 1440
+(node:66760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[95/304] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing zh-CN 960
+[96/304] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing zh-CN 375
+[97/304] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing zh-CN 320
+[98/304] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing en 1440
+[99/304] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing en 960
+  5) [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 375 ─────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').getByRole('button', { name: 'Help: Reference output schema', exact: true })
+
+
+      805 |       await expect(dialog.getByText(reference, { exact: true }).first()).toBeVisible();
+      806 |       await expect(dialog.getByText(attachment, { exact: true }).first()).toBeVisible();
+    > 807 |       await dialog.getByRole("button", { name: en ? `Help: ${reference}` : "帮助：参考输出结构", exact: true }).click();
+          |                                                                                                        ^
+      808 |       await expect(page.getByRole("tooltip")).toContainText(en ? /Actual reference outputs belong/ : /实际参考输出保存在数据集中/);
+      809 |       await page.keyboard.press("Escape");
+      810 |       await dialog.getByRole("button", { name: en ? `Help: ${attachment}` : "帮助：资源附件结构", exact: true }).click();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:807:104
+
+    Error Context: test-results\workspace-readable-Task-schema-labels-en-375-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-readable-Task-schema-labels-en-375-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-readable-Task-schema-labels-en-375-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  6) [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 320 ─────────────────
+
+    Test timeout of 30000ms exceeded.
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').getByRole('button', { name: 'Help: Reference output schema', exact: true })
+
+
+      805 |       await expect(dialog.getByText(reference, { exact: true }).first()).toBeVisible();
+      806 |       await expect(dialog.getByText(attachment, { exact: true }).first()).toBeVisible();
+    > 807 |       await dialog.getByRole("button", { name: en ? `Help: ${reference}` : "帮助：参考输出结构", exact: true }).click();
+          |                                                                                                        ^
+      808 |       await expect(page.getByRole("tooltip")).toContainText(en ? /Actual reference outputs belong/ : /实际参考输出保存在数据集中/);
+      809 |       await page.keyboard.press("Escape");
+      810 |       await dialog.getByRole("button", { name: en ? `Help: ${attachment}` : "帮助：资源附件结构", exact: true }).click();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:807:104
+
+    Error Context: test-results\workspace-readable-Task-schema-labels-en-320-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-readable-Task-schema-labels-en-320-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-readable-Task-schema-labels-en-320-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:6300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:13600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[100/304] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing en 375
+[101/304] [chromium] › e2e\workspace.spec.ts:844:5 › deep solution template parameter editing en 320
+[102/304] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name zh-CN 1440
+[103/304] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name zh-CN 1440
+[104/304] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name zh-CN 960
+[105/304] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name zh-CN 960
+[106/304] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name zh-CN 375
+[107/304] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name zh-CN 375
+[108/304] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name zh-CN 320
+[109/304] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name zh-CN 320
+[110/304] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name en 1440
+[111/304] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name en 1440
+[112/304] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name en 960
+[113/304] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name en 960
+[114/304] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name en 375
+[115/304] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name en 375
+[116/304] [chromium] › e2e\workspace.spec.ts:963:5 › required solution instance name en 320
+[117/304] [chromium] › e2e\workspace.spec.ts:1054:5 › required template instance name en 320
+[118/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets zh-CN 1440
+[119/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks zh-CN 1440
+[120/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions zh-CN 1440
+[121/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans zh-CN 1440
+[122/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates zh-CN 1440
+[123/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates zh-CN 1440
+[124/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets zh-CN 375
+[125/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks zh-CN 375
+[126/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions zh-CN 375
+[127/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans zh-CN 375
+[128/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates zh-CN 375
+[129/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates zh-CN 375
+[130/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets zh-CN 320
+[131/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks zh-CN 320
+[132/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions zh-CN 320
+[133/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans zh-CN 320
+[134/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates zh-CN 320
+[135/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates zh-CN 320
+[136/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets en 1440
+[137/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks en 1440
+[138/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions en 1440
+[139/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans en 1440
+[140/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates en 1440
+[141/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates en 1440
+[142/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets en 375
+[143/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks en 375
+[144/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions en 375
+[145/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans en 375
+[146/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates en 375
+[147/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates en 375
+[148/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion datasets en 320
+[149/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion tasks en 320
+[150/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solutions en 320
+[151/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion plans en 320
+[152/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion solution-templates en 320
+[153/304] [chromium] › e2e\workspace.spec.ts:1103:7 › resource deletion evaluation-templates en 320
+[154/304] [chromium] › e2e\workspace.spec.ts:1180:1 › resource deletion cancellation restores focus when parent dialog refocuses during exit
+[155/304] [chromium] › e2e\workspace.spec.ts:1210:1 › resource deletion preview failure empty impact and route isolation
+[156/304] [chromium] › e2e\workspace.spec.ts:1243:1 › deleted plan dependency explains disabled execution
+[157/304] [chromium] › e2e\workspace.spec.ts:1252:1 › resource deletion loading cancellation and failed apply stay recoverable
+[158/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets zh-CN 1440
+[159/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions zh-CN 1440
+[160/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans zh-CN 1440
+[161/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates zh-CN 1440
+[162/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets zh-CN 375
+[163/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions zh-CN 375
+[164/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans zh-CN 375
+[165/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates zh-CN 375
+[166/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets zh-CN 320
+[167/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions zh-CN 320
+[168/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans zh-CN 320
+[169/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates zh-CN 320
+[170/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets en 1440
+[171/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions en 1440
+[172/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans en 1440
+[173/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates en 1440
+[174/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets en 375
+[175/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions en 375
+[176/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans en 375
+[177/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates en 375
+[178/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing datasets en 320
+[179/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solutions en 320
+[180/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing plans en 320
+[181/304] [chromium] › e2e\workspace.spec.ts:1287:7 › unified drawer editing solution-templates en 320
+[182/304] [chromium] › e2e\workspace.spec.ts:1437:3 › late edit response preserves current route /datasets
+[183/304] [chromium] › e2e\workspace.spec.ts:1437:3 › late edit response preserves current route /solutions
+[184/304] [chromium] › e2e\workspace.spec.ts:1437:3 › late edit response preserves current route /plans
+[185/304] [chromium] › e2e\workspace.spec.ts:1437:3 › late edit response preserves current route /solution-templates
+[186/304] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 1440
+[187/304] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 375
+[188/304] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers zh-CN 320
+[189/304] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers en 1440
+[190/304] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers en 375
+[191/304] [chromium] › e2e\workspace.spec.ts:1468:5 › edits immutable resources in their drawers en 320
+[192/304] [chromium] › e2e\workspace.spec.ts:1584:3 › preserves complete python-plugin definitions when revising a drawer
+[193/304] [chromium] › e2e\workspace.spec.ts:1584:3 › preserves complete human-review definitions when revising a drawer
+[194/304] [chromium] › e2e\workspace.spec.ts:1649:1 › renders the actual workbench fonts in content and portals
+[195/304] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained zh-CN 1440
+[196/304] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained zh-CN 1024
+[197/304] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained zh-CN 390
+[198/304] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained zh-CN 320
+[199/304] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained en 1440
+[200/304] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained en 1024
+[201/304] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained en 390
+[202/304] [chromium] › e2e\workspace.spec.ts:1691:5 › keeps drawer content readable and contained en 320
+[203/304] [chromium] › e2e\workspace.spec.ts:1774:5 › centers shared table header content zh-CN 1440
+[204/304] [chromium] › e2e\workspace.spec.ts:1774:5 › centers shared table header content zh-CN 1024
+[205/304] [chromium] › e2e\workspace.spec.ts:1774:5 › centers shared table header content en 1440
+[206/304] [chromium] › e2e\workspace.spec.ts:1774:5 › centers shared table header content en 1024
+[207/304] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry zh-CN 1440
+[208/304] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry zh-CN 1024
+[209/304] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry zh-CN 390
+[210/304] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry zh-CN 320
+[211/304] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry en 1440
+[212/304] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry en 1024
+[213/304] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry en 390
+[214/304] [chromium] › e2e\workspace.spec.ts:1824:5 › workbench content insets and toolbar geometry en 320
+[215/304] [chromium] › e2e\workspace.spec.ts:1871:1 › aligns authoring fields and separates metric controls
+[216/304] [chromium] › e2e\workspace.spec.ts:1894:1 › keeps one plan title with metadata and execution action
+[217/304] [chromium] › e2e\workspace.spec.ts:1913:1 › hardening follows resource cursors and opens independent deep links
+[218/304] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 1440
+[219/304] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 375
+[220/304] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 320
+  7) [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 1440 ────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('成功样本不足：已有 1，至少需要 10').visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('成功样本不足：已有 1，至少需要 10').visible().first() with timeout 5000ms
+      - waiting for getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('成功样本不足：已有 1，至少需要 10').visible().first()
+
+
+      1944 |       const dialog = page.getByRole("dialog");
+      1945 |       const evidence = dialog.locator("section").filter({ has: page.getByRole("heading", { name: language === "en" ? "Decision evidence" : "决策证据", exact: true }) });
+    > 1946 |       await expect(evidence.getByText(language === "en" ? "Insufficient successful samples: 1 available, 10 required" : "成功样本不足：已有 1，至少需要 10").filter({ visible: true }).first()).toBeVisible();
+           |                                                                                                                                                                                   ^
+      1947 |       await expect(evidence.getByText(language === "en" ? "Insufficient samples" : "样本不足", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1948 |       await expect(evidence.getByText("Pareto", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1949 |       await expect(evidence.getByText("0.100–0.900", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1946:179
+
+    Error Context: test-results\workspace-hardening-decision-evidence-zh-CN-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-hardening-decision-evidence-zh-CN-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-hardening-decision-evidence-zh-CN-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  8) [chromium] › e2e\workspace.spec.ts:1913:1 › hardening follows resource cursors and opens independent deep links 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').getByRole('heading', { name: '独立深链任务' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').getByRole('heading', { name: '独立深链任务' }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByRole('heading', { name: '独立深链任务' })
+
+
+      1927 |   expect(followed).toBe(true);
+      1928 |   await page.goto("/tasks/outside-page");
+    > 1929 |   await expect(page.getByRole("dialog").getByRole("heading", { name: "独立深链任务" })).toBeVisible();
+           |                                                                                   ^
+      1930 | });
+      1931 |
+      1932 | for (const language of ["zh-CN", "en"] as const) {
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1929:83
+
+    Error Context: test-results\workspace-hardening-follow-7c490-pens-independent-deep-links-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-hardening-follow-7c490-pens-independent-deep-links-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-hardening-follow-7c490-pens-independent-deep-links-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  9) [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 375 ─────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('成功样本不足：已有 1，至少需要 10').visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('成功样本不足：已有 1，至少需要 10').visible().first() with timeout 5000ms
+      - waiting for getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('成功样本不足：已有 1，至少需要 10').visible().first()
+
+
+      1944 |       const dialog = page.getByRole("dialog");
+      1945 |       const evidence = dialog.locator("section").filter({ has: page.getByRole("heading", { name: language === "en" ? "Decision evidence" : "决策证据", exact: true }) });
+    > 1946 |       await expect(evidence.getByText(language === "en" ? "Insufficient successful samples: 1 available, 10 required" : "成功样本不足：已有 1，至少需要 10").filter({ visible: true }).first()).toBeVisible();
+           |                                                                                                                                                                                   ^
+      1947 |       await expect(evidence.getByText(language === "en" ? "Insufficient samples" : "样本不足", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1948 |       await expect(evidence.getByText("Pareto", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1949 |       await expect(evidence.getByText("0.100–0.900", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1946:179
+
+    Error Context: test-results\workspace-hardening-decision-evidence-zh-CN-375-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-hardening-decision-evidence-zh-CN-375-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-hardening-decision-evidence-zh-CN-375-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  10) [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 320 ────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('成功样本不足：已有 1，至少需要 10').visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('成功样本不足：已有 1，至少需要 10').visible().first() with timeout 5000ms
+      - waiting for getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('成功样本不足：已有 1，至少需要 10').visible().first()
+
+
+      1944 |       const dialog = page.getByRole("dialog");
+      1945 |       const evidence = dialog.locator("section").filter({ has: page.getByRole("heading", { name: language === "en" ? "Decision evidence" : "决策证据", exact: true }) });
+    > 1946 |       await expect(evidence.getByText(language === "en" ? "Insufficient successful samples: 1 available, 10 required" : "成功样本不足：已有 1，至少需要 10").filter({ visible: true }).first()).toBeVisible();
+           |                                                                                                                                                                                   ^
+      1947 |       await expect(evidence.getByText(language === "en" ? "Insufficient samples" : "样本不足", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1948 |       await expect(evidence.getByText("Pareto", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1949 |       await expect(evidence.getByText("0.100–0.900", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1946:179
+
+    Error Context: test-results\workspace-hardening-decision-evidence-zh-CN-320-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-hardening-decision-evidence-zh-CN-320-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-hardening-decision-evidence-zh-CN-320-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:37708) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:62296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[221/304] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 375
+[222/304] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 1440
+
+(node:62176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+(node:50704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[223/304] [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 320
+[224/304] [chromium] › e2e\workspace.spec.ts:1978:1 › hardening decision empty and failed states remain distinguishable
+  11) [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 375 ───────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: 'Decision evidence', exact: true }) }).getByText('Insufficient successful samples: 1 available, 10 required').visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: 'Decision evidence', exact: true }) }).getByText('Insufficient successful samples: 1 available, 10 required').visible().first() with timeout 5000ms
+      - waiting for getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: 'Decision evidence', exact: true }) }).getByText('Insufficient successful samples: 1 available, 10 required').visible().first()
+
+
+      1944 |       const dialog = page.getByRole("dialog");
+      1945 |       const evidence = dialog.locator("section").filter({ has: page.getByRole("heading", { name: language === "en" ? "Decision evidence" : "决策证据", exact: true }) });
+    > 1946 |       await expect(evidence.getByText(language === "en" ? "Insufficient successful samples: 1 available, 10 required" : "成功样本不足：已有 1，至少需要 10").filter({ visible: true }).first()).toBeVisible();
+           |                                                                                                                                                                                   ^
+      1947 |       await expect(evidence.getByText(language === "en" ? "Insufficient samples" : "样本不足", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1948 |       await expect(evidence.getByText("Pareto", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1949 |       await expect(evidence.getByText("0.100–0.900", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1946:179
+
+    Error Context: test-results\workspace-hardening-decision-evidence-en-375-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-hardening-decision-evidence-en-375-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-hardening-decision-evidence-en-375-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  12) [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 1440 ──────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: 'Decision evidence', exact: true }) }).getByText('Insufficient successful samples: 1 available, 10 required').visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: 'Decision evidence', exact: true }) }).getByText('Insufficient successful samples: 1 available, 10 required').visible().first() with timeout 5000ms
+      - waiting for getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: 'Decision evidence', exact: true }) }).getByText('Insufficient successful samples: 1 available, 10 required').visible().first()
+
+
+      1944 |       const dialog = page.getByRole("dialog");
+      1945 |       const evidence = dialog.locator("section").filter({ has: page.getByRole("heading", { name: language === "en" ? "Decision evidence" : "决策证据", exact: true }) });
+    > 1946 |       await expect(evidence.getByText(language === "en" ? "Insufficient successful samples: 1 available, 10 required" : "成功样本不足：已有 1，至少需要 10").filter({ visible: true }).first()).toBeVisible();
+           |                                                                                                                                                                                   ^
+      1947 |       await expect(evidence.getByText(language === "en" ? "Insufficient samples" : "样本不足", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1948 |       await expect(evidence.getByText("Pareto", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1949 |       await expect(evidence.getByText("0.100–0.900", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1946:179
+
+    Error Context: test-results\workspace-hardening-decision-evidence-en-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-hardening-decision-evidence-en-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-hardening-decision-evidence-en-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:46976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+(node:17664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[225/304] [chromium] › e2e\workspace.spec.ts:1992:3 › classification evidence preserves input, reference and unknown cost zh-CN
+[226/304] [chromium] › e2e\workspace.spec.ts:1992:3 › classification evidence preserves input, reference and unknown cost en
+  13) [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 320 ───────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: 'Decision evidence', exact: true }) }).getByText('Insufficient successful samples: 1 available, 10 required').visible().first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: 'Decision evidence', exact: true }) }).getByText('Insufficient successful samples: 1 available, 10 required').visible().first() with timeout 5000ms
+      - waiting for getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: 'Decision evidence', exact: true }) }).getByText('Insufficient successful samples: 1 available, 10 required').visible().first()
+
+
+      1944 |       const dialog = page.getByRole("dialog");
+      1945 |       const evidence = dialog.locator("section").filter({ has: page.getByRole("heading", { name: language === "en" ? "Decision evidence" : "决策证据", exact: true }) });
+    > 1946 |       await expect(evidence.getByText(language === "en" ? "Insufficient successful samples: 1 available, 10 required" : "成功样本不足：已有 1，至少需要 10").filter({ visible: true }).first()).toBeVisible();
+           |                                                                                                                                                                                   ^
+      1947 |       await expect(evidence.getByText(language === "en" ? "Insufficient samples" : "样本不足", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1948 |       await expect(evidence.getByText("Pareto", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+      1949 |       await expect(evidence.getByText("0.100–0.900", { exact: false }).filter({ visible: true }).first()).toBeVisible();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1946:179
+
+    Error Context: test-results\workspace-hardening-decision-evidence-en-320-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-hardening-decision-evidence-en-320-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-hardening-decision-evidence-en-320-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  14) [chromium] › e2e\workspace.spec.ts:1978:1 › hardening decision empty and failed states remain distinguishable 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('没有候选证据')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('没有候选证据') with timeout 5000ms
+      - waiting for getByRole('dialog').locator('section').filter({ has: getByRole('heading', { name: '决策证据', exact: true }) }).getByText('没有候选证据')
+
+
+      1982 |   await page.goto("/plans/plan-1");
+      1983 |   const evidence=page.getByRole("dialog").locator("section").filter({has:page.getByRole("heading",{name:"决策证据",exact:true})});
+    > 1984 |   await expect(evidence.getByText("没有候选证据")).toBeVisible();
+           |                                              ^
+      1985 |   await expect(evidence.getByText("NaN")).toHaveCount(0);
+      1986 |   await page.route("**/api/v1/plan-executions/execution-empty/decision-report",(route)=>route.fulfill({status:503,json:{error:{code:"unavailable",message:"Decision unavailable"}}}));
+      1987 |   await page.reload();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:1984:46
+
+    Error Context: test-results\workspace-hardening-decisi-6c0e4-ates-remain-distinguishable-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-hardening-decisi-6c0e4-ates-remain-distinguishable-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-hardening-decisi-6c0e4-ates-remain-distinguishable-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:13920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[227/304] [chromium] › e2e\workspace.spec.ts:2028:1 › classification execution waits for completion and refreshes terminal matrix
+
+(node:46908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[228/304] [chromium] › e2e\workspace.spec.ts:2278:1 › exposes the public resource workflow
+[229/304] [chromium] › e2e\workspace.spec.ts:2310:1 › browses, exports and imports a Solution template without creating a Solution
+[230/304] [chromium] › e2e\workspace.spec.ts:2400:1 › shows a Solution source, parameters, and fixed execution configuration
+[231/304] [chromium] › e2e\workspace.spec.ts:2424:1 › labels a legacy Solution without parameter snapshots
+[232/304] [chromium] › e2e\workspace.spec.ts:2480:1 › creates a Solution template with a valid default manifest
+[233/304] [chromium] › e2e\workspace.spec.ts:2495:1 › renders one run detail title inside the results drawer
+[234/304] [chromium] › e2e\workspace.spec.ts:2504:1 › keeps Task detail data-only
+  15) [chromium] › e2e\workspace.spec.ts:2028:1 › classification execution waits for completion and refreshes terminal matrix 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByText('等待执行完成后生成决策证据', { exact: true })
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" getByText('等待执行完成后生成决策证据', { exact: true }) with timeout 5000ms
+      - waiting for getByText('等待执行完成后生成决策证据', { exact: true })
+        12 × locator resolved to <span>等待执行完成后生成决策证据</span>
+           - unexpected value "hidden"
+
+
+      2037 |   });
+      2038 |   await page.goto("/plans/plan-1");
+    > 2039 |   await expect(page.getByText("等待执行完成后生成决策证据", { exact: true })).toBeVisible();
+           |                                                                  ^
+      2040 |   await expect(page.locator(".matrix-card")).toContainText("排队中");
+      2041 |   expect(decisionRequests).toBe(0);
+      2042 |   completed = true;
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:2039:66
+
+    Error Context: test-results\workspace-classification-e-7fc3f-d-refreshes-terminal-matrix-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-classification-e-7fc3f-d-refreshes-terminal-matrix-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-classification-e-7fc3f-d-refreshes-terminal-matrix-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+(node:66932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[235/304] [chromium] › e2e\workspace.spec.ts:2521:1 › opens and closes the resource navigation on mobile
+  16) [chromium] › e2e\workspace.spec.ts:2504:1 › keeps Task detail data-only ──────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').getByText('数据契约')
+    Expected: visible
+    Error: strict mode violation: getByRole('dialog').getByText('数据契约') resolved to 2 elements:
+        1) <span class="editor-outline-label">数据契约</span> aka getByRole('button', { name: '02 数据契约' })
+        2) <h3 id="_r_1d_" tabindex="-1">数据契约</h3> aka getByRole('tabpanel', { name: '配置' }).getByRole('heading', { name: '数据契约' })
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').getByText('数据契约') with timeout 5000ms
+      - waiting for getByRole('dialog').getByText('数据契约')
+
+
+      2508 |   await expect(page.getByRole("dialog").getByRole("heading", { name: "编辑 Task", exact: true })).toBeVisible();
+      2509 |   await editorStage(page.getByRole("dialog"), "contract");
+    > 2510 |   await expect(page.getByRole("dialog").getByText("数据契约")).toBeVisible();
+           |                                                            ^
+      2511 |   await expect(page.getByRole("dialog").getByText("参考输出结构", { exact: true })).toBeVisible();
+      2512 |   await expect(page.getByRole("dialog").getByText("资源附件结构", { exact: true })).toBeVisible();
+      2513 |   await page.getByRole("dialog").getByRole("button", { name: "帮助：参考输出结构", exact: true }).click();
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:2510:60
+
+    Error Context: test-results\workspace-keeps-Task-detail-data-only-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-keeps-Task-detail-data-only-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-keeps-Task-detail-data-only-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[236/304] [chromium] › e2e\workspace.spec.ts:2564:1 › keeps the desktop sidebar compact without duplicated summary content
+(node:16552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[237/304] [chromium] › e2e\workspace.spec.ts:2550:1 › does not duplicate visible navigation labels in tooltips
+  17) [chromium] › e2e\workspace.spec.ts:2310:1 › browses, exports and imports a Solution template without creating a Solution 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByRole('dialog').locator('[data-parameter-editor="temperature"]').getByRole('textbox', { name: '参数说明', exact: true })
+    Expected: "采样温度"
+    Received: "Sampling temperature"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByRole('dialog').locator('[data-parameter-editor="temperature"]').getByRole('textbox', { name: '参数说明', exact: true }) with timeout 5000ms
+      - waiting for getByRole('dialog').locator('[data-parameter-editor="temperature"]').getByRole('textbox', { name: '参数说明', exact: true })
+        14 × locator resolved to <textarea data-slot="textarea" class="flex field-sizing-content min-h-16 w-full rounded-md border border-input bg-transparent px-3 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:ring-destructive/40">Sampling temperature</textarea>
+           - unexpected value "Sampling temperature"
+
+
+      2339 |   const advancedParameterRow = detailDialog.locator('[data-parameter-editor="temperature"]');
+      2340 |   await expect(advancedParameterRow.getByRole("textbox", { name: "默认值", exact: false })).toHaveValue("0");
+    > 2341 |   await expect(advancedParameterRow.getByRole("textbox", { name: "参数说明", exact: true })).toHaveValue("采样温度");
+           |                                                                                          ^
+      2342 |   if (process.env.SB_VISUAL_AUDIT === "1") {
+      2343 |     await waitForStablePaint(page);
+      2344 |     await page.screenshot({
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:2341:90
+
+    Error Context: test-results\workspace-browses-exports--09e50-without-creating-a-Solution-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-browses-exports--09e50-without-creating-a-Solution-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-browses-exports--09e50-without-creating-a-Solution-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[238/304] [chromium] › e2e\workspace.spec.ts:2621:3 › aligns sidebar branding, controls and active tabs in zh-CN
+[239/304] [chromium] › e2e\workspace.spec.ts:2621:3 › aligns sidebar branding, controls and active tabs in en
+(node:18232) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[240/304] [chromium] › e2e\workspace.spec.ts:2587:1 › collapses desktop navigation to accessible icon tabs and remembers the choice
+[241/304] [chromium] › e2e\workspace.spec.ts:2654:1 › keeps mobile navigation labels and touch targets after desktop collapse
+[242/304] [chromium] › e2e\workspace.spec.ts:2677:1 › defaults a new browser profile to English
+[243/304] [chromium] › e2e\workspace.spec.ts:2687:1 › keeps the Task authoring draft across field and JSON modes
+[244/304] [chromium] › e2e\workspace.spec.ts:2725:1 › does not substitute unrelated resources for unknown detail URLs
+[245/304] [chromium] › e2e\workspace.spec.ts:2738:1 › closes direct detail routes back to their catalog
+[246/304] [chromium] › e2e\workspace.spec.ts:2756:1 › writes catalog selections to detail routes and restores them through history
+[247/304] [chromium] › e2e\workspace.spec.ts:2790:1 › restores the exact template revision from its detail URL
+[248/304] [chromium] › e2e\workspace.spec.ts:2832:1 › links recent overview resources to their exact details
+[249/304] [chromium] › e2e\workspace.spec.ts:2846:1 › separates filtered-empty state and row action semantics
+  18) [chromium] › e2e\workspace.spec.ts:2790:1 › restores the exact template revision from its detail URL 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').getByRole('heading', { name: 'OpenAI Compatible Chat v1' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').getByRole('heading', { name: 'OpenAI Compatible Chat v1' }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByRole('heading', { name: 'OpenAI Compatible Chat v1' })
+
+
+      2819 |   await expect(
+      2820 |     page.getByRole("dialog").getByRole("heading", { name: "OpenAI Compatible Chat v1" })
+    > 2821 |   ).toBeVisible();
+           |     ^
+      2822 |
+      2823 |   await page.goto("/solution-templates/openai-compatible-chat@2");
+      2824 |   await expect(
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:2821:5
+
+    Error Context: test-results\workspace-restores-the-exa-6dac5-evision-from-its-detail-URL-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-restores-the-exa-6dac5-evision-from-its-detail-URL-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-restores-the-exa-6dac5-evision-from-its-detail-URL-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[250/304] [chromium] › e2e\workspace.spec.ts:2873:1 › keeps drawer actions outside the scrollable form layer
+[251/304] [chromium] › e2e\workspace.spec.ts:2934:1 › normalizes active workbench geometry and keeps catalog IDs private
+(node:8812) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[252/304] [chromium] › e2e\workspace.spec.ts:2866:1 › localizes known dataset and review enums
+[253/304] [chromium] › e2e\workspace.spec.ts:2978:1 › keeps resource row hover readable and free of descendant backgrounds
+[254/304] [chromium] › e2e\workspace.spec.ts:3063:5 › keeps hover and selected text readable zh-CN 1440
+[255/304] [chromium] › e2e\workspace.spec.ts:3063:5 › keeps hover and selected text readable zh-CN 375
+  19) [chromium] › e2e\workspace.spec.ts:2866:1 › localizes known dataset and review enums ─────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  getByText('已确认', { exact: true })
+    Expected: visible
+    Received: hidden
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeVisible" getByText('已确认', { exact: true }) with timeout 5000ms
+      - waiting for getByText('已确认', { exact: true })
+        13 × locator resolved to <dd>已确认</dd>
+           - unexpected value "hidden"
+
+
+      2867 |   await mockWorkspace(page, true);
+      2868 |   await page.goto("/datasets/data-1");
+    > 2869 |   await expect(page.getByText("已确认", { exact: true })).toBeVisible();
+           |                                                        ^
+      2870 |   await expect(page.getByText("confirmed", { exact: true })).toHaveCount(0);
+      2871 | });
+      2872 |
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:2869:56
+
+    Error Context: test-results\workspace-localizes-known-dataset-and-review-enums-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-localizes-known-dataset-and-review-enums-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-localizes-known-dataset-and-review-enums-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:37736) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[256/304] [chromium] › e2e\workspace.spec.ts:3063:5 › keeps hover and selected text readable zh-CN 320
+[257/304] [chromium] › e2e\workspace.spec.ts:3063:5 › keeps hover and selected text readable en 1440
+[258/304] [chromium] › e2e\workspace.spec.ts:3063:5 › keeps hover and selected text readable en 375
+[259/304] [chromium] › e2e\workspace.spec.ts:3063:5 › keeps hover and selected text readable en 320
+[260/304] [chromium] › e2e\workspace.spec.ts:3112:1 › keeps interactive descendant contrast readable on hover
+[261/304] [chromium] › e2e\workspace.spec.ts:3193:1 › keeps section headers spaced and removes redundant catalog explanations
+[262/304] [chromium] › e2e\workspace.spec.ts:3265:1 › keeps every primary route within the monochrome token palette
+[263/304] [chromium] › e2e\workspace.spec.ts:3334:1 › keeps narrow authoring controls readable
+[264/304] [chromium] › e2e\workspace.spec.ts:3365:1 › renders plan solution choices without undefined metadata
+[265/304] [chromium] › e2e\workspace.spec.ts:3375:1 › uses HeroUI controls for every visible search and select field
+[266/304] [chromium] › e2e\workspace.spec.ts:3443:1 › keeps Select values centered and ordinary structure quiet
+[267/304] [chromium] › e2e\workspace.spec.ts:3534:1 › keeps composite controls to one focus boundary
+[268/304] [chromium] › e2e\workspace.spec.ts:3610:1 › preserves active catalog state across language switches
+[269/304] [chromium] › e2e\workspace.spec.ts:3625:1 › keeps user-authored template metadata verbatim
+[270/304] [chromium] › e2e\workspace.spec.ts:3666:1 › waits for dependent workspace data before showing conclusions
+[271/304] [chromium] › e2e\workspace.spec.ts:3678:1 › keeps catalog counts hidden until workspace data settles
+[272/304] [chromium] › e2e\workspace.spec.ts:3720:1 › synchronizes late SolutionTemplate options with the controlled value
+[273/304] [chromium] › e2e\workspace.spec.ts:3739:1 › groups advanced template parameters behind a disclosure
+[274/304] [chromium] › e2e\workspace.spec.ts:3814:1 › keeps filtered template details aligned with the visible catalog
+[275/304] [chromium] › e2e\workspace.spec.ts:3822:1 › selects template rows and exports them as a batch
+[276/304] [chromium] › e2e\workspace.spec.ts:3859:1 › imports and exports evaluation templates in batch
+  20) [chromium] › e2e\workspace.spec.ts:3822:1 › selects template rows and exports them as a batch 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('dialog').getByRole('heading', { name: 'HTTP Two' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('dialog').getByRole('heading', { name: 'HTTP Two' }) with timeout 5000ms
+      - waiting for getByRole('dialog').getByRole('heading', { name: 'HTTP Two' })
+
+
+      3854 |   await expect(dialog.getByText("待导入 2 个模板版本")).toBeVisible();
+      3855 |   await dialog.getByRole("button", { name: "导入 2 个模板" }).click();
+    > 3856 |   await expect(page.getByRole("dialog").getByRole("heading", { name: "HTTP Two" })).toBeVisible();
+           |                                                                                     ^
+      3857 | });
+      3858 |
+      3859 | test("imports and exports evaluation templates in batch", async ({ page }) => {
+        at D:\MyProject\shenlan-ai\SolutionBench\apps\web\e2e\workspace.spec.ts:3856:85
+
+    Error Context: test-results\workspace-selects-template-rows-and-exports-them-as-a-batch-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-selects-template-rows-and-exports-them-as-a-batch-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-selects-template-rows-and-exports-them-as-a-batch-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Testing stopped early after 20 maximum allowed failures.
+
+  21) [chromium] › e2e\workspace.spec.ts:3859:1 › imports and exports evaluation templates in batch 
+
+    Test was interrupted.
+
+    Error Context: test-results\workspace-imports-and-exports-evaluation-templates-in-batch-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-imports-and-exports-evaluation-templates-in-batch-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-imports-and-exports-evaluation-templates-in-batch-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  22) [chromium] › e2e\workspace.spec.ts:3265:1 › keeps every primary route within the monochrome token palette 
+
+    Test was interrupted.
+
+    Error Context: test-results\workspace-keeps-every-prim-69a99-he-monochrome-token-palette-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-keeps-every-prim-69a99-he-monochrome-token-palette-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-keeps-every-prim-69a99-he-monochrome-token-palette-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  23) [chromium] › e2e\workspace.spec.ts:3443:1 › keeps Select values centered and ordinary structure quiet 
+
+    Test was interrupted.
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-keeps-Select-val-5b80d-nd-ordinary-structure-quiet-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-keeps-Select-val-5b80d-nd-ordinary-structure-quiet-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  20 failed
+    [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 1440 ──────────────
+    [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 375 ───────────────
+    [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels zh-CN 320 ───────────────
+    [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 1440 ─────────────────
+    [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 375 ──────────────────
+    [chromium] › e2e\workspace.spec.ts:796:5 › readable Task schema labels en 320 ──────────────────
+    [chromium] › e2e\workspace.spec.ts:1913:1 › hardening follows resource cursors and opens independent deep links 
+    [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 1440 ─────────────
+    [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 375 ──────────────
+    [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence zh-CN 320 ──────────────
+    [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 1440 ────────────────
+    [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 375 ─────────────────
+    [chromium] › e2e\workspace.spec.ts:1934:5 › hardening decision evidence en 320 ─────────────────
+    [chromium] › e2e\workspace.spec.ts:1978:1 › hardening decision empty and failed states remain distinguishable 
+    [chromium] › e2e\workspace.spec.ts:2028:1 › classification execution waits for completion and refreshes terminal matrix 
+    [chromium] › e2e\workspace.spec.ts:2310:1 › browses, exports and imports a Solution template without creating a Solution 
+    [chromium] › e2e\workspace.spec.ts:2504:1 › keeps Task detail data-only ────────────────────────
+    [chromium] › e2e\workspace.spec.ts:2790:1 › restores the exact template revision from its detail URL 
+    [chromium] › e2e\workspace.spec.ts:2866:1 › localizes known dataset and review enums ───────────
+    [chromium] › e2e\workspace.spec.ts:3822:1 › selects template rows and exports them as a batch ──
+  3 interrupted
+    [chromium] › e2e\workspace.spec.ts:3265:1 › keeps every primary route within the monochrome token palette 
+    [chromium] › e2e\workspace.spec.ts:3443:1 › keeps Select values centered and ordinary structure quiet 
+    [chromium] › e2e\workspace.spec.ts:3859:1 › imports and exports evaluation templates in batch ──
+  28 did not run
+  253 passed (11.4m)
+  1 error was not a part of any test, see above for details
+ ELIFECYCLE  Command failed with exit code 1.

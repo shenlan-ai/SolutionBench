@@ -1,0 +1,131 @@
+
+==> doctor
+[OK] path:AGENTS.md: D:\MyProject\shenlan-ai\SolutionBench\AGENTS.md
+[OK] path:VERSION: D:\MyProject\shenlan-ai\SolutionBench\VERSION
+[OK] path:acceptance/registry.yaml: D:\MyProject\shenlan-ai\SolutionBench\acceptance\registry.yaml
+[OK] path:acceptance/traceability.yaml: D:\MyProject\shenlan-ai\SolutionBench\acceptance\traceability.yaml
+[OK] path:apps/api: D:\MyProject\shenlan-ai\SolutionBench\apps\api
+[OK] path:apps/mcp: D:\MyProject\shenlan-ai\SolutionBench\apps\mcp
+[OK] path:apps/web/package.json: D:\MyProject\shenlan-ai\SolutionBench\apps\web\package.json
+[OK] path:docs/decisions/technical-decision-register.md: D:\MyProject\shenlan-ai\SolutionBench\docs\decisions\technical-decision-register.md
+[OK] path:infra/compose.yaml: D:\MyProject\shenlan-ai\SolutionBench\infra\compose.yaml
+[OK] path:openspec/config.yaml: D:\MyProject\shenlan-ai\SolutionBench\openspec\config.yaml
+[OK] path:packages/cli: D:\MyProject\shenlan-ai\SolutionBench\packages\cli
+[OK] path:packages/contracts/schemas/task.schema.json: D:\MyProject\shenlan-ai\SolutionBench\packages\contracts\schemas\task.schema.json
+[OK] path:packages/contracts/schemas/solution.schema.json: D:\MyProject\shenlan-ai\SolutionBench\packages\contracts\schemas\solution.schema.json
+[OK] path:packages/core/version: D:\MyProject\shenlan-ai\SolutionBench\packages\core\version
+[OK] path:packages/core/templates/builtins/ocr: D:\MyProject\shenlan-ai\SolutionBench\packages\core\templates\builtins\ocr
+[OK] path:packages/core/templates/builtins/asr: D:\MyProject\shenlan-ai\SolutionBench\packages\core\templates\builtins\asr
+[OK] path:packages/core/templates/builtins/tts: D:\MyProject\shenlan-ai\SolutionBench\packages\core\templates\builtins\tts
+[OK] path:packages/core/templates/builtins/text-classification: D:\MyProject\shenlan-ai\SolutionBench\packages\core\templates\builtins\text-classification
+[OK] path:packages/sdk-go: D:\MyProject\shenlan-ai\SolutionBench\packages\sdk-go
+[OK] path:packages/sdk-go/generated/client.gen.go: D:\MyProject\shenlan-ai\SolutionBench\packages\sdk-go\generated\client.gen.go
+[OK] path:packages/sdk-python/pyproject.toml: D:\MyProject\shenlan-ai\SolutionBench\packages\sdk-python\pyproject.toml
+[OK] path:packages/sdk-python/src/solutionbench/_generated/__init__.py: D:\MyProject\shenlan-ai\SolutionBench\packages\sdk-python\src\solutionbench\_generated\__init__.py
+[OK] path:runners/code/pyproject.toml: D:\MyProject\shenlan-ai\SolutionBench\runners\code\pyproject.toml
+[OK] path:runners/local: D:\MyProject\shenlan-ai\SolutionBench\runners\local
+[OK] path:versions.json: D:\MyProject\shenlan-ai\SolutionBench\versions.json
+[OK] tool:go: D:\Devtools\go\bin\go.exe (go version go1.26.9 windows/amd64)
+[OK] tool:gofmt: D:\Devtools\go\bin\gofmt.exe
+[OK] tool:gcc: D:\Devtools\mingw\mingw64\bin\gcc.exe (gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r4) 16.1.0)
+[OK] tool:golangci-lint: D:\Devtools\golangci-lint\golangci-lint.exe (golangci-lint has version 2.4.0 built with go1.26.8 from (unknown, modified: ?, mod sum: "h1:qz6O6vr7kVzXJqyvHjHSz5fA3D+PM8v96QU5gxZCNWM=") on (unknown))
+[OK] tool:govulncheck: D:\Devtools\govulncheck\govulncheck.exe (Go: go1.26.9)
+[OK] tool:node: D:\Devtools\node\node.exe (v24.21.0)
+[OK] tool:pnpm: D:\Devtools\pnpm\pnpm.cmd (10.10.0)
+[OK] tool:python: D:\Devtools\python\python.exe (Python 3.14.7)
+[OK] tool:uv: D:\Devtools\uv\uv.exe (uv 0.12.18 (01cb90c1a 2026-09-22 x86_64-pc-windows-msvc))
+[OK] tool:openspec: D:\Devtools\openspec\openspec.cmd (1.13.1)
+[OK] tool:git: D:\Devtools\git\cmd\git.exe (git version 2.55.0.windows.5)
+[OK] tool:docker: D:\DevTools\DockerCLI\docker.exe (Docker version 29.8.0, build 88096ef)
+
+==> validate
++ node.exe scripts\check-web-i18n.mjs
+All 800 Web translation keys are mapped.
++ node.exe scripts\check-web-design-system.mjs
+Web design-system checks passed.
++ openspec.cmd validate --all --strict
+- Validating...
+✓ spec/agent-access
+✓ change/agent-evaluation-skill-mcp-v1
+✓ spec/built-in-templates
+✓ spec/candidate-snapshots
+✗ change/cloud-service-templates-v1
+  ✗ [ERROR] file: Change must have at least one delta. No deltas found. Ensure your change has a specs/ directory with capability folders (e.g. specs/http-server/spec.md) containing .md files that use delta headers (## ADDED/MODIFIED/REMOVED/RENAMED Requirements) and that each requirement includes at least one "#### Scenario:" block. If this change intentionally modifies no specs (pure refactor, tooling, docs), set "skip_specs: true" in the change's .openspec.yaml instead. Tip: run "openspec change show <change-id> --json --deltas-only" to inspect parsed deltas.
+✓ change/cohesive-evaluation-editor-v1
+✓ change/collapsible-evaluation-methods-v1
+✓ change/compact-configuration-editor-v1
+✓ change/compact-evaluation-editor-header-v1
+✓ change/compact-help-alignment-v1
+✓ change/configurable-metric-formulas-v1
+✓ change/content-divider-hierarchy-v1
+✓ change/contextual-help-tooltips-v1
+✓ spec/continuous-regression
+✓ spec/dataset-import
+✓ spec/engineering-workflow
+✓ change/evaluation-correctness-and-scale-v1
+✓ spec/evaluation-plans
+✓ change/evaluation-resource-deletion-v1
+✓ spec/evaluation-results
+✓ spec/evaluation-templates
+✓ change/formula-input-feedback-v1
+✓ change/formula-tryout-dialog-v1
+✓ spec/frontend-regression-guardrails
+✓ spec/frontend-visual-system
+✓ change/generic-service-adapter-v1
+✓ spec/generic-task-contract
+✓ change/guided-metric-configuration-v1
+✓ spec/human-review
+✓ spec/llm-judge
+✓ spec/local-operations
+✓ spec/media-metrics-v2
+✓ spec/media-transport-security
+✓ change/metric-configuration-accordion-v1
+✓ change/metric-editor-open-formula-v1
+✓ spec/multimodal-evaluation
+✓ change/open-source-user-documentation-v1
+✓ change/plan-editor-steps-v1
+✓ spec/platform-api
+✓ spec/platform-observability
+✓ change/production-readiness-hardening-v1
+✓ spec/production-realism
+✓ spec/project-authoring
+✓ change/proportional-form-layout-v1
+✓ spec/provider-pipeline
+✓ spec/provider-protocols
+✓ change/relocate-local-docker-storage-v1
+✓ change/repository-generated-content-cleanup-v1
+✓ change/required-solution-instance-name-v1
+✓ change/reuse-generic-openai-classification-v1
+✓ spec/run-orchestration
+✓ spec/run-reports
+✓ spec/selection-decisions
+✓ change/self-explanatory-metric-editor-v1
+✓ change/sidebar-editor-polish-v2
+✓ change/sidebar-editor-refinement-v1
+✓ change/simplify-evaluation-method-labels-v1
+✓ change/single-formula-metric-editor-v1
+✓ spec/solution-execution
+✓ spec/solution-mapping
+✓ change/solution-template-parameter-editor-v1
+✓ change/stable-plan-json-steps-v1
+✓ spec/streaming-upload
+✓ spec/task-centric-workspace
+✓ change/task-contract-readable-labels-v1
+✓ change/template-empty-string-default-label-v1
+✓ change/template-metric-field-management-v1
+✓ change/three-case-classification-benchmark-v1
+✓ change/unified-resource-drawer-editing-v1
+✓ spec/user-facing-process
+✓ spec/user-template-library
+✓ change/visual-resource-editors-v1
+✓ spec/web-evaluation-workbench
+✓ change/web-focus-ring-composition-v1
+✓ change/web-hover-contrast-repair-v1
+✓ change/web-layout-regression-repair-v1
+✓ change/web-resource-drawer-editing-v1
+✓ change/web-saas-design-refresh-v1
+✓ change/web-shenlan-frontend-redesign-v1
+Totals: 78 passed, 1 failed (79 items)
+Details: openspec validate cloud-service-templates-v1 --type change
+verification stopped at validate: openspec.cmd failed: exit status 1
+exit status 1

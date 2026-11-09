@@ -1,0 +1,42 @@
+{
+  "evidence_id": "EVIDENCE-TABLE-FIRST-BILINGUAL-WORKBENCH-V1-2026-09-26",
+  "change": "table-first-bilingual-workbench-v1",
+  "date": "2026-09-26",
+  "scope": "Table-first resource catalogs, HeroUI drawers and selection, Animate UI-first composition, bulk template exchange, Outfit typography, and complete Chinese/English UI switching.",
+  "component_libraries": {
+    "primary": "Animate UI",
+    "fallback": "HeroUI 3.2.6",
+    "decision": "D091 supersedes the component-library portion of D027."
+  },
+  "heroUI_components": [
+    "Table",
+    "Drawer",
+    "Checkbox"
+  ],
+  "languages": [
+    "zh-CN",
+    "en"
+  ],
+  "translation_keys_checked": 540,
+  "bulk_operations": [
+    "Export selected SolutionTemplates",
+    "Import SolutionTemplate objects or arrays from one or more files",
+    "Export selected EvaluationTemplates",
+    "Import EvaluationTemplate objects or arrays from one or more files"
+  ],
+  "screenshots": [
+    "acceptance/evidence/saas-workbench-visual-system-v1/1440-overview-en.png",
+    "acceptance/evidence/saas-workbench-visual-system-v1/1440-solution-templates.png",
+    "acceptance/evidence/saas-workbench-visual-system-v1/375-task-authoring-sheet.png"
+  ],
+  "verification": [
+    "node scripts/check-web-i18n.mjs",
+    "pnpm --dir apps/web test -- --run",
+    "pnpm --dir apps/web typecheck",
+    "pnpm --dir apps/web lint",
+    "pnpm --dir apps/web test:e2e",
+    "pnpm --dir apps/web build",
+    "go run ./packages/dev/cmd/solutionbench-dev verify"
+  ],
+  "verification_result": "All checks passed. Playwright completed 13 tests, the production Web build succeeded, and govulncheck reported no reachable vulnerabilities."
+}

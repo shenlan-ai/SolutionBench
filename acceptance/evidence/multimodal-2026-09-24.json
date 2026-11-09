@@ -1,0 +1,58 @@
+{
+  "evidence_id": "EVIDENCE-MULTIMODAL-2026-09-24",
+  "generated_at": "2026-09-24T09:20:00Z",
+  "platform_version": "0.1.0",
+  "status": "passed",
+  "task_kinds": ["ocr", "asr", "tts"],
+  "built_in_templates": ["ocr", "asr", "tts"],
+  "verified_behaviors": [
+    {
+      "name": "OCR and ASR text metrics",
+      "test": "go test ./packages/core/metrics/..."
+    },
+    {
+      "name": "TTS audio metrics and comparison direction",
+      "test": "go test ./packages/core/metrics/..."
+    },
+    {
+      "name": "media Artifact hydration",
+      "test": "go test ./apps/api/server/..."
+    },
+    {
+      "name": "built-in template access",
+      "test": "go test ./packages/core/templates/... ./packages/cli/internal/cli/..."
+    },
+    {
+      "name": "built-in OCR and ASR mappings tolerate URL or Artifact input",
+      "test": "go test ./packages/core/templates/..."
+    },
+    {
+      "name": "Web per-case OCR, ASR, and TTS result presentation",
+      "test": "pnpm --dir apps/web run test"
+    }
+  ],
+  "seed_runs": {
+    "ocr": {
+      "run_id": "run_46f1f2a7-3aaf-4507-aea3-fd7117fec8de",
+      "cases": "2/2",
+      "exact_match": 1,
+      "word_error_rate": 0,
+      "character_error_rate": 0
+    },
+    "asr": {
+      "run_id": "run_30a3071b-d03d-444e-9c98-73e4f6e514ba",
+      "cases": "2/2",
+      "exact_match": 1,
+      "word_error_rate": 0,
+      "character_error_rate": 0
+    },
+    "tts": {
+      "run_id": "run_bd8b7768-e52c-40f4-ab9f-d4dc0d9e9840",
+      "cases": "2/2",
+      "audio_success_rate": 1,
+      "empty_audio_rate": 0,
+      "duration_ratio": 0.7407407407407407,
+      "real_time_factor": 0
+    }
+  }
+}

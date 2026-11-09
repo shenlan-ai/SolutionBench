@@ -1,0 +1,20 @@
+ARG GO_IMAGE=golang:1.26.9-alpine
+FROM ${GO_IMAGE} AS build
+
+WORKDIR /src
+COPY go.mod go.sum ./
+ARG GOPROXY=https://proxy.golang.org|https://goproxy.cn,direct
+RUN GOPROXY="$GOPROXY" go mod download
+COPY . .
+RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/solutionbench-api ./apps/api
+
+FROM alpine:3.22
+ARG VERSION=dev
+LABEL org.opencontainers.image.version=$VERSION
+RUN apk add --no-cache ca-certificates
+COPY --from=build /out/solutionbench-api /usr/local/bin/solutionbench-api
+RUN addgroup -S solutionbench && adduser -S -G solutionbench solutionbench
+USER solutionbench
+EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/solutionbench-api"]
+

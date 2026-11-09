@@ -1,0 +1,344 @@
+[
+  {
+    "path": ".codex-artifacts/archive-audit-detailed.json",
+    "sha256": "2563f5867ba3f76eb23029f959fed89a4dbf07982265cf4773f820a2720833f7",
+    "bytes": 158205,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/archive-sync-operations.json",
+    "sha256": "ce4085cb72741810a0db3cf90a24a45d9d7e881438ac0be4a4435c1f597fc1bb",
+    "bytes": 27573,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-datasets.png",
+    "sha256": "bca29050f9d8ed991f325b9c1b4d1aaac55f4c7b9a7f8d10c613cd4f57470f3a",
+    "bytes": 73978,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-evaluation-templates.png",
+    "sha256": "b87a60ada647645817c100d6dfc8b94180278c458d106305e1d429dec5c0dcd6",
+    "bytes": 89802,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-overview.png",
+    "sha256": "94eeb65e194fe838801c1f8b42bc896b845b715282b9d3d9062a9363c0c54aca",
+    "bytes": 101198,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-plans.png",
+    "sha256": "861139e291b7e963ee719825c3d0f7cb62a6e98d68046895201faaec059cf31c",
+    "bytes": 53759,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-run-detail.png",
+    "sha256": "862ecd9b06e2bda9c6281b0f9edde705fa65a0ed119565e97f5fe567b63e5169",
+    "bytes": 98708,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-runs.png",
+    "sha256": "c0c03da286fdd4cc670df5f17855d8fb449c90a6f2f092128a167d9335d2d598",
+    "bytes": 123277,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-solution-detail.png",
+    "sha256": "591ab4a0292d4329adef84ff45716077aaef4fca3af0e33dd84e487fba66598b",
+    "bytes": 94670,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-solution-template-detail.png",
+    "sha256": "083509fd01bb8c7460aef04cf15e32cd722847c6d38e1c9f03de72ba876ca223",
+    "bytes": 86109,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-solution-templates.png",
+    "sha256": "ad0a37588ad765bbfd323a1d4943e4fb385e9499da5c0e96ac61d627ec2f5091",
+    "bytes": 74848,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-solutions.png",
+    "sha256": "c10a7f7481e3252634e673ed22f97bf8d29a07144b64975330a178983d038af5",
+    "bytes": 83309,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-task-detail.png",
+    "sha256": "0e84dfeabb20dd39a6cd82c0080cc4419d41ff87d8c7118110f1d9e55718b698",
+    "bytes": 66999,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/1440-tasks.png",
+    "sha256": "9cdda17df7ff28eb3da0b84e02647373787d8fdc5362ef50c7b69571fcf2a0f5",
+    "bytes": 63461,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/375-datasets.png",
+    "sha256": "8d36986422b3b3a88cff4672fc552946ce1cb2e32b9de7dad1d2ee2a2d5d53eb",
+    "bytes": 36841,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/375-evaluation-templates.png",
+    "sha256": "580bff6f051b0f2af5b01c8497d173760a10bf48878a030d0e22c2e7d82655e0",
+    "bytes": 42859,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/375-overview.png",
+    "sha256": "e4724e15bbc4cca0a6ee5fa0d1a2b3e23d23be70951e52884dd7fab44a2d8136",
+    "bytes": 73924,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/375-plans.png",
+    "sha256": "1085e331f78b1432c98dcc74ea285d041194a404d12a6a659467017cd4eedb36",
+    "bytes": 26329,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/375-run-detail.png",
+    "sha256": "856616e9af678229a6ad0c6a06e4b626f62f3446de79d105e9d65bd2388062c5",
+    "bytes": 59583,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/375-runs.png",
+    "sha256": "a142a21ae7f9df8b9656c0affa96a5b142ae13fa2cb17520b52d86029518ff1d",
+    "bytes": 59243,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/375-solution-template-detail.png",
+    "sha256": "311c616829757b381cd5eb9d0a8959c227dabd6b3474ac63ca315868f828619f",
+    "bytes": 57313,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/375-solution-templates.png",
+    "sha256": "44579b7a4342976fcc44ca459dfab199ffe79198f6b3ee99ffb4b53643e77bc3",
+    "bytes": 37324,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/375-solutions.png",
+    "sha256": "0dbcc5252de638a2a5275b7c0caa097ba9248e07afa84339afde88d78b6f1fcf",
+    "bytes": 38523,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/375-tasks.png",
+    "sha256": "e8e1eda5146e24a6ac9bdaa710e66dbe4aeb78c44aae2b641f6ed9146bb63ad1",
+    "bytes": 30870,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/1440-datasets.png",
+    "sha256": "72bc1ccbe83a6698c1934b99158361227fe2faa804b5d6cfc0423e5b1a093d5d",
+    "bytes": 71530,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/1440-evaluation-templates.png",
+    "sha256": "3cf5c8e9066cade07c6de15bf992711c851c8e1931fc197bfda1b6f931d3ea9c",
+    "bytes": 89174,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/1440-overview.png",
+    "sha256": "d8b73febea263360bdd7f54a6c80a987aa6ed552c4187c1291ab82c35fd936b1",
+    "bytes": 94152,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/1440-plans.png",
+    "sha256": "152209242c1255f474c5a018b20b301b52295418b3a0435fbd449d1a622e2af5",
+    "bytes": 53358,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/1440-runs.png",
+    "sha256": "916c1639464db6e654a869dab9123fa9c0b1f001cfc48217a5fb1b713beff855",
+    "bytes": 116164,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/1440-solution-templates.png",
+    "sha256": "415edf77aab6a7f06a69c9b86c8e420d48d807620d60eaf8f4032a36c1f9513a",
+    "bytes": 73976,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/1440-solutions.png",
+    "sha256": "dfec2b2d198fb5da310e048cb3ef5756b223147ef8525059b940077818341915",
+    "bytes": 79931,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/1440-tasks.png",
+    "sha256": "c5e50081be459ac7a001867ef2f3f92d4461b891026703a52ea2405c4e459e80",
+    "bytes": 63597,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/375-datasets.png",
+    "sha256": "61308ad785fecdfea926e6ad4ab9978f741df56f3c0ae3aac2bc31b1080c4c59",
+    "bytes": 29095,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/375-evaluation-templates.png",
+    "sha256": "f74b1060fc5923ef89d133d55e405204dff8c19729d81fa31677678819f773e0",
+    "bytes": 43728,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/375-overview.png",
+    "sha256": "7c4ee242e8395c645263106a43270ccef5093e817f8ee2081afd3ccd51bd32b0",
+    "bytes": 69801,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/375-plans.png",
+    "sha256": "a7927a579d3db1ceffc9937cd235ce0f0908ac97c5a76c8e22317c53c6a36f6b",
+    "bytes": 27384,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/375-runs.png",
+    "sha256": "4009f88f4d858c4e2e301cd9a8538d4623d545677cfcbb43f9c95d2753d2bc4a",
+    "bytes": 52116,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/375-solution-templates.png",
+    "sha256": "15160c43f27f3af319f06b8264e4b6b3701799d1936733789b4ae500cb1c17cd",
+    "bytes": 38713,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/375-solutions.png",
+    "sha256": "09a56f7e438c79870ebe9c0bf9975e63fbf48deaa173d83671bd1a1ad1109095",
+    "bytes": 35526,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/audit-2026-09-27/current-after-count-fix/375-tasks.png",
+    "sha256": "f9c34739289627603503482139bc4124ae7a9addd365c250922ca7c7df3349bc",
+    "bytes": 32167,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/compose-latest/1440-solution-templates.png",
+    "sha256": "77aeca267c69794cf9eb4684c077de5b6b52b9c8ac474f9c2f2354354929fe22",
+    "bytes": 75097,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/frontend-visual-system/1440-datasets.png",
+    "sha256": "a7da74620c2daa3edbebb14bab68a6701ea5b72c185ecc5ebc9efccda0ab876a",
+    "bytes": 67040,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/frontend-visual-system/1440-overview.png",
+    "sha256": "e99bd1ec33e68787a6a950d96a682091c62c752f7fda64f060c21bb1f52366a5",
+    "bytes": 95946,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/frontend-visual-system/1440-plans.png",
+    "sha256": "a76757a01521c914202e62f027381c6dfd6a682b275d22c1a4c2032dcf0a461e",
+    "bytes": 56225,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/frontend-visual-system/1440-solution-template-detail.png",
+    "sha256": "92cc0aa2159ea28a6fae4ebdb81e682a9f925d687bfc244b3c952f8dd5780692",
+    "bytes": 141375,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/frontend-visual-system/1440-solution-templates.png",
+    "sha256": "4c3c78dfdcb065357016813281e6067e225d3155c5cffb7811653a7c1795b37f",
+    "bytes": 77510,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/frontend-visual-system/375-datasets.png",
+    "sha256": "245fcc3ed9f285083a42a36a1e24ebc97bf020e59dfd4419e8d7e73d7118a696",
+    "bytes": 30790,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/frontend-visual-system/375-plans.png",
+    "sha256": "e32c1e4764a95a260628f72553061ba0e596c4e8f6e1a2dbf755531106c5b4c2",
+    "bytes": 29408,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/frontend-visual-system/375-solution-templates.png",
+    "sha256": "2c0ef161d69a9d02d3457a66ae7cd2de3ea0a6654bd71b5d6438bac1b522d1aa",
+    "bytes": 39861,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/frontend-visual-system/after-hover-datasets.png",
+    "sha256": "a9bf74b19459799a863653ed6b881c50b3d0353b3204625769121e8f267416ed",
+    "bytes": 67074,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/frontend-visual-system/before-hover-datasets.png",
+    "sha256": "263079ac2067e1c2d0ad25d7f8db7155534a4b39f5d2454ad297a2a4adacf4f3",
+    "bytes": 66551,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/oil-ui-audit/after-v1/1440-overview.png",
+    "sha256": "a42da40318bbe17f99566583635b8a91210b4cc223436a88ea5de85f387aa8e5",
+    "bytes": 80601,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/oil-ui-audit/after-v1/1440-solution-template-detail.png",
+    "sha256": "ee5dabfe1f11c61f62687c53e5a6f71d6b54df1c128ec13af2db39fdcefc988d",
+    "bytes": 38172,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/oil-ui-audit/after-v1/1440-solution-templates.png",
+    "sha256": "edbfa110186d838409b6390fb4e2ae2820b8a10592bec3dc520d33c32710369c",
+    "bytes": 63861,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/oil-ui-audit/after-v1/375-overview.png",
+    "sha256": "c1c559ba81dd54cc463977875f354bd9e86cb8baaf9d1822663851c4b9ef6a94",
+    "bytes": 61032,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/oil-ui-audit/after-v1/375-solution-template-detail.png",
+    "sha256": "ec5d338b73c58e45c622fe76511b610768325e984b616be0e5fb9dcd8cc3cea4",
+    "bytes": 29826,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  },
+  {
+    "path": ".codex-artifacts/oil-ui-audit/after-v1/375-solution-templates.png",
+    "sha256": "094497e28d979faab698e2c40510a90fddbc102878706870279e0279d2c6d0a0",
+    "bytes": 33454,
+    "reason": "保留仍被历史验收或脚本引用的临时产物"
+  }
+]

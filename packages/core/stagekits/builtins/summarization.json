@@ -1,0 +1,81 @@
+{
+  "api_version": "solutionbench/stage-kit/v1",
+  "id": "summarization",
+  "version": "1",
+  "name": "摘要生成",
+  "description": "从长文本生成事实一致、覆盖关键信息的摘要，适用于会议、工单、文章和客服记录。",
+  "task_kind": "single-stage",
+  "parameters": [
+    {"name": "summary_aspects", "description": "摘要必须覆盖的方面", "type": "string-list", "required": false, "default": ["key_points", "facts", "actions"], "min_items": 1}
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": ["text"],
+    "properties": {
+      "text": {"type": "string"},
+      "instruction": {"type": "string"},
+      "max_words": {"type": "integer", "minimum": 1}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["summary"],
+    "properties": {
+      "summary": {"type": "string", "minLength": 1},
+      "covered_aspects": {"type": "array", "items": {"type": "string"}}
+    }
+  },
+  "reference_schema": {
+    "type": "object",
+    "properties": {
+      "summary": {"type": "string"},
+      "key_points": {"type": "array", "items": {"type": "string"}}
+    }
+  },
+  "required_metrics": [
+    {"name": "factual_consistency", "metric": "factual_consistency", "required": true, "direction": "higher", "threshold": 0.9, "description": "摘要事实一致性"},
+    {"name": "key_point_coverage", "metric": "key_point_coverage", "required": true, "direction": "higher", "threshold": 0.85, "description": "关键点覆盖率"},
+    {"name": "success_rate", "metric": "success_rate", "required": true, "direction": "higher", "threshold": 0.99, "description": "生成成功率"}
+  ],
+  "optional_metrics": [
+    {"name": "concision", "metric": "concision", "required": false, "direction": "higher", "description": "简洁性评分"},
+    {"name": "cost_per_successful_case", "metric": "cost_per_successful_case", "required": false, "direction": "lower", "description": "每个成功摘要的成本"}
+  ],
+  "failure_classes": [
+    {"code": "truncated", "class": "invalid_output", "description": "输出被截断或为空", "retryable": false, "recoverable": false, "counts_as_failure": true, "severity": "error"},
+    {"code": "hallucination", "class": "quality_failure", "description": "摘要包含原文不支持的事实", "retryable": false, "recoverable": true, "counts_as_failure": true, "severity": "error"},
+    {"code": "key_point_missing", "class": "quality_failure", "description": "关键信息未覆盖", "retryable": false, "recoverable": true, "counts_as_failure": true, "severity": "warning"},
+    {"code": "provider_rate_limited", "class": "rate_limit", "description": "Provider 限流", "retryable": true, "recoverable": true, "counts_as_failure": true, "severity": "warning"}
+  ],
+  "rubric": {
+    "name": "summary-quality",
+    "description": "评估摘要的事实、覆盖、简洁和可读性",
+    "dimensions": [
+      {"key": "factual_consistency", "description": "事实是否由原文支持", "scale_min": 0, "scale_max": 5, "weight": 4, "hard_fail_below": 3},
+      {"key": "coverage", "description": "是否覆盖关键信息", "scale_min": 0, "scale_max": 5, "weight": 3, "hard_fail_below": 2},
+      {"key": "concision", "description": "是否简洁无重复", "scale_min": 0, "scale_max": 5, "weight": 1}
+    ],
+    "prompt_template": "评估摘要。重点覆盖方面：{{summary_aspects}}。输入：{{input}}；参考：{{reference}}；候选：{{candidate}}；维度：{{dimensions}}。返回结构化 JSON。",
+    "output_schema": {"type": "object", "required": ["dimensions", "verdict", "confidence", "rationale"]}
+  },
+  "budget": {"currency": "USD", "max_cost_per_successful_case_usd": 0.05, "p95_latency_ms": 8000, "min_success_rate": 0.99, "max_failure_rate": 0.01},
+  "default_evaluators": [
+    {"name": "summary_present", "type": "contains", "output_path": "summary", "expected": " ", "case_sensitive": false, "direction": "higher"}
+  ],
+  "decision_policy": {
+    "version": "decision-policy/v1",
+    "minimum_sample_count": 100,
+    "hard_constraints": [
+      {"metric": "success_rate", "direction": "higher", "threshold": 0.99, "required": true},
+      {"metric": "factual_consistency", "direction": "higher", "threshold": 0.9, "required": true}
+    ],
+    "objectives": [
+      {"name": "quality", "metric": "factual_consistency", "direction": "higher"},
+      {"name": "cost", "metric": "cost_per_successful_case", "direction": "lower"},
+      {"name": "tail_latency", "metric": "latency_ms_p95", "direction": "lower"}
+    ]
+  },
+  "review_policy": {"sample_rate": 0.1, "blind": true, "judge_calibration": true},
+  "gate_policy": {"block_on_hallucination": true},
+  "assumptions": ["参考摘要或关键点由业务审核后提供", "长文本截断策略在 DatasetVersion 中保持一致"]
+}

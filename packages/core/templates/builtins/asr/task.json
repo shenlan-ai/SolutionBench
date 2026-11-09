@@ -1,0 +1,24 @@
+{
+  "api_version": "solutionbench/v1",
+  "kind": "Task",
+  "id": "asr",
+  "name": "ASR 语音识别",
+  "version": "1",
+  "task_kind": "asr",
+  "input_schema": {
+    "type": "object",
+    "properties": {
+      "audio_url": {"type": "string"},
+      "audio_artifact_id": {"type": "string"},
+      "language": {"type": "string"}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["text"],
+    "properties": {
+      "text": {"type": "string"}
+    }
+  }
+}
+

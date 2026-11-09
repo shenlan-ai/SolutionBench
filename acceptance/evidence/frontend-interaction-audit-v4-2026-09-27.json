@@ -1,0 +1,60 @@
+{
+  "change": "frontend-interaction-audit-v4",
+  "date": "2026-09-27",
+  "status": "verified",
+  "verification": [
+    {
+      "command": "D:\\Devtools\\pnpm\\pnpm.cmd --dir apps/web test",
+      "result": "11 tests passed"
+    },
+    {
+      "command": "D:\\Devtools\\pnpm\\pnpm.cmd --dir apps/web typecheck",
+      "result": "passed"
+    },
+    {
+      "command": "D:\\Devtools\\pnpm\\pnpm.cmd --dir apps/web lint",
+      "result": "passed"
+    },
+    {
+      "command": "D:\\Devtools\\pnpm\\pnpm.cmd --dir apps/web test:e2e",
+      "result": "26 tests passed"
+    },
+    {
+      "command": "D:\\Devtools\\pnpm\\pnpm.cmd --dir apps/web build",
+      "result": "passed"
+    },
+    {
+      "command": "D:\\Devtools\\openspec\\openspec.cmd validate frontend-interaction-audit-v4 --strict --no-interactive",
+      "result": "passed"
+    },
+    {
+      "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+      "result": "passed"
+    }
+  ],
+  "covered": [
+    "catalog detail URL lifecycle",
+    "exact template revision links with legacy ID compatibility",
+    "overview recent resource deep links",
+    "filtered empty state",
+    "distinct row selection and detail actions",
+    "localized status and review enums",
+    "Task contract detail hierarchy",
+    "Task authoring draft synchronization",
+    "late SolutionTemplate parameter defaults"
+  ],
+  "screenshots": [
+    "1440-overview.png",
+    "1440-overview-en.png",
+    "1440-tasks-text-classification.png",
+    "1440-solution-templates.png",
+    "1440-plans-plan-1.png",
+    "375-overview.png",
+    "375-tasks-text-classification.png",
+    "375-solutions.png",
+    "375-plans-plan-1.png",
+    "375-datasets-data-1.png",
+    "375-runs-run-1.png",
+    "375-task-authoring-sheet.png"
+  ]
+}

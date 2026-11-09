@@ -1,0 +1,23 @@
+
+> @solutionbench/web@0.1.0 test:e2e D:\MyProject\shenlan-ai\SolutionBench\apps\web
+> playwright test "--grep" "quiet workbench interaction|keeps drawer actions outside|keeps resource row hover|keeps composite controls|survives 200%" "--reporter=line"
+
+
+[WebServer] (node:46336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:6664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 5 tests using 1 worker
+
+
+(node:31284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/5] [chromium] › e2e\workspace.spec.ts:933:1 › keeps drawer actions outside the scrollable form layer
+[2/5] [chromium] › e2e\workspace.spec.ts:1037:1 › keeps resource row hover readable and free of descendant backgrounds
+[3/5] [chromium] › e2e\workspace.spec.ts:1512:1 › keeps composite controls to one focus boundary
+[4/5] [chromium] › e2e\workspace.spec.ts:1971:3 › quiet workbench interaction evidence › preserves compact summaries and fixed drawer identity
+[5/5] [chromium] › e2e\workspace.spec.ts:2109:1 › uses the Graphite Ledger palette and survives 200% text scaling
+  5 passed (16.4s)

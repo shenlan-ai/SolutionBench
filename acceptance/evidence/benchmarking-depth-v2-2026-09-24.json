@@ -1,0 +1,71 @@
+{
+  "change": "benchmarking-depth-v2",
+  "recorded_at": "2026-09-24T13:40:00Z",
+  "status": "verified",
+  "archive": {
+    "archived_as": "2026-09-24-benchmarking-depth-v2",
+    "specs_updated": true,
+    "added_requirements": 25
+  },
+  "commands": [
+    {
+      "command": "go test -count=1 ./...",
+      "status": "passed"
+    },
+    {
+      "command": "pnpm --dir apps/web test",
+      "status": "passed",
+      "details": "2 tests passed"
+    },
+    {
+      "command": "pnpm --dir apps/web typecheck",
+      "status": "passed"
+    },
+    {
+      "command": "uv run pytest -q",
+      "working_directory": "packages/sdk-python",
+      "status": "passed",
+      "details": "4 tests passed"
+    },
+    {
+      "command": "openspec validate --all --strict",
+      "status": "passed",
+      "details": "14 items passed"
+    },
+    {
+      "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
+      "status": "passed",
+      "details": "doctor, validate, lint, typecheck, race tests, Playwright, and govulncheck passed"
+    },
+    {
+      "command": "docker compose -f infra/compose.yaml --env-file infra/.env.example up -d --build",
+      "status": "passed",
+      "details": "Compose config validated and all application services reached healthy state using ports 18080 and 15173"
+    },
+    {
+      "command": "GET /api/v1/runs/{runId}/report?format=json",
+      "status": "passed",
+      "details": "Compose API returned 36 metrics and 12 confidence intervals"
+    },
+    {
+      "command": "POST /api/v1/reports/gate",
+      "status": "passed",
+      "details": "Compose API returned a machine-readable passing gate result"
+    },
+    {
+      "command": "Playwright screenshots at desktop and 390x844",
+      "status": "passed",
+      "details": "Verified desktop and mobile layouts; corrected collapsed-sidebar brand overflow and rechecked the mobile screenshot"
+    }
+  ],
+  "coverage": [
+    "streamed Artifact and HTTP Range resources",
+    "SSRF and network allowlist policy",
+    "Run media workspace cleanup",
+    "OAuth2, rate limiting, retries, SSE, async cancellation, and Provider conformance",
+    "OCR, ASR, and TTS metric version compatibility",
+    "multi-reviewer decisions, blind projection, Fleiss agreement, and adjudication",
+    "Bootstrap intervals, paired comparisons, separate objectives, and CI gate exit codes",
+    "COCO, Label Studio, SRT, VTT, JSONL media manifests, DatasetVersion diff, leakage, redaction, and retention metadata"
+  ]
+}

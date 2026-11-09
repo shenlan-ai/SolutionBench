@@ -1,0 +1,91 @@
+{
+  "api_version": "solutionbench/stage-kit/v1",
+  "id": "structured-generation",
+  "version": "1",
+  "name": "生成式结构化输出",
+  "description": "依据输入和 JSON Schema 生成可被下游系统直接消费的结构化对象。",
+  "task_kind": "single-stage",
+  "parameters": [
+    {
+      "name": "output_schema",
+      "description": "生成对象必须满足的 JSON Schema",
+      "type": "json-schema",
+      "required": true,
+      "default": {
+        "type": "object",
+        "required": ["value"],
+        "properties": {"value": {"type": "string"}}
+      }
+    }
+  ],
+  "input_schema": {
+    "type": "object",
+    "required": ["instruction"],
+    "properties": {
+      "instruction": {"type": "string"},
+      "context": {"type": "object"},
+      "examples": {"type": "array", "items": {"type": "object"}}
+    }
+  },
+  "output_schema": {
+    "type": "object",
+    "required": ["output"],
+    "properties": {
+      "output": {
+        "type": "object",
+        "required": ["value"],
+        "properties": {"value": {"type": "string"}}
+      }
+    }
+  },
+  "reference_schema": {
+    "type": "object",
+    "properties": {"output": {"type": "object"}}
+  },
+  "required_metrics": [
+    {"name": "schema_valid_rate", "metric": "schema_valid_rate", "required": true, "direction": "higher", "threshold": 0.995, "description": "输出满足 JSON Schema 的比例"},
+    {"name": "semantic_accuracy", "metric": "semantic_accuracy", "required": true, "direction": "higher", "threshold": 0.9, "description": "结构化字段的语义正确率"},
+    {"name": "success_rate", "metric": "success_rate", "required": true, "direction": "higher", "threshold": 0.99, "description": "生成请求成功率"}
+  ],
+  "optional_metrics": [
+    {"name": "field_completeness", "metric": "field_completeness", "required": false, "direction": "higher", "description": "可选和必填字段完整度"},
+    {"name": "cost_per_successful_case", "metric": "cost_per_successful_case", "required": false, "direction": "lower", "description": "单个合法对象的成本"}
+  ],
+  "failure_classes": [
+    {"code": "schema_invalid", "class": "invalid_output", "description": "输出不满足 JSON Schema", "retryable": false, "recoverable": true, "counts_as_failure": true, "severity": "error"},
+    {"code": "parse_failed", "class": "invalid_output", "description": "输出无法解析为 JSON", "retryable": false, "recoverable": true, "counts_as_failure": true, "severity": "error"},
+    {"code": "semantic_mismatch", "class": "quality_failure", "description": "Schema 合法但内容不正确", "retryable": false, "recoverable": true, "counts_as_failure": true, "severity": "warning"},
+    {"code": "provider_timeout", "class": "timeout", "description": "Provider 超时", "retryable": true, "recoverable": true, "counts_as_failure": true, "severity": "error"}
+  ],
+  "rubric": {
+    "name": "structured-generation-quality",
+    "description": "评估结构化输出的字段完整性、语义正确性和指令遵循",
+    "dimensions": [
+      {"key": "schema_compliance", "description": "输出是否满足 Schema", "scale_min": 0, "scale_max": 5, "weight": 4, "hard_fail_below": 4},
+      {"key": "semantic_correctness", "description": "字段内容是否正确", "scale_min": 0, "scale_max": 5, "weight": 4, "hard_fail_below": 2},
+      {"key": "instruction_following", "description": "是否遵循输入指令和约束", "scale_min": 0, "scale_max": 5, "weight": 2}
+    ],
+    "prompt_template": "评估结构化生成。输出 Schema：{{output_schema}}。输入：{{input}}；参考：{{reference}}；候选：{{candidate}}；维度：{{dimensions}}。返回结构化 JSON。",
+    "output_schema": {"type": "object", "required": ["dimensions", "verdict", "confidence", "rationale"]}
+  },
+  "budget": {"currency": "USD", "max_cost_per_successful_case_usd": 0.03, "p95_latency_ms": 5000, "min_success_rate": 0.99, "max_failure_rate": 0.01},
+  "default_evaluators": [
+    {"name": "output_present", "type": "contains", "output_path": "output.value", "expected": " ", "case_sensitive": false, "direction": "higher"}
+  ],
+  "decision_policy": {
+    "version": "decision-policy/v1",
+    "minimum_sample_count": 100,
+    "hard_constraints": [
+      {"metric": "success_rate", "direction": "higher", "threshold": 0.99, "required": true},
+      {"metric": "schema_valid_rate", "direction": "higher", "threshold": 0.995, "required": true}
+    ],
+    "objectives": [
+      {"name": "quality", "metric": "semantic_accuracy", "direction": "higher"},
+      {"name": "cost", "metric": "cost_per_successful_case", "direction": "lower"},
+      {"name": "tail_latency", "metric": "latency_ms_p95", "direction": "lower"}
+    ]
+  },
+  "review_policy": {"sample_rate": 0.05, "blind": true, "focus": "schema_valid_semantic_mismatch"},
+  "gate_policy": {"block_on_schema_invalid": true},
+  "assumptions": ["下游消费者严格依赖 JSON Schema", "结构化输出必须可重放且无副作用"]
+}

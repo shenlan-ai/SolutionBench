@@ -1,0 +1,14 @@
+{
+  "checked_at": "2026-10-14T08:34:15.035100+00:00",
+  "protected_files_checked": 2500,
+  "protected_missing": [],
+  "protected_changed": [],
+  "removed_old_screenshots_and_snapshots_still_absent": true,
+  "unexpected_static_targets": [],
+  "cache_or_test_paths_regenerated_by_verify": 403,
+  "preview_http_status": {
+    "http://127.0.0.1:5174/solution-templates": 200,
+    "http://127.0.0.1:4191/catalog-drawer.png": 200
+  },
+  "verify_exit_code": 0
+}

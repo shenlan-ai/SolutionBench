@@ -1,0 +1,63 @@
+=== RUN   TestMemoryRunLifecycle
+=== PAUSE TestMemoryRunLifecycle
+=== RUN   TestMemoryConfirmImportIsImmutable
+=== PAUSE TestMemoryConfirmImportIsImmutable
+=== RUN   TestOutboxClaimsFenceConcurrentAndStaleOwners
+=== PAUSE TestOutboxClaimsFenceConcurrentAndStaleOwners
+=== RUN   TestPageCursorStableAndScoped
+--- PASS: TestPageCursorStableAndScoped (0.00s)
+=== RUN   TestPostgresRepositoryVerticalSlice
+
+2026/10/13 00:16:37 [31;1mD:/MyProject/shenlan-ai/SolutionBench/packages/core/store/postgres.go:212 [35;1mrecord not found
+[0m[33m[1.541ms] [34;1m[rows:0][0m SELECT * FROM "dataset_versions" WHERE id = 'dsv_20261012161637.042163700-rollback' ORDER BY "dataset_versions"."id" LIMIT 1
+    postgres_integration_test.go:359: SQL concurrent Outbox, schedule leases, expiry recovery and execution idempotence passed
+--- PASS: TestPostgresRepositoryVerticalSlice (0.20s)
+=== RUN   TestMemoryTypedTemplateRevisions
+=== PAUSE TestMemoryTypedTemplateRevisions
+=== RUN   TestSolutionTemplateHashIsIndependentOfRuntimeMetadata
+=== PAUSE TestSolutionTemplateHashIsIndependentOfRuntimeMetadata
+=== CONT  TestMemoryRunLifecycle
+=== CONT  TestMemoryTypedTemplateRevisions
+=== CONT  TestOutboxClaimsFenceConcurrentAndStaleOwners
+=== CONT  TestSolutionTemplateHashIsIndependentOfRuntimeMetadata
+--- PASS: TestMemoryRunLifecycle (0.00s)
+--- PASS: TestOutboxClaimsFenceConcurrentAndStaleOwners (0.00s)
+=== CONT  TestMemoryConfirmImportIsImmutable
+--- PASS: TestMemoryConfirmImportIsImmutable (0.00s)
+--- PASS: TestSolutionTemplateHashIsIndependentOfRuntimeMetadata (0.00s)
+--- PASS: TestMemoryTypedTemplateRevisions (0.00s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	1.010s
+=== RUN   TestMinIOStoreLargeObjectRoundTrip
+--- PASS: TestMinIOStoreLargeObjectRoundTrip (0.35s)
+=== RUN   TestMemoryStorePutGetDelete
+=== PAUSE TestMemoryStorePutGetDelete
+=== RUN   TestMemoryStoreChecksDeclaredSize
+=== PAUSE TestMemoryStoreChecksDeclaredSize
+=== CONT  TestMemoryStorePutGetDelete
+=== CONT  TestMemoryStoreChecksDeclaredSize
+--- PASS: TestMemoryStorePutGetDelete (0.00s)
+--- PASS: TestMemoryStoreChecksDeclaredSize (0.00s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/artifact	1.917s
+=== RUN   TestComposeRuntimeSmoke
+    compose_runtime_test.go:122: http real worker execution and authenticated report/SSE passed: run_b77db8b79cf744c6c0ed5df89cb93497
+    compose_runtime_test.go:122: python-code real worker execution and authenticated report/SSE passed: run_f5f6d5a8207efcf1bad93fcd36e05166
+--- PASS: TestComposeRuntimeSmoke (2.89s)
+=== RUN   TestComposeRecoveryArtifacts
+    recovery_test.go:56: verified 1 durable artifact hashes
+--- PASS: TestComposeRecoveryArtifacts (0.08s)
+=== RUN   TestRunLifecycleEventsAndMetrics
+--- PASS: TestRunLifecycleEventsAndMetrics (0.10s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	5.742s
+=== RUN   TestComposeRecoveryArtifacts
+    recovery_test.go:56: verified 0 durable artifact hashes
+--- PASS: TestComposeRecoveryArtifacts (0.02s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	1.988s
+=== RUN   TestComposeRecoveryArtifacts
+    recovery_test.go:56: verified 1 durable artifact hashes
+--- PASS: TestComposeRecoveryArtifacts (0.02s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	1.872s

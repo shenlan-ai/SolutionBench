@@ -1,0 +1,21 @@
+
+> @solutionbench/web@0.1.0 test:e2e D:\MyProject\shenlan-ai\SolutionBench\apps\web
+> playwright test "--grep" "quiet workbench interaction|keeps drawer actions outside|keeps resource row hover" "--reporter=line"
+
+[WebServer] (node:56980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:4956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 3 tests using 1 worker
+
+
+(node:58792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/3] [chromium] › e2e\workspace.spec.ts:933:1 › keeps drawer actions outside the scrollable form layer
+[2/3] [chromium] › e2e\workspace.spec.ts:1037:1 › keeps resource row hover readable and free of descendant backgrounds
+[3/3] [chromium] › e2e\workspace.spec.ts:1966:3 › quiet workbench interaction evidence › preserves compact summaries and fixed drawer identity
+  3 passed (11.4s)

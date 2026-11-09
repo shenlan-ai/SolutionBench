@@ -1,0 +1,207 @@
+name: solutionbench
+
+services:
+  postgres:
+    restart: unless-stopped
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-solutionbench}
+      POSTGRES_USER: ${POSTGRES_USER:-solutionbench}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-solutionbench-local}
+    ports:
+      - "127.0.0.1:${SOLUTIONBENCH_POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-solutionbench} -d ${POSTGRES_DB:-solutionbench}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    restart: unless-stopped
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${SOLUTIONBENCH_REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    restart: unless-stopped
+    image: quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+    command: ["server", "/data", "--console-address", ":9001"]
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-solutionbench}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-solutionbench-minio-local}
+    ports:
+      - "127.0.0.1:${SOLUTIONBENCH_MINIO_PORT:-9000}:9000"
+      - "127.0.0.1:${SOLUTIONBENCH_MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    restart: unless-stopped
+    image: ${SOLUTIONBENCH_IMAGE_PREFIX:-solutionbench}/api:${SOLUTIONBENCH_VERSION:-local}
+    build:
+      context: ..
+      dockerfile: Dockerfile.api
+      args:
+        GOPROXY: ${SOLUTIONBENCH_GOPROXY:-https://proxy.golang.org|https://goproxy.cn,direct}
+        VERSION: ${SOLUTIONBENCH_VERSION:-local}
+    environment:
+      SOLUTIONBENCH_API_ADDR: 0.0.0.0:8080
+      SOLUTIONBENCH_TRUSTED_NETWORK: "true"
+      SOLUTIONBENCH_DATABASE_URL: postgres://${POSTGRES_USER:-solutionbench}:${POSTGRES_PASSWORD:-solutionbench-local}@postgres:5432/${POSTGRES_DB:-solutionbench}?sslmode=disable
+      SOLUTIONBENCH_REDIS_ADDR: redis:6379
+      SOLUTIONBENCH_MINIO_ENDPOINT: minio:9000
+      SOLUTIONBENCH_MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-solutionbench}
+      SOLUTIONBENCH_MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-solutionbench-minio-local}
+      SOLUTIONBENCH_MINIO_BUCKET: solutionbench
+      SOLUTIONBENCH_SECRET_ROOT: /run/secrets
+      SOLUTIONBENCH_API_TOKEN: ${SOLUTIONBENCH_API_TOKEN:-}
+      SOLUTIONBENCH_DEPLOYMENT_PROFILE: ${SOLUTIONBENCH_DEPLOYMENT_PROFILE:-local-cpu}
+    ports:
+      - "127.0.0.1:${SOLUTIONBENCH_API_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      mock-provider:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/healthz"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  worker:
+    restart: unless-stopped
+    image: ${SOLUTIONBENCH_IMAGE_PREFIX:-solutionbench}/worker:${SOLUTIONBENCH_VERSION:-local}
+    build:
+      context: ..
+      dockerfile: Dockerfile.worker
+      args:
+        GOPROXY: ${SOLUTIONBENCH_GOPROXY:-https://proxy.golang.org|https://goproxy.cn,direct}
+        VERSION: ${SOLUTIONBENCH_VERSION:-local}
+    environment:
+      SOLUTIONBENCH_DATABASE_URL: postgres://${POSTGRES_USER:-solutionbench}:${POSTGRES_PASSWORD:-solutionbench-local}@postgres:5432/${POSTGRES_DB:-solutionbench}?sslmode=disable
+      SOLUTIONBENCH_REDIS_ADDR: redis:6379
+      SOLUTIONBENCH_MINIO_ENDPOINT: minio:9000
+      SOLUTIONBENCH_MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:-solutionbench}
+      SOLUTIONBENCH_MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-solutionbench-minio-local}
+      SOLUTIONBENCH_MINIO_BUCKET: solutionbench
+      SOLUTIONBENCH_PYTHON: python
+      SOLUTIONBENCH_CODE_RUNNER_PATH: /opt/solutionbench/runners/code
+      SOLUTIONBENCH_UV_CACHE: /home/solutionbench/.cache/uv
+      SOLUTIONBENCH_CODE_RUNNER_MODE: grpc
+      SOLUTIONBENCH_CODE_RUNNER_SOCKET: /run/solutionbench/runner.sock
+      SOLUTIONBENCH_SECRET_ROOT: /run/secrets
+    volumes:
+      - runner-socket:/run/solutionbench
+      - ${SOLUTIONBENCH_SECRETS_DIR:-./secrets}:/run/secrets/service-adapter:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+      mock-provider:
+        condition: service_healthy
+      runner-code:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import pathlib,sys; sys.exit(0 if b'solutionbench-worker' in pathlib.Path('/proc/1/cmdline').read_bytes() else 1)"
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  runner-code:
+    restart: unless-stopped
+    image: ${SOLUTIONBENCH_IMAGE_PREFIX:-solutionbench}/runner-code:${SOLUTIONBENCH_VERSION:-local}
+    build:
+      context: ..
+      dockerfile: runners/code/Dockerfile
+      args:
+        VERSION: ${SOLUTIONBENCH_VERSION:-local}
+    network_mode: none
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    volumes:
+      - runner-socket:/run/solutionbench
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -s
+        - -m
+        - solutionbench_runner.healthcheck
+        - unix:/run/solutionbench/runner.sock
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  mock-provider:
+    restart: unless-stopped
+    image: ${SOLUTIONBENCH_IMAGE_PREFIX:-solutionbench}/mock-provider:${SOLUTIONBENCH_VERSION:-local}
+    build:
+      context: ..
+      dockerfile: tests/mock-provider/Dockerfile
+    environment:
+      MOCK_PROVIDER_ADDR: 0.0.0.0:8000
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8000/healthz"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    restart: unless-stopped
+    image: ${SOLUTIONBENCH_IMAGE_PREFIX:-solutionbench}/web:${SOLUTIONBENCH_VERSION:-local}
+    build:
+      context: ..
+      dockerfile: apps/web/Dockerfile
+      args:
+        VERSION: ${SOLUTIONBENCH_VERSION:-local}
+    environment:
+      SOLUTIONBENCH_API_TOKEN: ${SOLUTIONBENCH_API_TOKEN:-}
+    ports:
+      - "127.0.0.1:${SOLUTIONBENCH_WEB_PORT:-5173}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:
+  redis-data:
+  minio-data:
+  runner-socket:

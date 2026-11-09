@@ -1,0 +1,5331 @@
+components:
+    parameters:
+        ClientType:
+            in: header
+            name: X-SolutionBench-Client
+            required: false
+            schema:
+                enum:
+                    - web
+                    - cli
+                    - mcp
+                    - go-sdk
+                    - python-sdk
+                    - automation
+                type: string
+        CorrelationID:
+            in: header
+            name: X-Correlation-ID
+            required: false
+            schema:
+                maxLength: 200
+                type: string
+        Cursor:
+            in: query
+            name: cursor
+            schema:
+                type: string
+        DatasetID:
+            in: path
+            name: datasetId
+            required: true
+            schema:
+                type: string
+        DecisionReportID:
+            in: path
+            name: reportId
+            required: true
+            schema:
+                type: string
+        ExecutionID:
+            in: path
+            name: executionId
+            required: true
+            schema:
+                type: string
+        IdempotencyKey:
+            in: header
+            name: Idempotency-Key
+            required: false
+            schema:
+                maxLength: 200
+                type: string
+        ImportID:
+            in: path
+            name: importId
+            required: true
+            schema:
+                type: string
+        Limit:
+            in: query
+            name: limit
+            schema:
+                default: 50
+                maximum: 500
+                minimum: 1
+                type: integer
+        PlanID:
+            in: path
+            name: planId
+            required: true
+            schema:
+                type: string
+        ReviewID:
+            in: path
+            name: reviewId
+            required: true
+            schema:
+                type: string
+        ReviewItemID:
+            in: path
+            name: itemId
+            required: true
+            schema:
+                type: string
+        RunID:
+            in: path
+            name: runId
+            required: true
+            schema:
+                type: string
+        ScheduleID:
+            in: path
+            name: scheduleId
+            required: true
+            schema:
+                type: string
+        SnapshotID:
+            in: path
+            name: snapshotId
+            required: true
+            schema:
+                type: string
+        SolutionID:
+            in: path
+            name: solutionId
+            required: true
+            schema:
+                type: string
+        TaskID:
+            in: path
+            name: taskId
+            required: true
+            schema:
+                type: string
+        VersionID:
+            in: path
+            name: versionId
+            required: true
+            schema:
+                type: string
+    responses:
+        BadRequest:
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/ErrorEnvelope'
+            description: The request was invalid.
+        Conflict:
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/ErrorEnvelope'
+            description: The request conflicts with current resource state.
+        NotFound:
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/ErrorEnvelope'
+            description: The requested resource does not exist.
+        ServiceUnavailable:
+            content:
+                application/json:
+                    schema:
+                        $ref: '#/components/schemas/ErrorEnvelope'
+            description: A required dependency is unavailable.
+    schemas:
+        SolutionTemplateCreate:
+            type: object
+            additionalProperties: false
+            required: [id, version, name, manifest]
+            properties:
+                id: {type: string}
+                version: {type: string}
+                name: {type: string}
+                description: {type: string}
+                parameters:
+                    type: array
+                    items: {$ref: '#/components/schemas/TemplateParameter'}
+                manifest: {type: object, additionalProperties: true}
+                source: {type: string, enum: [user]}
+        EvaluationTemplateCreate:
+            type: object
+            additionalProperties: false
+            required: [id, version, name, method_kind, metrics]
+            properties:
+                id: {type: string}
+                version: {type: string}
+                name: {type: string}
+                description: {type: string}
+                method_kind: {type: string, enum: [deterministic, performance-cost, llm-judge, human-review, python-plugin]}
+                reference_policy: {type: string, enum: [none, optional, required]}
+                parameters:
+                    type: array
+                    items: {$ref: '#/components/schemas/TemplateParameter'}
+                required_input_paths: {type: array, items: {type: string}}
+                required_reference_paths: {type: array, items: {type: string}}
+                metrics:
+                    type: array
+                    minItems: 1
+                    items: {$ref: '#/components/schemas/EvaluationMetricDefinition'}
+                plugin: {$ref: '#/components/schemas/PluginReference'}
+                human_review: {$ref: '#/components/schemas/HumanReviewConfig'}
+                source: {type: string, enum: [user]}
+        BenchmarkPlanCreate:
+            type: object
+            additionalProperties: false
+            required: [name, task_id, dataset_version_id, solution_revisions, evaluation_bindings]
+            properties:
+                id: {type: string}
+                version: {type: string}
+                name: {type: string}
+                task_id: {type: string}
+                task_version: {type: string}
+                dataset_version_id: {type: string}
+                solution_revisions:
+                    type: array
+                    minItems: 1
+                    items: {$ref: '#/components/schemas/SolutionRevisionRef'}
+                evaluation_bindings:
+                    type: array
+                    minItems: 1
+                    items: {$ref: '#/components/schemas/EvaluationBinding'}
+                repetitions: {type: integer, minimum: 1, default: 1}
+                random_seed: {type: integer, format: int64}
+                slices: {type: array, items: {$ref: '#/components/schemas/SliceSelector'}}
+                execution_policy: {$ref: '#/components/schemas/ExecutionPolicy'}
+                decision_policy: {$ref: '#/components/schemas/DecisionPolicy'}
+        ResourceRef:
+            type: object
+            required: [kind, id]
+            properties:
+                kind:
+                    type: string
+                    enum: [datasets, tasks, solutions, plans, solution-templates, evaluation-templates]
+                id:
+                    type: string
+                version:
+                    type: string
+                    description: 模板必须提供精确版本；其他要素忽略此字段。
+        AffectedPlan:
+            type: object
+            required: [id, name, version, configuration_hash, reasons]
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                version:
+                    type: string
+                configuration_hash:
+                    type: string
+                reasons:
+                    type: array
+                    items:
+                        type: string
+                        enum: [plan, task, dataset_version, solution, solution_template, evaluation_template]
+        ResourceDeletionPlan:
+            type: object
+            required: [resource, name, target_hash, affected_plans, affected_plan_count, historical_run_count, active_run_count, fingerprint]
+            properties:
+                resource:
+                    $ref: '#/components/schemas/ResourceRef'
+                name:
+                    type: string
+                version:
+                    type: string
+                target_hash:
+                    type: string
+                affected_plans:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/AffectedPlan'
+                affected_plan_count:
+                    type: integer
+                    minimum: 0
+                historical_run_count:
+                    type: integer
+                    minimum: 0
+                active_run_count:
+                    type: integer
+                    minimum: 0
+                fingerprint:
+                    type: string
+        ResourceDeletionRequest:
+            type: object
+            required: [resource, fingerprint, confirmed]
+            properties:
+                resource:
+                    $ref: '#/components/schemas/ResourceRef'
+                fingerprint:
+                    type: string
+                confirmed:
+                    type: boolean
+        ResourceDeletion:
+            type: object
+            required: [kind, resource_id, fingerprint, deleted_at]
+            properties:
+                kind:
+                    type: string
+                resource_id:
+                    type: string
+                version:
+                    type: string
+                fingerprint:
+                    type: string
+                deleted_at:
+                    type: string
+                    format: date-time
+        PlanAvailability:
+            type: object
+            required: [executable, blockers]
+            properties:
+                executable:
+                    type: boolean
+                blockers:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/ResourceRef'
+        Artifact:
+            properties:
+                content_hash:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                deleted_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                id:
+                    type: string
+                kind:
+                    enum:
+                        - dataset-source
+                        - media
+                        - raw-result
+                        - report
+                    type: string
+                media_type:
+                    type: string
+                object_key:
+                    type: string
+                retention_days:
+                    minimum: 0
+                    type: integer
+                retention_expires_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                size_bytes:
+                    format: int64
+                    type: integer
+                uri:
+                    type: string
+            required:
+                - id
+                - kind
+                - uri
+                - object_key
+                - content_hash
+                - media_type
+                - size_bytes
+                - created_at
+            type: object
+        ArtifactList:
+            allOf:
+                - $ref: '#/components/schemas/Page'
+                - properties:
+                    items:
+                        items:
+                            $ref: '#/components/schemas/Artifact'
+                        type: array
+                  required:
+                    - items
+                  type: object
+        AuditEvent:
+            properties:
+                client_type:
+                    type: string
+                correlation_id:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                details:
+                    additionalProperties: true
+                    type: object
+                id:
+                    format: int64
+                    type: integer
+                operation:
+                    type: string
+                outcome:
+                    type: string
+                resource_id:
+                    type: string
+                resource_type:
+                    type: string
+            required:
+                - id
+                - client_type
+                - operation
+                - correlation_id
+                - resource_type
+                - resource_id
+                - outcome
+                - created_at
+            type: object
+        BenchmarkPlan:
+            additionalProperties: false
+            properties:
+                legacy_public_model:
+                    type: boolean
+                configuration_hash:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                dataset_version_id:
+                    type: string
+                decision_policy:
+                    $ref: '#/components/schemas/DecisionPolicy'
+                evaluation_bindings:
+                    items:
+                        $ref: '#/components/schemas/EvaluationBinding'
+                    minItems: 1
+                    type: array
+                execution_policy:
+                    $ref: '#/components/schemas/ExecutionPolicy'
+                id:
+                    type: string
+                name:
+                    type: string
+                plan_snapshot:
+                    $ref: '#/components/schemas/PlanSnapshot'
+                random_seed:
+                    format: int64
+                    type: integer
+                repetitions:
+                    minimum: 1
+                    type: integer
+                slices:
+                    items:
+                        $ref: '#/components/schemas/SliceSelector'
+                    type: array
+                solution_revisions:
+                    items:
+                        $ref: '#/components/schemas/SolutionRevisionRef'
+                    minItems: 1
+                    type: array
+                task_id:
+                    type: string
+                task_version:
+                    type: string
+                version:
+                    type: string
+            required:
+                - name
+                - task_id
+                - task_version
+                - dataset_version_id
+                - solution_revisions
+                - evaluation_bindings
+                - repetitions
+                - execution_policy
+                - plan_snapshot
+            type: object
+        CandidateSnapshot:
+            properties:
+                content_hash:
+                    type: string
+                cost_model:
+                    additionalProperties: true
+                    type: object
+                created_at:
+                    format: date-time
+                    type: string
+                dependencies:
+                    items:
+                        type: string
+                    type: array
+                deployment_hash:
+                    type: string
+                endpoint:
+                    type: string
+                endpoint_version:
+                    type: string
+                environment_hash:
+                    type: string
+                id:
+                    type: string
+                manifest:
+                    $ref: '#/components/schemas/SolutionManifest'
+                manifest_hash:
+                    type: string
+                model:
+                    type: string
+                name:
+                    type: string
+                postprocess_hash:
+                    type: string
+                prompt_hash:
+                    type: string
+                provider:
+                    type: string
+                region:
+                    type: string
+                solution_id:
+                    type: string
+                task_id:
+                    type: string
+                version:
+                    type: string
+            required:
+                - id
+                - solution_id
+                - task_id
+                - name
+                - version
+                - provider
+                - deployment_hash
+                - manifest_hash
+                - prompt_hash
+                - postprocess_hash
+                - environment_hash
+                - manifest
+                - content_hash
+                - created_at
+            type: object
+        CaseList:
+            allOf:
+                - $ref: '#/components/schemas/Page'
+                - properties:
+                    items:
+                        items:
+                            additionalProperties: true
+                            type: object
+                        type: array
+                  required:
+                    - items
+                  type: object
+        ConfidenceInterval:
+            properties:
+                confidence:
+                    type: number
+                lower:
+                    type: number
+                samples:
+                    type: integer
+                upper:
+                    type: number
+            required:
+                - lower
+                - upper
+                - confidence
+                - samples
+            type: object
+        DataCard:
+            properties:
+                challenge_fields:
+                    items:
+                        type: string
+                    type: array
+                exclusions:
+                    items:
+                        type: string
+                    type: array
+                holdout_fields:
+                    items:
+                        type: string
+                    type: array
+                intended_use:
+                    type: string
+                label_guidance:
+                    type: string
+                lineage:
+                    items:
+                        type: string
+                    type: array
+                retention_days:
+                    minimum: 0
+                    type: integer
+                sensitive_fields:
+                    items:
+                        type: string
+                    type: array
+                slice_definitions:
+                    additionalProperties: true
+                    type: object
+                source_notes:
+                    type: string
+            type: object
+        Dataset:
+            properties:
+                created_at:
+                    format: date-time
+                    type: string
+                description:
+                    type: string
+                id:
+                    type: string
+                name:
+                    type: string
+                updated_at:
+                    format: date-time
+                    type: string
+            required:
+                - id
+                - name
+                - created_at
+                - updated_at
+            type: object
+        DatasetCreate:
+            additionalProperties: false
+            properties:
+                description:
+                    type: string
+                name:
+                    type: string
+            required:
+                - name
+            type: object
+        DatasetDriftFinding:
+            properties:
+                baseline_count:
+                    type: integer
+                baseline_rate:
+                    type: number
+                candidate_count:
+                    type: integer
+                candidate_rate:
+                    type: number
+                delta:
+                    type: number
+                field:
+                    type: string
+                kind:
+                    enum:
+                        - slice_distribution
+                        - missingness
+                    type: string
+                slice:
+                    additionalProperties:
+                        type: string
+                    type: object
+                value:
+                    type: string
+            required:
+                - kind
+                - field
+                - baseline_count
+                - candidate_count
+                - baseline_rate
+                - candidate_rate
+                - delta
+            type: object
+        DatasetList:
+            allOf:
+                - $ref: '#/components/schemas/Page'
+                - properties:
+                    items:
+                        items:
+                            $ref: '#/components/schemas/Dataset'
+                        type: array
+                  required:
+                    - items
+                  type: object
+        DatasetQualityIssue:
+            properties:
+                case_ids:
+                    items:
+                        type: string
+                    type: array
+                code:
+                    type: string
+                field:
+                    type: string
+                hash:
+                    type: string
+                message:
+                    type: string
+            required:
+                - code
+                - message
+                - case_ids
+            type: object
+        DatasetSchema:
+            properties:
+                confirmed:
+                    type: boolean
+                data_card:
+                    $ref: '#/components/schemas/DataCard'
+                fields:
+                    items:
+                        $ref: '#/components/schemas/InferredField'
+                    type: array
+                id_field:
+                    type: string
+                label_field:
+                    type: string
+                reference_fields:
+                    items:
+                        type: string
+                    type: array
+                retention_days:
+                    minimum: 0
+                    type: integer
+                sensitive_fields:
+                    items:
+                        type: string
+                    type: array
+                slice_candidates:
+                    items:
+                        properties:
+                            distinct:
+                                type: integer
+                            field:
+                                type: string
+                            recommended:
+                                type: boolean
+                        type: object
+                    type: array
+            required:
+                - id_field
+                - fields
+                - slice_candidates
+                - confirmed
+            type: object
+        DatasetVersion:
+            properties:
+                case_count:
+                    type: integer
+                confirmed_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                content_hash:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                data_card:
+                    $ref: '#/components/schemas/DataCard'
+                dataset_id:
+                    type: string
+                id:
+                    type: string
+                import_session_id:
+                    type: string
+                lineage:
+                    nullable: true
+                    allOf:
+                        - $ref: '#/components/schemas/DatasetLineage'
+                schema:
+                    $ref: '#/components/schemas/DatasetSchema'
+                source_manifest:
+                    additionalProperties: true
+                    type: object
+                status:
+                    enum:
+                        - draft
+                        - active
+                        - invalid
+                    type: string
+                version:
+                    type: integer
+            required:
+                - id
+                - dataset_id
+                - version
+                - status
+                - schema
+                - source_manifest
+                - case_count
+                - content_hash
+                - created_at
+                - import_session_id
+            type: object
+        DatasetLineage:
+            additionalProperties: false
+            properties:
+                created_at:
+                    format: date-time
+                    type: string
+                evaluation_template_id:
+                    type: string
+                evaluation_template_version:
+                    type: string
+                mapping_hash:
+                    type: string
+                review_session_id:
+                    type: string
+                source_dataset_version_id:
+                    type: string
+                source_run_id:
+                    type: string
+            required:
+                - source_dataset_version_id
+                - review_session_id
+                - source_run_id
+                - evaluation_template_id
+                - evaluation_template_version
+                - mapping_hash
+                - created_at
+            type: object
+        DatasetVersionDiff:
+            properties:
+                added:
+                    items:
+                        type: string
+                    type: array
+                changed:
+                    items:
+                        type: string
+                    type: array
+                removed:
+                    items:
+                        type: string
+                    type: array
+                unchanged:
+                    items:
+                        type: string
+                    type: array
+            required:
+                - added
+                - removed
+                - changed
+                - unchanged
+            type: object
+        DecisionConstraint:
+            properties:
+                direction:
+                    enum:
+                        - higher
+                        - lower
+                        - target
+                    type: string
+                metric:
+                    type: string
+                metric_version:
+                    type: string
+                minimum_samples:
+                    type: integer
+                required:
+                    type: boolean
+                slice:
+                    additionalProperties:
+                        type: string
+                    type: object
+                threshold:
+                    type: number
+            required:
+                - metric
+                - direction
+                - threshold
+                - required
+            type: object
+        DecisionObjective:
+            properties:
+                direction:
+                    enum:
+                        - higher
+                        - lower
+                    type: string
+                metric:
+                    type: string
+                metric_version:
+                    type: string
+                name:
+                    type: string
+                normalize:
+                    enum:
+                        - higher
+                        - lower
+                    type: string
+                weight:
+                    type: number
+            required:
+                - name
+                - metric
+                - direction
+            type: object
+        DecisionPolicy:
+            properties:
+                allow_weighted_recommendation:
+                    type: boolean
+                hard_constraints:
+                    items:
+                        $ref: '#/components/schemas/DecisionConstraint'
+                    type: array
+                minimum_sample_count:
+                    type: integer
+                objectives:
+                    items:
+                        $ref: '#/components/schemas/DecisionObjective'
+                    type: array
+                unacceptable_failure_classes:
+                    items:
+                        type: string
+                    type: array
+                version:
+                    type: string
+            type: object
+        DecisionReport:
+            properties:
+                baseline_run_id:
+                    type: string
+                candidate_run_ids:
+                    items:
+                        type: string
+                    type: array
+                content_hash:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                execution_id:
+                    type: string
+                id:
+                    type: string
+                plan_id:
+                    type: string
+                policy:
+                    $ref: '#/components/schemas/DecisionPolicy'
+                report:
+                    additionalProperties: true
+                    type: object
+            required:
+                - id
+                - policy
+                - baseline_run_id
+                - candidate_run_ids
+                - report
+                - content_hash
+                - created_at
+            type: object
+        DecisionReportRequest:
+            properties:
+                baseline_run_id:
+                    type: string
+                candidate_run_ids:
+                    items:
+                        type: string
+                    type: array
+                execution_id:
+                    type: string
+                plan_id:
+                    type: string
+                policy:
+                    $ref: '#/components/schemas/DecisionPolicy'
+                schedule_id:
+                    type: string
+            required:
+                - baseline_run_id
+                - candidate_run_ids
+                - policy
+            type: object
+        ErrorEnvelope:
+            properties:
+                error:
+                    properties:
+                        code:
+                            type: string
+                        correlation_id:
+                            type: string
+                        details:
+                            items:
+                                additionalProperties: true
+                                type: object
+                            type: array
+                        message:
+                            type: string
+                    required:
+                        - code
+                        - message
+                    type: object
+            required:
+                - error
+            type: object
+        EvaluationBinding:
+            properties:
+                metrics:
+                    items:
+                        $ref: '#/components/schemas/EvaluationMetricBinding'
+                    type: array
+                name:
+                    type: string
+                parameters:
+                    additionalProperties: true
+                    type: object
+                slices:
+                    items:
+                        $ref: '#/components/schemas/SliceSelector'
+                    type: array
+                template_id:
+                    type: string
+                template_version:
+                    type: string
+                version:
+                    type: string
+            required:
+                - name
+                - template_id
+                - template_version
+            type: object
+        MetricCalculation:
+            type: object
+            additionalProperties: false
+            required: [engine, expression, missing]
+            properties:
+                engine: {type: string, enum: [metric-formula/v1, metric-formula/v2, metric-formula/v3]}
+                variables:
+                    type: array
+                    maxItems: 32
+                    items:
+                        type: object
+                        additionalProperties: false
+                        required: [name]
+                        properties:
+                            name: {type: string, pattern: '^[a-zA-Z_][a-zA-Z0-9_]*$', maxLength: 64}
+                            description: {type: string}
+                expression: {type: string, minLength: 1, maxLength: 4096}
+                bindings:
+                    type: object
+                    maxProperties: 32
+                    additionalProperties: {type: string}
+                aggregation:
+                    type: string
+                    enum: [mean, sum, count, rate, percentile, ratio-of-sums, macro-precision, macro-recall, macro-f1]
+                denominator: {type: string, maxLength: 4096}
+                percentile: {type: number, minimum: 0, maximum: 100}
+                missing: {type: string, enum: [error, skip, zero]}
+        MetricPreviewRequest:
+            type: object
+            required: [calculation, samples]
+            properties:
+                calculation: {$ref: '#/components/schemas/MetricCalculation'}
+                samples:
+                    type: array
+                    minItems: 1
+                    maxItems: 100
+                    items: {type: object, additionalProperties: true}
+        MetricPreviewResult:
+            type: object
+            properties:
+                value: {type: number, nullable: true}
+                numerator: {type: number}
+                denominator: {type: number}
+                evaluated: {type: integer}
+                skipped: {type: integer}
+                error_count: {type: integer}
+                errors: {type: array, items: {type: string}}
+                samples: {type: array, items: {type: object, additionalProperties: true}}
+                components: {type: array, items: {type: object, additionalProperties: true}}
+        MetricComputation:
+            type: object
+            required: [name, binding_name, definition_hash, calculation, total, evaluated, skipped, error_count]
+            properties:
+                name: {type: string}
+                binding_name: {type: string}
+                definition_hash: {type: string}
+                calculation: {$ref: '#/components/schemas/MetricCalculation'}
+                total: {type: integer}
+                evaluated: {type: integer}
+                skipped: {type: integer}
+                error_count: {type: integer}
+                errors: {type: array, items: {type: string}}
+        EvaluationMetricBinding:
+            additionalProperties: false
+            properties:
+                variable_bindings:
+                    type: object
+                    maxProperties: 32
+                    additionalProperties: {type: string}
+                enabled: {type: boolean}
+                calculation: {$ref: '#/components/schemas/MetricCalculation'}
+                name: {type: string}
+            required: [name]
+            type: object
+        EvaluationMetricDefinition:
+            properties:
+                calculation: {$ref: '#/components/schemas/MetricCalculation'}
+                aggregation:
+                    enum:
+                        - mean
+                        - sum
+                        - count
+                        - rate
+                        - percentile
+                    type: string
+                description:
+                    type: string
+                direction:
+                    enum:
+                        - higher
+                        - lower
+                        - target
+                    type: string
+                evaluator:
+                    additionalProperties: true
+                    nullable: true
+                    type: object
+                name:
+                    type: string
+                scope:
+                    enum:
+                        - case
+                        - aggregate
+                        - slice
+                    type: string
+                unit:
+                    type: string
+                version:
+                    type: string
+            required:
+                - name
+                - version
+                - direction
+            type: object
+        HumanReviewConfig:
+            additionalProperties: false
+            properties:
+                output_schema:
+                    additionalProperties: true
+                    type: object
+                publish_mapping:
+                    additionalProperties:
+                        type: string
+                    type: object
+                require_adjudication:
+                    type: boolean
+                reviewers_per_case:
+                    minimum: 1
+                    type: integer
+                review_mode:
+                    enum:
+                        - accept-reject
+                        - rubric-score
+                        - label-annotation
+                        - pairwise-preference
+                    type: string
+                visibility:
+                    enum:
+                        - input-only
+                        - blind-output
+                        - full-context
+                    type: string
+            required:
+                - review_mode
+                - reviewers_per_case
+                - visibility
+                - output_schema
+            type: object
+        EvaluationTemplate:
+            properties:
+                content_hash:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                description:
+                    type: string
+                human_review:
+                    nullable: true
+                    allOf:
+                        - $ref: '#/components/schemas/HumanReviewConfig'
+                id:
+                    type: string
+                method_kind:
+                    enum:
+                        - deterministic
+                        - performance-cost
+                        - llm-judge
+                        - human-review
+                        - python-plugin
+                    type: string
+                metrics:
+                    items:
+                        $ref: '#/components/schemas/EvaluationMetricDefinition'
+                    minItems: 1
+                    type: array
+                name:
+                    type: string
+                parameters:
+                    items:
+                        $ref: '#/components/schemas/TemplateParameter'
+                    type: array
+                plugin:
+                    allOf:
+                        - $ref: '#/components/schemas/PluginReference'
+                    nullable: true
+                required_input_paths:
+                    items:
+                        type: string
+                    type: array
+                required_reference_paths:
+                    items:
+                        type: string
+                    type: array
+                reference_policy:
+                    enum:
+                        - none
+                        - optional
+                        - required
+                    type: string
+                source:
+                    enum:
+                        - builtin
+                        - user
+                    type: string
+                version:
+                    type: string
+            required:
+                - id
+                - version
+                - name
+                - method_kind
+                - metrics
+                - source
+                - content_hash
+                - created_at
+            type: object
+        EvaluationTemplateList:
+            properties:
+                items:
+                    items:
+                        $ref: '#/components/schemas/EvaluationTemplate'
+                    type: array
+            required:
+                - items
+            type: object
+        EvaluatorSpec:
+            properties:
+                case_sensitive:
+                    type: boolean
+                direction:
+                    enum:
+                        - higher
+                        - lower
+                        - target
+                    type: string
+                expected: {}
+                fields:
+                    items:
+                        properties:
+                            output_path:
+                                type: string
+                            reference_path:
+                                type: string
+                            weight:
+                                minimum: 1e-06
+                                type: number
+                        required:
+                            - reference_path
+                            - output_path
+                            - weight
+                        type: object
+                    type: array
+                name:
+                    type: string
+                output_path:
+                    type: string
+                pattern:
+                    type: string
+                reference_path:
+                    type: string
+                target:
+                    nullable: true
+                    type: number
+                tolerance:
+                    minimum: 0
+                    type: number
+                type:
+                    enum:
+                        - exact-match
+                        - contains
+                        - regex
+                        - numeric-tolerance
+                        - json-path-equals
+                        - weighted-fields
+                    type: string
+                weight:
+                    minimum: 0
+                    type: number
+            required:
+                - name
+                - type
+            type: object
+        ExecutionPolicy:
+            properties:
+                case_limit:
+                    type: integer
+                cold_start:
+                    type: boolean
+                concurrency:
+                    type: integer
+                graceful_failure:
+                    type: boolean
+                rate_limit_per_second:
+                    type: number
+                request_timeout_ms:
+                    format: int64
+                    type: integer
+                retry_limit:
+                    type: integer
+                version:
+                    type: string
+                warmup_count:
+                    type: integer
+            type: object
+        GateCheck:
+            properties:
+                baseline:
+                    nullable: true
+                    type: number
+                baseline_version:
+                    type: string
+                candidate:
+                    nullable: true
+                    type: number
+                candidate_version:
+                    type: string
+                delta:
+                    nullable: true
+                    type: number
+                metric:
+                    type: string
+                passed:
+                    type: boolean
+                reason:
+                    type: string
+                required:
+                    type: boolean
+                slice:
+                    additionalProperties:
+                        type: string
+                    type: object
+            required:
+                - metric
+                - passed
+                - required
+                - reason
+            type: object
+        GateRequest:
+            additionalProperties: false
+            properties:
+                baseline_run_id:
+                    type: string
+                candidate_run_id:
+                    type: string
+                rules:
+                    items:
+                        $ref: '#/components/schemas/GateRule'
+                    type: array
+            required:
+                - baseline_run_id
+                - candidate_run_id
+                - rules
+            type: object
+        GateResult:
+            properties:
+                checks:
+                    items:
+                        $ref: '#/components/schemas/GateCheck'
+                    type: array
+                passed:
+                    type: boolean
+            required:
+                - passed
+                - checks
+            type: object
+        GateRule:
+            additionalProperties: false
+            properties:
+                direction:
+                    enum:
+                        - higher
+                        - lower
+                        - target
+                    type: string
+                metric:
+                    type: string
+                minimum_samples:
+                    type: integer
+                required:
+                    type: boolean
+                slice:
+                    additionalProperties:
+                        type: string
+                    type: object
+                threshold:
+                    type: number
+            required:
+                - metric
+                - direction
+                - threshold
+                - required
+            type: object
+        Health:
+            properties:
+                checks:
+                    additionalProperties:
+                        type: string
+                    type: object
+                status:
+                    enum:
+                        - ok
+                        - degraded
+                    type: string
+                version:
+                    type: string
+            required:
+                - status
+                - version
+            type: object
+        ImportSession:
+            properties:
+                artifact_id:
+                    type: string
+                case_count:
+                    type: integer
+                confirmed_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                dataset_id:
+                    type: string
+                errors:
+                    items:
+                        additionalProperties: true
+                        type: object
+                    type: array
+                filename:
+                    type: string
+                format:
+                    enum:
+                        - csv
+                        - jsonl
+                        - json
+                        - parquet
+                        - coco
+                        - label-studio
+                        - srt
+                        - vtt
+                    type: string
+                id:
+                    type: string
+                preview:
+                    items:
+                        additionalProperties: true
+                        type: object
+                    type: array
+                schema:
+                    $ref: '#/components/schemas/DatasetSchema'
+                status:
+                    enum:
+                        - preview
+                        - rejected
+                        - confirmed
+                    type: string
+            required:
+                - id
+                - dataset_id
+                - status
+                - format
+                - filename
+                - artifact_id
+                - schema
+                - preview
+                - errors
+                - case_count
+                - created_at
+            type: object
+        InferredField:
+            properties:
+                distinct:
+                    type: integer
+                name:
+                    type: string
+                nullable:
+                    type: boolean
+                sample_value: {}
+                type:
+                    enum:
+                        - string
+                        - integer
+                        - number
+                        - boolean
+                        - datetime
+                        - object
+                        - array
+                        - null
+                    type: string
+            required:
+                - name
+                - type
+                - nullable
+                - distinct
+            type: object
+        MetricConfidenceInterval:
+            properties:
+                available:
+                    type: boolean
+                confidence:
+                    type: number
+                lower:
+                    nullable: true
+                    type: number
+                metric_name:
+                    type: string
+                metric_version:
+                    type: string
+                reason:
+                    type: string
+                sample_count:
+                    type: integer
+                slice:
+                    additionalProperties:
+                        type: string
+                    type: object
+                upper:
+                    nullable: true
+                    type: number
+                value:
+                    type: number
+            required:
+                - metric_name
+                - metric_version
+                - value
+                - confidence
+                - sample_count
+                - available
+            type: object
+        MetricConfig:
+            additionalProperties: false
+            properties:
+                asr:
+                    additionalProperties: false
+                    properties:
+                        domain_terms:
+                            items:
+                                type: string
+                            type: array
+                        hallucination_repeat_threshold:
+                            minimum: 1
+                            type: integer
+                        timestamp_tolerance_seconds:
+                            minimum: 0
+                            type: number
+                    type: object
+                confidence_threshold:
+                    maximum: 1
+                    minimum: 0
+                    type: number
+                evaluators:
+                    items:
+                        $ref: '#/components/schemas/EvaluatorSpec'
+                    type: array
+                ocr:
+                    additionalProperties: false
+                    properties:
+                        box_iou_threshold:
+                            maximum: 1
+                            minimum: 0
+                            type: number
+                    type: object
+                text_normalization:
+                    enum:
+                        - unicode-default
+                        - unicode-cased
+                        - unicode-cased-punctuation
+                    type: string
+                tts:
+                    additionalProperties: false
+                    properties:
+                        clipping_amplitude:
+                            maximum: 1
+                            minimum: 1e-06
+                            type: number
+                        silence_dbfs:
+                            maximum: 0
+                            minimum: -120
+                            type: number
+                        target_lufs:
+                            maximum: 0
+                            minimum: -70
+                            type: number
+                    type: object
+                version:
+                    type: string
+            type: object
+        MetricDelta:
+            properties:
+                baseline:
+                    type: number
+                candidate:
+                    type: number
+                delta:
+                    type: number
+                direction:
+                    enum:
+                        - higher
+                        - lower
+                        - target
+                    type: string
+                is_regression:
+                    type: boolean
+                name:
+                    type: string
+                statistical:
+                    $ref: '#/components/schemas/PairedResult'
+                statistical_status:
+                    type: string
+                version:
+                    type: string
+            required:
+                - name
+                - version
+                - baseline
+                - candidate
+                - delta
+                - is_regression
+                - statistical_status
+            type: object
+        MetricResult:
+            properties:
+                case_result_id:
+                    nullable: true
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                denominator:
+                    type: number
+                direction:
+                    enum:
+                        - higher
+                        - lower
+                        - target
+                    type: string
+                id:
+                    type: string
+                input_result_version:
+                    type: string
+                metric_name:
+                    type: string
+                metric_version:
+                    type: string
+                numerator:
+                    type: number
+                run_id:
+                    type: string
+                sample_count:
+                    type: integer
+                scope:
+                    enum:
+                        - case
+                        - aggregate
+                        - slice
+                    type: string
+                slice:
+                    additionalProperties:
+                        type: string
+                    type: object
+                target:
+                    nullable: true
+                    type: number
+                value:
+                    type: number
+            required:
+                - id
+                - run_id
+                - metric_name
+                - metric_version
+                - scope
+                - value
+                - sample_count
+                - input_result_version
+            type: object
+        CaseResult:
+            additionalProperties: true
+            type: object
+        RunResultDetail:
+            properties:
+                result:
+                    $ref: '#/components/schemas/CaseResult'
+                case:
+                    additionalProperties: true
+                    type: object
+            required:
+                - result
+                - case
+            type: object
+        Page:
+            properties:
+                total:
+                    type: integer
+                    format: int64
+                next_cursor:
+                    nullable: true
+                    type: string
+            type: object
+        PairedResult:
+            properties:
+                delta:
+                    type: number
+                interval:
+                    $ref: '#/components/schemas/ConfidenceInterval'
+                p_value:
+                    nullable: true
+                    type: number
+                reproducible:
+                    type: boolean
+                samples:
+                    type: integer
+            required:
+                - delta
+                - samples
+                - reproducible
+            type: object
+        PlanExecution:
+            properties:
+                completed_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                id:
+                    type: string
+                idempotency_key:
+                    type: string
+                item_count:
+                    type: integer
+                plan_id:
+                    type: string
+                plan_version:
+                    type: string
+                run_group_id:
+                    type: string
+                started_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                status:
+                    enum:
+                        - queued
+                        - running
+                        - succeeded
+                        - failed
+                        - cancelled
+                    type: string
+            required:
+                - id
+                - plan_id
+                - plan_version
+                - run_group_id
+                - status
+                - item_count
+                - created_at
+            type: object
+        PlanMatrixItem:
+            properties:
+                candidate_snapshot_id:
+                    type: string
+                cold_start:
+                    type: boolean
+                created_at:
+                    format: date-time
+                    type: string
+                execution_id:
+                    type: string
+                id:
+                    type: string
+                plan_id:
+                    type: string
+                random_seed:
+                    format: int64
+                    type: integer
+                repetition:
+                    type: integer
+                run_id:
+                    type: string
+                slice:
+                    additionalProperties:
+                        type: string
+                    type: object
+                solution_id:
+                    type: string
+                status:
+                    type: string
+            required:
+                - id
+                - execution_id
+                - plan_id
+                - solution_id
+                - candidate_snapshot_id
+                - run_id
+                - repetition
+                - random_seed
+                - status
+                - created_at
+            type: object
+        PlanSnapshot:
+            properties:
+                configuration_hash:
+                    type: string
+                dataset_version_id:
+                    type: string
+                evaluations:
+                    items:
+                        $ref: '#/components/schemas/ResolvedEvaluationBinding'
+                    minItems: 1
+                    type: array
+                execution_parameters:
+                    $ref: '#/components/schemas/ExecutionPolicy'
+                random_seed:
+                    format: int64
+                    type: integer
+                repetitions:
+                    minimum: 1
+                    type: integer
+                slices:
+                    items:
+                        $ref: '#/components/schemas/SliceSelector'
+                    type: array
+                solutions:
+                    items:
+                        $ref: '#/components/schemas/SolutionRevisionRef'
+                    minItems: 1
+                    type: array
+                task:
+                    properties:
+                        id:
+                            type: string
+                        version:
+                            type: string
+                    required:
+                        - id
+                        - version
+                    type: object
+                version:
+                    type: string
+            required:
+                - version
+                - task
+                - dataset_version_id
+                - solutions
+                - evaluations
+                - repetitions
+                - execution_parameters
+                - configuration_hash
+            type: object
+        PluginReference:
+            properties:
+                artifact_id:
+                    type: string
+                cpus:
+                    type: number
+                dependencies:
+                    items:
+                        type: string
+                    type: array
+                entrypoint:
+                    type: string
+                memory_mb:
+                    type: integer
+                network_allowlist:
+                    items:
+                        type: string
+                    type: array
+                runtime_image:
+                    type: string
+                timeout_seconds:
+                    type: integer
+            required:
+                - artifact_id
+                - entrypoint
+                - runtime_image
+            type: object
+        RegressionEvent:
+            properties:
+                created_at:
+                    format: date-time
+                    type: string
+                details:
+                    additionalProperties: true
+                    type: object
+                execution_id:
+                    type: string
+                id:
+                    type: string
+                kind:
+                    type: string
+                plan_id:
+                    type: string
+                schedule_id:
+                    type: string
+                severity:
+                    type: string
+            required:
+                - id
+                - schedule_id
+                - plan_id
+                - execution_id
+                - kind
+                - severity
+                - details
+                - created_at
+            type: object
+        RegressionSchedule:
+            properties:
+                cadence:
+                    enum:
+                        - hourly
+                        - daily
+                        - weekly
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                enabled:
+                    type: boolean
+                id:
+                    type: string
+                idempotency_window_seconds:
+                    type: integer
+                name:
+                    type: string
+                next_run_at:
+                    format: date-time
+                    type: string
+                notification_policy:
+                    enum:
+                        - never
+                        - failures
+                        - regressions
+                        - always
+                    type: string
+                plan_id:
+                    type: string
+                timezone:
+                    type: string
+                updated_at:
+                    format: date-time
+                    type: string
+            required:
+                - plan_id
+                - name
+                - enabled
+                - cadence
+                - timezone
+                - next_run_at
+                - notification_policy
+                - idempotency_window_seconds
+            type: object
+        RegressionScheduleTriggerSkipped:
+            additionalProperties: false
+            properties:
+                executed:
+                    const: false
+                    type: boolean
+                next_run_at:
+                    format: date-time
+                    type: string
+                reason:
+                    enum:
+                        - not_due
+                        - schedule_disabled
+                    type: string
+            required:
+                - executed
+                - reason
+                - next_run_at
+            type: object
+        RegressionScheduleTriggered:
+            additionalProperties: false
+            properties:
+                executed:
+                    const: true
+                    type: boolean
+                execution:
+                    $ref: '#/components/schemas/PlanExecution'
+                reused:
+                    description: True when the trigger reused an existing idempotent Plan execution.
+                    type: boolean
+            required:
+                - executed
+                - execution
+                - reused
+            type: object
+        ResolvedEvaluationBinding:
+            additionalProperties: true
+            type: object
+        ResolvedMetricDefinition:
+            additionalProperties: true
+            type: object
+        ReviewAdjudication:
+            additionalProperties: false
+            properties:
+                adjudicator:
+                    type: string
+                review_output:
+                    additionalProperties: true
+                    type: object
+                verdict:
+                    enum:
+                        - pass
+                        - fail
+                        - uncertain
+                    type: string
+            required:
+                - verdict
+                - adjudicator
+            type: object
+        ReviewDecision:
+            properties:
+                id:
+                    type: string
+                item_id:
+                    type: string
+                notes:
+                    type: string
+                reviewed_at:
+                    format: date-time
+                    type: string
+                review_output:
+                    additionalProperties: true
+                    type: object
+                reviewer:
+                    type: string
+                score:
+                    maximum: 5
+                    minimum: 1
+                    nullable: true
+                    type: integer
+                verdict:
+                    enum:
+                        - pending
+                        - pass
+                        - fail
+                        - uncertain
+                    type: string
+            required:
+                - id
+                - item_id
+                - reviewer
+                - verdict
+                - notes
+                - reviewed_at
+            type: object
+        ReviewItem:
+            properties:
+                adjudicated_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                adjudicator:
+                    type: string
+                automatic_metrics:
+                    additionalProperties:
+                        type: number
+                    type: object
+                case_id:
+                    type: string
+                case_result_id:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                decisions:
+                    items:
+                        $ref: '#/components/schemas/ReviewDecision'
+                    type: array
+                external_id:
+                    type: string
+                final_verdict:
+                    enum:
+                        - pass
+                        - fail
+                        - uncertain
+                    nullable: true
+                    type: string
+                final_review_output:
+                    additionalProperties: true
+                    type: object
+                id:
+                    type: string
+                input:
+                    additionalProperties: true
+                    type: object
+                latency_ms:
+                    format: int64
+                    type: integer
+                normalized_output:
+                    additionalProperties: true
+                    type: object
+                notes:
+                    type: string
+                ordinal:
+                    type: integer
+                reference_output:
+                    additionalProperties: true
+                    type: object
+                reviewed_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                review_output:
+                    additionalProperties: true
+                    type: object
+                reviewer:
+                    type: string
+                score:
+                    maximum: 5
+                    minimum: 1
+                    nullable: true
+                    type: integer
+                session_id:
+                    type: string
+                solution_id:
+                    type: string
+                solution_name:
+                    type: string
+                verdict:
+                    enum:
+                        - pending
+                        - pass
+                        - fail
+                        - uncertain
+                    type: string
+            required:
+                - id
+                - session_id
+                - case_result_id
+                - case_id
+                - external_id
+                - verdict
+                - ordinal
+                - created_at
+            type: object
+        ReviewItemList:
+            properties:
+                items:
+                    items:
+                        $ref: '#/components/schemas/ReviewItem'
+                    type: array
+            required:
+                - items
+            type: object
+        ReviewItemUpdate:
+            additionalProperties: false
+            properties:
+                notes:
+                    type: string
+                review_output:
+                    additionalProperties: true
+                    type: object
+                reviewer:
+                    type: string
+                score:
+                    maximum: 5
+                    minimum: 1
+                    nullable: true
+                    type: integer
+                verdict:
+                    enum:
+                        - pending
+                        - pass
+                        - fail
+                        - uncertain
+                    type: string
+            required:
+                - verdict
+            type: object
+        ReviewItemUpdateResult:
+            properties:
+                item:
+                    $ref: '#/components/schemas/ReviewItem'
+                session:
+                    $ref: '#/components/schemas/ReviewSession'
+            required:
+                - item
+                - session
+            type: object
+        ReviewList:
+            properties:
+                items:
+                    items:
+                        $ref: '#/components/schemas/ReviewSession'
+                    type: array
+            required:
+                - items
+            type: object
+        ReviewReport:
+            properties:
+                items:
+                    items:
+                        $ref: '#/components/schemas/ReviewItem'
+                    type: array
+                session:
+                    $ref: '#/components/schemas/ReviewSession'
+            required:
+                - session
+                - items
+            type: object
+        ReviewSession:
+            properties:
+                blind:
+                    type: boolean
+                completed_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                hide_metrics:
+                    type: boolean
+                evaluation_binding_name:
+                    type: string
+                evaluation_template_id:
+                    type: string
+                evaluation_template_version:
+                    type: string
+                id:
+                    type: string
+                name:
+                    type: string
+                run_id:
+                    type: string
+                review_config:
+                    nullable: true
+                    allOf:
+                        - $ref: '#/components/schemas/HumanReviewConfig'
+                status:
+                    enum:
+                        - open
+                        - completed
+                    type: string
+                summary:
+                    $ref: '#/components/schemas/ReviewSummary'
+            required:
+                - id
+                - run_id
+                - name
+                - status
+                - summary
+                - created_at
+            type: object
+        ReviewSummary:
+            properties:
+                agreement:
+                    nullable: true
+                    type: number
+                agreement_status:
+                    enum:
+                        - available
+                        - insufficient_sample
+                    type: string
+                completion_rate:
+                    type: number
+                conflicted_items:
+                    type: integer
+                consistent_items:
+                    type: integer
+                failed:
+                    type: integer
+                finalized_items:
+                    type: integer
+                independent_reviews:
+                    type: integer
+                kappa:
+                    nullable: true
+                    type: number
+                mean_score:
+                    nullable: true
+                    type: number
+                multi_reviewer_items:
+                    type: integer
+                pass_rate:
+                    nullable: true
+                    type: number
+                passed:
+                    type: integer
+                pending:
+                    type: integer
+                reviewed:
+                    type: integer
+                score_std_dev:
+                    nullable: true
+                    type: number
+                total:
+                    type: integer
+                uncertain:
+                    type: integer
+                uncertain_rate:
+                    type: number
+                unresolved_conflicts:
+                    type: integer
+            required:
+                - total
+                - reviewed
+                - pending
+                - passed
+                - failed
+                - uncertain
+                - completion_rate
+                - uncertain_rate
+                - independent_reviews
+                - multi_reviewer_items
+                - consistent_items
+                - conflicted_items
+                - unresolved_conflicts
+                - finalized_items
+            type: object
+        Run:
+            properties:
+                baseline:
+                    type: boolean
+                budget:
+                    additionalProperties: true
+                    type: object
+                candidate_snapshot_id:
+                    type: string
+                case_limit:
+                    type: integer
+                cold_start:
+                    type: boolean
+                completed_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                completed_cases:
+                    type: integer
+                configuration_hash:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                dataset_version_id:
+                    type: string
+                environment_hash:
+                    type: string
+                execution_policy:
+                    additionalProperties: true
+                    type: object
+                failed_cases:
+                    type: integer
+                graceful_failure:
+                    type: boolean
+                id:
+                    type: string
+                judge_policy:
+                    additionalProperties: true
+                    nullable: true
+                    type: object
+                matrix_item_id:
+                    type: string
+                max_concurrency:
+                    type: integer
+                max_cost_usd:
+                    type: number
+                max_duration_seconds:
+                    type: integer
+                max_tokens:
+                    format: int64
+                    type: integer
+                plan_execution_id:
+                    type: string
+                plan_id:
+                    type: string
+                priority:
+                    enum:
+                        - batch
+                        - interactive
+                    type: string
+                queue_name:
+                    type: string
+                random_seed:
+                    format: int64
+                    type: integer
+                repetition:
+                    type: integer
+                retry_limit:
+                    type: integer
+                slice:
+                    additionalProperties:
+                        type: string
+                    type: object
+                solution_id:
+                    type: string
+                started_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                status:
+                    enum:
+                        - queued
+                        - running
+                        - succeeded
+                        - failed
+                        - cancelled
+                    type: string
+                summary:
+                    $ref: '#/components/schemas/RunSummary'
+                tags:
+                    additionalProperties:
+                        type: string
+                    type: object
+                task_id:
+                    type: string
+                total_cases:
+                    type: integer
+                waiting_reason:
+                    type: string
+                warmup_count:
+                    type: integer
+            required:
+                - id
+                - task_id
+                - dataset_version_id
+                - solution_id
+                - status
+                - total_cases
+                - completed_cases
+                - failed_cases
+                - created_at
+                - summary
+            type: object
+        RunComparison:
+            properties:
+                baseline_run_id:
+                    type: string
+                candidates:
+                    items:
+                        $ref: '#/components/schemas/RunComparisonCandidate'
+                    type: array
+                compatible:
+                    type: boolean
+            required:
+                - compatible
+                - baseline_run_id
+                - candidates
+            type: object
+        RunComparisonCandidate:
+            properties:
+                cost:
+                    $ref: '#/components/schemas/MetricDelta'
+                latency:
+                    $ref: '#/components/schemas/MetricDelta'
+                metrics:
+                    items:
+                        $ref: '#/components/schemas/MetricDelta'
+                    type: array
+                quality:
+                    items:
+                        $ref: '#/components/schemas/MetricDelta'
+                    type: array
+                real_time_factor:
+                    $ref: '#/components/schemas/MetricDelta'
+                regressions:
+                    items:
+                        additionalProperties: true
+                        type: object
+                    type: array
+                run_id:
+                    type: string
+            required:
+                - run_id
+                - metrics
+                - quality
+                - regressions
+            type: object
+        RunCreate:
+            additionalProperties: false
+            properties:
+                baseline:
+                    default: false
+                    type: boolean
+                candidate_snapshot_id:
+                    type: string
+                dataset_version_id:
+                    type: string
+                max_cost_usd:
+                    minimum: 0
+                    type: number
+                max_duration_seconds:
+                    minimum: 0
+                    type: integer
+                max_tokens:
+                    format: int64
+                    minimum: 0
+                    type: integer
+                priority:
+                    default: batch
+                    enum:
+                        - batch
+                        - interactive
+                    type: string
+                solution_id:
+                    type: string
+                tags:
+                    additionalProperties:
+                        type: string
+                    type: object
+                task_id:
+                    type: string
+            required:
+                - task_id
+                - dataset_version_id
+                - solution_id
+            type: object
+        RunGroup:
+            properties:
+                baseline_run_id:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                id:
+                    type: string
+                name:
+                    type: string
+                tags:
+                    additionalProperties:
+                        type: string
+                    type: object
+                task_id:
+                    type: string
+                updated_at:
+                    format: date-time
+                    type: string
+            required:
+                - id
+                - name
+                - task_id
+                - created_at
+                - updated_at
+            type: object
+        RunList:
+            allOf:
+                - $ref: '#/components/schemas/Page'
+                - properties:
+                    items:
+                        items:
+                            $ref: '#/components/schemas/Run'
+                        type: array
+                  required:
+                    - items
+                  type: object
+        RunReport:
+            properties:
+                api_version:
+                    type: string
+                case_results:
+                    items:
+                        additionalProperties: true
+                        type: object
+                    type: array
+                confidence_intervals:
+                    items:
+                        $ref: '#/components/schemas/MetricConfidenceInterval'
+                    type: array
+                dataset_version:
+                    $ref: '#/components/schemas/DatasetVersion'
+                generated_at:
+                    format: date-time
+                    type: string
+                metrics:
+                    items:
+                        $ref: '#/components/schemas/MetricResult'
+                    type: array
+                reviews:
+                    items:
+                        $ref: '#/components/schemas/ReviewReport'
+                    type: array
+                run:
+                    $ref: '#/components/schemas/Run'
+                solution:
+                    $ref: '#/components/schemas/Solution'
+                task:
+                    $ref: '#/components/schemas/Task'
+            required:
+                - api_version
+                - generated_at
+                - run
+                - task
+                - dataset_version
+                - solution
+                - metrics
+                - confidence_intervals
+                - case_results
+                - reviews
+            type: object
+        RunSummary:
+            properties:
+                execution:
+                    $ref: '#/components/schemas/RunExecutionStatistics'
+                computations:
+                    type: array
+                    items: {$ref: '#/components/schemas/MetricComputation'}
+                cost:
+                    additionalProperties: true
+                    type: object
+                mapping:
+                    nullable: true
+                    properties:
+                        hash:
+                            type: string
+                        version:
+                            type: string
+                    required:
+                        - version
+                        - hash
+                    type: object
+                metrics:
+                    items:
+                        additionalProperties: true
+                        type: object
+                    type: array
+                usage:
+                    additionalProperties: true
+                    type: object
+            type: object
+        RunExecutionStatistics:
+            description: 系统从已完成个案聚合的执行统计，独立于评测指标；无结果时成功率和耗时为 null。
+            type: object
+            required: [completed_cases, succeeded_cases, failed_cases, success_rate, latency_mean_ms]
+            properties:
+                completed_cases:
+                    type: integer
+                    minimum: 0
+                succeeded_cases:
+                    type: integer
+                    minimum: 0
+                failed_cases:
+                    type: integer
+                    minimum: 0
+                success_rate:
+                    description: 最终状态 succeeded 的个案数除以已完成个案数；重试恢复成功计为成功。
+                    type: number
+                    nullable: true
+                    minimum: 0
+                    maximum: 1
+                latency_mean_ms:
+                    description: 已完成个案 latency_ms 的平均值，含失败且不含排队。
+                    type: number
+                    nullable: true
+        SchemaConfirmation:
+            additionalProperties: false
+            properties:
+                fields:
+                    items:
+                        $ref: '#/components/schemas/InferredField'
+                    type: array
+                id_field:
+                    type: string
+                label_field:
+                    type: string
+                reference_fields:
+                    items:
+                        type: string
+                    type: array
+                retention_days:
+                    minimum: 0
+                    type: integer
+                sensitive_fields:
+                    items:
+                        type: string
+                    type: array
+                slice_candidates:
+                    items:
+                        properties:
+                            distinct:
+                                type: integer
+                            field:
+                                type: string
+                            recommended:
+                                type: boolean
+                        type: object
+                    type: array
+            required:
+                - id_field
+                - fields
+            type: object
+        SliceSelector:
+            properties:
+                challenge:
+                    type: boolean
+                field:
+                    type: string
+                holdout:
+                    type: boolean
+                values:
+                    items:
+                        type: string
+                    type: array
+            required:
+                - field
+            type: object
+        Solution:
+            properties:
+                provider:
+                    type: string
+                manifest:
+                    $ref: '#/components/schemas/SolutionManifest'
+                configuration_hash:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                id:
+                    type: string
+                legacy_public_model:
+                    type: boolean
+                name:
+                    type: string
+                parameter_hash:
+                    type: string
+                solution_template_id:
+                    type: string
+                solution_template_version:
+                    type: string
+                task_id:
+                    type: string
+                task_version:
+                    type: string
+                template_content_hash:
+                    type: string
+                resolved_parameters:
+                    type: object
+                    additionalProperties: true
+                updated_at:
+                    format: date-time
+                    type: string
+                version:
+                    type: string
+            required:
+                - id
+                - name
+                - version
+                - task_id
+                - task_version
+                - solution_template_id
+                - solution_template_version
+                - configuration_hash
+                - created_at
+                - updated_at
+            type: object
+        SolutionList:
+            allOf:
+                - $ref: '#/components/schemas/Page'
+                - properties:
+                    items:
+                        items:
+                            $ref: '#/components/schemas/Solution'
+                        type: array
+                  required:
+                    - items
+                  type: object
+        SolutionManifest:
+            properties:
+                api_version:
+                    const: solutionbench/v1
+                code:
+                    type: string
+                config:
+                    additionalProperties: true
+                    type: object
+                dependencies:
+                    items:
+                        type: string
+                    type: array
+                input_mapping:
+                    additionalProperties:
+                        type: string
+                    type: object
+                kind:
+                    const: Solution
+                mapping:
+                    properties:
+                        input:
+                            additionalProperties: true
+                            minProperties: 1
+                            type: object
+                        output:
+                            additionalProperties: true
+                            minProperties: 1
+                            type: object
+                        version:
+                            const: solutionbench/mapping/v1
+                    required:
+                        - version
+                        - input
+                        - output
+                    type: object
+                name:
+                    type: string
+                output:
+                    properties:
+                        format:
+                            type: string
+                        label_path:
+                            type: string
+                        response_mapping:
+                            additionalProperties:
+                                type: string
+                            type: object
+                        static:
+                            type: object
+                        value_path:
+                            type: string
+                    required:
+                        - format
+                    type: object
+                provider:
+                    enum:
+                        - openai-compatible
+                        - http
+                        - python-code
+                    type: string
+                runtime:
+                    additionalProperties: true
+                    type: object
+                task:
+                    properties:
+                        id:
+                            type: string
+                        kind:
+                            enum:
+                                - text-classification
+                                - single-stage
+                                - ocr
+                                - asr
+                                - tts
+                            type: string
+                        version:
+                            type: string
+                    required:
+                        - id
+                        - kind
+                        - version
+                    type: object
+                version:
+                    type: string
+            required:
+                - api_version
+                - kind
+                - name
+                - version
+                - provider
+                - task
+                - mapping
+            type: object
+        SolutionRevisionRef:
+            properties:
+                candidate_snapshot_id:
+                    type: string
+                solution_id:
+                    type: string
+                version:
+                    type: string
+            required:
+                - solution_id
+                - version
+            type: object
+        SolutionTemplate:
+            properties:
+                content_hash:
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                description:
+                    type: string
+                id:
+                    type: string
+                manifest:
+                    additionalProperties: true
+                    type: object
+                name:
+                    type: string
+                parameters:
+                    items:
+                        $ref: '#/components/schemas/TemplateParameter'
+                    type: array
+                source:
+                    enum:
+                        - builtin
+                        - user
+                    type: string
+                version:
+                    type: string
+            required:
+                - id
+                - version
+                - name
+                - manifest
+                - source
+                - content_hash
+                - created_at
+            type: object
+        SolutionTemplateInstantiateRequest:
+            properties:
+                parameters:
+                    additionalProperties: true
+                    description: 所有模板（包括历史版本）均要求显式提供非空白 name；旧模板的默认名称不会代替输入。
+                    properties:
+                        name:
+                            type: string
+                            minLength: 1
+                            pattern: '\S'
+                    required:
+                        - name
+                    type: object
+                task_id:
+                    type: string
+                task_version:
+                    type: string
+            required:
+                - task_id
+                - parameters
+            type: object
+        SolutionFromTemplateRequest:
+            allOf:
+                - $ref: '#/components/schemas/SolutionTemplateInstantiateRequest'
+                - type: object
+                  properties:
+                      template_id:
+                          type: string
+                      template_version:
+                          type: string
+                  required:
+                      - template_id
+        SolutionTemplateList:
+            properties:
+                items:
+                    items:
+                        $ref: '#/components/schemas/SolutionTemplate'
+                    type: array
+            required:
+                - items
+            type: object
+        SystemDiagnostics:
+            properties:
+                api_token_enabled:
+                    type: boolean
+                checks:
+                    additionalProperties:
+                        type: string
+                    type: object
+                deployment_profile:
+                    type: string
+                migration_version:
+                    type: string
+                remediation_codes:
+                    items:
+                        type: string
+                    type: array
+                status:
+                    enum:
+                        - ok
+                        - degraded
+                    type: string
+            required:
+                - status
+                - checks
+                - remediation_codes
+                - deployment_profile
+                - api_token_enabled
+            type: object
+        Task:
+            type: object
+            required: [id, name, version, kind, labels, input_schema, output_schema, created_at, schema_version]
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                version:
+                    type: string
+                kind:
+                    type: string
+                labels:
+                    type: array
+                    items:
+                        type: string
+                input_schema:
+                    type: object
+                    additionalProperties: true
+                output_schema:
+                    type: object
+                    additionalProperties: true
+                reference_schema:
+                    type: object
+                    additionalProperties: true
+                asset_schema:
+                    type: object
+                    additionalProperties: true
+                metric_config:
+                    type: object
+                    additionalProperties: true
+                legacy_metric_config:
+                    type: boolean
+                created_at:
+                    type: string
+                    format: date-time
+                schema_version:
+                    type: integer
+        TaskCreate:
+            additionalProperties: false
+            properties:
+                asset_schema:
+                    additionalProperties: true
+                    type: object
+                id:
+                    type: string
+                input_schema:
+                    additionalProperties: true
+                    type: object
+                labels:
+                    items:
+                        type: string
+                    type: array
+                name:
+                    type: string
+                output_schema:
+                    additionalProperties: true
+                    type: object
+                reference_schema:
+                    additionalProperties: true
+                    type: object
+                task_kind:
+                    enum:
+                        - text-classification
+                        - single-stage
+                        - ocr
+                        - asr
+                        - tts
+                    type: string
+                version:
+                    type: string
+            required:
+                - id
+                - name
+                - version
+                - task_kind
+                - input_schema
+                - output_schema
+            type: object
+        TaskList:
+            allOf:
+                - $ref: '#/components/schemas/Page'
+                - properties:
+                    items:
+                        items:
+                            $ref: '#/components/schemas/Task'
+                        type: array
+                  required:
+                    - items
+                  type: object
+        TemplateParameter:
+            properties:
+                default: {}
+                description:
+                    type: string
+                min_items:
+                    type: integer
+                name:
+                    type: string
+                options:
+                    items:
+                        type: string
+                    type: array
+                required:
+                    type: boolean
+                type:
+                    enum:
+                        - string
+                        - string-list
+                        - boolean
+                        - object
+                        - integer
+                        - number
+                    type: string
+            required:
+                - name
+                - description
+                - type
+                - required
+            type: object
+        UploadSession:
+            properties:
+                artifact_id:
+                    type: string
+                chunk_size:
+                    format: int64
+                    type: integer
+                completed_at:
+                    format: date-time
+                    nullable: true
+                    type: string
+                created_at:
+                    format: date-time
+                    type: string
+                declared_size:
+                    format: int64
+                    type: integer
+                expected_hash:
+                    type: string
+                expires_at:
+                    format: date-time
+                    type: string
+                filename:
+                    type: string
+                id:
+                    type: string
+                kind:
+                    type: string
+                media_type:
+                    type: string
+                next_offset:
+                    format: int64
+                    type: integer
+                received_size:
+                    format: int64
+                    type: integer
+                status:
+                    type: string
+                target_id:
+                    type: string
+                updated_at:
+                    format: date-time
+                    type: string
+            required:
+                - id
+                - filename
+                - declared_size
+                - chunk_size
+                - received_size
+                - next_offset
+                - status
+                - expires_at
+            type: object
+        ValidationResult:
+            properties:
+                errors:
+                    items:
+                        type: string
+                    type: array
+                valid:
+                    type: boolean
+            required:
+                - valid
+                - errors
+            type: object
+info:
+    description: |
+        Versioned REST contract for the first SolutionBench vertical slice.
+        Live run events use the SSE endpoint and resume from the Last-Event-ID header.
+    title: SolutionBench Platform API
+    version: 0.1.0
+openapi: 3.0.3
+paths:
+    /api/v1/metrics/fields:
+        get:
+            operationId: getMetricFields
+            summary: 查询公式执行记录字段、函数和聚合方式
+            responses:
+                '200':
+                    description: 公式字段目录
+                    content:
+                        application/json:
+                            schema: {type: object, additionalProperties: true}
+    /api/v1/metrics/preview:
+        post:
+            operationId: previewMetric
+            summary: 使用样例预览指标公式，不调用方案服务
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema: {$ref: '#/components/schemas/MetricPreviewRequest'}
+            responses:
+                '200':
+                    description: 计算值、聚合和覆盖信息
+                    content:
+                        application/json:
+                            schema: {$ref: '#/components/schemas/MetricPreviewResult'}
+                '400':
+                    description: 无效公式或请求
+                    content:
+                        application/json:
+                            schema: {$ref: '#/components/schemas/ErrorEnvelope'}
+                '422':
+                    description: 样例计算失败
+                    content:
+                        application/json:
+                            schema: {$ref: '#/components/schemas/ErrorEnvelope'}
+    /api/v1/resource-deletions/plan:
+        post:
+            operationId: planResourceDeletion
+            tags: [resource-deletions]
+            description: 预览六类要素删除的直接与间接计划影响，不修改数据。
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            type: object
+                            required: [resource]
+                            properties:
+                                resource:
+                                    $ref: '#/components/schemas/ResourceRef'
+            responses:
+                '200':
+                    description: 影响预览和确认指纹。
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ResourceDeletionPlan'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '404':
+                    $ref: '#/components/responses/NotFound'
+                '409':
+                    description: 目标已删除，code 为 resource_deleted。
+    /api/v1/resource-deletions/apply:
+        post:
+            operationId: applyResourceDeletion
+            tags: [resource-deletions]
+            description: 显式确认并重新核验指纹后软删除；相同指纹重试幂等。历史记录保留。
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ResourceDeletionRequest'
+            responses:
+                '200':
+                    description: 已持久化的删除标记。
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ResourceDeletion'
+                '400':
+                    $ref: '#/components/responses/BadRequest'
+                '404':
+                    $ref: '#/components/responses/NotFound'
+                '409':
+                    description: 影响已变化，code 为 deletion_preview_stale；需新预览并再次确认。
+    /api/v1/plans/{planId}/availability:
+        get:
+            operationId: getPlanAvailability
+            tags: [plans]
+            parameters:
+                - $ref: '#/components/parameters/PlanID'
+            responses:
+                '200':
+                    description: 新执行是否可用及已删除的阻塞要素。
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PlanAvailability'
+                '404':
+                    $ref: '#/components/responses/NotFound'
+    /api/v1/artifacts:
+        get:
+            operationId: listArtifacts
+            parameters:
+                - $ref: '#/components/parameters/Cursor'
+                - $ref: '#/components/parameters/Limit'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ArtifactList'
+                    description: A paginated artifact list.
+            tags:
+                - artifacts
+        post:
+            operationId: createArtifact
+            parameters:
+                - $ref: '#/components/parameters/IdempotencyKey'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            requestBody:
+                content:
+                    multipart/form-data:
+                        schema:
+                            properties:
+                                file:
+                                    format: binary
+                                    type: string
+                                kind:
+                                    enum:
+                                        - dataset-source
+                                        - media
+                                        - raw-result
+                                        - report
+                                    type: string
+                            required:
+                                - kind
+                                - file
+                            type: object
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Artifact'
+                    description: The artifact metadata and object reference.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+            tags:
+                - artifacts
+    /api/v1/artifacts/{artifactId}:
+        get:
+            operationId: getArtifact
+            parameters:
+                - in: path
+                  name: artifactId
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Artifact'
+                    description: The requested artifact metadata.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - artifacts
+    /api/v1/audit-events:
+        get:
+            operationId: listAuditEvents
+            parameters:
+                - in: query
+                  name: client_type
+                  schema:
+                    type: string
+                - in: query
+                  name: operation
+                  schema:
+                    type: string
+                - in: query
+                  name: correlation_id
+                  schema:
+                    type: string
+                - in: query
+                  name: resource_type
+                  schema:
+                    type: string
+                - in: query
+                  name: resource_id
+                  schema:
+                    type: string
+                - in: query
+                  name: outcome
+                  schema:
+                    type: string
+                - in: query
+                  name: cursor
+                  schema:
+                    format: int64
+                    minimum: 0
+                    type: integer
+                - in: query
+                  name: limit
+                  schema:
+                    maximum: 200
+                    minimum: 1
+                    type: integer
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            $ref: '#/components/schemas/AuditEvent'
+                                        type: array
+                                    next_cursor:
+                                        format: int64
+                                        type: integer
+                                required:
+                                    - items
+                                type: object
+                    description: Append-only audit events.
+            tags:
+                - system
+    /api/v1/candidate-snapshots/{snapshotId}:
+        get:
+            operationId: getCandidateSnapshot
+            parameters:
+                - $ref: '#/components/parameters/SnapshotID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CandidateSnapshot'
+                    description: The requested Candidate Snapshot.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - snapshots
+    /api/v1/dataset-versions/{versionId}/cases:
+        get:
+            operationId: listDatasetCases
+            parameters:
+                - $ref: '#/components/parameters/VersionID'
+                - $ref: '#/components/parameters/Cursor'
+                - $ref: '#/components/parameters/Limit'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CaseList'
+                    description: A paginated immutable case list.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - datasets
+    /api/v1/dataset-versions/{versionId}/diff:
+        get:
+            operationId: getDatasetVersionDiff
+            parameters:
+                - $ref: '#/components/parameters/VersionID'
+                - in: query
+                  name: against
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DatasetVersionDiff'
+                    description: Case identity and content changes between two DatasetVersions.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - datasets
+    /api/v1/dataset-versions/{versionId}/quality:
+        get:
+            operationId: getDatasetVersionQuality
+            parameters:
+                - $ref: '#/components/parameters/VersionID'
+                - in: query
+                  name: training_version
+                  schema:
+                    type: string
+                - in: query
+                  name: drift_threshold
+                  schema:
+                    default: 0.1
+                    maximum: 1
+                    minimum: 1e-06
+                    type: number
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    drift:
+                                        items:
+                                            $ref: '#/components/schemas/DatasetDriftFinding'
+                                        type: array
+                                    issues:
+                                        items:
+                                            $ref: '#/components/schemas/DatasetQualityIssue'
+                                        type: array
+                                required:
+                                    - issues
+                                type: object
+                    description: Duplicate, leakage, drift, and governance findings.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - datasets
+    /api/v1/datasets:
+        get:
+            operationId: listDatasets
+            parameters:
+                - $ref: '#/components/parameters/Cursor'
+                - $ref: '#/components/parameters/Limit'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DatasetList'
+                    description: A paginated list of datasets.
+            tags:
+                - datasets
+        post:
+            operationId: createDataset
+            parameters:
+                - $ref: '#/components/parameters/IdempotencyKey'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/DatasetCreate'
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Dataset'
+                    description: The dataset was created.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+            tags:
+                - datasets
+    /api/v1/datasets/{datasetId}:
+        put:
+            operationId: updateDatasetMetadata
+            summary: Update dataset metadata without changing immutable versions.
+            parameters:
+                - $ref: '#/components/parameters/DatasetID'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            requestBody:
+                required: true
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/DatasetCreate'
+            responses:
+                "410":
+                    description: 目标已删除，code 为 resource_deleted。
+                "200":
+                    description: Updated dataset metadata.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Dataset'
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - datasets
+        get:
+            operationId: getDataset
+            parameters:
+                - $ref: '#/components/parameters/DatasetID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Dataset'
+                    description: The requested dataset.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - datasets
+    /api/v1/datasets/{datasetId}/imports:
+        post:
+            operationId: importDataset
+            parameters:
+                - $ref: '#/components/parameters/DatasetID'
+                - $ref: '#/components/parameters/IdempotencyKey'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            requestBody:
+                content:
+                    multipart/form-data:
+                        schema:
+                            properties:
+                                artifact_id:
+                                    description: Reference an existing source Artifact instead of uploading file bytes.
+                                    type: string
+                                upload_id:
+                                    description: Reference a completed upload instead of uploading file bytes.
+                                    type: string
+                                file:
+                                    format: binary
+                                    type: string
+                                format:
+                                    enum:
+                                        - csv
+                                        - jsonl
+                                        - json
+                                        - parquet
+                                        - coco
+                                        - label-studio
+                                        - srt
+                                        - vtt
+                                    type: string
+                                id_field:
+                                    type: string
+                                label_field:
+                                    type: string
+                                reference_fields:
+                                    description: Comma-separated canonical reference output fields.
+                                    type: string
+                                retention_days:
+                                    description: Media retention duration in days.
+                                    minimum: 0
+                                    type: integer
+                                sensitive_fields:
+                                    description: Comma-separated fields to redact before persistence.
+                                    type: string
+                            required:
+                                - format
+                            anyOf:
+                                - required: [file]
+                                - required: [artifact_id]
+                                - required: [upload_id]
+                            type: object
+                required: true
+            responses:
+                "202":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ImportSession'
+                    description: The file was parsed and is awaiting Schema confirmation.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - datasets
+    /api/v1/datasets/{datasetId}/versions:
+        get:
+            operationId: listDatasetVersions
+            parameters:
+                - $ref: '#/components/parameters/DatasetID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            $ref: '#/components/schemas/DatasetVersion'
+                                        type: array
+                                required:
+                                    - items
+                                type: object
+                    description: Immutable versions for a dataset.
+            tags:
+                - datasets
+    /api/v1/decision-reports:
+        get:
+            operationId: listDecisionReports
+            parameters:
+                - in: query
+                  name: plan_id
+                  schema:
+                    type: string
+                - in: query
+                  name: execution_id
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            $ref: '#/components/schemas/DecisionReport'
+                                        type: array
+                                required:
+                                    - items
+                                type: object
+                    description: Saved decision reports.
+            tags:
+                - decisions
+        post:
+            operationId: createDecisionReport
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/DecisionReportRequest'
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DecisionReport'
+                    description: The deterministic decision report.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+            tags:
+                - decisions
+    /api/v1/decision-reports/{reportId}:
+        get:
+            operationId: getDecisionReport
+            parameters:
+                - $ref: '#/components/parameters/DecisionReportID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DecisionReport'
+                    description: The requested decision report.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - decisions
+    /api/v1/decision-reports/{reportId}/export:
+        get:
+            operationId: exportDecisionReport
+            parameters:
+                - $ref: '#/components/parameters/DecisionReportID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                additionalProperties: true
+                                type: object
+                    description: Deterministic decision package download.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - decisions
+    /api/v1/evaluation-templates:
+        get:
+            operationId: listEvaluationTemplates
+            parameters:
+                - in: query
+                  name: method_kind
+                  required: false
+                  schema:
+                    enum:
+                        - deterministic
+                        - performance-cost
+                        - llm-judge
+                        - human-review
+                        - python-plugin
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EvaluationTemplateList'
+                    description: A list of EvaluationTemplates.
+            tags:
+                - evaluation-templates
+        post:
+            operationId: createEvaluationTemplate
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/EvaluationTemplateCreate'
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EvaluationTemplate'
+                    description: The EvaluationTemplate was created.
+            tags:
+                - evaluation-templates
+    /api/v1/evaluation-templates/{templateId}:
+        get:
+            operationId: getEvaluationTemplate
+            parameters:
+                - in: path
+                  name: templateId
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: version
+                  required: false
+                  schema:
+                    type: string
+            responses:
+                "410":
+                    description: 目标已删除，code 为 resource_deleted。
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/EvaluationTemplate'
+                    description: The requested EvaluationTemplate.
+            tags:
+                - evaluation-templates
+    /api/v1/gate-templates:
+        get:
+            operationId: listGateTemplates
+            parameters:
+                - in: query
+                  name: run_group_id
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: '#/components/schemas/Page'
+                                    - properties:
+                                        items:
+                                            items:
+                                                $ref: '#/components/schemas/CaseResult'
+                                            type: array
+                                      required:
+                                        - items
+                    description: Reusable Gate templates.
+            tags:
+                - reports
+        post:
+            operationId: createGateTemplate
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                name:
+                                    type: string
+                                rules:
+                                    items:
+                                        $ref: '#/components/schemas/GateRule'
+                                    type: array
+                                run_group_id:
+                                    type: string
+                            required:
+                                - name
+                                - rules
+                            type: object
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                additionalProperties: true
+                                type: object
+                    description: The created Gate template.
+            tags:
+                - reports
+    /api/v1/gate-templates/{templateId}/evaluate:
+        post:
+            operationId: evaluateGateTemplate
+            parameters:
+                - in: path
+                  name: templateId
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                baseline_run_id:
+                                    type: string
+                                candidate_run_id:
+                                    type: string
+                            required:
+                                - candidate_run_id
+                            type: object
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GateResult'
+                    description: A machine-readable Gate result.
+            tags:
+                - reports
+    /api/v1/import-sessions/{importId}:
+        get:
+            operationId: getImportSession
+            parameters:
+                - $ref: '#/components/parameters/ImportID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ImportSession'
+                    description: The import preview and inferred Schema.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - datasets
+    /api/v1/import-sessions/{importId}/confirm:
+        post:
+            operationId: confirmDatasetImport
+            parameters:
+                - $ref: '#/components/parameters/ImportID'
+                - $ref: '#/components/parameters/IdempotencyKey'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SchemaConfirmation'
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DatasetVersion'
+                    description: The immutable DatasetVersion was created.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+                "409":
+                    $ref: '#/components/responses/Conflict'
+            tags:
+                - datasets
+    /api/v1/maintenance/retention/cleanup:
+        post:
+            operationId: cleanupRetention
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                dry_run:
+                                    default: true
+                                    type: boolean
+                                limit:
+                                    maximum: 1000
+                                    minimum: 1
+                                    type: integer
+                            type: object
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                additionalProperties: true
+                                type: object
+                    description: Retention cleanup candidates or applied results.
+            tags:
+                - system
+    /api/v1/plan-executions/{executionId}:
+        get:
+            operationId: getPlanExecution
+            parameters:
+                - $ref: '#/components/parameters/ExecutionID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                additionalProperties: true
+                                type: object
+                    description: A Plan execution with Run Group, matrix, and Runs.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - plans
+    /api/v1/plan-executions/{executionId}/decision-report:
+        get:
+            operationId: getExecutionDecisionReport
+            parameters:
+                - $ref: '#/components/parameters/ExecutionID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DecisionReport'
+                    description: The decision report for a Plan execution.
+            tags:
+                - decisions
+    /api/v1/plan-executions/{executionId}/matrix:
+        get:
+            operationId: getPlanMatrix
+            parameters:
+                - $ref: '#/components/parameters/ExecutionID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            $ref: '#/components/schemas/PlanMatrixItem'
+                                        type: array
+                                required:
+                                    - items
+                                type: object
+                    description: Matrix items for a Plan execution.
+            tags:
+                - plans
+    /api/v1/plans:
+        get:
+            operationId: listBenchmarkPlans
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            $ref: '#/components/schemas/BenchmarkPlan'
+                                        type: array
+                                required:
+                                    - items
+                                type: object
+                    description: Benchmark Plans ordered by creation time.
+            tags:
+                - plans
+        post:
+            operationId: createBenchmarkPlan
+            parameters:
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/BenchmarkPlanCreate'
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BenchmarkPlan'
+                    description: The immutable Benchmark Plan revision.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+            tags:
+                - plans
+    /api/v1/plans/{planId}:
+        get:
+            operationId: getBenchmarkPlan
+            parameters:
+                - $ref: '#/components/parameters/PlanID'
+            responses:
+                "410":
+                    description: 目标已删除，code 为 resource_deleted。
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/BenchmarkPlan'
+                    description: The requested Benchmark Plan.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - plans
+    /api/v1/plans/{planId}/decision-report:
+        get:
+            operationId: getPlanDecisionReport
+            parameters:
+                - $ref: '#/components/parameters/PlanID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DecisionReport'
+                    description: The latest decision report for a Plan execution.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - decisions
+    /api/v1/plans/{planId}/execute:
+        post:
+            operationId: executeBenchmarkPlan
+            parameters:
+                - $ref: '#/components/parameters/PlanID'
+                - $ref: '#/components/parameters/IdempotencyKey'
+            responses:
+                "202":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/PlanExecution'
+                    description: The idempotent Plan execution and Run matrix.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - plans
+    /api/v1/plans/{planId}/executions:
+        get:
+            operationId: listPlanExecutions
+            parameters:
+                - $ref: '#/components/parameters/PlanID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            $ref: '#/components/schemas/PlanExecution'
+                                        type: array
+                                required:
+                                    - items
+                                type: object
+                    description: Executions for a Benchmark Plan.
+            tags:
+                - plans
+    /api/v1/plans/{planId}/trends:
+        get:
+            operationId: getPlanTrends
+            parameters:
+                - $ref: '#/components/parameters/PlanID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: '#/components/schemas/Page'
+                                    - properties:
+                                        items:
+                                            items:
+                                                $ref: '#/components/schemas/CaseResult'
+                                            type: array
+                                      required:
+                                        - items
+                    description: Decision history for a Benchmark Plan.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - plans
+                - decisions
+    /api/v1/regression-schedules:
+        get:
+            operationId: listRegressionSchedules
+            parameters:
+                - in: query
+                  name: enabled
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            $ref: '#/components/schemas/RegressionSchedule'
+                                        type: array
+                                required:
+                                    - items
+                                type: object
+                    description: Persistent regression schedules.
+            tags:
+                - regression
+        post:
+            operationId: createRegressionSchedule
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RegressionSchedule'
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RegressionSchedule'
+                    description: The created schedule.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+            tags:
+                - regression
+    /api/v1/regression-schedules/{scheduleId}:
+        get:
+            operationId: getRegressionSchedule
+            parameters:
+                - $ref: '#/components/parameters/ScheduleID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RegressionSchedule'
+                    description: The requested regression schedule.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - regression
+        put:
+            operationId: updateRegressionSchedule
+            parameters:
+                - $ref: '#/components/parameters/ScheduleID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RegressionSchedule'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RegressionSchedule'
+                    description: The updated regression schedule.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+                "409":
+                    $ref: '#/components/responses/Conflict'
+            tags:
+                - regression
+    /api/v1/regression-schedules/{scheduleId}/events:
+        get:
+            operationId: listRegressionEvents
+            parameters:
+                - $ref: '#/components/parameters/ScheduleID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            $ref: '#/components/schemas/RegressionEvent'
+                                        type: array
+                                required:
+                                    - items
+                                type: object
+                    description: Regression events for a schedule.
+            tags:
+                - regression
+    /api/v1/regression-schedules/{scheduleId}/trigger:
+        post:
+            operationId: triggerRegressionSchedule
+            parameters:
+                - $ref: '#/components/parameters/ScheduleID'
+                - in: query
+                  name: force
+                  schema:
+                    type: boolean
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RegressionScheduleTriggerSkipped'
+                    description: The schedule was not due or is disabled.
+                "202":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RegressionScheduleTriggered'
+                    description: The schedule created or reused one Plan execution.
+            tags:
+                - regression
+    /api/v1/reports/compare:
+        get:
+            operationId: compareRuns
+            parameters:
+                - description: Comma-separated run identifiers. The first run is the baseline.
+                  in: query
+                  name: runs
+                  required: true
+                  schema:
+                    minLength: 1
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RunComparison'
+                    description: Metric deltas and slice regressions for compatible runs.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - reports
+    /api/v1/reports/gate:
+        post:
+            operationId: evaluateGate
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/GateRequest'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GateResult'
+                    description: A machine-readable regression gate result.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - reports
+    /api/v1/runs/{runId}/reviews:
+        get:
+            operationId: listReviews
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ReviewList'
+                    description: Human-review sessions created by the Run evaluation bindings.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - reviews
+    /api/v1/runs/{runId}/reviews/{reviewId}:
+        get:
+            operationId: getReview
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+                - $ref: '#/components/parameters/ReviewID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ReviewSession'
+                    description: The review session.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - reviews
+    /api/v1/runs/{runId}/reviews/{reviewId}/complete:
+        post:
+            operationId: completeReview
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+                - $ref: '#/components/parameters/ReviewID'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ReviewSession'
+                    description: The completed review session.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+                "409":
+                    $ref: '#/components/responses/Conflict'
+            tags:
+                - reviews
+    /api/v1/runs/{runId}/reviews/{reviewId}/items:
+        get:
+            operationId: listReviewItems
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+                - $ref: '#/components/parameters/ReviewID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ReviewItemList'
+                    description: Review items ordered by Case ordinal.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - reviews
+    /api/v1/runs/{runId}/reviews/{reviewId}/items/{itemId}:
+        patch:
+            operationId: updateReviewItem
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+                - $ref: '#/components/parameters/ReviewID'
+                - $ref: '#/components/parameters/ReviewItemID'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ReviewItemUpdate'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ReviewItemUpdateResult'
+                    description: The updated review item and recalculated session.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+                "409":
+                    $ref: '#/components/responses/Conflict'
+            tags:
+                - reviews
+    /api/v1/runs/{runId}/reviews/{reviewId}/items/{itemId}/adjudicate:
+        post:
+            operationId: adjudicateReviewItem
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+                - $ref: '#/components/parameters/ReviewID'
+                - $ref: '#/components/parameters/ReviewItemID'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ReviewAdjudication'
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ReviewItemUpdateResult'
+                    description: The adjudicated item and recalculated session.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+                "409":
+                    $ref: '#/components/responses/Conflict'
+            tags:
+                - reviews
+    /api/v1/runs/{runId}/reviews/{reviewId}/publish:
+        post:
+            operationId: publishReview
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+                - $ref: '#/components/parameters/ReviewID'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DatasetVersion'
+                    description: The derived DatasetVersion created from the completed review.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+                "409":
+                    $ref: '#/components/responses/Conflict'
+            tags:
+                - reviews
+    /api/v1/run-groups:
+        get:
+            operationId: listRunGroups
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            $ref: '#/components/schemas/RunGroup'
+                                        type: array
+                                required:
+                                    - items
+                                type: object
+                    description: Run Groups ordered by creation time.
+            tags:
+                - runs
+        post:
+            operationId: createRunGroup
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                name:
+                                    type: string
+                                tags:
+                                    additionalProperties:
+                                        type: string
+                                    type: object
+                                task_id:
+                                    type: string
+                            required:
+                                - name
+                                - task_id
+                            type: object
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RunGroup'
+                    description: The created Run Group.
+            tags:
+                - runs
+    /api/v1/run-groups/{groupId}:
+        get:
+            operationId: getRunGroup
+            parameters:
+                - in: path
+                  name: groupId
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    group:
+                                        $ref: '#/components/schemas/RunGroup'
+                                    run_ids:
+                                        items:
+                                            type: string
+                                        type: array
+                                required:
+                                    - group
+                                    - run_ids
+                                type: object
+                    description: The Run Group and immutable Run membership.
+            tags:
+                - runs
+    /api/v1/run-groups/{groupId}/baseline:
+        post:
+            operationId: setRunGroupBaseline
+            parameters:
+                - in: path
+                  name: groupId
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                run_id:
+                                    type: string
+                            required:
+                                - run_id
+                            type: object
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RunGroup'
+                    description: The updated Run Group.
+            tags:
+                - runs
+    /api/v1/run-groups/{groupId}/comparisons:
+        get:
+            operationId: listSavedComparisons
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            additionalProperties: true
+                                            type: object
+                                        type: array
+                                required:
+                                    - items
+                                type: object
+                    description: Saved comparisons for a Run Group.
+            tags:
+                - reports
+        parameters:
+            - in: path
+              name: groupId
+              required: true
+              schema:
+                type: string
+        post:
+            operationId: saveComparison
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                baseline_run_id:
+                                    type: string
+                                candidate_run_ids:
+                                    items:
+                                        type: string
+                                    minItems: 1
+                                    type: array
+                                name:
+                                    type: string
+                            required:
+                                - candidate_run_ids
+                            type: object
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                additionalProperties: true
+                                type: object
+                    description: The saved comparison document.
+            tags:
+                - reports
+    /api/v1/run-groups/{groupId}/runs:
+        post:
+            operationId: addRunGroupMember
+            parameters:
+                - in: path
+                  name: groupId
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                run_id:
+                                    type: string
+                            required:
+                                - run_id
+                            type: object
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                additionalProperties: true
+                                type: object
+                    description: The updated Run Group.
+            tags:
+                - runs
+    /api/v1/runs:
+        get:
+            operationId: listRuns
+            parameters:
+                - $ref: '#/components/parameters/Cursor'
+                - $ref: '#/components/parameters/Limit'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RunList'
+                    description: A paginated run list.
+            tags:
+                - runs
+        post:
+            operationId: createRun
+            parameters:
+                - $ref: '#/components/parameters/IdempotencyKey'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/RunCreate'
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Run'
+                    description: The run was accepted into the queued state.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - runs
+    /api/v1/runs/{runId}:
+        get:
+            operationId: getRun
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Run'
+                    description: The current run state and summary.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - runs
+    /api/v1/runs/{runId}/cancel:
+        post:
+            operationId: cancelRun
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Run'
+                    description: The run was cancelled.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+                "409":
+                    $ref: '#/components/responses/Conflict'
+            tags:
+                - runs
+    /api/v1/runs/{runId}/events:
+        get:
+            operationId: streamRunEvents
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+                - in: query
+                  name: cursor
+                  schema:
+                    format: int64
+                    minimum: 0
+                    type: integer
+                - in: header
+                  name: Last-Event-ID
+                  schema:
+                    format: int64
+                    minimum: 0
+                    type: integer
+            responses:
+                "200":
+                    content:
+                        text/event-stream:
+                            schema:
+                                type: string
+                    description: Cursor-resumable Server-Sent Events.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - runs
+    /api/v1/runs/{runId}/metrics:
+        get:
+            operationId: listRunMetrics
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            $ref: '#/components/schemas/MetricResult'
+                                        type: array
+                                required:
+                                    - items
+                                type: object
+                    description: Versioned aggregate, slice, and per-case metrics.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - runs
+    /api/v1/runs/{runId}/report:
+        get:
+            operationId: getRunReport
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+                - in: query
+                  name: format
+                  schema:
+                    default: json
+                    enum:
+                        - json
+                        - html
+                        - csv
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RunReport'
+                        text/csv:
+                            schema:
+                                type: string
+                        text/html:
+                            schema:
+                                type: string
+                    description: A Run report in the requested format.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - reports
+    /api/v1/runs/{runId}/results:
+        get:
+            operationId: listRunResults
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+                - $ref: '#/components/parameters/Cursor'
+                - $ref: '#/components/parameters/Limit'
+                - in: query
+                  name: status
+                  required: false
+                  schema:
+                    enum:
+                        - succeeded
+                        - failed
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                allOf:
+                                    - $ref: '#/components/schemas/Page'
+                                    - properties:
+                                        items:
+                                            items:
+                                                $ref: '#/components/schemas/CaseResult'
+                                            type: array
+                                      required:
+                                        - items
+                    description: Per-case raw and normalized results.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - runs
+    /api/v1/runs/{runId}/results/{resultId}:
+        get:
+            operationId: getRunResult
+            parameters:
+                - $ref: '#/components/parameters/RunID'
+                - in: path
+                  name: resultId
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/RunResultDetail'
+                    description: A case result with its selected case context.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - runs
+    /api/v1/saved-comparisons/{comparisonId}:
+        get:
+            operationId: getSavedComparison
+            parameters:
+                - in: path
+                  name: comparisonId
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                additionalProperties: true
+                                type: object
+                    description: A saved comparison.
+            tags:
+                - reports
+    /api/v1/solution-templates:
+        get:
+            operationId: listSolutionTemplates
+            parameters:
+                - in: query
+                  name: provider
+                  required: false
+                  schema:
+                    enum:
+                        - http
+                        - openai-compatible
+                        - python-code
+                    type: string
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SolutionTemplateList'
+                    description: A list of SolutionTemplates.
+            tags:
+                - solution-templates
+        post:
+            operationId: createSolutionTemplate
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SolutionTemplateCreate'
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SolutionTemplate'
+                    description: The SolutionTemplate was created.
+            tags:
+                - solution-templates
+    /api/v1/solution-templates/{templateId}:
+        get:
+            operationId: getSolutionTemplate
+            parameters:
+                - in: path
+                  name: templateId
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: version
+                  required: false
+                  schema:
+                    type: string
+            responses:
+                "410":
+                    description: 目标已删除，code 为 resource_deleted。
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SolutionTemplate'
+                    description: The requested SolutionTemplate.
+            tags:
+                - solution-templates
+    /api/v1/solution-templates/{templateId}/instantiate:
+        post:
+            operationId: instantiateSolutionTemplate
+            parameters:
+                - in: path
+                  name: templateId
+                  required: true
+                  schema:
+                    type: string
+                - in: query
+                  name: version
+                  required: false
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SolutionTemplateInstantiateRequest'
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Solution'
+                    description: The Solution was created.
+            tags:
+                - solution-templates
+    /api/v1/solutions:
+        get:
+            operationId: listSolutions
+            parameters:
+                - $ref: '#/components/parameters/Cursor'
+                - $ref: '#/components/parameters/Limit'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SolutionList'
+                    description: A paginated list of solutions.
+            tags:
+                - solutions
+        post:
+            operationId: createSolution
+            parameters:
+                - $ref: '#/components/parameters/IdempotencyKey'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SolutionFromTemplateRequest'
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Solution'
+                    description: The solution was created.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "404":
+                    $ref: '#/components/responses/NotFound'
+                "409":
+                    $ref: '#/components/responses/Conflict'
+            tags:
+                - solutions
+    /api/v1/solutions/{solutionId}:
+        get:
+            operationId: getSolution
+            parameters:
+                - $ref: '#/components/parameters/SolutionID'
+            responses:
+                "410":
+                    description: 目标已删除，code 为 resource_deleted。
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Solution'
+                    description: The requested solution.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - solutions
+    /api/v1/solutions/{solutionId}/snapshots:
+        get:
+            operationId: listCandidateSnapshots
+            parameters:
+                - $ref: '#/components/parameters/SolutionID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                properties:
+                                    items:
+                                        items:
+                                            $ref: '#/components/schemas/CandidateSnapshot'
+                                        type: array
+                                required:
+                                    - items
+                                type: object
+                    description: Candidate Snapshot revisions for a Solution.
+            tags:
+                - snapshots
+        post:
+            operationId: createCandidateSnapshot
+            parameters:
+                - $ref: '#/components/parameters/SolutionID'
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CandidateSnapshot'
+                    description: The deterministic Candidate Snapshot.
+            tags:
+                - snapshots
+    /api/v1/solutions/{solutionId}/validate:
+        post:
+            operationId: validateSolution
+            parameters:
+                - $ref: '#/components/parameters/SolutionID'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ValidationResult'
+                    description: Validation result for a persisted solution.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - solutions
+    /api/v1/system/diagnostics:
+        get:
+            operationId: getSystemDiagnostics
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SystemDiagnostics'
+                    description: Dependency, migration, profile, and remediation diagnostics.
+                "503":
+                    $ref: '#/components/responses/ServiceUnavailable'
+            tags:
+                - system
+    /api/v1/tasks:
+        get:
+            operationId: listTasks
+            parameters:
+                - $ref: '#/components/parameters/Cursor'
+                - $ref: '#/components/parameters/Limit'
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/TaskList'
+                    description: A paginated list of tasks.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+            tags:
+                - tasks
+        post:
+            operationId: createTask
+            parameters:
+                - $ref: '#/components/parameters/IdempotencyKey'
+                - $ref: '#/components/parameters/ClientType'
+                - $ref: '#/components/parameters/CorrelationID'
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/TaskCreate'
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Task'
+                    description: The task was created.
+                "400":
+                    $ref: '#/components/responses/BadRequest'
+                "409":
+                    $ref: '#/components/responses/Conflict'
+            tags:
+                - tasks
+    /api/v1/tasks/{taskId}:
+        get:
+            operationId: getTask
+            parameters:
+                - $ref: '#/components/parameters/TaskID'
+            responses:
+                "410":
+                    description: 目标已删除，code 为 resource_deleted。
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Task'
+                    description: The requested task.
+                "404":
+                    $ref: '#/components/responses/NotFound'
+            tags:
+                - tasks
+    /api/v1/uploads:
+        post:
+            operationId: createUpload
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            properties:
+                                declared_size:
+                                    format: int64
+                                    minimum: 1
+                                    type: integer
+                                expected_hash:
+                                    type: string
+                                filename:
+                                    type: string
+                                kind:
+                                    type: string
+                                media_type:
+                                    type: string
+                                retention_days:
+                                    minimum: 0
+                                    type: integer
+                                target_id:
+                                    type: string
+                            required:
+                                - filename
+                                - declared_size
+                            type: object
+                required: true
+            responses:
+                "201":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/UploadSession'
+                    description: A resumable upload session.
+            tags:
+                - artifacts
+    /api/v1/uploads/{uploadId}:
+        delete:
+            operationId: cancelUpload
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/UploadSession'
+                    description: The cancelled upload session.
+            tags:
+                - artifacts
+        get:
+            operationId: getUpload
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/UploadSession'
+                    description: The upload session.
+            tags:
+                - artifacts
+        parameters:
+            - in: path
+              name: uploadId
+              required: true
+              schema:
+                type: string
+    /api/v1/uploads/{uploadId}/chunks:
+        parameters:
+            - in: path
+              name: uploadId
+              required: true
+              schema:
+                type: string
+            - in: query
+              name: offset
+              required: true
+              schema:
+                format: int64
+                minimum: 0
+                type: integer
+        put:
+            operationId: uploadChunk
+            parameters:
+                - in: header
+                  name: X-Chunk-SHA256
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/octet-stream:
+                        schema:
+                            format: binary
+                            type: string
+                required: true
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/UploadSession'
+                    description: The updated upload session.
+            tags:
+                - artifacts
+    /api/v1/uploads/{uploadId}/complete:
+        parameters:
+            - in: path
+              name: uploadId
+              required: true
+              schema:
+                type: string
+        post:
+            operationId: completeUpload
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/UploadSession'
+                    description: The completed upload and Artifact reference.
+            tags:
+                - artifacts
+    /healthz:
+        get:
+            operationId: getHealth
+            responses:
+                "200":
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/Health'
+                    description: The API and its required dependencies are healthy.
+                "503":
+                    $ref: '#/components/responses/ServiceUnavailable'
+            tags:
+                - system
+    /openapi.yaml:
+        get:
+            operationId: getOpenAPI
+            responses:
+                "200":
+                    content:
+                        application/yaml:
+                            schema:
+                                type: string
+                    description: The authoritative OpenAPI document.
+            tags:
+                - system
+servers:
+    - url: http://127.0.0.1:8080
+tags:
+    - name: system
+    - name: tasks
+    - name: datasets
+    - name: solutions
+    - name: artifacts
+    - name: runs
+    - name: reports
+    - name: solution-templates
+    - name: evaluation-templates
