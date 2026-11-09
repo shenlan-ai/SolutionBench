@@ -361,11 +361,12 @@ function PlanDetail({
               </Link>
               <Button
                 variant="primary"
+                pending={execute.isPending}
                 disabled={execute.isPending || !availability.data?.executable}
                 onClick={() => execute.mutate()}
               >
                 <Play size={15} />
-                {execute.isPending ? t("启动中") : t("执行 Plan")}
+                {t("执行 Plan")}
               </Button>
             </>
           )
@@ -383,11 +384,12 @@ function PlanDetail({
           <div className="page-header-meta">{identity}</div>
           <div className="help-heading"><Button
             variant="primary"
+            pending={execute.isPending}
             disabled={execute.isPending || !availability.data?.executable}
             onClick={() => execute.mutate()}
           >
             <Play size={15} />
-            {execute.isPending ? t("启动中") : t("执行 Plan")}
+            {t("执行 Plan")}
           </Button><HelpTooltip label={t("执行 Plan")}>{t("执行使用已保存的计划配置，不包含尚未保存的修改。")}</HelpTooltip></div>
         </div>
       ) : null}
@@ -856,11 +858,12 @@ function PlanBuilder({
         <div className="sheet-actions plan-builder-actions">
           <EditorStepActions /><EditorFinalAction><Button
             variant="primary"
+            pending={create.isPending}
             disabled={!valid || create.isPending}
             onClick={() => create.mutate()}
           >
             <Plus size={15} />
-            {create.isPending ? t("创建中") : t("创建 Plan")}
+            {t("创建 Plan")}
           </Button><HelpTooltip label={t("创建 Plan")}>{t("创建时会生成不可变 Plan snapshot。")}</HelpTooltip></EditorFinalAction>
         </div>
     </EditorForm>

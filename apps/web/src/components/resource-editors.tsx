@@ -108,8 +108,8 @@ function SaveForm<T>({ children, save, onSaved, onCancel, onSaving, label, hint,
       {wizard ? <div className="editor-step-status"><span aria-live="polite">{t("第 {current} 步，共 {total} 步", { current: currentIndex + 1, total: steps.length })}</span><EditorSaveStatus value={draft} pending={pending} dirty={dirty} /></div> : <EditorSaveStatus value={draft} pending={pending} dirty={dirty} />}
       {wizard ? <div className="editor-step-actions">
         <Button type="button" variant="quiet" disabled={pending || currentIndex === 0} onClick={() => changeStep(steps[currentIndex - 1].key)}>{t("上一步")}</Button>
-        <div className="help-heading"><Button type="submit" variant="primary" disabled={pending || (finalStep && !dirty)}>{finalStep ? pending ? t("保存中") : label : t("下一步")}</Button>{finalStep ? <HelpTooltip label={label}>{hint}</HelpTooltip> : null}</div>
-      </div> : <div className="help-heading"><Button type="submit" variant="primary" disabled={pending || !dirty}>{pending ? t("保存中") : label}</Button><HelpTooltip label={label}>{hint}</HelpTooltip></div>}
+        <div className="help-heading"><Button type="submit" variant="primary" pending={finalStep && pending} disabled={pending || (finalStep && !dirty)}>{finalStep ? label : t("下一步")}</Button>{finalStep ? <HelpTooltip label={label}>{hint}</HelpTooltip> : null}</div>
+      </div> : <div className="help-heading"><Button type="submit" variant="primary" pending={pending} disabled={pending || !dirty}>{label}</Button><HelpTooltip label={label}>{hint}</HelpTooltip></div>}
     </div>
   </form></EditorStageProvider>;
 }

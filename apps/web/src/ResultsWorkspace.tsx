@@ -260,7 +260,7 @@ export function ResultsWorkspace({
               />}
               {results.isFetchNextPageError && <InlineError>{formatError(results.error)}</InlineError>}
               {results.hasNextPage && (
-                <Button variant="quiet" disabled={results.isFetchingNextPage} onClick={() => void results.fetchNextPage()}>
+                <Button variant="quiet" pending={results.isFetchingNextPage} disabled={results.isFetchingNextPage} onClick={() => void results.fetchNextPage()}>
                   {results.isFetchingNextPage ? t("正在加载") : t("加载更多")}
                 </Button>
               )}

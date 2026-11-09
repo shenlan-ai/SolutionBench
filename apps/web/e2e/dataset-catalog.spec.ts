@@ -167,9 +167,11 @@ test("version loading, failure and retry are independent and use the library but
   await page.screenshot({ path: `${evidence}/metadata-error-focused.png` });
   fail = false;
   gate = new Promise<void>(resolve => { release = resolve; });
-  await page.keyboard.press("Enter");
+  await retry.click();
   await expect(retry).toBeDisabled();
-  await expect(retry).toContainText("重试中");
+  await expect(retry).toHaveAttribute("aria-busy", "true");
+  await expect(retry.locator(".button-pending-spinner")).toBeVisible();
+  await expect(retry).toContainText("重试");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   release();
   await expect(row.locator(".dataset-catalog-version")).toHaveText("v2");

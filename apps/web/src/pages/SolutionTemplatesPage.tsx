@@ -440,6 +440,7 @@ function ImportSolutionTemplateForm({
         
         <div className="help-heading editor-final-action"><Button
           variant="primary"
+          pending={create.isPending}
           disabled={
             definitions.length === 0 ||
             duplicates.length > 0 ||
@@ -448,9 +449,7 @@ function ImportSolutionTemplateForm({
           onClick={() => create.mutate()}
         >
           <Upload size={15} />
-          {create.isPending
-            ? t("导入中")
-            : t("导入 {count} 个模板", { count: definitions.length })}
+          {t("导入 {count} 个模板", { count: definitions.length })}
         </Button><HelpTooltip label={t("保存说明")}>{t("导入不会覆盖已有版本。")}</HelpTooltip></div>
       </div>
     </div>
@@ -553,6 +552,7 @@ function CreateSolutionTemplateForm({
         <EditorStepActions />
           <EditorFinalAction><Button
           variant="primary"
+          pending={create.isPending}
           disabled={!id.trim() || !name.trim() || create.isPending}
           onClick={() => {
             try { validateEditorFields(editorRef.current); create.mutate(); }
@@ -560,7 +560,7 @@ function CreateSolutionTemplateForm({
           }}
         >
           <Plus size={15} />
-          {create.isPending ? t("保存中") : t("保存模板")}
+          {t("保存模板")}
         </Button><HelpTooltip label={t("保存说明")}>{t("发布后同 ID 与 version 不可覆盖。")}</HelpTooltip></EditorFinalAction>
       </div>
     </EditorForm>

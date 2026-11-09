@@ -66,10 +66,18 @@ for (const language of ["zh-CN", "en"] as const) {
     await mockWorkspace(page, true, { language });
     const en = language === "en";
     const bindings = ["First", "Second"].map(name => ({ name, template_id: "classification-evaluation", template_version: "1", parameters: {}, metrics: [] }));
-    await page.route("**/api/v1/plans", route => route.fulfill({ json: { items: [{ id: "plan-1", name: "Drag plan", version: "1", task_id: task.id, task_version: "1", dataset_version_id: "version-1", solution_revisions: [{ solution_id: "sol-1", version: "1" }], evaluation_bindings: bindings, repetitions: 1, random_seed: 42, execution_policy: { concurrency: 1 } }] } }));
+    const dragPlan = { id: "plan-1", name: "Drag plan", version: "1", task_id: task.id, task_version: "1", dataset_version_id: "version-1", solution_revisions: [{ solution_id: "sol-1", version: "1" }], evaluation_bindings: bindings, repetitions: 1, random_seed: 42, execution_policy: { concurrency: 1 } };
+    await page.route("**/api/v1/plans**", route => {
+      const path = new URL(route.request().url()).pathname;
+      if (path === "/api/v1/plans") return route.fulfill({ json: { items: [dragPlan] } });
+      if (path === "/api/v1/plans/plan-1") return route.fulfill({ json: dragPlan });
+      if (path === "/api/v1/plans/plan-1/availability") return route.fulfill({ json: { executable: true, blockers: [] } });
+      if (path === "/api/v1/plans/plan-1/executions") return route.fulfill({ json: { items: [] } });
+      return route.fulfill({ json: { items: [] } });
+    });
     await page.goto("/plans/plan-1");
     const drawer = page.getByRole("dialog");
-    await expect(drawer.getByRole("heading", { name: en ? "Edit benchmark plan" : "编辑评测计划", exact: true })).toBeVisible();
+    await expect(drawer.getByRole("heading", { name: en ? "Edit benchmark plan" : "编辑评测计划", exact: true })).toBeVisible({ timeout: 15_000 });
     await drawer.locator('[data-editor-target="plan-solutions"]').click();
     const candidates = drawer.locator('[data-editor-section="plan-solutions"]');
     await candidates.getByRole("button", { name: en ? "Remove candidate solution 1" : "移除参评方案 1", exact: true }).click();

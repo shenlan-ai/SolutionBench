@@ -1,7 +1,42 @@
-version: 91
-updated_at: "2026-10-26"
+version: 92
+updated_at: "2026-11-10"
 
 links:
+  - criterion: ACC-FRONTEND-SEMANTIC-STATUS-001@1
+    change: frontend-contract-readiness-v1
+    specs: [frontend-visual-system, frontend-regression-guardrails]
+    code:
+      - apps/web/src/theme.css
+      - apps/web/src/ui.tsx
+      - openspec/context/frontend-design.contract.yaml
+    tests:
+      - apps/web/src/ui.test.tsx
+      - apps/web/e2e/frontend-contract-readiness.spec.ts
+    evidence:
+      - acceptance/evidence/frontend-contract-readiness-v1/semantic-status-1440x900.png
+      - acceptance/evidence/frontend-contract-readiness-v1/verification.md
+
+  - criterion: ACC-SHARED-BUTTON-PENDING-001@1
+    change: frontend-contract-readiness-v1
+    specs: [frontend-regression-guardrails, frontend-visual-system]
+    code:
+      - apps/web/src/ui.tsx
+      - apps/web/src/theme.css
+      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/src/components/resource-deletion.tsx
+      - apps/web/src/components/resource-editors.tsx
+      - apps/web/src/use-task-draft-guard.tsx
+      - openspec/context/frontend-design.contract.yaml
+    tests:
+      - apps/web/src/ui.test.tsx
+      - apps/web/e2e/frontend-contract-readiness.spec.ts
+      - apps/web/e2e/task-draft-guard.spec.ts
+      - apps/web/e2e/workspace.spec.ts
+    evidence:
+      - acceptance/evidence/frontend-contract-readiness-v1/pending-1440x900.png
+      - acceptance/evidence/frontend-contract-readiness-v1/recovered-1440x900.png
+      - acceptance/evidence/frontend-contract-readiness-v1/verification.md
+
   - criterion: ACC-WEB-SCHEDULE-MANAGEMENT-001@1
     change: plan-schedules-and-run-sorting-v1
     specs: [continuous-regression, web-evaluation-workbench, frontend-regression-guardrails]
@@ -526,7 +561,7 @@ links:
   - criterion: ACC-SINGLE-METRIC-FORMULA-001@2
     change: single-formula-metric-editor-v1
     related_changes: [template-formula-variable-bindings-v1]
-    specs: [metric-formulas, web-evaluation-workbench]
+    specs: [evaluation-templates, evaluation-plans, web-evaluation-workbench]
     code:
       - packages/core/formula/composite.go
       - packages/core/process/formulas.go
@@ -601,7 +636,7 @@ links:
   - criterion: ACC-AGENT-SKILL-001@1
     change: agent-evaluation-skill-mcp-v1
     related_changes: [agent-channel-evaluation-workflow-v1]
-    specs: [agent-skills]
+    specs: [agent-access]
     code:
       - packages/agent
       - apps/mcp/internal/mcp/server.go
@@ -616,7 +651,7 @@ links:
   - criterion: ACC-AGENT-REUSE-001@1
     change: agent-evaluation-skill-mcp-v1
     related_changes: [agent-channel-evaluation-workflow-v1]
-    specs: [agent-skills]
+    specs: [agent-access]
     code:
       - packages/agent/skills/solutionbench
       - docs/tutorials/first-text-classification.md
@@ -668,7 +703,7 @@ links:
   - criterion: ACC-PROJECT-DOCUMENTATION-001@1
     change: open-source-user-documentation-v1
     specs:
-      - project-documentation
+      - engineering-workflow
       - local-operations
     code:
       - README.md
@@ -2454,7 +2489,8 @@ links:
   - criterion: ACC-VISUAL-RESOURCE-EDITING-001@1
     change: visual-resource-editors-v1
     specs:
-      - visual-resource-editing
+      - web-evaluation-workbench
+      - frontend-regression-guardrails
     code:
       - apps/web/src/configurationEditing.ts
       - apps/web/src/resourceConfiguration.ts
@@ -2474,7 +2510,6 @@ links:
   - criterion: ACC-EVALUATION-RESOURCE-DELETION-001@1
     change: evaluation-resource-deletion-v1
     specs:
-      - evaluation-resource-deletion
       - web-evaluation-workbench
       - platform-api
     code:
@@ -2503,11 +2538,10 @@ links:
       - template-formula-variable-bindings-v1
       - agent-channel-evaluation-workflow-v1
     specs:
-      - metric-formulas
-      - evaluation-plans
-      - evaluation-templates
       - generic-task-contract
       - solution-mapping
+      - evaluation-plans
+      - evaluation-templates
       - web-evaluation-workbench
     code:
       - packages/core/formula

@@ -1,13 +1,12 @@
 <!-- dev-skill:begin id=core version="1.0.0" -->
 # Codex Project Baseline
 
-- Baseline: pending
+- Baseline: ready
 - Baseline version: 1.0.0
-- Initialized: 2026-11-09
+- Initialized: 2026-11-10
 - Bootstrap change: `bootstrap-project-guidance`
 - Mode: initialize + merge
 - Evidence: `openspec/changes/bootstrap-project-guidance/audit.md`
-- Pending blockers: status text contrast is below 4.5:1; the shared Button pending lifecycle is not implemented.
 
 ## Change-Branch Binding
 
@@ -36,12 +35,12 @@
 
 - Path: `openspec/context/frontend-design.contract.yaml`
 - Version: `1`
-- Status: `pending`
+- Status: `ready`
 - Preset/system: existing `SolutionBench` monochrome workbench
 - Components: HeroUI 3.2.6 for shared tables, drawers, select, search, checkboxes and forms; Animate UI and Motion for shared animation primitives; Lucide icons.
 - Density: compact-to-standard operational density.
 - Motion: `signature`, restrained workbench choreography with `prefers-reduced-motion` parity.
-- Required correction: success/warning/danger text pairs and the shared Button pending lifecycle must be corrected through an approved UI change before this contract can become `ready`.
+- Verification: semantic status text passes 4.5:1 contrast checks; shared Button preserves its action name, exposes `aria-busy`, blocks duplicate activation, and recovers after success, failure, cancellation, or unmount. Evidence is recorded under `acceptance/evidence/frontend-contract-readiness-v1/`.
 
 ## Baseline Sources
 

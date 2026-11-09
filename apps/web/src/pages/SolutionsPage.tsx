@@ -568,6 +568,7 @@ function CreateSolutionForm({
             <EditorStepActions />
           <EditorFinalAction><Button
               variant="primary"
+              pending={create.isPending}
               disabled={
                 !template ||
                 !task ||
@@ -578,7 +579,7 @@ function CreateSolutionForm({
               onClick={() => create.mutate()}
             >
               <Plus size={15} />
-              {create.isPending ? t("创建中") : t("创建 Solution")}
+              {t("创建 Solution")}
             </Button><HelpTooltip label={t("保存说明")}>{t("实例创建后固定模板来源与配置 Hash。")}</HelpTooltip></EditorFinalAction>
           </div>
         </>

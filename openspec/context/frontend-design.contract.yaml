@@ -1,11 +1,7 @@
 version: 1
-status: pending
+status: ready
 preset: existing-solutionbench-workbench
-updated: "2026-11-09"
-status_reason: >-
-  The existing design system is recorded, but success/warning/danger text pairs
-  currently fall below 4.5:1 on their soft surfaces and the shared Button does
-  not implement the required unified pending lifecycle.
+updated: "2026-11-10"
 
 brand_exceptions:
   - Monochrome workbench: use neutral grays for navigation, structure, tables and primary actions; reserve semantic colors for success, warning, danger and information.
@@ -64,17 +60,14 @@ color:
       foreground: danger_text_target
       background: danger_surface
       ratio: 5.97
-      implementation_gap: "Current --danger #c2473d equals 4.20:1 and must be replaced or paired with a passing foreground token."
     warning_required:
       foreground: warning_text_target
       background: warning_surface
       ratio: 7.39
-      implementation_gap: "Current --warning #a56a1a equals 3.98:1 and must be replaced or paired with a passing foreground token."
     success_required:
       foreground: success_text_target
       background: success_surface
       ratio: 6.91
-      implementation_gap: "Current --success #2f7d5a equals 4.39:1 and must be replaced or paired with a passing foreground token."
     disabled:
       foreground: text_muted
       background: surface_subtle
@@ -97,7 +90,7 @@ color:
         pressed: { foreground: text_on_dark, background: action_hover, border: action_hover, surface_context: surface }
         selected: { foreground: text_on_dark, background: action, border: action, surface_context: surface }
         disabled: { foreground: text_muted, background: surface_subtle, border: border, surface_context: surface }
-        pending: { foreground: text_on_dark, background: action_hover, border: action_hover, surface_context: surface, implementation: shared_loading_required }
+        pending: { foreground: text_on_dark, background: action_hover, border: action_hover, surface_context: surface, implementation: shared_pending_lifecycle }
       quiet_button:
         default: { foreground: text_secondary, background: surface, border: border_strong, surface_context: surface }
         hover: { foreground: text_primary, background: surface_hover, border: border_strong, surface_context: surface }
@@ -105,7 +98,7 @@ color:
         pressed: { foreground: text_primary, background: surface_hover, border: border_strong, surface_context: surface }
         selected: { foreground: text_primary, background: action_soft, border: action, surface_context: surface }
         disabled: { foreground: text_muted, background: surface_subtle, border: border, surface_context: surface }
-        pending: { foreground: text_primary, background: surface_hover, border: border_strong, surface_context: surface, implementation: shared_loading_required }
+        pending: { foreground: text_primary, background: surface_hover, border: border_strong, surface_context: surface, implementation: shared_pending_lifecycle }
       ghost_button:
         default: { foreground: text_muted, background: transparent, surface_context: surface }
         hover: { foreground: text_primary, background: surface_hover, border: border, surface_context: surface }
@@ -113,7 +106,7 @@ color:
         pressed: { foreground: text_primary, background: surface_hover, surface_context: surface }
         selected: { foreground: text_primary, background: action_soft, surface_context: surface }
         disabled: { foreground: text_muted, background: surface_subtle, border: border, surface_context: surface }
-        pending: { foreground: text_primary, background: surface_hover, surface_context: surface, implementation: shared_loading_required }
+        pending: { foreground: text_primary, background: surface_hover, surface_context: surface, implementation: shared_pending_lifecycle }
       danger_button:
         default: { foreground: text_on_dark, background: danger_text_target, border: danger_text_target, surface_context: surface }
         hover: { foreground: text_on_dark, background: danger_text_target, border: danger_text_target, surface_context: surface }
@@ -121,7 +114,7 @@ color:
         pressed: { foreground: text_on_dark, background: danger_text_target, border: danger_text_target, surface_context: surface }
         selected: { foreground: danger_text_target, background: danger_surface, border: danger_text_target, surface_context: surface }
         disabled: { foreground: text_muted, background: surface_subtle, border: border, surface_context: surface }
-        pending: { foreground: text_on_dark, background: danger_text_target, border: danger_text_target, surface_context: surface, implementation: shared_loading_required }
+        pending: { foreground: text_on_dark, background: danger_text_target, border: danger_text_target, surface_context: surface, implementation: shared_pending_lifecycle }
       navigation_link:
         default: { foreground: text_secondary, background: transparent, surface_context: surface }
         hover: { foreground: text_primary, background: surface_hover, surface_context: surface }
@@ -280,7 +273,7 @@ components:
     restore_on_settle: true
     aria_busy: true
     accessible_name_preserved: true
-    implementation_status: blocked
+    implementation_status: ready
   control_content_slots:
     structure: "Flex row with fixed leading slot, flexible value slot, fixed trailing slot."
     value_shrink: "min-width: 0; flex: 1 1 auto"
@@ -292,7 +285,7 @@ components:
     icon_to_text: 7px
   exceptions:
     - "Native hidden file input remains behind the localized FilePicker presentation."
-    - "Existing older page-level busy booleans are implementation history until the shared pending API is introduced."
+    - "Mutation and dialog actions may pass a controlled pending boolean while Promise-returning shared Button handlers derive the same lifecycle automatically."
 
 shell:
   navigation:
@@ -415,13 +408,3 @@ exceptions:
     reason: "The support promise is desktop-only, but existing compatibility coverage must not be deleted or weakened."
     expiry: "Until maintainers perform a separately approved compatibility cleanup."
     verification: "Desktop viewports are required; existing narrow tests remain green."
-  - id: status-color-contrast
-    scope: "Current success/warning/danger text colors."
-    reason: "Observed 4.39:1, 3.98:1 and 4.20:1 versus the required 4.5:1."
-    expiry: "Must be resolved before contract status becomes ready."
-    verification: "Rendered contrast checks for every status, badge, alert and pending/error state."
-  - id: shared-button-pending
-    scope: "Current shared Button."
-    reason: "No unified loading API or spinner lifecycle is present."
-    expiry: "Must be resolved before contract status becomes ready."
-    verification: "Duplicate activation, success, failure, unmount and route-change recovery tests."

@@ -24,7 +24,7 @@ export function ResourceDetailState({ state, onClose }: {
       </div>
     </>}
     <div className="resource-detail-state-actions">
-      <Button variant="primary" onClick={state.retry} disabled={loading}><RotateCw size={15} />{t("重试")}</Button>
+      <Button variant="primary" pending={loading} onClick={state.retry} disabled={loading}><RotateCw size={15} />{t("重试")}</Button>
       <Button variant="quiet" onClick={onClose}>{t("返回目录")}</Button>
     </div>
   </section>;

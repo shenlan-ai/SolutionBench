@@ -249,11 +249,12 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
               
               <div className="help-heading editor-final-action"><Button
                 variant="primary"
+                pending={createDataset.isPending}
                 disabled={!datasetName.trim() || createDataset.isPending}
                 onClick={() => createDataset.mutate()}
               >
                 <Plus size={15} />
-                {createDataset.isPending ? t("创建中") : t("创建 Dataset")}
+                {t("创建 Dataset")}
               </Button><HelpTooltip label={t("保存说明")}>{t("创建后可以立即导入第一个版本。")}</HelpTooltip></div>
             </div>
           </div>
@@ -265,11 +266,16 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
 
 function CatalogVersion({ summary, name }: { summary?: DatasetCatalogSummary; name: string }) {
   if (!summary || summary.status === "loading") return <span role="status">{t("加载中")}</span>;
-  if (summary.status === "error") return <span className="dataset-catalog-recovery">
+  if (summary.status === "error") return <span className="dataset-catalog-recovery" onKeyDown={event => {
+    event.stopPropagation();
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    summary.retry();
+  }}>
     <span role="status">{t("加载失败")}</span>
-    <Button type="button" variant="ghost" disabled={summary.retrying} aria-label={t("重试读取 {name} 的版本", { name })}
+    <Button type="button" variant="ghost" pending={summary.retrying} aria-label={t("重试读取 {name} 的版本", { name })}
       onClick={event => { event.stopPropagation(); summary.retry(); }}>
-      <RefreshCw size={14} aria-hidden="true" />{summary.retrying ? t("重试中") : t("重试")}
+      <RefreshCw size={14} aria-hidden="true" />{t("重试")}
     </Button>
   </span>;
   return summary.version ? <span className="dataset-catalog-number">v{summary.version.version}</span> : <span>{t("暂无版本")}</span>;
@@ -398,11 +404,12 @@ function DatasetDetail({
           />
           <Button
             variant="primary"
+            pending={importFile.isPending}
             disabled={!file || importFile.isPending}
             onClick={() => importFile.mutate()}
           >
             <FileUp size={15} />
-            {importFile.isPending ? t("解析中") : t("上传并预览")}
+            {t("上传并预览")}
           </Button>
         </div>
         <div className="form-grid form-grid-4">
@@ -511,8 +518,8 @@ function ImportReview({
             {session.format.toUpperCase()}
           </span>
         </div>
-        <Button variant="primary" disabled={confirming} onClick={onConfirm}>
-          {confirming ? t("生成中") : t("确认并生成版本")}
+        <Button variant="primary" pending={confirming} disabled={confirming} onClick={onConfirm}>
+          {t("确认并生成版本")}
         </Button>
       </header>
       {session.errors.length > 0 ? (

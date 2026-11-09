@@ -109,7 +109,7 @@ export function DeleteResourceAction({ resource, name, onDeleted }: { resource: 
           </AlertDialog.Body>
           <AlertDialog.Footer className="resource-delete-footer">
             <Focusable autoFocus><Button variant="quiet" disabled={pending} onClick={() => changeOpen(false)}>{t("取消")}</Button></Focusable>
-            <Button variant="primary" disabled={!preview || loading || pending} onClick={() => void confirm()}>{pending ? t("正在删除…") : t("确认删除")}</Button>
+            <Button variant="primary" pending={pending} disabled={!preview || loading || pending} onClick={() => void confirm()}>{t("确认删除")}</Button>
           </AlertDialog.Footer>
         </AlertDialog.Dialog>
       </AlertDialog.Container>

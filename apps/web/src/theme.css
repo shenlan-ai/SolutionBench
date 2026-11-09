@@ -30,11 +30,11 @@
   --accent: #171717;
   --accent-strong: #363636;
   --accent-soft: #ebebeb;
-  --success: #2f7d5a;
+  --success: #1f5c42;
   --success-soft: #e7f3ec;
-  --warning: #a56a1a;
+  --warning: #70440f;
   --warning-soft: #fbf0df;
-  --danger: #c2473d;
+  --danger: #9f342c;
   --danger-soft: #fbe9e7;
   --info: var(--accent);
   --info-soft: var(--accent-soft);
@@ -2542,11 +2542,30 @@ button, input, textarea, [role="button"] { font-family: inherit !important; }
 .resource-name-button-chevron { flex: 0 0 auto; margin-left: 14px; color: var(--muted) !important; }
 .resource-mobile-summary { display: none; }
 .status-badge, .template-badge, .badge-live { border: 1px solid var(--line-strong) !important; border-radius: 999px !important; background: var(--surface-soft) !important; color: var(--ink-soft) !important; font-size: 11px !important; font-weight: 600; }
+.status-succeeded, .status-completed, .status-pass, .status-ready, .status-confirmed { color: var(--success) !important; border-color: var(--success) !important; background: var(--success-soft) !important; }
+.status-succeeded *, .status-completed *, .status-pass *, .status-ready *, .status-confirmed * { color: var(--success) !important; }
+.status-running, .status-queued, .status-pending, .status-open, .badge-live { color: var(--warning) !important; border-color: var(--warning) !important; background: var(--warning-soft) !important; }
+.status-running *, .status-queued *, .status-pending *, .status-open *, .badge-live * { color: var(--warning) !important; }
+.status-failed, .status-fail, .status-cancelled, .failure-banner { color: var(--danger) !important; border-color: var(--danger) !important; background: var(--danger-soft) !important; }
+.status-failed *, .status-fail *, .status-cancelled *, .failure-banner * { color: var(--danger) !important; }
 .primary-button { min-height: 36px !important; border-radius: 7px !important; background: var(--accent) !important; color: #fff !important; font-weight: 600; }
 .quiet-button { min-height: 36px !important; border: 1px solid var(--line-strong) !important; border-radius: 7px !important; background: var(--surface) !important; color: var(--ink-soft) !important; }
 .ghost-button { min-height: 34px !important; border-radius: 7px !important; color: var(--muted) !important; }
+.danger-button { min-height: 36px !important; border: 1px solid var(--danger) !important; border-radius: 7px !important; background: var(--danger) !important; color: #fff !important; font-weight: 600; }
 .primary-button:hover, .quiet-button:hover, .ghost-button:hover { transform: none !important; background: var(--surface-hover) !important; color: var(--ink) !important; }
 .primary-button:hover { background: var(--accent-strong) !important; color: #fff !important; }
+.danger-button:hover { background: var(--danger) !important; color: #fff !important; }
+.motion-button .button-pending-spinner { flex: 0 0 auto; color: currentColor !important; }
+.motion-button[data-pending="true"] { cursor: progress !important; opacity: 1 !important; }
+.motion-button[data-pending="true"] svg:not(.button-pending-spinner) { display: none !important; }
+.primary-button[data-pending="true"],
+.primary-button[data-pending="true"]:hover { border-color: var(--accent-strong) !important; background: var(--accent-strong) !important; color: #fff !important; }
+.quiet-button[data-pending="true"],
+.quiet-button[data-pending="true"]:hover { border: 1px solid var(--line-strong) !important; background: var(--surface-hover) !important; color: var(--ink) !important; }
+.ghost-button[data-pending="true"],
+.ghost-button[data-pending="true"]:hover { background: var(--surface-hover) !important; color: var(--ink) !important; }
+.danger-button[data-pending="true"],
+.danger-button[data-pending="true"]:hover { border-color: var(--danger) !important; background: var(--danger) !important; color: #fff !important; }
 .page-alert, .workspace-notice { border: 1px solid var(--line-strong) !important; border-radius: 8px !important; background: var(--surface) !important; color: var(--ink-soft) !important; }
 .drawer-topbar, .drawer-header { border: 0 !important; background: var(--surface) !important; }
 .drawer-topbar { min-height: 82px; padding: 24px 32px !important; }

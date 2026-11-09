@@ -1,5 +1,5 @@
-version: 82
-updated_at: "2026-10-26"
+version: 83
+updated_at: "2026-11-10"
 
 criteria:
   - id: ACC-FRONTEND-CONTINUOUS-DELIVERY-001
@@ -14,6 +14,35 @@ criteria:
       - command: D:\Devtools\openspec\openspec.cmd validate frontend-continuous-delivery-v1 --strict --no-interactive
       - command: rg -n "等待用户逐项审核|不要求逐项人工审核|不要求逐项用户审核" AGENTS.md openspec/specs/frontend-regression-guardrails/spec.md docs/development/web-workbench.md
     introduced_by: openspec/changes/frontend-continuous-delivery-v1
+
+  - id: ACC-FRONTEND-SEMANTIC-STATUS-001
+    version: 1
+    title: 可读语义状态文字与危险动作
+    status: active
+    statement: >
+      Web 的 success、warning、danger 与 informational 状态文字 SHALL 在实际表面上达到至少 4.5:1，
+      关键非文字指示 SHALL 达到至少 3:1，并保留本地化标签等非颜色语义；
+      Danger Button 在 default、hover、focus、pending 与 disabled 状态 SHALL 使用成对可读的前景和有效背景。
+      当前 success、warning、danger 柔和表面文字对 SHALL 分别保持至少 6.91:1、7.39:1 与 5.97:1。
+    verification:
+      - command: pnpm --dir apps/web test -- src/ui.test.tsx
+      - command: pnpm --dir apps/web exec playwright test e2e/frontend-contract-readiness.spec.ts --project=chromium
+    introduced_by: openspec/changes/frontend-contract-readiness-v1
+
+  - id: ACC-SHARED-BUTTON-PENDING-001
+    version: 1
+    title: 共享 Button 统一 pending 生命周期
+    status: active
+    statement: >
+      Web 的可点击文字、图文、纯图标、工具栏和表单 Button SHALL 使用同一 pending 生命周期：
+      pending 时显示 spinner、暴露 aria-busy、保留原可见动作文字或纯图标按钮的可访问名称，并阻止重复激活。
+      Promise handler SHALL 自动进入与退出 pending；受控 mutation SHALL 可传入 pending；
+      成功、失败、取消和组件卸载 SHALL 恢复原始视觉、标签、焦点语义与激活行为，且失败 SHALL 继续交给所属流程展示。
+    verification:
+      - command: pnpm --dir apps/web test -- src/ui.test.tsx
+      - command: pnpm --dir apps/web exec playwright test e2e/frontend-contract-readiness.spec.ts --project=chromium
+      - command: pnpm --dir apps/web exec playwright test e2e/task-draft-guard.spec.ts --project=chromium
+    introduced_by: openspec/changes/frontend-contract-readiness-v1
 
   - id: ACC-WORKBENCH-MOTION-001
     version: 1

@@ -35,6 +35,8 @@ func TestTypedTemplateLibrary(t *testing.T) {
 		"http-json@1",
 		"openai-compatible-chat@1",
 		"openai-compatible-chat@2",
+		"openai-compatible-chat@3",
+		"openai-compatible-chat@4",
 		"python-code@1",
 		"python-code@2",
 	} {
@@ -62,12 +64,27 @@ func TestTypedTemplateLibrary(t *testing.T) {
 		http.StatusOK,
 	)
 	openAIItems := openAITemplates["items"].([]any)
-	if len(openAIItems) != 3 {
+	if len(openAIItems) != 4 {
 		t.Fatalf("openai solution templates = %#v", openAITemplates)
 	}
 	currentOpenAI := getJSON(t, api.server.URL+"/api/v1/solution-templates/openai-compatible-chat", http.StatusOK)
-	if currentOpenAI["version"] != "3" {
+	if currentOpenAI["version"] != "4" {
 		t.Fatalf("current openai revision = %#v", currentOpenAI)
+	}
+	textModeFound := false
+	for _, rawParameter := range currentOpenAI["parameters"].([]any) {
+		parameter := rawParameter.(map[string]any)
+		if parameter["name"] != "user_content_format" {
+			continue
+		}
+		for _, rawOption := range parameter["options"].([]any) {
+			if rawOption == "text" {
+				textModeFound = true
+			}
+		}
+	}
+	if !textModeFound {
+		t.Fatalf("current openai revision lacks text user content mode = %#v", currentOpenAI)
 	}
 	evaluations := getJSON(t, api.server.URL+"/api/v1/evaluation-templates", http.StatusOK)
 	if len(evaluations["items"].([]any)) < 4 {

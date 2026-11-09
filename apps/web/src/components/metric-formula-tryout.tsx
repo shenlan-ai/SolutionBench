@@ -84,7 +84,7 @@ export function MetricFormulaTryout({ calculation, source, text, fields }: { cal
           </Modal.Body>
           <Modal.Footer className="formula-tryout-footer">
             <Button type="button" variant="quiet" onClick={() => changeOpen(false)}>{t("关闭")}</Button>
-            <Button type="button" variant="primary" disabled={pending} onClick={() => void calculate()}>{pending ? t("计算中") : t("预览计算")}</Button>
+            <Button type="button" variant="primary" pending={pending} disabled={pending} onClick={() => void calculate()}>{t("预览计算")}</Button>
           </Modal.Footer>
         </Modal.Dialog>
       </Modal.Container>
