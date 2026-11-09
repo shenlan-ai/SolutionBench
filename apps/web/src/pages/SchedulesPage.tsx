@@ -260,6 +260,7 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
                         <>
                           <Button
                             variant="ghost"
+                            pending={trigger.isPending && trigger.variables?.id === schedule.id}
                             disabled={disable.isPending || trigger.isPending}
                             aria-label={t("立即运行 {name}", { name: schedule.name })}
                             onClick={() => trigger.mutate(schedule)}
@@ -269,6 +270,7 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
                           </Button>
                           <Button
                             variant="ghost"
+                            pending={disable.isPending && disable.variables?.id === schedule.id}
                             disabled={disable.isPending || trigger.isPending}
                             aria-label={t("停用 {name}", { name: schedule.name })}
                             onClick={() => disable.mutate(schedule)}
@@ -635,9 +637,9 @@ function ScheduleEditor({
         <Button type="button" variant="ghost" disabled={mutation.isPending} onClick={onCancel}>
           {t("取消")}
         </Button>
-        <Button type="submit" variant="primary" disabled={mutation.isPending}>
+        <Button type="submit" variant="primary" pending={mutation.isPending} disabled={mutation.isPending}>
           <Check size={14} />
-          {mutation.isPending ? t("保存中") : t("保存定时任务")}
+          {t("保存定时任务")}
         </Button>
       </div>
     </form>

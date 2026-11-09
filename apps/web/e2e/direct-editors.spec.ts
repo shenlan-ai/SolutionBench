@@ -15,6 +15,7 @@ for (const language of ["zh-CN", "en"] as const) {
     test(`direct editors keep drafts and cancel without writes ${language} ${width}`, async ({ page }) => {
       test.setTimeout(120000);
       page.setDefaultTimeout(10000);
+      page.setDefaultNavigationTimeout(30000);
       await page.setViewportSize({ width, height: 1000 });
       if (width === 320) await page.emulateMedia({ reducedMotion: "reduce" });
       await mockWorkspace(page, true, { language });

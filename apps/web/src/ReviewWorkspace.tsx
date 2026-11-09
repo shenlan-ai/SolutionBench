@@ -96,6 +96,7 @@ export function ReviewWorkspace({
           {session.status === "open" && (
             <Button
               variant="primary"
+              pending={complete.isPending}
               disabled={
                 session.summary.pending > 0 ||
                 !reviewerRequirementMet ||
@@ -108,7 +109,7 @@ export function ReviewWorkspace({
               {t("完成评审")}</Button>
           )}
           {session.status === "completed" && session.review_config && (
-            <Button variant="quiet" disabled={publish.isPending} onClick={() => publish.mutate()}>
+            <Button variant="quiet" pending={publish.isPending} disabled={publish.isPending} onClick={() => publish.mutate()}>
               <Download size={15} />
               {t("发布为 DatasetVersion")}</Button>
           )}
@@ -361,12 +362,13 @@ function ReviewRow({
         <div className="review-actions">
           <small className="cell-note">
             {decisions.length || (item.verdict === "pending" ? 0 : 1)} {t("条判定")}</small>
-          <button
-            className="quiet-button"
+          <Button
+            variant="quiet"
+            pending={update.isPending}
             disabled={session.status === "completed" || update.isPending}
             onClick={() => update.mutate()}
           >
-            {t("保存")}</button>
+            {t("保存")}</Button>
           {needsAdjudication && (
             <>
               <LibrarySelect
@@ -386,12 +388,13 @@ function ReviewRow({
                 value={adjudicator}
                 onChange={(event) => setAdjudicator(event.target.value)}
               />
-              <button
-                className="quiet-button"
+              <Button
+                variant="quiet"
+                pending={adjudicate.isPending}
                 disabled={!adjudicator.trim() || adjudicate.isPending}
                 onClick={() => adjudicate.mutate()}
               >
-                {t("仲裁")}</button>
+                {t("仲裁")}</Button>
             </>
           )}
           {item.final_verdict && (

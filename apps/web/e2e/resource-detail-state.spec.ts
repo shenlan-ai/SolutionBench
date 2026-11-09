@@ -75,9 +75,9 @@ for (const language of ["zh-CN", "en"] as const) {
       expect(requests.slice(0, 3)).toHaveLength(3);
       if (versioned) expect(requests.every(search => new URLSearchParams(search).get("version") === item.version)).toBe(true);
       await page.reload();
-      await expect(dialog).toBeVisible();
-      await expect(state).toHaveCount(0);
-      if (resource.heading) await expect(dialog.getByRole("heading", { name: resource.heading[en ? 1 : 0], exact: true })).toBeVisible();
+      await expect(dialog).toBeVisible({ timeout: 15000 });
+      await expect(state).toHaveCount(0, { timeout: 15000 });
+      if (resource.heading) await expect(dialog.getByRole("heading", { name: resource.heading[en ? 1 : 0], exact: true })).toBeVisible({ timeout: 15000 });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await dialog.getByRole("button", { name: en ? "Close" : "关闭", exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`/${resource.catalog}$`));

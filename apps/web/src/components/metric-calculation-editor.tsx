@@ -228,7 +228,7 @@ function TemplateMetricDialog({ metric, onChange, validateName }: {
           </Modal.Body>
           <Modal.Footer className="formula-tryout-footer">
             <Button type="button" variant="quiet" onClick={() => changeOpen(false)}>{t("取消")}</Button>
-            <Button type="button" variant="primary" disabled={pending} onClick={() => void complete()}>{t("完成")}</Button>
+            <Button type="button" variant="primary" pending={pending} disabled={pending} onClick={() => void complete()}>{t("完成")}</Button>
           </Modal.Footer>
           </div>
         </Modal.Dialog>

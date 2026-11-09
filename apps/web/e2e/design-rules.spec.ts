@@ -128,7 +128,10 @@ for (const language of ['zh-CN', 'en'] as const) {
       ];
       for (const [path, action] of entries) {
         await page.goto(path);
-        await page.getByRole('button', { name: action, exact: true }).first().click();
+        await expect(page.locator('.page-header h1')).toBeVisible({ timeout: 30000 });
+        const create = page.getByRole('button', { name: action, exact: true }).first();
+        await expect(create).toBeEnabled({ timeout: 30000 });
+        await create.click();
         const dialog = page.getByRole('dialog');
         if (path === '/solutions') await dialog.getByRole('textbox', { name: en ? 'Solution instance name' : '方案实例名称', exact: true }).fill('Wizard QA');
         const buttons = dialog.locator('.editor-step-navigation > button');

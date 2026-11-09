@@ -120,16 +120,25 @@ for (const language of ["zh-CN", "en"] as const) for (const width of [1440, 390,
     const other = { ...template, id: "other-variables", name: "Other classification" };
     await page.route("**/api/v1/evaluation-templates**", route => route.fulfill({ json: { items: [template, other] } }));
     const saved: Record<string, unknown>[] = [];
-    await page.route("**/api/v1/plans", route => {
+    await page.route("**/api/v1/plans**", route => {
       if (route.request().method() === "POST") { const body = route.request().postDataJSON(); saved.push(body); return route.fulfill({ json: { ...body, id: "mapped-plan" } }); }
-      return route.fulfill({ json: { items: [plan] } });
+      const path = new URL(route.request().url()).pathname;
+      if (path === "/api/v1/plans") return route.fulfill({ json: { items: [plan] } });
+      if (path === "/api/v1/plans/plan-1") return route.fulfill({ json: plan });
+      if (path === "/api/v1/plans/plan-1/availability") return route.fulfill({ json: { executable: true, blockers: [] } });
+      if (path === "/api/v1/plans/plan-1/executions") return route.fulfill({ json: { items: [] } });
+      return route.fulfill({ json: { items: [] } });
     });
     const previews: Record<string, unknown>[] = [];
     await page.route("**/api/v1/metrics/preview", route => { previews.push(route.request().postDataJSON()); return route.fulfill({ json: { value: 1, evaluated: 1, skipped: 0, error_count: 0 } }); });
     await page.goto("/plans/plan-1");
     const drawer = page.getByRole("dialog");
     await stage(drawer, "plan-execution");
-    await drawer.getByRole("button", { name: label("另存计划修订", "Save plan revision"), exact: true }).click();
+    const save = drawer.getByRole("button", { name: label("另存计划修订", "Save plan revision"), exact: true });
+    await expect(save).toBeDisabled();
+    await drawer.getByRole("textbox", { name: label("重复次数", "Repetitions"), exact: true }).fill("2");
+    await expect(save).toBeEnabled();
+    await save.click();
     await expect(drawer.locator('[data-editor-target="plan-evaluations"]')).toHaveAttribute("aria-current", "step");
     await expect(drawer.getByRole("alert").first()).toContainText(label("请完成指标 accuracy 的变量映射。", "Complete variable mappings for metric accuracy."));
     expect(saved).toHaveLength(0);

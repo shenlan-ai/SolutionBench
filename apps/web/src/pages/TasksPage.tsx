@@ -390,6 +390,7 @@ function TaskForm({ onCreated, initialTask, existingIDs = [], onCancel, onPendin
         <EditorStepActions />
           <EditorFinalAction><Button
           variant="primary"
+          pending={create.isPending}
           disabled={!id.trim() || !name.trim() || !version.trim() || create.isPending || Boolean(initialTask && !dirty)}
           onClick={() => {
             if (initialTask && !dirty) return;
@@ -398,7 +399,7 @@ function TaskForm({ onCreated, initialTask, existingIDs = [], onCancel, onPendin
           }}
         >
           <Plus size={15} />
-          {create.isPending ? t("保存中") : initialTask ? t("另存 Task 修订") : t("创建 Task")}
+          {initialTask ? t("另存 Task 修订") : t("创建 Task")}
         </Button></EditorFinalAction>
       </div>
     </EditorForm>

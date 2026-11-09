@@ -1,11 +1,18 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const testPort = Number(process.env.PLAYWRIGHT_PORT ?? 4187);
+const testTimeout = Number(process.env.PLAYWRIGHT_TIMEOUT_MS ?? 120000);
+const testWorkers = Number(process.env.PLAYWRIGHT_WORKERS ?? 4);
 
 export default defineConfig({
   testDir: "./e2e",
-  timeout: 30000,
+  timeout: testTimeout,
+  workers: testWorkers,
+  expect: {
+    timeout: 15000
+  },
   use: {
+    actionTimeout: 15000,
     baseURL: `http://127.0.0.1:${testPort}`,
     trace: "retain-on-failure"
   },

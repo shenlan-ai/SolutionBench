@@ -64,7 +64,7 @@ export function useTaskDraftGuard(active: boolean) {
             <AlertDialog.Body className="task-draft-body"><p>{t("是否保存本次任务修改？")}</p>{error ? <InlineError>{error}</InlineError> : null}</AlertDialog.Body>
             <AlertDialog.Footer className="task-draft-footer">
               <Button variant="quiet" disabled={saving} onClick={() => { if (!savingRef.current && blocker.status === "blocked") blocker.proceed(); }}>{t("放弃修改")}</Button>
-              <Focusable autoFocus><Button variant="primary" disabled={saving} onClick={() => void saveAndLeave()}>{saving ? t("保存中") : t("保存并离开")}</Button></Focusable>
+              <Focusable autoFocus><Button variant="primary" pending={saving} disabled={saving} onClick={() => void saveAndLeave()}>{t("保存并离开")}</Button></Focusable>
             </AlertDialog.Footer>
           </div>
         </AlertDialog.Dialog>

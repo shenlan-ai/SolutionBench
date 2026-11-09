@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import clsx from "clsx";
+import { useEffect, useRef, useState } from "react";
 import { HelpTooltip } from "./components/help-tooltip";
 import { AlertCircle, LoaderCircle, Rows3 } from "lucide-react";
 
@@ -156,19 +157,100 @@ const buttonVariantMap = {
   ghost: "ghost"
 } as const;
 
+type SharedButtonProps = Omit<
+  React.ComponentProps<typeof BaseButton>,
+  "variant" | "size" | "asChild" | "onClick" | "children"
+> & {
+  variant?: ButtonVariant;
+  pending?: boolean;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void | Promise<unknown>;
+  children?: React.ReactNode;
+};
+
+function isPromiseLike(value: unknown): value is PromiseLike<unknown> {
+  return (
+    (typeof value === "object" || typeof value === "function") &&
+    value !== null &&
+    "then" in value &&
+    typeof value.then === "function"
+  );
+}
+
 export function Button({
   variant = "quiet",
   className,
+  pending = false,
+  disabled = false,
+  onClick,
+  children,
   ...props
-}: Omit<React.ComponentProps<typeof BaseButton>, "variant" | "size" | "asChild"> & {
-  variant?: ButtonVariant;
-}) {
+}: SharedButtonProps) {
+  const [automaticPending, setAutomaticPending] = useState(false);
+  const inFlight = useRef(false);
+  const mounted = useRef(false);
+  const isPending = pending || automaticPending;
+
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    if (disabled || isPending || inFlight.current) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
+    if (!onClick) {
+      return;
+    }
+
+    inFlight.current = true;
+    setAutomaticPending(true);
+
+    let result: void | Promise<unknown>;
+    try {
+      result = onClick(event);
+    } catch (error) {
+      inFlight.current = false;
+      if (mounted.current) {
+        setAutomaticPending(false);
+      }
+      throw error;
+    }
+
+    if (isPromiseLike(result)) {
+      void Promise.resolve(result)
+        .then(
+          () => undefined,
+          () => undefined
+        )
+        .finally(() => {
+          inFlight.current = false;
+          if (mounted.current) {
+            setAutomaticPending(false);
+          }
+        });
+      return;
+    }
+
+    inFlight.current = false;
+    setAutomaticPending(false);
+  };
+
   return (
     <BaseButton
       variant={buttonVariantMap[variant]}
       size="sm"
       hoverScale={1}
       tapScale={0.98}
+      {...props}
+      disabled={disabled || isPending}
+      onClick={handleClick}
+      aria-busy={isPending || undefined}
+      data-pending={isPending ? "true" : "false"}
       className={clsx(
         "motion-button",
         variant === "primary" && "primary-button",
@@ -177,8 +259,17 @@ export function Button({
         variant === "ghost" && "ghost-button",
         className
       )}
-      {...props}
-    />
+    >
+      {isPending ? (
+        <LoaderCircle
+          className="button-pending-spinner spin"
+          size={15}
+          strokeWidth={2}
+          aria-hidden="true"
+        />
+      ) : null}
+      {children}
+    </BaseButton>
   );
 }
 

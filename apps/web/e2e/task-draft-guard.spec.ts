@@ -22,7 +22,7 @@ for (const destination of ["catalog", "plans", "history"] as const) {
     else await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href="/plans"]')?.click());
     const confirmation = page.getByRole("alertdialog", { name: "有未保存的修改", exact: true });
     await confirmation.getByRole("button", { name: "保存并离开", exact: true }).click();
-    await expect(confirmation.getByRole("button", { name: "保存中", exact: true })).toBeDisabled();
+    await expect(confirmation.getByRole("button", { name: "保存并离开", exact: true })).toBeDisabled();
     await expect(confirmation.getByRole("button", { name: "放弃修改", exact: true })).toBeDisabled();
     await page.keyboard.press("Escape");
     await expect(confirmation).toBeVisible();

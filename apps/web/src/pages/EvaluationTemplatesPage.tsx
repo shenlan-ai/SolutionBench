@@ -469,6 +469,7 @@ function CreateEvaluationTemplateForm({
         <EditorStepActions />
           <EditorFinalAction><Button
           variant="primary"
+          pending={create.isPending}
           disabled={
             !id.trim() ||
             !name.trim() ||
@@ -482,7 +483,7 @@ function CreateEvaluationTemplateForm({
           }}
         >
           <Plus size={15} />
-          {create.isPending ? t("保存中") : initialTemplate ? t("保存新版本") : t("保存模板")}
+          {initialTemplate ? t("保存新版本") : t("保存模板")}
         </Button></EditorFinalAction>
       </div>
     </EditorForm>
@@ -575,13 +576,12 @@ function ImportEvaluationTemplatesForm({
         
         <div className="help-heading editor-final-action"><Button
           variant="primary"
+          pending={create.isPending}
           disabled={definitions.length === 0 || duplicates.length > 0 || create.isPending}
           onClick={() => create.mutate()}
         >
           <Upload size={15} />
-          {create.isPending
-            ? t("导入中")
-            : t("导入 {count} 个模板", { count: definitions.length })}
+          {t("导入 {count} 个模板", { count: definitions.length })}
         </Button><HelpTooltip label={t("保存说明")}>{t("导入不会覆盖已有版本。")}</HelpTooltip></div>
       </div>
     </div>
