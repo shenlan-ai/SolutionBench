@@ -7,7 +7,7 @@
 - Bootstrap change: `bootstrap-project-guidance`
 - Mode: initialize + merge
 - Evidence: `openspec/changes/bootstrap-project-guidance/audit.md`
-- Pending blockers: the baseline commit carries 66 pre-existing active changes on `main`, `dev` and `test`; status text contrast is below 4.5:1; the shared Button pending lifecycle is not implemented.
+- Pending blockers: status text contrast is below 4.5:1; the shared Button pending lifecycle is not implemented.
 
 ## Change-Branch Binding
 
@@ -24,7 +24,7 @@
 - After a hotfix release, open separate PRs from the same hotfix branch to synchronize `test` and `dev`.
 - `main` MUST NOT be used as a backport source.
 - Installation changes SHALL run on `feature/bootstrap-project-guidance`.
-- Current binding status: `blocked`; local `main`, `dev` and `test` refs now exist at the baseline commit and governance work is on the correct feature branch, but the protected branches still contain baseline active changes and platform branch protection remains unverified.
+- Current binding status: locally executed; `main`, `dev` and `test` each contain zero active OpenSpec changes, and all 66 historical active changes are preserved on exact `feature/<change-id>` branches and `legacy/active-change-backlog`. GitHub branch protection and repository merge rules remain platform unverified.
 
 ## Frontend Surfaces
 

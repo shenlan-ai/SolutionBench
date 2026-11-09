@@ -27,11 +27,17 @@ context: |
   - The foundation and earlier extension changes are archived under
     openspec/changes/archive/.
   - Active proposed changes, if any, are listed under openspec/changes/.
+  - Local dev, test, and main branches must contain zero active changes; each
+    historical active change is preserved on its exact feature/<change-id>
+    branch and the complete original backlog remains at
+    legacy/active-change-backlog.
   - Current behavior lives in openspec/specs/.
   - Acceptance criteria live in acceptance/registry.yaml.
   - Traceability lives in acceptance/traceability.yaml.
   - Confirmed architecture decisions are recorded in
     docs/decisions/technical-decision-register.md.
+  - GitHub branch protection and repository merge rules are platform
+    unverified until supporting platform evidence is recorded.
   - Repository commands are exposed through the Go solutionbench-dev CLI.
   - The first milestone is a text-classification vertical slice.
   - The first release excludes authentication, multi-tenancy, GPU scheduling,

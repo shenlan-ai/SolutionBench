@@ -4,7 +4,7 @@
 
 - Mode: initialize + merge
 - Baseline: pending
-- Change-Branch Binding: blocked; local topology exists, protected-branch cleanliness is not satisfied
+- Change-Branch Binding: locally executed; protected branches contain zero active changes, while GitHub protection remains platform unverified
 - Frontend Design Contract: version 1, status pending
 
 ## Git 与 OpenSpec
@@ -12,7 +12,8 @@
 - 首个基线提交 `ed91396` 已建立在本地 `main`；`dev` 与 `test` 指向同一提交；治理改动位于 `feature/bootstrap-project-guidance`。
 - `git ls-remote --heads origin` 曾因连接超时失败；GitHub API 返回空 branch 列表，仓库 `defaultBranchRef.name` 为空，`main` protection 请求返回 404 `Branch not found`，rulesets 为空。平台保护、required checks、squash 设置和 active-change 门禁均未验证。
 - 新增本 change 前存在 66 个 active change；当前共 67 个。原有 66 个中，58 个的任务清单全部完成，8 个未完成或没有任务清单，12 个缺少 `.openspec.yaml`。
-- 基线提交包含原有 66 个 active change，因此 `main`、`dev` 和 `test` 均未满足 protected branches 零 active-change 门禁；当前 feature 分支额外包含本初始化 change。
+- 迁移提交 `e4f1b31` 从受保护树移出全部 66 个既有 active change；每个 change 仅恢复到命名完全匹配的 `feature/<change-id>`，并以 `legacy/active-change-backlog` 保留完整历史视图。校验结果为 66 个匹配分支、0 个不匹配。
+- 本地 `main`、`dev` 和 `test` 均指向 `e4f1b31`，三者各有 0 个 active change。当前初始化分支仅额外包含 `bootstrap-project-guidance`。
 
 ## 前端证据
 
@@ -27,7 +28,8 @@
 
 ## 活动变更检查
 
-- `main`、`dev`、`test` 现在均指向基线提交 `ed91396`；三者同时包含 66 个 active change，不能据此通过 protected-branch 检查。
+- `main`、`dev`、`test` 现在均指向受保护树迁移提交 `e4f1b31`；三者各有 0 个 active change。
+- 66 个历史 change 均已恢复到 `feature/<change-id>` 精确分支，完整原始视图保存在 `legacy/active-change-backlog`，原始提交由 `backup/initial-repository-baseline` 保留。
 - 8 个任务未完成或没有任务清单的 active change：`cloud-service-templates-v1`、`desktop-only-reviewed-ui-improvements-v1`、`evaluation-correctness-and-scale-v1`、`generic-service-adapter-v1`、`template-metric-field-management-v1`、`visual-resource-editors-v1`、`web-focus-ring-composition-v1`、`workbench-typography-layout-v1`。
 - 12 个缺少 `.openspec.yaml` 的目录：`contextual-help-tooltips-v1`、`direct-resource-editor-drawers-v1`、`global-editable-list-add-drag-v1`、`remove-template-reference-task-field-v1`、`self-explanatory-metric-editor-v1`、`sidebar-editor-polish-v2`、`unified-content-disclosure-v1`、`web-focus-ring-composition-v1`、`web-layout-regression-repair-v1`、`web-saas-design-refresh-v1`、`web-shenlan-frontend-redesign-v1`、`workbench-typography-layout-v1`。
 
@@ -45,7 +47,6 @@
 
 在本变更可归档前，需要：
 
-1. 将 66 个既有 active change 从 protected branches 移出或归档。
-2. 通过证据确认 `main`、`dev`、`test` 没有 active change，并持续保持该状态。
-3. 通过独立 UI change 修正状态文字对比度和共享按钮 pending 合同。
-4. 将前端设计合同切换为 `ready`，再更新基线和归档本 change。
+1. 通过独立 UI change 修正状态文字对比度和共享按钮 pending 合同。
+2. 将前端设计合同切换为 `ready`，再更新基线并归档本 change。
+3. 在可用时取得 GitHub 分支保护和仓库合并规则证据；在此之前平台状态保持“平台未验证”。

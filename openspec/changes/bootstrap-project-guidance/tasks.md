@@ -8,4 +8,5 @@
 - [x] Add local evidence, Vite cache, local executable and Playwright result ignore rules; verify each pattern is present once.
 - [x] Run OpenSpec validation and the repository development verification command; record failures without weakening checks.
 - [x] Establish local `main`, `dev` and `test` refs at the initial baseline commit and keep governance work on `feature/bootstrap-project-guidance`.
-- [ ] Move or archive the 66 pre-existing active changes from the protected branches, resolve status-color contrast and the shared button pending gap, then rerun the baseline gates and archive this change.
+- [x] Move the 66 pre-existing active changes from the protected branches into exact feature branches, preserve the original backlog, and verify each protected branch contains zero active changes.
+- [ ] Resolve status-color contrast and the shared button pending gap through an exact feature-bound UI change, then rerun the baseline gates and archive this change.

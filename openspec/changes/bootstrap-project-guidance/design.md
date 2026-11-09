@@ -23,9 +23,9 @@
 | Density | Compact-to-standard operational density | observed | `apps/web/src/theme.css`, `design.md` | high | yes |
 | Motion profile | Signature but restrained workbench choreography with reduced-motion parity | observed | `styles.css`, `workbench.tsx`, `AppShell.tsx` | high | yes |
 | Current branch | `feature/bootstrap-project-guidance` | observed | `git symbolic-ref --short HEAD` | high | yes |
-| Long-term branches | Local `main`, `dev`, `test` refs at baseline commit `ed91396` | observed | `git branch --list`, `git rev-parse` | high | yes |
+| Long-term branches | Local `main`, `dev`, `test` refs at protected-tree migration commit `e4f1b31` | observed | `git branch --list`, `git rev-parse` | high | yes |
 | GitHub branch protection | Unknown / platform unverified | blocked | GitHub branch list empty; no protection API evidence | high | yes |
-| Active changes | 67 including this bootstrap; the baseline tree on `main`, `dev` and `test` contains 66 pre-existing active changes | observed | `openspec/changes/`, baseline commit | high | yes |
+| Active changes | Protected branches: 0; initialization branch: 1 (`bootstrap-project-guidance`); historical backlog: 66 exact feature branches plus `legacy/active-change-backlog` | observed | `git ls-tree`, `git for-each-ref`, `openspec/changes/` | high | yes |
 | Status text contrast | success 4.39:1, warning 3.98:1, danger 4.20:1 on soft surfaces | conflict | `apps/web/src/theme.css`; WCAG calculation | high | yes |
 | Shared button pending API | Not implemented by shared Button wrapper | conflict | `apps/web/src/ui.tsx`, Animate UI button source | high | yes |
 
@@ -47,7 +47,7 @@ Contract status remains `pending` because current status text colors fail the 4.
 
 ## Change-Branch Binding
 
-The working branch matches `feature/bootstrap-project-guidance`, and local `dev`, `test` and `main` refs now exist. The binding is still `blocked` because all three protected branches carry the same 66 pre-existing active changes, no local branch can yet satisfy the protected-branch cleanliness gate, and platform protection remains unverified. The initialization change remains active and unarchived.
+The working branch matches `feature/bootstrap-project-guidance`, local `dev`, `test` and `main` each contain zero active changes, and all historical changes are preserved on exact feature branches. The local binding is executed. Platform branch protection and repository merge rules remain unverified until GitHub provides readable evidence. The initialization change remains active until the frontend contract blockers are closed.
 
 ## Merge Strategy
 
@@ -62,4 +62,4 @@ The working branch matches `feature/bootstrap-project-guidance`, and local `dev`
 - Replacing `AGENTS.md`: rejected because it would discard confirmed project decisions.
 - Using `shenlan-neutral`: rejected because the repository already has a coherent, implemented visual system and no approved redesign.
 - Treating the repository as a genesis exception: rejected because the repository contains product code and many product changes; the exception cannot cover that state.
-- Marking the baseline ready solely after creating local refs: rejected because the protected branches still contain pre-existing active changes and the frontend contract is pending.
+- Marking the baseline ready solely after creating local refs: rejected because the frontend contract remains pending until the status-color and Button lifecycle corrections are implemented and verified.
