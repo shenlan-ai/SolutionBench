@@ -39,6 +39,32 @@ context: |
   - The Go control plane and Go development CLI are the supported
     implementation path.
 
+  Engineering baseline:
+  - Managed baseline version 1.0.0 is currently pending.
+  - The bootstrap change is bootstrap-project-guidance.
+  - Active implementation branches use feature/<change-id> or
+    feature/hotfix-<change-id>.
+  - Protected branches main, dev, and test are required to contain zero active
+    changes; the current local baseline does not yet satisfy this because it
+    carries 66 pre-existing active changes.
+  - main is PR-only and squash-only.
+  - Normal release PRs come only from test.
+  - Emergency release PRs come only from exact archived hotfix branches.
+  - One release PR produces one commit.
+  - Hotfixes synchronize back through separate PRs from the same hotfix branch
+    to test and dev; main is never the backport source.
+  - Platform branch protection and repository merge rules are currently
+    unverified.
+
+  Frontend design contract:
+  - Full contract: openspec/context/frontend-design.contract.yaml.
+  - Version 1 adopts the existing SolutionBench monochrome workbench.
+  - The contract is pending until status text contrast reaches 4.5:1 and the
+    shared Button implements the unified pending lifecycle.
+  - The Web surface is a desktop browser workbench with target viewports
+    1280x720, 1440x900, and 1920x1080.
+  - Existing narrow-viewport code and tests remain compatibility coverage.
+
 # Per-artifact rules (optional)
 # Add custom rules for specific artifacts.
 rules:

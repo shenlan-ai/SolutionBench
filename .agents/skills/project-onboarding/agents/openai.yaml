@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Onboarding"
+  short_description: "Initialize project governance, OpenSpec, frontend design contract, and Skills"
+  default_prompt: "Use $project-onboarding to scan the project, ask 1-3 explained-choice questions per round, and complete AGENTS, OpenSpec, the frontend design contract, and project Skills."

@@ -1,3 +1,58 @@
+<!-- dev-skill:begin id=core version="1.0.0" -->
+# Codex Project Baseline
+
+- Baseline: pending
+- Baseline version: 1.0.0
+- Initialized: 2026-11-09
+- Bootstrap change: `bootstrap-project-guidance`
+- Mode: initialize + merge
+- Evidence: `openspec/changes/bootstrap-project-guidance/audit.md`
+- Pending blockers: the baseline commit carries 66 pre-existing active changes on `main`, `dev` and `test`; status text contrast is below 4.5:1; the shared Button pending lifecycle is not implemented.
+
+## Change-Branch Binding
+
+- Every primary change SHALL run on the exact branch `feature/<change-id>` in which the directory name is `<change-id>`.
+- Every hotfix change SHALL run on the exact branch `feature/hotfix-<change-id>`.
+- A branch SHALL contain at most one active primary change.
+- A change SHALL be archived only from its matching feature branch after tasks, tests and evidence are complete.
+- `dev`, `test` and `main` SHALL contain zero active OpenSpec changes.
+- Promotion between protected branches SHALL not modify OpenSpec change contents.
+- `main` SHALL be PR-only and squash-only.
+- A normal release PR SHALL come only from `test`.
+- An emergency release PR SHALL come only from the exact archived hotfix change branch.
+- One release PR SHALL produce exactly one commit.
+- After a hotfix release, open separate PRs from the same hotfix branch to synchronize `test` and `dev`.
+- `main` MUST NOT be used as a backport source.
+- Installation changes SHALL run on `feature/bootstrap-project-guidance`.
+- Current binding status: `blocked`; local `main`, `dev` and `test` refs now exist at the baseline commit and governance work is on the correct feature branch, but the protected branches still contain baseline active changes and platform branch protection remains unverified.
+
+## Frontend Surfaces
+
+| Surface ID | Entry | Target platform | Viewports | Orientation | Input | Transitions |
+| --- | --- | --- | --- | --- | --- | --- |
+| `web-workbench` | `apps/web/src/main.tsx`, `apps/web/src/router.tsx` | Desktop browser Web application | 1280x720, 1440x900, 1920x1080 | Landscape | Mouse and keyboard | Desktop shell; the side rail may collapse. Existing narrow-viewport code/tests are retained as compatibility coverage and do not create a mobile or touch support promise. |
+
+## Frontend Design Contract
+
+- Path: `openspec/context/frontend-design.contract.yaml`
+- Version: `1`
+- Status: `pending`
+- Preset/system: existing `SolutionBench` monochrome workbench
+- Components: HeroUI 3.2.6 for shared tables, drawers, select, search, checkboxes and forms; Animate UI and Motion for shared animation primitives; Lucide icons.
+- Density: compact-to-standard operational density.
+- Motion: `signature`, restrained workbench choreography with `prefers-reduced-motion` parity.
+- Required correction: success/warning/danger text pairs and the shared Button pending lifecycle must be corrected through an approved UI change before this contract can become `ready`.
+
+## Baseline Sources
+
+- Product, architecture and release constraints: user-authored rules below this block, `README.md`, `go.mod`, `pyproject.toml`, `apps/web/package.json`.
+- Current behavior: `openspec/specs/`.
+- Git and release configuration: `.github/workflows/ci.yml`, `.github/workflows/release.yml`, `CONTRIBUTING.md`.
+- Frontend implementation: `design.md`, `apps/web/src/`, `docs/development/web-workbench.md`, Chromium runtime inspection recorded in the bootstrap audit.
+- Platform branch protection and repository merge rules: platform unverified.
+
+<!-- dev-skill:end id=core -->
+
 # SolutionBench Engineering Instructions
 
 ## Project

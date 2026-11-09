@@ -1,0 +1,109 @@
+version: 1
+status: pending
+preset: ""
+updated: "YYYY-MM-DD"
+
+brand_exceptions: []
+
+color:
+  roles: {}
+  interactive_states:
+    minimums:
+      normal_text: 4.5
+      large_text: 3
+      essential_non_text: 3
+      disabled_text: 4.5
+    families: {}
+
+typography:
+  families: {}
+  roles: {}
+  numeral_rules: {}
+
+geometry:
+  spacing:
+    scale:
+      - 4
+      - 8
+      - 12
+      - 16
+      - 24
+      - 32
+      - 40
+      - 48
+      - 64
+    roles:
+      label_to_control: ""
+      control_to_feedback: ""
+      field_to_field: ""
+      group_to_group: ""
+      group_to_action: ""
+      container_inset: ""
+      column_gap: ""
+      control_inline_inset: ""
+      icon_to_text: ""
+      section_gap: ""
+  control_sizes: {}
+  row_sizes: {}
+  radii: {}
+  borders: {}
+  shadows: {}
+  icons: {}
+  field_rows: {}
+
+density:
+  default: standard
+  allowed:
+    - compact
+    - standard
+    - comfortable
+
+components:
+  primary_library: ""
+  version: ""
+  theme_integration: ""
+  icon_library: ""
+  button_loading:
+    trigger: every_click_action
+    text_mode: spinner_and_label
+    icon_text_mode: spinner_and_label
+    icon_only_mode: spinner_only
+    spinner_position: leading
+    block_repeat_activation: true
+    restore_on_settle: true
+  control_content_slots:
+    structure: ""
+    value_shrink: ""
+    value_overflow: ""
+    decorative_icon_semantics: ""
+    duplicate_indicator_policy: ""
+    state_parity: []
+  exceptions: []
+
+shell:
+  navigation: {}
+  topbar: {}
+  content_width: {}
+  page_padding: {}
+  utility_controls: {}
+
+surfaces: {}
+
+page_patterns:
+  adopted: []
+
+motion:
+  profile: functional
+  tokens: {}
+  signature_moments: []
+
+copy:
+  document_language: ""
+  date_format: ""
+  timezone: ""
+  currency_format: ""
+  number_format: ""
+  status_terms: {}
+
+forbidden_patterns: []
+exceptions: []

@@ -13,8 +13,10 @@ node_modules/
 .pnpm-store/
 dist/
 coverage/
+.vite/
 playwright-report/
 test-results/
+test-results-*/
 
 # Editors and OS
 .DS_Store
@@ -26,6 +28,7 @@ Thumbs.db
 .env.*
 !.env.example
 .solutionbench/runtime/
+.solutionbench/*.exe
 artifacts/
 data/
 logs/
@@ -37,3 +40,4 @@ infra/secrets/*
 .codex/
 .claude/
 .codex-artifacts/
+.evidence/

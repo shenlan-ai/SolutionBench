@@ -1,0 +1,161 @@
+/*
+ * Shenlan Neutral preset.
+ * Copy only when openspec/context/frontend-design.contract.yaml selects
+ * preset: shenlan-neutral. Adapt existing project tokens by semantic role.
+ */
+:root {
+  --shenlan-canvas: #fafaf9;
+  --shenlan-surface: #ffffff;
+  --shenlan-subtle: #f4f4f2;
+  --shenlan-ink: #18181b;
+  --shenlan-muted: #62626b;
+  --shenlan-line: #e5e5e3;
+  --shenlan-control: #898991;
+  --shenlan-action: #18181b;
+  --shenlan-on-action: #ffffff;
+  --shenlan-action-hover: #303035;
+  --shenlan-on-action-hover: #ffffff;
+  --shenlan-action-pressed: #0a0a0a;
+  --shenlan-on-action-pressed: #ffffff;
+  --shenlan-action-disabled: #e8e8e5;
+  --shenlan-on-action-disabled: #62626b;
+  --shenlan-control-hover: #f4f4f2;
+  --shenlan-control-pressed: #e8e8e5;
+  --shenlan-selected: #e8e8e5;
+  --shenlan-on-selected: #18181b;
+  --shenlan-focus: #18181b;
+  --shenlan-focus-on-action: #ffffff;
+
+  --shenlan-success-ink: #0f6b4f;
+  --shenlan-success-bg: #ecf7f2;
+  --shenlan-warning-ink: #8a4b00;
+  --shenlan-warning-bg: #fff4de;
+  --shenlan-danger-ink: #b42318;
+  --shenlan-danger-bg: #fdecea;
+  --shenlan-danger-action: #b42318;
+  --shenlan-on-danger-action: #ffffff;
+  --shenlan-danger-action-hover: #8f1b13;
+  --shenlan-on-danger-action-hover: #ffffff;
+  --shenlan-danger-action-pressed: #74150f;
+  --shenlan-on-danger-action-pressed: #ffffff;
+  --shenlan-danger-action-disabled: #fdecea;
+  --shenlan-on-danger-action-disabled: #8f1b13;
+  --shenlan-info-ink: #1d4ed8;
+  --shenlan-info-bg: #eef4ff;
+
+  --shenlan-font-sans:
+    "Outfit Variable", "MiSans VF", "MiSans", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --shenlan-font-mono:
+    "IBM Plex Mono", "Cascadia Code", Consolas, "MiSans VF",
+    "MiSans", "PingFang SC", "Microsoft YaHei", monospace;
+
+  --shenlan-type-page-title: 24px;
+  --shenlan-type-page-title-line: 32px;
+  --shenlan-type-section: 18px;
+  --shenlan-type-section-line: 26px;
+  --shenlan-type-subsection: 15px;
+  --shenlan-type-subsection-line: 22px;
+  --shenlan-type-body: 14px;
+  --shenlan-type-body-line: 22px;
+  --shenlan-type-control: 14px;
+  --shenlan-type-control-line: 20px;
+  --shenlan-type-label: 12px;
+  --shenlan-type-label-line: 18px;
+  --shenlan-type-caption: 11px;
+  --shenlan-type-caption-line: 16px;
+  --shenlan-type-data: 14px;
+  --shenlan-type-data-line: 20px;
+  --shenlan-type-code: 12px;
+  --shenlan-type-code-line: 18px;
+
+  --shenlan-space-1: 4px;
+  --shenlan-space-2: 8px;
+  --shenlan-space-3: 12px;
+  --shenlan-space-4: 16px;
+  --shenlan-space-6: 24px;
+  --shenlan-space-8: 32px;
+  --shenlan-space-10: 40px;
+  --shenlan-space-12: 48px;
+  --shenlan-space-16: 64px;
+
+  --shenlan-action-gap: var(--shenlan-space-2);
+  --shenlan-gap-label-control: var(--shenlan-space-1);
+  --shenlan-gap-control-feedback: 6px;
+  --shenlan-gap-field: var(--shenlan-space-4);
+  --shenlan-gap-group: var(--shenlan-space-6);
+  --shenlan-gap-action: var(--shenlan-space-6);
+  --shenlan-gap-column: var(--shenlan-space-3);
+  --shenlan-inset-control: var(--shenlan-space-3);
+  --shenlan-gap-icon-text: var(--shenlan-space-2);
+  --shenlan-gap-section: var(--shenlan-space-6);
+  --shenlan-inset-panel: var(--shenlan-space-6);
+
+  --shenlan-control-sm: 28px;
+  --shenlan-control-md: 34px;
+  --shenlan-control-lg: 40px;
+  --shenlan-touch-target: 44px;
+  --shenlan-table-header: 40px;
+  --shenlan-table-row: 48px;
+  --shenlan-list-row: 44px;
+  --shenlan-icon-sm: 16px;
+  --shenlan-icon-md: 18px;
+  --shenlan-icon-lg: 20px;
+  --shenlan-icon-xl: 24px;
+  --shenlan-spinner-sm: 14px;
+  --shenlan-spinner-md: 16px;
+
+  --shenlan-radius-control: 6px;
+  --shenlan-radius-panel: 8px;
+  --shenlan-radius-overlay: 10px;
+  --shenlan-border: 1px;
+  --shenlan-divider-section: 2px;
+  --shenlan-shadow-overlay: 0 8px 28px rgb(0 0 0 / 0.1);
+
+  --shenlan-sidebar-expanded: 216px;
+  --shenlan-sidebar-collapsed: 60px;
+  --shenlan-topbar: 56px;
+  --shenlan-nav-row: 36px;
+  --shenlan-content-reading-max: 880px;
+
+  --shenlan-motion-feedback: 120ms;
+  --shenlan-motion-overlay: 200ms;
+  --shenlan-motion-layout: 240ms;
+  --shenlan-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  --shenlan-z-sticky: 10;
+  --shenlan-z-dropdown: 30;
+  --shenlan-z-overlay: 40;
+  --shenlan-z-modal: 50;
+  --shenlan-z-toast: 60;
+}
+
+.shenlan-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Apply to one chosen focus owner. Do not duplicate wrapper and input focus. */
+.shenlan-focus:focus-visible {
+  outline: 2px solid var(--shenlan-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shenlan-motion {
+    animation: none;
+    transition: none;
+    animation-delay: 0s;
+    transition-delay: 0s;
+  }
+
+  .shenlan-reveal {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    filter: none;
+  }
+
+  .shenlan-motion-decoration {
+    display: none;
+  }
+}
