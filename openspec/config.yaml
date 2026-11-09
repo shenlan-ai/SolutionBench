@@ -46,13 +46,15 @@ context: |
     implementation path.
 
   Engineering baseline:
-  - Managed baseline version 1.0.0 is currently pending.
+  - Managed baseline version 1.0.0 is ready.
   - The bootstrap change is bootstrap-project-guidance.
   - Active implementation branches use feature/<change-id> or
     feature/hotfix-<change-id>.
   - Protected branches main, dev, and test are required to contain zero active
-    changes; the current local baseline does not yet satisfy this because it
-    carries 66 pre-existing active changes.
+    changes; the migrated local baseline satisfies this requirement, and each
+    historical active change is preserved on its exact feature branch.
+  - The supported Go toolchain is 1.26.10; govulncheck reports no reachable
+    vulnerabilities.
   - main is PR-only and squash-only.
   - Normal release PRs come only from test.
   - Emergency release PRs come only from exact archived hotfix branches.
@@ -65,7 +67,7 @@ context: |
   Frontend design contract:
   - Full contract: openspec/context/frontend-design.contract.yaml.
   - Version 1 adopts the existing SolutionBench monochrome workbench.
-  - The contract is pending until status text contrast reaches 4.5:1 and the
+  - The contract status is ready. Semantic status text exceeds 4.5:1 and the
     shared Button implements the unified pending lifecycle.
   - The Web surface is a desktop browser workbench with target viewports
     1280x720, 1440x900, and 1920x1080.

@@ -9,4 +9,5 @@
 - [x] Run OpenSpec validation and the repository development verification command; record failures without weakening checks.
 - [x] Establish local `main`, `dev` and `test` refs at the initial baseline commit and keep governance work on `feature/bootstrap-project-guidance`.
 - [x] Move the 66 pre-existing active changes from the protected branches into exact feature branches, preserve the original backlog, and verify each protected branch contains zero active changes.
-- [ ] Resolve status-color contrast and the shared button pending gap through an exact feature-bound UI change, then rerun the baseline gates and archive this change.
+- [x] Resolve status-color contrast and the shared button pending gap through the exact `feature/frontend-contract-readiness-v1` branch, archive that change, and transplant its implementation, spec sync and archive commits to the initialization branch.
+- [x] Rerun strict OpenSpec validation and the native repository verification path, record full Playwright and external-integration limitations, and prepare the bootstrap archive.

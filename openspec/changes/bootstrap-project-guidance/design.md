@@ -4,7 +4,7 @@
 
 本仓库已有实现与规格，当前请求属于 governance initialize + merge。扫描依据按优先级来自 `AGENTS.md`、`openspec/specs/`、`design.md`、`apps/web/`、`docs/development/web-workbench.md`、`.github/workflows/`、`go.mod`、`pyproject.toml` 与 `apps/web/package.json`。
 
-本地首个基线提交 `ed91396` 已建立在 `main`，`dev` 与 `test` 指向同一提交，治理工作位于 `feature/bootstrap-project-guidance`。远端仓库当前仍无已验证 head，平台保护配置不可读。基线提交也包含原有 66 个 active change，因此受保护分支尚未满足零 active-change 门禁。
+本地首个基线提交 `ed91396` 已建立在 `main`；`e4f1b31` 将原有 66 个 active change 移出受保护树，`dev` 与 `test` 随后指向同一迁移提交。治理工作位于 `feature/bootstrap-project-guidance`。本地受保护分支现已满足零 active-change 门禁；远端仓库仍无已验证 head，平台保护与合并规则不可读。
 
 ## Project Profile
 
@@ -23,11 +23,12 @@
 | Density | Compact-to-standard operational density | observed | `apps/web/src/theme.css`, `design.md` | high | yes |
 | Motion profile | Signature but restrained workbench choreography with reduced-motion parity | observed | `styles.css`, `workbench.tsx`, `AppShell.tsx` | high | yes |
 | Current branch | `feature/bootstrap-project-guidance` | observed | `git symbolic-ref --short HEAD` | high | yes |
-| Long-term branches | Local `main`, `dev`, `test` refs at protected-tree migration commit `e4f1b31` | observed | `git branch --list`, `git rev-parse` | high | yes |
+| Long-term branches | Local `main`, `dev`, `test` refs at protected-tree migration commit `e4f1b31`; final fast-forward occurs after bootstrap archive | observed | `git branch --list`, `git rev-parse` | high | yes |
 | GitHub branch protection | Unknown / platform unverified | blocked | GitHub branch list empty; no protection API evidence | high | yes |
-| Active changes | Protected branches: 0; initialization branch: 1 (`bootstrap-project-guidance`); historical backlog: 66 exact feature branches plus `legacy/active-change-backlog` | observed | `git ls-tree`, `git for-each-ref`, `openspec/changes/` | high | yes |
-| Status text contrast | success 4.39:1, warning 3.98:1, danger 4.20:1 on soft surfaces | conflict | `apps/web/src/theme.css`; WCAG calculation | high | yes |
-| Shared button pending API | Not implemented by shared Button wrapper | conflict | `apps/web/src/ui.tsx`, Animate UI button source | high | yes |
+| Active changes | Protected branches: 0; initialization branch before archive: 1 (`bootstrap-project-guidance`); historical backlog: 66 exact feature branches plus `legacy/active-change-backlog` | observed | `git ls-tree`, `git for-each-ref`, `openspec/changes/` | high | yes |
+| Status text contrast | success 6.91:1, warning 7.39:1, danger 5.97:1 on soft surfaces | observed | `apps/web/src/theme.css`; Chromium and WCAG evidence | high | yes |
+| Shared button pending API | Unified pending lifecycle implemented with spinner, `aria-busy`, duplicate-activation guard and recovery | observed | `apps/web/src/ui.tsx`, `apps/web/src/ui.test.tsx`, Playwright evidence | high | yes |
+| Repository verification | Strict OpenSpec and non-E2E verify pass; full Playwright 446 passed, 1 skipped, 0 failed; external integration skipped without DB/MinIO/API variables | observed | `.evidence/` logs, `acceptance/evidence/frontend-contract-readiness-v1/verification.md` | high | yes |
 
 ## Baseline Decisions
 
@@ -41,13 +42,13 @@
 
 ## Frontend Contract
 
-The full contract is `openspec/context/frontend-design.contract.yaml` version 1. It adopts the existing system and records exact typography, geometry, shell, surfaces, page patterns, motion, copy and forbidden patterns.
+The full contract is `openspec/context/frontend-design.contract.yaml` version 1. It adopts the existing SolutionBench monochrome workbench and records exact typography, geometry, shell, surfaces, page patterns, component recipes, interaction-state colors, motion, copy and forbidden patterns.
 
-Contract status remains `pending` because current status text colors fail the 4.5:1 reading-text gate and the shared Button does not expose a single pending lifecycle. Those are implementation gaps recorded for a separately approved UI change; this bootstrap change does not modify product code.
+Contract status is `ready`. The separately archived `frontend-contract-readiness-v1` change corrected semantic success, warning and danger text to 6.91:1, 7.39:1 and 5.97:1 respectively, and implemented the shared Button pending lifecycle with spinner, preserved accessible name, duplicate-activation protection and success/failure/cancellation/unmount recovery.
 
 ## Change-Branch Binding
 
-The working branch matches `feature/bootstrap-project-guidance`, local `dev`, `test` and `main` each contain zero active changes, and all historical changes are preserved on exact feature branches. The local binding is executed. Platform branch protection and repository merge rules remain unverified until GitHub provides readable evidence. The initialization change remains active until the frontend contract blockers are closed.
+The working branch matches `feature/bootstrap-project-guidance`, local `dev`, `test` and `main` each contain zero active changes, and all historical changes are preserved on exact feature branches. The frontend readiness change was completed and archived on its exact `feature/frontend-contract-readiness-v1` branch before its implementation, spec sync and archive commits were transplanted to the initialization branch. The local binding is executed. Platform branch protection and repository merge rules remain unverified until GitHub provides readable evidence.
 
 ## Merge Strategy
 
@@ -62,4 +63,4 @@ The working branch matches `feature/bootstrap-project-guidance`, local `dev`, `t
 - Replacing `AGENTS.md`: rejected because it would discard confirmed project decisions.
 - Using `shenlan-neutral`: rejected because the repository already has a coherent, implemented visual system and no approved redesign.
 - Treating the repository as a genesis exception: rejected because the repository contains product code and many product changes; the exception cannot cover that state.
-- Marking the baseline ready solely after creating local refs: rejected because the frontend contract remains pending until the status-color and Button lifecycle corrections are implemented and verified.
+- Marking the baseline ready before the frontend blockers were closed: rejected until the status-color and Button lifecycle corrections were implemented, archived and verified.
