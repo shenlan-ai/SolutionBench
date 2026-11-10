@@ -21,18 +21,8 @@ export async function expectReadableText(root: Locator) {
       .map(channel => channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4)
       .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
 
-    return [element, ...element.querySelectorAll("*")].flatMap(node => {
-      if (!node.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) ||
-        node.closest('[disabled], [aria-disabled="true"]')) return [];
-      const texts = [...node.childNodes].filter(child => {
-        if (child.nodeType !== Node.TEXT_NODE || !child.textContent?.trim()) return false;
-        const range = document.createRange();
-        range.selectNodeContents(child);
-        return [...range.getClientRects()].some(rect => rect.width > 0 && rect.height > 0 &&
-          rect.right > 0 && rect.left < innerWidth && rect.bottom > 0 && rect.top < innerHeight);
-      });
-      if (!texts.length) return [];
-      let foreground = parse(getComputedStyle(node).color);
+    const inspect = (node: Element, text: string, color: string) => {
+      let foreground = parse(color);
       let background: Color = [0, 0, 0, 0];
       for (let ancestor: Element | null = node; ancestor; ancestor = ancestor.parentElement) {
         const style = getComputedStyle(ancestor);
@@ -45,12 +35,89 @@ export async function expectReadableText(root: Locator) {
       foreground = over(foreground, [255, 255, 255, 1]);
       background = over(background, [255, 255, 255, 1]);
       const front = luminance(foreground), back = luminance(background);
-      return [{ text: texts.map(text => text.textContent?.trim()).join(" "),
-        className: node.getAttribute("class"), foreground, background,
+      const rects = [...node.getClientRects()].map(rect => ({
+        width: rect.width,
+        height: rect.height,
+        top: rect.top,
+        left: rect.left
+      }));
+      const style = getComputedStyle(node);
+      return [{ text: text.trim(),
+        tag: node.tagName,
+        className: node.getAttribute("class"),
+        parentTag: node.parentElement?.tagName,
+        parentClass: node.parentElement?.getAttribute("class"),
+        clip: style.clip,
+        clipPath: style.clipPath,
+        overflow: style.overflow,
+        rects,
+        foreground, background,
         ratio: (Math.max(front, back) + 0.05) / (Math.min(front, back) + 0.05) }];
+    };
+    const rendered = (rect: DOMRect) =>
+      rect.width > 0.5 &&
+      rect.height > 0.5 &&
+      rect.right > -1 &&
+      rect.left < document.documentElement.scrollWidth + 1;
+
+    return [element, ...element.querySelectorAll("*")].flatMap(node => {
+      if (!node.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return [];
+      const entries = [];
+      const texts = [...node.childNodes].filter(child => {
+        if (child.nodeType !== Node.TEXT_NODE || !child.textContent?.trim()) return false;
+        const range = document.createRange();
+        range.selectNodeContents(child);
+        return [...range.getClientRects()].some(rendered);
+      });
+      if (texts.length) {
+        entries.push(...inspect(
+          node,
+          texts.map(text => text.textContent?.trim()).join(" "),
+          getComputedStyle(node).color
+        ));
+      }
+      const textualInput =
+        node instanceof HTMLTextAreaElement ||
+        (node instanceof HTMLInputElement &&
+          !["checkbox", "radio", "file", "range", "color", "hidden"].includes(node.type));
+      if (textualInput) {
+        const control = node as HTMLInputElement | HTMLTextAreaElement;
+        const value = control.value.trim() || control.placeholder.trim();
+        if (value) {
+          const color = control.value.trim()
+            ? getComputedStyle(node).color
+            : getComputedStyle(node, "::placeholder").color;
+          entries.push(...inspect(node, value, color));
+        }
+      }
+      return entries;
     });
   });
-  expect(entries.length, "contrast check must inspect visible text").toBeGreaterThan(0);
+  const diagnostics = entries.length
+    ? null
+    : await root.evaluate((element) => ({
+        text: (element.textContent ?? "").trim().slice(0, 240),
+        rect: element.getBoundingClientRect().toJSON(),
+        chain: Array.from(
+          { length: 6 },
+          (_, index) => {
+            let current: Element | null = element;
+            for (let step = 0; current && step < index; step += 1) {
+              current = current.parentElement;
+            }
+            if (!current) return null;
+            const style = getComputedStyle(current);
+            return {
+              tag: current.tagName,
+              className: current.getAttribute("class"),
+              opacity: style.opacity,
+              visibility: style.visibility,
+              display: style.display
+            };
+          }
+        )
+      }));
+  expect(entries.length, JSON.stringify(diagnostics)).toBeGreaterThan(0);
   for (const entry of entries) {
     expect(entry.ratio, JSON.stringify(entry)).toBeGreaterThanOrEqual(4.5);
   }

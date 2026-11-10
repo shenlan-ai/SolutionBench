@@ -1,7 +1,30 @@
-version: 83
-updated_at: "2026-11-10"
+version: 85
+updated_at: "2026-11-11"
 
 criteria:
+  - id: ACC-FRONTEND-CIRCULAR-CONFORMANCE-001
+    version: 2
+    title: 圆形优先交互控件与整站设计合同收敛
+    status: active
+    statement: >
+      Web 交互按钮、仅图标动作、Input、Select、搜索、Tabs、分段控制、导航、紧凑筛选与状态标签
+      SHALL 使用共享胶囊或正圆几何；Checkbox SHALL 保留方形勾选语义，
+      表格、面板、编辑器、Drawer、Dialog、Textarea 与代码/数据表面 SHALL 保留紧凑内容圆角。
+      应用 SHALL 在焦点发生前记录最新 `pointerdown` / `keydown` 输入模态；鼠标、触控笔或触摸点击任何可聚焦控件后，
+      控件及复合 `focus-within` 外壳 SHALL NOT 新增 outline、focus ring、halo、内嵌焦点框或第二层边框，
+      键盘 Tab/Shift+Tab 与等价导航 SHALL 保留一个清楚可见的焦点指示。
+      所有主路由、共享 Drawer/Dialog 与目标桌面视口 SHALL 保持标签、焦点、交互态文字、pending、reduced motion
+      和无整页横向溢出；共享静态检查 SHALL 阻止交互控件静默恢复为方角。
+    verification:
+      - command: pnpm --dir apps/web test
+      - command: pnpm --dir apps/web typecheck
+      - command: pnpm --dir apps/web lint
+      - command: pnpm --dir apps/web build
+      - command: pnpm --dir apps/web exec playwright test e2e/frontend-design-conformance.spec.ts --project=chromium --workers=1
+      - command: D:\Devtools\openspec\openspec.cmd validate --all --strict --no-interactive
+      - command: go run ./packages/dev/cmd/solutionbench-dev verify
+    introduced_by: openspec/changes/archive/2026-11-11-frontend-design-conformance-v1
+
   - id: ACC-FRONTEND-CONTINUOUS-DELIVERY-001
     version: 1
     title: 前端连续交付与证据

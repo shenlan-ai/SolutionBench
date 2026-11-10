@@ -2975,7 +2975,7 @@ pre {
   }
 
   .page-header-actions > * {
-    flex: 1;
+    flex: 0 1 auto;
   }
 
   .workbench-section-header {
@@ -3074,7 +3074,8 @@ pre {
 
   .form-action-row .primary-button,
   .sheet-actions .primary-button {
-    width: 100%;
+    width: auto;
+    align-self: flex-start;
   }
 
   .import-toolbar {
@@ -4794,7 +4795,7 @@ textarea,
   }
 
   .page-header-actions > * {
-    flex: 1;
+    flex: 0 1 auto;
   }
 
   .workbench-section-header {
@@ -4861,7 +4862,7 @@ textarea,
 
   .feature-empty .primary-button,
   .feature-empty .btn {
-    width: 100%;
+    width: auto;
     margin-left: 0;
   }
 }
@@ -7136,7 +7137,8 @@ textarea:focus {
 
   .sheet-actions .primary-button,
   .form-action-row .primary-button {
-    width: 100%;
+    width: auto;
+    align-self: flex-start;
   }
 
   .data-table-wrap table,

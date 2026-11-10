@@ -1,6 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
 import clsx from "clsx";
-import { useEffect, useRef, useState } from "react";
+import { isValidElement, useEffect, useRef, useState } from "react";
 import { HelpTooltip } from "./components/help-tooltip";
 import { AlertCircle, LoaderCircle, Rows3 } from "lucide-react";
 
@@ -176,6 +176,30 @@ function isPromiseLike(value: unknown): value is PromiseLike<unknown> {
   );
 }
 
+function includesVisibleText(node: React.ReactNode): boolean {
+  if (typeof node === "string") {
+    return node.trim().length > 0;
+  }
+  if (typeof node === "number") {
+    return true;
+  }
+  if (Array.isArray(node)) {
+    return node.some(includesVisibleText);
+  }
+  if (
+    isValidElement<{
+      children?: React.ReactNode;
+      "aria-hidden"?: boolean | "true" | "false";
+    }>(node)
+  ) {
+    if (node.props["aria-hidden"] === true || node.props["aria-hidden"] === "true") {
+      return false;
+    }
+    return includesVisibleText(node.props.children);
+  }
+  return false;
+}
+
 export function Button({
   variant = "quiet",
   className,
@@ -189,6 +213,7 @@ export function Button({
   const inFlight = useRef(false);
   const mounted = useRef(false);
   const isPending = pending || automaticPending;
+  const pendingMode = includesVisibleText(children) ? "text" : "icon";
 
   useEffect(() => {
     mounted.current = true;
@@ -251,6 +276,7 @@ export function Button({
       onClick={handleClick}
       aria-busy={isPending || undefined}
       data-pending={isPending ? "true" : "false"}
+      data-pending-mode={pendingMode}
       className={clsx(
         "motion-button",
         variant === "primary" && "primary-button",
@@ -263,7 +289,7 @@ export function Button({
       {isPending ? (
         <LoaderCircle
           className="button-pending-spinner spin"
-          size={15}
+          size={16}
           strokeWidth={2}
           aria-hidden="true"
         />

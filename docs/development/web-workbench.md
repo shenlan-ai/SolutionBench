@@ -4,6 +4,14 @@
 
 2026-10-23 起，Web 仅支持桌面端，不要求手机端适配。本文后续手机、移动宽度与触屏检查属于历史额外覆盖，不作为新增工作的必需验收范围；已有测试和 CI 门禁保留。桌面窗口变化、长文本、双语、键盘焦点与 reduced motion 仍需检查。前端改造按本次授权范围连续完成，不要求逐项用户审核；交付时提供实际浏览器验证、与变更相称的截图/动态证据和未验证限制。旧 UI/UX 逐项台账仅供历史追溯，不阻塞当前工作。
 
+### 指针与键盘焦点回归
+
+- 鼠标、触控笔或触摸点击任何可聚焦组件后，组件不得新增 outline、focus ring、halo、内嵌焦点框或第二层边框；覆盖按钮、图标按钮、链接、导航、Tabs、Checkbox、Input、Textarea、Select、Search、表格行操作和 Drawer/Dialog 自动聚焦。
+- 键盘 Tab、Shift+Tab 与等价导航必须保留一个清楚可见的焦点指示。指针规则不得通过全局隐藏焦点或降低键盘焦点对比度实现。
+- 应用在焦点发生前按最新 `pointerdown` / `keydown` 记录输入模态。Chromium 可能在鼠标点击文本输入后仍匹配 `:focus-visible`，因此该伪类不能单独作为输入方式判断。
+- Search、Select、Combobox 和复合日期字段的键盘焦点只在最外层可见边界绘制一次；指针聚焦时内部值与外层外壳均不得叠加焦点环。
+- 回归同时检查 `html[data-input-modality]`、实际 active element、computed outline/box-shadow、控件尺寸与后续 Tab 焦点可见性。指针抑制不得覆盖 hover、selected、checked、pressed、disabled 或 pending 业务状态。
+
 ### 工作台动效回归
 
 页头和业务区块按阅读层级进入；资源目录仅在初次进入时编排行，筛选与背景刷新不重播整页，长列表错峰延迟必须封顶。Drawer 的焦点、关闭与 URL 行为由现有 HeroUI/Router 接管；异步成功或错误只能由真实请求状态触发结果接续。Chromium 证据和实际未覆盖范围记录在 [`workbench-motion-experience-2026-10-24`](../../acceptance/evidence/workbench-motion-experience-2026-10-24.md)。
@@ -27,7 +35,7 @@ Web 是本地部署后的主要操作入口。用户不需要手写 Project 文�
 
 界面优先使用 Animate UI registry 组件，复杂交互使用 HeroUI。Button、Tabs、Tooltip、计数、Progress 和 Motion 反馈由 Animate UI 提供；Table、Drawer、Checkbox、Select 和 SearchField 由 HeroUI 通过 `apps/web/src/components` 的共享适配层提供。页面不得重新实现等价控件，也不得重新引入可见的原生 `select` 或自定义搜索输入。动画只用于解释状态变化，并遵循 `prefers-reduced-motion`。
 
-视觉语言采用 Graphite Ledger：近黑文字、白色表面、中性灰背景、黑色主操作和独立语义状态色。主配色使用黑白与中性灰，状态色只进入状态、验证和进度。卡片和控件使用 6-8px 圆角，避免多层卡片、装饰性渐变和光晕；密集创建表单优先使用 Sheet 或 Accordion 逐步展开。
+视觉语言采用 Graphite Ledger：近黑文字、白色表面、中性灰背景、黑色主操作和独立语义状态色。主配色使用黑白与中性灰，状态色只进入状态、验证和进度。按钮、输入、搜索、选择器、Tabs、导航、紧凑筛选和状态标签使用胶囊圆角，仅图标动作使用正圆；表格、面板、编辑器、Drawer、Dialog 和代码/数据表面保留 4-12px 的紧凑内容圆角，Checkbox 保留方形语义。避免多层卡片、装饰性渐变和光晕；密集创建表单优先使用 Sheet 或 Accordion 逐步展开。
 
 普通页面只显示用户可理解的名称、版本、时间、状态和业务 Case 标识。数据库资源 ID、配置 Hash、环境 Hash 和内部 Case ID 不进入主视图；需要原值时可使用 JSON 高级编辑、API 或导出报告。
 
@@ -44,7 +52,7 @@ Web 是本地部署后的主要操作入口。用户不需要手写 Project 文�
 - 所有搜索框使用 HeroUI `SearchField` 的共享 `LibrarySearchField` 封装，包含搜索图标和清除按钮。
 - 所有可见下拉框使用 HeroUI `Select` 的共享 `LibrarySelect` 封装；不得重新添加原生 `<select>`。
 - `LibrarySelect` 的当前值和 placeholder 必须在触发框内垂直居中；长值只能在触发器内部截断，不得拉伸控件或推走指示图标。
-- `LibrarySearchField` 和 `LibrarySelect` 只能在最外层可见边界绘制焦点环；内部 input、value、icon 和清除按钮不得绘制第二套 outline、border 或 focus shadow。
+- `LibrarySearchField` 和 `LibrarySelect` 在键盘聚焦时只能在最外层可见边界绘制一次焦点环；内部 input、value、icon 和清除按钮不得绘制第二套 outline、border 或 focus shadow。鼠标或触控笔点击时，最外层和内部控件均不得新增焦点环。
 - 资源目录使用 HeroUI Table 的共享 `ResourceTable`，点击名称打开右侧 HeroUI Drawer；不得把详情长期放回表格下方。
 - 资源表格表头不得显示列间竖线或伪元素分隔线；表头使用浅中性表面，数据行使用轻量分隔线、留白、对齐、字重和 hover/selected 状态区分。
 - WorkbenchSection 标题、可选说明、分隔线和正文必须保持稳定间距；标题、表头或当前状态已经表达清楚的固定解释文案不得重复显示。
@@ -67,7 +75,7 @@ Web 是本地部署后的主要操作入口。用户不需要手写 Project 文�
 - 模板参数引用列表必须使用“术语 / 说明”两列行式布局；Solution 模板按基础参数和高级参数分组，620px 及以下折叠为单列。
 - SolutionTemplate 不再暴露顶层 `kind`；目录筛选、表格、详情和创建表单必须以 `manifest.provider` 为唯一执行类型来源，模板 JSON 规范化导出不得包含 `kind`，导入遇到顶层 `kind` 时必须拒绝并提示迁移。
 - 抽屉关闭动作必须位于滚动内容之外；375px/320px 滚动长表单时不得覆盖输入、下拉或操作按钮。
-- 活跃表格、面板、编辑器和空态圆角保持在 4-8px；工作台区块不使用装饰性阴影。Drawer 通过边界分离，Popover 和模态层允许克制的分离阴影。
+- 交互控件使用共享胶囊/正圆 token；多行 Textarea 保留 14px 紧凑圆角，代码表面保留 10px 圆角。活跃表格、面板、编辑器和空态圆角保持在 4-12px，Checkbox 继续使用 4px 方形语义；工作台区块不使用装饰性阴影。Drawer 通过边界分离，Popover 和模态层允许克制的分离阴影。
 - Dataset 目录不得展示内部数据库 UUID；技术标识仅通过 API、导出或高级详情查看。
 - 指标编辑器在窄屏必须保持方向、范围标签单行可读，不得压缩成竖排或多行文字。
 - JSON、Manifest、Schema 和对象参数编辑器必须保留源码行结构，使用内部横向滚动而不是软换行。
@@ -325,7 +333,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 - 阶段导航使用按钮、当前项带 aria-current=step；每次仅展示当前阶段，切换后正文归顶且标题获得焦点，滚动不切换步骤。
 - 全部多阶段资源编辑与新建统一使用按钮分步，正文滚动不改变当前阶段。
 - 计划切换 JSON 后保持相同五步目录和当前步骤，只显示本步字段；无效 JSON 阻止返回本步可视化，跨步时保留原文。
-- 编辑抽屉 Input/Textarea 聚焦采用贴合边界的连续轮廓，鼠标、Tab 与 Shift+Tab 均可见；不叠加独立外圈和阴影。
+- 编辑抽屉 Input/Textarea 在键盘聚焦时采用贴合边界的单个可见焦点指示；鼠标或触控笔点击后不新增外框、外圈或阴影。不得叠加独立外圈和阴影。
 - ConfigurationEditor 的模式栏、活动正文及切换错误必须放入同一个10px圆角、1px边框容器：模式栏浅灰、正文白底、同轴16px内边距（手机12px）。两者直接连接，中间无解释小字、重复面板标题、横线或独立正文气泡。模板参数/字段结构专用切换复用该容器，保留其解析规则。计划通用“计划配置”标题仅保留可访问名称，避免与当前业务标题重复。选中项黑底白字，模式项与次要文字动作至少32px高。检查中英 1440/960/620/375/320px、aria-selected/controls/labelledby、方向键/Home/End、Tab及无效JSON保留；不重新引入已移除说明的aria-describedby。当前变更证据见[编辑容器与方法层级](../../acceptance/evidence/cohesive-evaluation-editor-2026-10-20.md)。
 
 ## 计划编辑分步导航

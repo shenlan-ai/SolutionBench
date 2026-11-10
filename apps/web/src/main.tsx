@@ -8,6 +8,27 @@ import App from "./App";
 import "./styles.css";
 import "./theme.css";
 
+const documentElement = document.documentElement;
+documentElement.dataset.inputModality ??= "keyboard";
+
+if (documentElement.dataset.inputModalityTracking !== "ready") {
+  documentElement.dataset.inputModalityTracking = "ready";
+  window.addEventListener(
+    "pointerdown",
+    () => {
+      documentElement.dataset.inputModality = "pointer";
+    },
+    { capture: true, passive: true }
+  );
+  window.addEventListener(
+    "keydown",
+    () => {
+      documentElement.dataset.inputModality = "keyboard";
+    },
+    { capture: true }
+  );
+}
+
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {

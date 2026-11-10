@@ -1,7 +1,57 @@
-version: 92
-updated_at: "2026-11-10"
+version: 95
+updated_at: "2026-11-11"
 
 links:
+  - criterion: ACC-FRONTEND-CIRCULAR-CONFORMANCE-001@2
+    change: frontend-design-conformance-v1
+    specs: [frontend-visual-system, frontend-regression-guardrails]
+    code:
+      - apps/web/src/main.tsx
+      - apps/web/src/theme.css
+      - apps/web/src/styles.css
+      - apps/web/src/ui.tsx
+      - apps/web/src/ResultsWorkspace.tsx
+      - apps/web/src/focusReturn.ts
+      - apps/web/src/components/resource-table.tsx
+      - apps/web/src/components/resource-deletion.tsx
+      - apps/web/src/pages/DatasetsPage.tsx
+      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/src/components/ui/button.tsx
+      - apps/web/src/components/ui/input.tsx
+      - apps/web/src/components/ui/select.tsx
+      - apps/web/src/components/ui/tabs.tsx
+      - apps/web/src/components/ui/toggle.tsx
+      - apps/web/src/components/ui/toggle-group.tsx
+      - apps/web/src/components/ui/textarea.tsx
+      - apps/web/src/components/ui/checkbox.tsx
+      - apps/web/src/components/ui/dialog.tsx
+      - apps/web/src/components/animate-ui/components/buttons/button.tsx
+      - apps/web/src/components/animate-ui/components/animate/tabs.tsx
+    tests:
+      - apps/web/src/ui.test.tsx
+      - apps/web/e2e/frontend-design-conformance.spec.ts
+      - apps/web/e2e/workspace.spec.ts
+      - scripts/check-web-design-system.mjs
+    evidence:
+      - acceptance/evidence/frontend-design-conformance-v1/1440x900-route-contact-sheet.png
+      - acceptance/evidence/frontend-design-conformance-v1/1440x900-pending-pill.png
+      - acceptance/evidence/frontend-design-conformance-v1/logs/editor-geometry-1440x900.json
+      - acceptance/evidence/frontend-design-conformance-v1/logs/field-slot-and-state-results.json
+      - acceptance/evidence/frontend-design-conformance-v1/logs/interaction-state-results.json
+      - acceptance/evidence/frontend-design-conformance-v1/logs/focus-return-final.log
+      - acceptance/evidence/frontend-design-conformance-v1/logs/design-conformance-final.log
+      - acceptance/evidence/frontend-design-conformance-v1/logs/pointer-keyboard-focus-results.json
+      - acceptance/evidence/frontend-design-conformance-v1/1440x900-pointer-focus-search.png
+      - acceptance/evidence/frontend-design-conformance-v1/1440x900-pointer-focus-textarea.png
+      - acceptance/evidence/frontend-design-conformance-v1/1440x900-keyboard-focus-textarea.png
+      - acceptance/evidence/frontend-design-conformance-v1/1440x900-keyboard-focus-tab.png
+      - acceptance/evidence/frontend-design-conformance-v1/logs/instance-name-focused.log
+      - acceptance/evidence/frontend-design-conformance-v1/logs/pointer-focus-final-design-suite.log
+      - acceptance/evidence/frontend-design-conformance-v1/logs/resource-deletion-final.log
+      - acceptance/evidence/frontend-design-conformance-v1/logs/repository-verify-pointer-focus-no-e2e.log
+      - acceptance/evidence/frontend-design-conformance-v1/logs/openspec-pointer-focus-strict.log
+      - openspec/changes/archive/2026-11-11-frontend-design-conformance-v1/verification.md
+
   - criterion: ACC-FRONTEND-SEMANTIC-STATUS-001@1
     change: frontend-contract-readiness-v1
     specs: [frontend-visual-system, frontend-regression-guardrails]

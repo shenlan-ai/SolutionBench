@@ -252,6 +252,13 @@ components:
   primary_library: HeroUI
   version: "3.2.6"
   theme_integration: "Import @heroui/react/styles; wrap shared controls; own visible colors and dimensions through theme.css tokens."
+  focus_policy:
+    modality_tracking: "Track the latest pointerdown or keydown in capture phase before focus moves; default to keyboard for initial and programmatic focus."
+    pointer_activation: "A mouse, pen or touch pointer SHALL NOT add an outline, focus ring, halo, inset focus frame or duplicate focus border to a focused control or composite focus-within wrapper."
+    keyboard_navigation: "Tab, Shift+Tab and other keyboard navigation SHALL expose one clearly visible focus indicator with at least 3:1 essential non-text contrast."
+    text_input_exception: "Do not use :focus-visible alone to infer pointer intent because browsers may match it for text inputs after a mouse click."
+    state_preservation: "Removing pointer focus decoration SHALL preserve rest, hover, selected, checked, pressed, disabled and pending visuals and SHALL NOT change control geometry."
+    composite_controls: "Search, Select, Combobox and compound date fields SHALL draw at most one keyboard focus indicator at their outer visible boundary; pointer focus SHALL draw none."
   shared_wrappers:
     table: "ResourceTable, EditableFieldList"
     drawer: "Sheet patterns in components/ui and resource editor workspace"
@@ -322,7 +329,7 @@ surfaces:
       desktop: "Persistent 200px rail; 72px collapsed rail."
       legacy_narrow_860: "Rail becomes an overlay; retained for compatibility."
       legacy_narrow_620: "Full-width drawers and internal table scrolling; retained for compatibility."
-    accessibility: "Visible keyboard focus, focus return, reduced-motion parity, bilingual labels and no critical text clipping."
+    accessibility: "Visible keyboard focus, no pointer-added focus frame, focus return, reduced-motion parity, bilingual labels and no critical text clipping."
 
 page_patterns:
   adopted:
@@ -400,6 +407,8 @@ forbidden_patterns:
   - Hover-only access to critical actions.
   - Spinner-only text buttons, permanent spinners, duplicate secondary activation during pending, or success-only pending recovery.
   - Color-only communication of selected, invalid, loading or disabled state.
+  - Pointer-clicked controls or composite focus-within wrappers adding an outline, focus ring, halo, inset focus frame or duplicate focus border.
+  - Removing keyboard focus visibility together with pointer focus decoration.
   - Motion that ignores `prefers-reduced-motion`.
 
 exceptions:

@@ -1,29 +1,35 @@
-<!-- dev-skill:begin id=core version="1.0.0" -->
+<!-- dev-skill:begin id=core version="5.0.0" -->
 # Codex Project Baseline
 
 - Baseline: ready
-- Baseline version: 1.0.0
+- Baseline version: 5.0.0
 - Initialized: 2026-11-10
+- Updated: 2026-11-10
 - Bootstrap change: `bootstrap-project-guidance`
-- Mode: initialize + merge
-- Evidence: `openspec/changes/bootstrap-project-guidance/audit.md`
+- Mode: update + merge
+- Evidence: `openspec/changes/archive/2026-11-10-bootstrap-project-guidance/audit.md`
 
-## Change-Branch Binding
+## Change-Commit Binding
 
-- Every primary change SHALL run on the exact branch `feature/<change-id>` in which the directory name is `<change-id>`.
-- Every hotfix change SHALL run on the exact branch `feature/hotfix-<change-id>`.
-- A branch SHALL contain at most one active primary change.
-- A change SHALL be archived only from its matching feature branch after tasks, tests and evidence are complete.
+- Workstream branches SHALL use `feature/<workstream>`; hotfix workstreams SHALL use `feature/hotfix-<workstream>`. A branch MAY sequentially deliver multiple changes, and its name SHALL NOT be used as the change ID.
+- At Apply time, the current worktree SHALL select exactly one active primary change. A branch MAY already contain completed, archived changes and their delivery commits.
+- Each change SHALL complete its own implementation, tests, evidence and independent acceptance, then archive only after acceptance passes.
+- Each change SHALL have exactly one delivery commit created after its archive is complete. The commit subject SHALL contain `[<change-id>]`.
+- The delivery commit body SHALL contain exactly one `OpenSpec-Change:` trailer plus `OpenSpec-Archive:`, `Verification: passed` and `Tested-Tree:` trailers.
+- One delivery commit SHALL contain the change implementation, archived change, canonical specs, verification plan and verification report.
+- The delivery commit SHALL be the only commit that binds the change ID; a change ID MUST NOT appear in the `OpenSpec-Change:` trailer of another delivery commit.
+- A feature-to-`dev` PR MAY contain multiple complete delivery commits. The PR SHALL list every included change ID and delivery commit SHA.
 - `dev`, `test` and `main` SHALL contain zero active OpenSpec changes.
 - Promotion between protected branches SHALL not modify OpenSpec change contents.
 - `main` SHALL be PR-only and squash-only.
 - A normal release PR SHALL come only from `test`.
-- An emergency release PR SHALL come only from the exact archived hotfix change branch.
-- One release PR SHALL produce exactly one commit.
+- An emergency release PR SHALL come only from an archived `feature/hotfix-<workstream>` branch.
+- One release PR SHALL produce exactly one aggregate commit.
+- The `main` aggregate commit SHALL use `Included-OpenSpec-Changes:` to record every included change ID and its delivery commit SHA, and MUST NOT use `OpenSpec-Change:`.
 - After a hotfix release, open separate PRs from the same hotfix branch to synchronize `test` and `dev`.
 - `main` MUST NOT be used as a backport source.
-- Installation changes SHALL run on `feature/bootstrap-project-guidance`.
-- Current binding status: locally executed; `main`, `dev` and `test` each contain zero active OpenSpec changes, and all 66 historical active changes are preserved on exact `feature/<change-id>` branches and `legacy/active-change-backlog`. GitHub branch protection and repository merge rules remain platform unverified.
+- Current binding status: the current worktree contains one active primary change, `frontend-design-conformance-v1`; its content acceptance has passed, but OpenSpec archive and the unique delivery commit are still pending. `main`, `dev` and `test` each contained zero active OpenSpec changes at the latest local audit. Historical branches remain topology for prior migrations and do not impose the retired exact-branch rule.
+- Agent execution covers delivery-commit review and traversal. Commit trailer validation, change-ID uniqueness, archive inclusion, release aggregation, branch protection and repository merge rules remain platform unverified.
 
 ## Frontend Surfaces
 
@@ -40,7 +46,18 @@
 - Components: HeroUI 3.2.6 for shared tables, drawers, select, search, checkboxes and forms; Animate UI and Motion for shared animation primitives; Lucide icons.
 - Density: compact-to-standard operational density.
 - Motion: `signature`, restrained workbench choreography with `prefers-reduced-motion` parity.
-- Verification: semantic status text passes 4.5:1 contrast checks; shared Button preserves its action name, exposes `aria-busy`, blocks duplicate activation, and recovers after success, failure, cancellation, or unmount. Evidence is recorded under `acceptance/evidence/frontend-contract-readiness-v1/`.
+- Focus: mouse, pen and touch pointer activation MUST NOT add an outline, focus ring, halo or duplicate focus border; keyboard navigation MUST retain one visible focus indicator. Input modality is tracked before focus moves because text inputs may match `:focus-visible` after a pointer click.
+- Verification: semantic status text passes 4.5:1 contrast checks; pointer focus and keyboard focus are separately exercised in Chromium; shared Button preserves its action name, exposes `aria-busy`, blocks duplicate activation, and recovers after success, failure, cancellation, or unmount. Evidence is recorded under `acceptance/evidence/`.
+
+## Quality-Preserving Efficiency
+
+- Read the smallest sufficient set of sources for the current decision: use `AGENTS.md`, the selected change, current behavior specs, accepted evidence and directly affected code. Reuse facts already recorded in the change and stop exploring when additional context cannot change the decision.
+- Prefer the smallest coherent change that satisfies the approved behavior. Reuse existing abstractions, shared components and established repository patterns; avoid speculative refactors, unrelated cleanup and duplicate implementations.
+- Scale verification to risk. Start with focused checks, then broaden only when the affected surface, prior failures, dependency interactions or acceptance criteria justify it.
+- Independent read-only inspection MAY run in parallel. Mutations, approvals, dependent commands and evidence writes SHALL remain sequential.
+- Do not repeat checks whose inputs have not changed, and remove temporary artifacts that are not required evidence.
+- Completion requires the requested behavior, OpenSpec artifacts, applicable tests, independent acceptance, documentation and evidence. Unverified limitations SHALL be reported explicitly.
+- These efficiency rules SHALL NOT skip or weaken Baseline, OpenSpec, Change-Commit Binding, security, CI, evidence, risk confirmation or independent acceptance requirements.
 
 ## Baseline Sources
 
@@ -79,6 +96,14 @@ Current migration state: the Go control plane, Go development CLI, Go CLI/MCP, G
 - 一级区块间距 24–32px，组内 12–16px，同一行控件间距约 8px；用留白、表面、单层轻分隔和字重表达层级，不使用重复卡片边框、装饰性渐变或通过缩小正文解决拥挤。
 - 表格、搜索、选择器、Drawer 和表单控件必须复用既有 HeroUI/Animate UI 共享封装。长文案应换行或在所属容器内部滚动；不得隐藏、截断关键业务内容。
 - 字体变更必须在真实浏览器中核验中文、英文和代码样本的实际 Rendered Fonts/CDP 结果，并检查标题层级、长文案换行、键盘焦点、对比度和页面无横向溢出。专业依据记录在 `openspec/changes/workbench-typography-layout-v1/`，包括 Material Design 3 Typography 与 WCAG 2.2 对比度准则。
+
+### 前端指针与键盘焦点规范
+
+- 鼠标、触控笔或触摸点击任何可聚焦组件后，组件及其 `:focus-within` 组合外壳不得新增 outline、focus ring、halo、内嵌焦点框或第二层边框。该规则覆盖按钮、图标按钮、链接、导航、Tabs、Checkbox、Input、Textarea、Select、Search、表格行操作及 Drawer/Dialog 自动聚焦。
+- 键盘 Tab、Shift+Tab 及等价键盘导航必须保留一个清楚的可见焦点指示。禁止以全局 `outline: none`、删除全部 `:focus-visible` 样式或移除键盘焦点对比度来消除鼠标点击边框。
+- 输入模态必须在焦点发生前按最新 `pointerdown` / `keydown` 记录；不得仅用 `:focus-visible` 判断 pointer 与 keyboard，因为 Chromium 可能在文本输入被鼠标点击后仍匹配 `:focus-visible`。
+- 抑制指针焦点只移除焦点装饰，不得覆盖 hover、selected、checked、pressed、disabled、pending 等业务状态，也不得造成控件尺寸、位置或布局跳变。
+- 共享主题与共享组件负责模态策略；页面级样式不得重新加入未区分输入方式的焦点 outline、ring、halo 或重复边框。
 
 Use these files in this order:
 

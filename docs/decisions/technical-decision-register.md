@@ -35,7 +35,7 @@
 | D025 | CI、PR 与发布门禁执行方式 | 脚本 + 确定性 CI；AI 审查由用户主动触发 | CONFIRMED | CI 负责确定性检查、OpenSpec/Registry/Traceability 校验；AI 审查由用户主动命令执行 |
 | D026 | Python 工程工具链 | uv + Ruff + Pyright + pytest + coverage + Hypothesis | SUPERSEDED | 已由 D082 替代：Go 控制面工具链与 Python Runner 工具链分离 |
 | D027 | 前端工程与组件体系 | pnpm + TanStack + Tailwind + Radix/shadcn + Vitest + Playwright | SUPERSEDED | 组件库选择由 D091 替代；pnpm、TanStack、Tailwind、Vitest 和 Playwright 保留 |
-| D028 | 分支模型 | main 发布、dev 开发、feature/* 功能、fix/* 修复 | CONFIRMED | main 用于发布，dev 用于日常开发，功能进入 feature/<name>，修复进入 fix/<name> |
+| D028 | 分支与 Change-Commit 模型 | main 发布、dev 集成、feature/<workstream> 交付、feature/hotfix-<workstream> 紧急修复 | CONFIRMED | 分支承载工作流，可顺序交付多个 change；每个 change 在独立验收、归档后由唯一 delivery commit 绑定；2026-11-10 按 project-onboarding 5.0.0 更新 |
 | D029 | 提交规范与版本号 | Conventional Commits + SemVer | SUPERSEDED | 已由 D087 替代：统一版本发布，平台与 Python SDK 共用 `vX.Y.Z` |
 | D030 | 发布自动化与 Changelog | 用户命令 Codex 执行发布 | SUPERSEDED | 已由 D087 替代：GoReleaser、Changelog、Tag、GHCR 和 PyPI 统一发布 |
 | D031 | 配置与 Secret 管理 | 分层配置 + Secret 引用 | CONFIRMED | 默认/环境/数据库/运行时配置分层；Secret 只存引用并解析到外部 Secret Provider |
@@ -1181,17 +1181,23 @@ status = CONFIRMED
 ### 用户确认结论
 
 ```text
-D028 = main 发布、dev 开发、feature/* 功能、fix/* 修复
+D028 = main 发布、dev 集成、feature/<workstream> 交付、
+       feature/hotfix-<workstream> 紧急修复
 status = CONFIRMED
+updated = 2026-11-10 (project-onboarding 5.0.0)
 ```
 
 直接含义：
 
-- `main` 是发布分支，只接受已完成验收的变更。
-- `dev` 是日常集成分支，功能分支从 `dev` 创建并合并回 `dev`。
-- 功能分支命名为 `feature/<feature-name>`。
-- Bug 修复分支命名为 `fix/<bug-name>`。
-- 需要补充紧急修复、发布分支和受保护分支规则，但不能改变当前分支职责。
+- `main` 是发布分支，只接受已完成验收的变更，并保持 PR-only、squash-only。
+- `dev` 是日常集成分支；普通 workstream 分支从 `dev` 创建并合并回 `dev`。
+- 普通 workstream 分支使用 `feature/<workstream>`；紧急修复分支使用 `feature/hotfix-<workstream>`。分支名不绑定 change ID，一个分支可以顺序交付多个 change。
+- 当前 worktree 在 Apply 时只能选中一个 active primary change；同一分支可以已经包含其他完整归档的 delivery commit。
+- 每个 change 独立验收并归档，随后创建一个唯一 delivery commit。commit subject 包含 `[<change-id>]`，正文包含唯一 `OpenSpec-Change:`、`OpenSpec-Archive:`、`Verification: passed` 和 `Tested-Tree:` trailers。
+- feature-to-`dev` PR 可以包含多个完整 delivery commit，并列出全部 change ID 与 SHA。`dev`、`test`、`main` 必须保持零 active change，普通晋级不得修改 OpenSpec change contents。
+- 普通发布 PR 只来自 `test`；紧急发布 PR 只来自已归档的 `feature/hotfix-<workstream>` 分支，一个发布 PR 产生一个聚合 commit，并使用 `Included-OpenSpec-Changes:` 记录 change ID 与 delivery SHA，不使用 `OpenSpec-Change:`。
+- 紧急修复发布后，从同一 hotfix 分支分别提 PR 同步 `test` 和 `dev`；不得以 `main` 作为 backport 来源。
+- Delivery trailer、change ID 唯一性、归档包含、聚合 commit、分支保护和仓库合并规则由 Agent 执行；平台强制执行仍未验证。
 
 ## D029：提交规范、版本号与变更日志
 

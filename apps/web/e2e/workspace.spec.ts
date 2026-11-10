@@ -1214,6 +1214,30 @@ test("resource deletion cancellation restores focus when parent dialog refocuses
   }
 });
 
+test("successful resource deletion moves focus from the removed drawer to the catalog heading", async ({ page }) => {
+  await mockWorkspace(page, true);
+  await page.route("**/api/v1/resource-deletions/*", route => {
+    if (route.request().url().endsWith("/plan")) {
+      return route.fulfill({ json: {
+        resource: { kind: "tasks", id: task.id },
+        affected_plans: [],
+        affected_plan_count: 0,
+        historical_run_count: 0,
+        active_run_count: 0,
+        fingerprint: "task-delete"
+      } });
+    }
+    return route.fulfill({ json: {} });
+  });
+  await page.goto(`/tasks/${task.id}`);
+  await page.getByRole("button", { name: "删除", exact: true }).click();
+  const popup = page.getByRole("alertdialog");
+  await expect(popup.getByRole("button", { name: "确认删除", exact: true })).toBeEnabled();
+  await popup.getByRole("button", { name: "确认删除", exact: true }).click();
+  await expect(page).toHaveURL(/\/tasks$/);
+  await expect(page.locator("main h1")).toBeFocused();
+});
+
 test("resource deletion preview failure empty impact and route isolation", async ({ page }) => {
   await mockWorkspace(page, true);
   let fail = true, applying = false;

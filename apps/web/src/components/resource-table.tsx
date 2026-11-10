@@ -53,7 +53,20 @@ export function ResourceTable<T>({
       className="resource-data-table"
       data-motion-enter={entering ? "true" : undefined}
     >
-      <Table.ScrollContainer>
+      <Table.ScrollContainer
+        onFocusCapture={(event) => {
+          const row = event.target;
+          if (
+            !(row instanceof HTMLElement) ||
+            row.getAttribute("data-slot") !== "table-row"
+          ) {
+            return;
+          }
+          row
+            .querySelector<HTMLElement>("[data-focus-return-target]")
+            ?.focus({ preventScroll: true });
+        }}
+      >
         <Table.Content
           aria-label={selectAllLabel}
           selectionMode={selectable ? "multiple" : "none"}

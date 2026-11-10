@@ -5,6 +5,7 @@ import { Trash2 } from "lucide-react";
 import { Focusable, Pressable } from "react-aria-components";
 
 import { api, APIError } from "../api";
+import { restoreFocusAfterOverlay } from "../focusReturn";
 import { t } from "../i18n";
 import type { ResourceDeletionPlan, ResourceRef } from "../types";
 import { Button, InlineError, formatError } from "../ui";
@@ -68,7 +69,20 @@ export function DeleteResourceAction({ resource, name, onDeleted }: { resource: 
     try {
       await api.applyResourceDeletion(preview.resource, preview.fingerprint);
       void queryClient.invalidateQueries();
-      if (mounted.current) { setOpen(false); onDeleted(); }
+      if (mounted.current) {
+        restoreFocusAfterOverlay({
+          target: trigger.current,
+          overlay: () =>
+            document.querySelector<HTMLElement>(
+              '[data-slot="drawer-dialog"]:not(.resource-delete-dialog)'
+            ),
+          fallback: () =>
+            document.querySelector<HTMLElement>("main [data-page-heading]"),
+          waitForRemoval: true
+        });
+        setOpen(false);
+        onDeleted();
+      }
     } catch (reason) {
       if (!mounted.current) return;
       if (reason instanceof APIError && reason.code === "deletion_preview_stale") {
@@ -105,7 +119,7 @@ export function DeleteResourceAction({ resource, name, onDeleted }: { resource: 
               {preview.active_run_count > 0 ? <p>{t("其中 {count} 次运行尚未结束，将继续使用原配置。", { count: preview.active_run_count })}</p> : null}
             </> : null}
             {error ? <InlineError>{error}</InlineError> : null}
-            {!loading && !preview ? <Button variant="quiet" onClick={() => void load()}>{t("重新检查影响")}</Button> : null}
+            {!preview ? <Button variant="quiet" pending={loading} disabled={loading} onClick={() => load()}>{t("重新检查影响")}</Button> : null}
           </AlertDialog.Body>
           <AlertDialog.Footer className="resource-delete-footer">
             <Focusable autoFocus><Button variant="quiet" disabled={pending} onClick={() => changeOpen(false)}>{t("取消")}</Button></Focusable>

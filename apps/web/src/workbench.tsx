@@ -50,7 +50,7 @@ export function PageHeader({
     >
       <div className="page-header-copy">
         <div className="page-header-title-row">
-          <div className="help-heading page-header-heading"><h1>{title}</h1>{description ? <HelpTooltip label={title}>{description}</HelpTooltip> : null}</div>
+          <div className="help-heading page-header-heading"><h1 data-page-heading tabIndex={-1}>{title}</h1>{description ? <HelpTooltip label={title}>{description}</HelpTooltip> : null}</div>
           {meta ? <div className="page-header-meta">{meta}</div> : null}
         </div>
       </div>

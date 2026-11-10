@@ -16,7 +16,7 @@ import {
   Plus,
   RotateCcw
 } from "lucide-react";
-import { useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
 import { api } from "../api";
 import { Badge } from "../components/ui/badge";
@@ -74,11 +74,19 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
   const [createOpen, setCreateOpen] = useState(false);
   const [editorPending, setEditorPending] = useState(false);
   const [notice, setNotice] = useState<ScheduleActionNotice>();
+  const [schedulesLoadError, setSchedulesLoadError] = useState<Error | null>(null);
   const scheduleID = selectedId ?? params.scheduleId;
   const schedules = useQuery({
     queryKey: ["regression-schedules"],
     queryFn: api.regressionSchedules
   });
+  useEffect(() => {
+    if (schedules.error) {
+      setSchedulesLoadError(schedules.error);
+    } else if (schedules.isSuccess) {
+      setSchedulesLoadError(null);
+    }
+  }, [schedules.error, schedules.isSuccess]);
   const routedSchedule = useQuery({
     queryKey: ["regression-schedule", scheduleID],
     queryFn: () => api.regressionSchedule(scheduleID!),
@@ -165,16 +173,21 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
       >
         {notice ? <ScheduleNotice notice={notice} /> : null}
         {actionError ? <InlineError>{formatError(actionError)}</InlineError> : null}
-        {schedules.isLoading || plansLoading ? (
+        {(schedules.isLoading && !schedulesLoadError) || plansLoading ? (
           <LoadingState text={t("正在加载定时任务")} />
-        ) : schedules.isError ? (
+        ) : schedulesLoadError ? (
           <div className="feature-empty">
             <span className="feature-empty-icon"><CalendarClock size={22} /></span>
             <div>
               <strong>{t("定时任务加载失败")}</strong>
-              <p>{formatError(schedules.error)}</p>
+              <p>{formatError(schedulesLoadError)}</p>
             </div>
-            <Button variant="quiet" onClick={() => void schedules.refetch()}>
+            <Button
+              variant="quiet"
+              pending={schedules.isFetching}
+              disabled={schedules.isFetching}
+              onClick={() => schedules.refetch()}
+            >
               <RotateCcw size={14} />
               {t("重试")}
             </Button>

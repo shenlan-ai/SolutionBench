@@ -51,12 +51,14 @@ describe("shared Button", () => {
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("aria-busy", "true");
     expect(button).toHaveAttribute("data-pending", "true");
+    expect(button).toHaveAttribute("data-pending-mode", "text");
     expect(container.querySelector(".button-pending-spinner")).toBeInTheDocument();
     expect(screen.getByTestId("action-icon")).toBeInTheDocument();
+    expect(button).toHaveTextContent("刷新");
   });
 
   it("keeps an icon-only action name while pending", () => {
-    render(
+    const { container } = render(
       <Button pending aria-label="刷新全部数据">
         <RefreshCw />
       </Button>
@@ -64,7 +66,9 @@ describe("shared Button", () => {
 
     const button = screen.getByRole("button", { name: "刷新全部数据" });
     expect(button).toHaveAttribute("aria-busy", "true");
+    expect(button).toHaveAttribute("data-pending-mode", "icon");
     expect(button).toBeDisabled();
+    expect(container.querySelector(".button-pending-spinner")).toBeInTheDocument();
   });
 
   it("tracks a returned promise and blocks duplicate activation", async () => {
@@ -125,6 +129,38 @@ describe("semantic status contrast", () => {
       const background = themeToken(theme, backgroundToken);
       expect(contrast(foreground, background)).toBeGreaterThanOrEqual(4.5);
     }
+  });
+});
+
+describe("circular-first shared controls", () => {
+  it("keeps shared actions, fields and selection controls on the approved radius roles", () => {
+    const sources = [
+      "src/components/ui/button.tsx",
+      "src/components/animate-ui/components/buttons/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/select.tsx",
+      "src/components/ui/tabs.tsx",
+      "src/components/animate-ui/components/animate/tabs.tsx",
+      "src/components/ui/toggle-group.tsx",
+      "src/components/ui/toggle.tsx"
+    ].map((path) => readFileSync(resolve(process.cwd(), path), "utf8"));
+    const textarea = readFileSync(
+      resolve(process.cwd(), "src/components/ui/textarea.tsx"),
+      "utf8"
+    );
+    const checkbox = readFileSync(resolve(process.cwd(), "src/components/ui/checkbox.tsx"), "utf8");
+
+    expect(sources).toHaveLength(8);
+    for (const source of sources) expect(source).toContain("rounded-full");
+    expect(sources[0]).toMatch(/"icon(?:-(?:xs|sm|lg))?":\s*"size-\d+ rounded-full/);
+    expect(sources[1]).toMatch(/'icon(?:-(?:sm|lg))?':\s*'size-\d+ rounded-full/);
+    expect(textarea).toContain("rounded-[14px]");
+    expect(checkbox).toContain("rounded-[4px]");
+
+    const theme = readFileSync(resolve(process.cwd(), "src/theme.css"), "utf8");
+    expect(theme).toContain('[data-pending-mode="icon"][data-pending="true"]');
+    expect(theme).toContain(".button-pending-spinner");
+    expect(theme).toContain(".editor-step-actions > button { flex: 0 0 auto;");
   });
 });
 

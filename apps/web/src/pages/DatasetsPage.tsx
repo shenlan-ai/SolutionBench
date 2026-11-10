@@ -214,7 +214,7 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
           {activeDataset ? <>
             <ResourceEditorWorkspace key={activeDataset.id} name={activeDataset.name} help={activeDataset.description || t("未提供说明")} saving={editor.saving}
               actions={<DeleteResourceAction resource={{ kind: "datasets", id: activeDataset.id }} name={activeDataset.name} onDeleted={closeDataset} />}
-              contextLabel={t("数据版本")} context={<DatasetDetail dataset={activeDataset} versions={versions.data?.items ?? []} versionsLoading={versions.isLoading} onRefresh={() => void versions.refetch()} queryClient={queryClient} onChanged={invalidateDatasets} />}>
+              contextLabel={t("数据版本")} context={<DatasetDetail dataset={activeDataset} versions={versions.data?.items ?? []} versionsLoading={versions.isLoading} versionsFetching={versions.isFetching} onRefresh={versions.refetch} queryClient={queryClient} onChanged={invalidateDatasets} />}>
               <DatasetEditor key={`${activeDataset.id}:${editorRevision}`} dataset={activeDataset} onSaving={editor.setSaving} onCancel={closeDataset} onSaved={dataset => {
                 if (editor.current.current !== detailID) return;
                 setSelectedDataset(dataset); setEditorRevision(revision => revision + 1); invalidateDatasets();
@@ -285,6 +285,7 @@ function DatasetDetail({
   dataset,
   versions,
   versionsLoading,
+  versionsFetching,
   onRefresh,
   queryClient,
   onChanged
@@ -292,7 +293,8 @@ function DatasetDetail({
   dataset: Dataset;
   versions: DatasetVersion[];
   versionsLoading: boolean;
-  onRefresh: () => void;
+  versionsFetching: boolean;
+  onRefresh: () => Promise<unknown>;
   queryClient: ReturnType<typeof useQueryClient>;
   onChanged: () => void;
 }) {
@@ -478,7 +480,8 @@ function DatasetDetail({
             <Button
               variant="quiet"
               aria-label={t("刷新数据版本")}
-              disabled={versionsLoading}
+              pending={versionsFetching}
+              disabled={versionsLoading || versionsFetching}
               onClick={onRefresh}
             >
               <RefreshCw size={14} />

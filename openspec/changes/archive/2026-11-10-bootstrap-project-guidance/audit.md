@@ -53,3 +53,23 @@
 2. 前端设计合同已切换为 `ready`，AGENTS 摘要、OpenSpec context、审计和任务已同步。
 3. 本 Bootstrap change 在最终验证通过后归档到 `openspec/changes/archive/2026-11-10-bootstrap-project-guidance/`，并将本地 `main`、`dev`、`test` fast-forward 到该归档提交。
 4. GitHub 分支保护和仓库合并规则仍未取得平台证据；该限制不影响本地精确分支绑定与活跃变更门禁的验证。
+
+## Toolkit 5.0.0 升级记录
+
+- 日期：2026-11-10
+- Mode: update + merge
+- Baseline：`1.0.0` -> `5.0.0`
+- 工具包来源：项目内更新的 `.agents/skills/project-onboarding/`、`references/update.md` 与 `references/merge.md`
+- Change binding：将 `Change-Branch Binding` 迁移为 `Change-Commit Binding`；删除分支名必须等于 change ID、一个分支只能承载一个 change，以及一个 feature PR 只能包含一个 change 的旧规则。
+- 当前绑定模型：普通分支使用 `feature/<workstream>`，hotfix 使用 `feature/hotfix-<workstream>`；一个分支可以顺序交付多个 change；当前 worktree 在 Apply 时只能选中一个 active primary change。
+- Delivery binding：每个 change 独立验收、归档并创建唯一 delivery commit；commit subject 包含 `[<change-id>]`，正文包含唯一 `OpenSpec-Change:` 以及 `OpenSpec-Archive:`、`Verification: passed`、`Tested-Tree:` trailers。
+- Promotion：feature-to-`dev` PR 可以包含多个完整 delivery commit，并列出全部 change ID 与 SHA；`main` 聚合 commit 使用 `Included-OpenSpec-Changes:` 且不使用 `OpenSpec-Change:`。
+- 决策同步：`docs/decisions/technical-decision-register.md` 的 D028 从 `feature/*` + `fix/*` 更新为 workstream 分支和 Change-Commit Binding。
+- 当前 worktree：分支 `feature/frontend-design-conformance-v1`，active primary change 为 `frontend-design-conformance-v1`；内容验收为 `passed`，归档和唯一 delivery commit 尚待执行。
+- 保护分支本地检查：`main`、`dev`、`test` 各有 0 个 active change。历史变更分支仅作为迁移拓扑保留，不再承担 change ID 一对一绑定。
+- 平台状态：delivery commit trailer、change ID 唯一性、归档包含、聚合 commit、分支保护和仓库合并规则均为“Agent 执行、平台未验证”。
+- 显式升级边界：本次只迁移治理规则和当前 change 的绑定说明，不归档当前前端 change，不创建它的 delivery commit，也不改写历史 Attempt。
+- `openspec validate --all --strict`：35 passed、0 failed。
+- `go run ./packages/dev/cmd/solutionbench-dev validate`：849 个 Web translation keys 全部映射，Web design-system checks 通过，OpenSpec 严格校验 35 passed、0 failed。
+- 五个项目工程 Skill 的 frontmatter 名称与目录一致，`.evidence/` 保持为独立忽略规则。
+- 本次治理文件的 scoped `git diff --check` 通过；当前 active change 的最新结论仍为 `passed`，归档目录尚不存在，历史提交中未发现 `OpenSpec-Change:` delivery trailer。

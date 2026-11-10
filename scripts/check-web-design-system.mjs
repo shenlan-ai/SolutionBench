@@ -8,6 +8,16 @@ const webSource = join(root, "apps", "web", "src");
 const themePath = join(webSource, "theme.css");
 const mainPath = join(webSource, "main.tsx");
 const failures = [];
+const circularSharedSources = [
+  join(webSource, "components", "ui", "button.tsx"),
+  join(webSource, "components", "animate-ui", "components", "buttons", "button.tsx"),
+  join(webSource, "components", "ui", "input.tsx"),
+  join(webSource, "components", "ui", "select.tsx"),
+  join(webSource, "components", "ui", "tabs.tsx"),
+  join(webSource, "components", "animate-ui", "components", "animate", "tabs.tsx"),
+  join(webSource, "components", "ui", "toggle.tsx"),
+  join(webSource, "components", "ui", "toggle-group.tsx")
+];
 
 function sourceFiles(directory, extensions) {
   return readdirSync(directory).flatMap((entry) => {
@@ -39,7 +49,9 @@ const requiredTokens = [
   "--warning",
   "--danger",
   "--font-sans",
-  "--font-mono"
+  "--font-mono",
+  "--radius-interactive",
+  "--radius-interactive-circle"
 ];
 
 for (const token of requiredTokens) {
@@ -50,6 +62,16 @@ for (const token of requiredTokens) {
 
 if (!main.includes('import "./theme.css";')) {
   fail("main.tsx must import ./theme.css after the legacy stylesheet");
+}
+
+if (
+  !main.includes('dataset.inputModality ??= "keyboard"') ||
+  !main.includes('"pointerdown"') ||
+  !main.includes('dataset.inputModality = "pointer"') ||
+  !main.includes('"keydown"') ||
+  !main.includes('dataset.inputModality = "keyboard"')
+) {
+  fail("main.tsx must track pointer and keyboard input modality before focus moves");
 }
 
 if (appShell.includes("<TooltipContent>{t(item.label)}</TooltipContent>")) {
@@ -74,6 +96,8 @@ if (!theme.includes("width: min(264px, 88vw) !important;")) {
 
 for (const rule of [
   "--divider:",
+  "--radius-interactive: 999px;",
+  "--radius-interactive-circle: 50%;",
   "padding: 18px 20px 15px;",
   "padding: 16px 20px 20px;",
   "padding: 16px 16px 13px;",
@@ -87,11 +111,49 @@ for (const rule of [
   ".nav-link:hover *",
   ".selection-card:hover *",
   ".selection-card:hover small",
+  ".button-pending-spinner",
+  '[data-pending-mode="icon"][data-pending="true"]',
+  ".editor-step-actions > button { flex: 0 0 auto;",
+  'html[data-input-modality="pointer"]',
+  'html[data-input-modality="pointer"] :focus-visible',
   "--surface-hover"
 ]) {
   if (!theme.includes(rule)) {
     fail(`theme.css is missing design-system rule: ${rule}`);
   }
+}
+
+if (
+  !/html\[data-input-modality="pointer"\][\s\S]{0,500}input,[\s\S]{0,120}textarea,/u.test(
+    theme
+  )
+) {
+  fail("theme.css must suppress pointer focus box shadows on text inputs and textareas");
+}
+
+if (
+  !/html\[data-input-modality="pointer"\][\s\S]{0,800}\.library-search-field:focus-within/u.test(
+    theme
+  )
+) {
+  fail("theme.css must suppress pointer focus halos on composite search fields");
+}
+
+for (const path of circularSharedSources) {
+  const source = readFileSync(path, "utf8");
+  if (!source.includes("rounded-full")) {
+    fail(`${relative(root, path)} must keep circular-first shared control geometry`);
+  }
+}
+
+const textarea = readFileSync(join(webSource, "components", "ui", "textarea.tsx"), "utf8");
+if (!textarea.includes("rounded-[14px]")) {
+  fail("textarea.tsx must keep compact multiline geometry instead of a pill");
+}
+
+const checkbox = readFileSync(join(webSource, "components", "ui", "checkbox.tsx"), "utf8");
+if (!checkbox.includes("rounded-[4px]")) {
+  fail("checkbox.tsx must preserve square selection semantics");
 }
 
 const rawColorPattern = /#[0-9a-fA-F]{3,8}\b|rgba?\(|oklch\(/;

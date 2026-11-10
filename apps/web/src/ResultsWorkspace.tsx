@@ -5,6 +5,7 @@ import { ResourceTable, type ResourceTableColumn } from "./components/resource-t
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "./components/ui/sheet";
 import { ReviewWorkspace } from "./ReviewWorkspace";
 import { downloadReport } from "./transport";
+import { restoreFocusAfterOverlay } from "./focusReturn";
 import { t } from "@/i18n";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
@@ -129,23 +130,44 @@ export function ResultsWorkspace({
   useEffect(() => {
     setResultSelection(null);
   }, [selectedRunId, caseFilter]);
+  useEffect(() => {
+    if (resultSelection?.open || !resultSelection?.opener) return;
+    return restoreFocusAfterOverlay({
+      target: resultSelection.opener,
+      overlay: () => document.querySelector<HTMLElement>(".case-detail-drawer"),
+      fallback: () =>
+        document.querySelector<HTMLElement>(
+          '.results-tabs [role="tab"][aria-selected="true"]'
+        ),
+      // Wait for React Aria to tear down the nested table's FocusScope before restoring.
+      // A focusin guard then catches any delayed restoration to the table row.
+      waitForRemoval: true,
+      stableFrames: 120,
+      maxFrames: 600
+    });
+  }, [resultSelection?.open, resultSelection?.opener]);
 
   const reportActions = run.data ? (
     <div className="report-actions">
-      <a className="quiet-button" href="#" onClick={(event) => { event.preventDefault(); void downloadReport(run.data!.id, "html").catch((error: unknown) => setError(formatError(error))); }}>
+      <Button variant="quiet" onClick={() => downloadReport(run.data!.id, "html").catch((error: unknown) => setError(formatError(error)))}>
         <Download size={15} />
         HTML
-      </a>
-      <a className="quiet-button" href="#" onClick={(event) => { event.preventDefault(); void downloadReport(run.data!.id, "csv").catch((error: unknown) => setError(formatError(error))); }}>
+      </Button>
+      <Button variant="quiet" onClick={() => downloadReport(run.data!.id, "csv").catch((error: unknown) => setError(formatError(error)))}>
         <Download size={15} />
         CSV
-      </a>
-      <a className="quiet-button" href="#" onClick={(event) => { event.preventDefault(); void downloadReport(run.data!.id, "json").catch((error: unknown) => setError(formatError(error))); }}>
+      </Button>
+      <Button variant="quiet" onClick={() => downloadReport(run.data!.id, "json").catch((error: unknown) => setError(formatError(error)))}>
         <Download size={15} />
         JSON
-      </a>
+      </Button>
       {(run.data.status === "queued" || run.data.status === "running") && (
-        <Button variant="danger" onClick={() => cancel.mutate(run.data.id)}>
+        <Button
+          variant="danger"
+          pending={cancel.isPending}
+          disabled={cancel.isPending}
+          onClick={() => cancel.mutate(run.data.id)}
+        >
           <Square size={14} />
           {t("取消")}</Button>
       )}
@@ -163,7 +185,8 @@ export function ResultsWorkspace({
               variant="quiet"
               className="icon-button"
               title={t("刷新运行")}
-              onClick={() => void queryClient.invalidateQueries({ queryKey: ["runs"] })}
+              aria-label={t("刷新运行")}
+              onClick={() => queryClient.invalidateQueries({ queryKey: ["runs"] })}
             >
               <RefreshCw size={15} />
             </Button>
@@ -291,7 +314,7 @@ export function ResultsWorkspace({
           <SheetHeader>
             <SheetTitle>{resultDetail.data?.case.external_id || t("Case 详情")}</SheetTitle>
           </SheetHeader>
-          <CaseEvidencePanel returnFocus={resultSelection?.opener ?? null}>
+          <CaseEvidencePanel>
             {resultDetail.isPending ? <LoadingState text={t("正在加载个案证据")} /> : resultDetail.isError ? <InlineError>{formatError(resultDetail.error)}</InlineError> : resultDetail.data ? (
               <CaseResultDetail result={resultDetail.data.result} caseRecord={resultDetail.data.case} />
             ) : null}
@@ -337,16 +360,13 @@ function RunHeader({
   );
 }
 
-function CaseEvidencePanel({ children, returnFocus }: { children: ReactNode; returnFocus: HTMLElement | null }) {
+function CaseEvidencePanel({ children }: { children: ReactNode }) {
   const content = useRef<HTMLDivElement>(null);
   useEffect(() => {
     // This panel mounts inside the portal, after the drawer actually opens.
     const frame = requestAnimationFrame(() => content.current?.closest('[role="dialog"]')?.querySelector<HTMLButtonElement>(".drawer-close")?.focus({ preventScroll: true }));
-    return () => {
-      cancelAnimationFrame(frame);
-      requestAnimationFrame(() => requestAnimationFrame(() => { if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true }); }));
-    };
-  }, [returnFocus]);
+    return () => cancelAnimationFrame(frame);
+  }, []);
   return <div ref={content} className="case-evidence-panel">{children}</div>;
 }
 

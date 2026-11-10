@@ -27,10 +27,10 @@ context: |
   - The foundation and earlier extension changes are archived under
     openspec/changes/archive/.
   - Active proposed changes, if any, are listed under openspec/changes/.
-  - Local dev, test, and main branches must contain zero active changes; each
-    historical active change is preserved on its exact feature/<change-id>
-    branch and the complete original backlog remains at
-    legacy/active-change-backlog.
+  - Local dev, test, and main branches must contain zero active changes.
+    Historical change branches remain available as migration topology, and the
+    complete original backlog remains at legacy/active-change-backlog; those
+    historical branch names do not impose a current change-ID binding rule.
   - Current behavior lives in openspec/specs/.
   - Acceptance criteria live in acceptance/registry.yaml.
   - Traceability lives in acceptance/traceability.yaml.
@@ -46,23 +46,39 @@ context: |
     implementation path.
 
   Engineering baseline:
-  - Managed baseline version 1.0.0 is ready.
+  - Managed baseline version 5.0.0 is ready.
   - The bootstrap change is bootstrap-project-guidance.
-  - Active implementation branches use feature/<change-id> or
-    feature/hotfix-<change-id>.
+  - Change-Commit Binding is authoritative. Workstream branches use
+    feature/<workstream> or feature/hotfix-<workstream>; a branch may
+    sequentially deliver multiple changes and branch names are not change IDs.
+  - At Apply time the current worktree selects exactly one active primary
+    change. The branch may already contain completed, archived changes.
+  - Each change completes independent acceptance before archive and then gets
+    exactly one delivery commit containing its implementation, archived change,
+    canonical specs, verification plan and verification report.
+  - A delivery commit subject contains [<change-id>]. Its body contains exactly
+    one OpenSpec-Change: trailer plus OpenSpec-Archive:, Verification: passed
+    and Tested-Tree: trailers.
+  - A feature-to-dev PR may contain multiple complete delivery commits and must
+    list every included change ID and delivery commit SHA.
   - Protected branches main, dev, and test are required to contain zero active
-    changes; the migrated local baseline satisfies this requirement, and each
-    historical active change is preserved on its exact feature branch.
+    changes; promotion between protected branches must not modify OpenSpec
+    change contents.
   - The supported Go toolchain is 1.26.10; govulncheck reports no reachable
     vulnerabilities.
   - main is PR-only and squash-only.
   - Normal release PRs come only from test.
-  - Emergency release PRs come only from exact archived hotfix branches.
-  - One release PR produces one commit.
+  - Emergency release PRs come only from archived feature/hotfix-<workstream>
+    branches.
+  - One release PR produces exactly one aggregate commit.
+  - The main aggregate commit uses Included-OpenSpec-Changes: to record every
+    included change ID and delivery commit SHA, and must not use
+    OpenSpec-Change:.
   - Hotfixes synchronize back through separate PRs from the same hotfix branch
     to test and dev; main is never the backport source.
-  - Platform branch protection and repository merge rules are currently
-    unverified.
+  - Delivery-commit review and traversal are Agent executed. Commit trailer
+    validation, change-ID uniqueness, archive inclusion, release aggregation,
+    branch protection and repository merge rules are platform unverified.
 
   Frontend design contract:
   - Full contract: openspec/context/frontend-design.contract.yaml.
