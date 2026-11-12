@@ -53,8 +53,8 @@ test("real stack read-only schedules and runs desktop QA", async ({ page }) => {
     await expect(page.getByRole("heading", { name: "运行与证据", exact: true })).toBeVisible();
     const rows = page.locator(".resource-data-table tbody tr");
     await expect(rows.first()).toBeVisible();
-    const planFilter = page.locator('.filter-row .select__trigger[aria-label="按评测计划筛选"]');
-    const sort = page.locator('.filter-row .select__trigger[aria-label="运行排序"]');
+  const planFilter = page.locator('.filter-row [data-slot="select-trigger"][aria-label="按评测计划筛选"]');
+  const sort = page.locator('.filter-row [data-slot="select-trigger"][aria-label="运行排序"]');
     await expect(planFilter).toBeVisible();
     await expect(sort).toContainText("创建时间：最新在前");
 

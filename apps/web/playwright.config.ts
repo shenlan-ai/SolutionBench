@@ -3,6 +3,7 @@ import { defineConfig, devices } from "@playwright/test";
 const testPort = Number(process.env.PLAYWRIGHT_PORT ?? 4187);
 const testTimeout = Number(process.env.PLAYWRIGHT_TIMEOUT_MS ?? 120000);
 const testWorkers = Number(process.env.PLAYWRIGHT_WORKERS ?? 4);
+const externalBaseURL = process.env.PLAYWRIGHT_BASE_URL;
 
 export default defineConfig({
   testDir: "./e2e",
@@ -13,14 +14,16 @@ export default defineConfig({
   },
   use: {
     actionTimeout: 15000,
-    baseURL: `http://127.0.0.1:${testPort}`,
+    baseURL: externalBaseURL ?? `http://127.0.0.1:${testPort}`,
     trace: "retain-on-failure"
   },
-  webServer: {
-    command: `pnpm exec vite --host 127.0.0.1 --port ${testPort}`,
-    url: `http://127.0.0.1:${testPort}`,
-    reuseExistingServer: false
-  },
+  webServer: externalBaseURL
+    ? undefined
+    : {
+        command: `pnpm exec vite --host 127.0.0.1 --port ${testPort}`,
+        url: `http://127.0.0.1:${testPort}`,
+        reuseExistingServer: false
+      },
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] } }
   ]

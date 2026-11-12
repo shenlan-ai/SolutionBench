@@ -41,25 +41,27 @@ test("shared action pending preserves its name, blocks repeats and recovers", as
 
   await page.goto("/schedules");
   const run = page.getByRole("button", { name: "立即运行 每日分类回归", exact: true });
-  await expect(run).toHaveAttribute("data-pending", "false");
+  const runRoot = run.locator('xpath=ancestor::*[@data-slot="button"][1]');
+  await expect(runRoot).not.toHaveAttribute("data-pending", "true");
+  await expect(run).not.toHaveAttribute("aria-busy", "true");
   await run.click();
 
   await expect(run).toHaveAttribute("aria-busy", "true");
-  await expect(run).toHaveAttribute("data-pending", "true");
+  await expect(runRoot).toHaveAttribute("data-pending", "true");
   await expect(run).toBeDisabled();
   await expect(run).toHaveAccessibleName("立即运行 每日分类回归");
   await expect(run).toContainText("运行");
-  await expect(run.locator(".button-pending-spinner")).toBeVisible();
+  await expect(run.locator('[data-slot="button-loading-indicator"]')).toBeVisible();
   await run.evaluate((button: HTMLButtonElement) => button.click());
   await page.waitForTimeout(100);
   expect(triggerRequests).toBe(1);
   await saveEvidence(page, "pending-1440x900.png");
 
   releaseRequest();
-  await expect(run).toHaveAttribute("data-pending", "false");
+  await expect(runRoot).not.toHaveAttribute("data-pending", "true");
   await expect(run).not.toHaveAttribute("aria-busy", "true");
   await expect(run).toBeEnabled();
-  await expect(run.locator(".button-pending-spinner")).toHaveCount(0);
+  await expect(run.locator('[data-slot="button-loading-indicator"]')).toHaveCount(0);
   await expect(page.getByRole("status")).toContainText("已复用现有 Plan 执行 execution-readiness");
   expect(triggerRequests).toBe(1);
   await saveEvidence(page, "recovered-1440x900.png");

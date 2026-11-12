@@ -38,6 +38,7 @@ export function restoreFocusAfterOverlay({
   let settled = false;
   let overlayCleared = false;
   let guardTimeout = 0;
+  let guardInterval = 0;
   const startedAt = performance.now();
   const targetMarker = `focus-return-${++focusReturnSequence}`;
   target?.setAttribute("data-focus-return-target", targetMarker);
@@ -49,6 +50,7 @@ export function restoreFocusAfterOverlay({
     }
     cancelAnimationFrame(frame);
     window.clearTimeout(guardTimeout);
+    window.clearInterval(guardInterval);
     window.removeEventListener("focusin", redirectStrayFocus, true);
     window.removeEventListener("focusout", restoreAfterFocusLoss, true);
     window.removeEventListener("pointerdown", cancelOnInteraction, true);
@@ -111,6 +113,10 @@ export function restoreFocusAfterOverlay({
     overlayCleared = true;
     if (!guardTimeout) {
       guardTimeout = window.setTimeout(cleanup, guardMs);
+      // React Aria can clear or steal focus after its overlay visuals are gone.
+      guardInterval = window.setInterval(() => {
+        if (!settled) focusDestination();
+      }, 50);
     }
     if (focusDestination()) {
       stable += 1;

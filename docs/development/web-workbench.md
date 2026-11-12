@@ -14,7 +14,7 @@
 
 ### 工作台动效回归
 
-页头和业务区块按阅读层级进入；资源目录仅在初次进入时编排行，筛选与背景刷新不重播整页，长列表错峰延迟必须封顶。Drawer 的焦点、关闭与 URL 行为由现有 HeroUI/Router 接管；异步成功或错误只能由真实请求状态触发结果接续。Chromium 证据和实际未覆盖范围记录在 [`workbench-motion-experience-2026-10-24`](../../acceptance/evidence/workbench-motion-experience-2026-10-24.md)。
+页头和业务区块按阅读层级进入；资源目录仅在初次进入时编排行，筛选与背景刷新不重播整页，长列表错峰延迟必须封顶。Drawer 的焦点、关闭与 URL 行为由 `@shenlan/ui` 与 Router 接管；异步成功或错误只能由真实请求状态触发结果接续。Chromium 证据和实际未覆盖范围记录在 [`workbench-motion-experience-2026-10-24`](../../acceptance/evidence/workbench-motion-experience-2026-10-24.md)。
 
 ## 系统执行统计回归
 
@@ -33,9 +33,9 @@
 
 Web 是本地部署后的主要操作入口。用户不需要手写 Project 文件或调用 REST API，也可以在浏览器中完成一次可追溯的解决方案测评。
 
-界面优先使用 Animate UI registry 组件，复杂交互使用 HeroUI。Button、Tabs、Tooltip、计数、Progress 和 Motion 反馈由 Animate UI 提供；Table、Drawer、Checkbox、Select 和 SearchField 由 HeroUI 通过 `apps/web/src/components` 的共享适配层提供。页面不得重新实现等价控件，也不得重新引入可见的原生 `select` 或自定义搜索输入。动画只用于解释状态变化，并遵循 `prefers-reduced-motion`。
+界面以本地 `@shenlan/ui@0.1.0-alpha.0` 为 Button、Input、Textarea、Checkbox、Select、Table、Sheet、Dialog、Tabs、Tooltip、Progress 和反馈控件的主实现来源，并由 `apps/web/src/components/shenlan-controls.tsx`、`library-controls.tsx` 与 `ui.tsx` 提供共享适配。搜索、时间输入、内容折叠、持久 Tabs、危险操作 `alertdialog` 语义和跨列字段列表属于应用组合，只复用目标库公开控件与语义结构。页面不得重新实现等价控件，也不得重新引入可见的原生 `select`、自定义搜索输入或第二套组件皮肤。动画只用于解释状态变化，并遵循 `prefers-reduced-motion`。
 
-视觉语言采用 Graphite Ledger：近黑文字、白色表面、中性灰背景、黑色主操作和独立语义状态色。主配色使用黑白与中性灰，状态色只进入状态、验证和进度。按钮、输入、搜索、选择器、Tabs、导航、紧凑筛选和状态标签使用胶囊圆角，仅图标动作使用正圆；表格、面板、编辑器、Drawer、Dialog 和代码/数据表面保留 4-12px 的紧凑内容圆角，Checkbox 保留方形语义。避免多层卡片、装饰性渐变和光晕；密集创建表单优先使用 Sheet 或 Accordion 逐步展开。
+视觉语言采用 Graphite Ledger：近黑文字、白色表面、中性灰背景、黑色主操作和独立语义状态色。主配色使用黑白与中性灰，状态色只进入状态、验证和进度。按钮、输入、搜索、选择器、Tabs、导航和紧凑筛选使用 5-8px 的紧凑矩形边界，仅关闭、帮助、侧栏工具等纯图标动作使用正圆；表格、面板、编辑器、Drawer、Dialog 和代码/数据表面保留 4-12px 的紧凑内容圆角，Checkbox 保留方形语义。避免多层卡片、装饰性渐变和光晕；密集创建表单优先使用 Sheet 或 Accordion 逐步展开。
 
 普通页面只显示用户可理解的名称、版本、时间、状态和业务 Case 标识。数据库资源 ID、配置 Hash、环境 Hash 和内部 Case ID 不进入主视图；需要原值时可使用 JSON 高级编辑、API 或导出报告。
 
@@ -49,11 +49,11 @@ Web 是本地部署后的主要操作入口。用户不需要手写 Project 文�
 
 完整设计和回归流程见 [前端设计与回归检查清单](frontend-review-checklist.md)。
 
-- 所有搜索框使用 HeroUI `SearchField` 的共享 `LibrarySearchField` 封装，包含搜索图标和清除按钮。
-- 所有可见下拉框使用 HeroUI `Select` 的共享 `LibrarySelect` 封装；不得重新添加原生 `<select>`。
+- 所有搜索框使用 `@shenlan/ui` `SlInput` 组合的共享 `LibrarySearchField` 封装，包含搜索图标和清除按钮。
+- 所有可见下拉框使用 `@shenlan/ui` `SlSelect` 的共享 `LibrarySelect` 封装；不得重新添加原生 `<select>`。
 - `LibrarySelect` 的当前值和 placeholder 必须在触发框内垂直居中；长值只能在触发器内部截断，不得拉伸控件或推走指示图标。
 - `LibrarySearchField` 和 `LibrarySelect` 在键盘聚焦时只能在最外层可见边界绘制一次焦点环；内部 input、value、icon 和清除按钮不得绘制第二套 outline、border 或 focus shadow。鼠标或触控笔点击时，最外层和内部控件均不得新增焦点环。
-- 资源目录使用 HeroUI Table 的共享 `ResourceTable`，点击名称打开右侧 HeroUI Drawer；不得把详情长期放回表格下方。
+- 资源目录使用 `@shenlan/ui` `SlTable` 的共享 `ResourceTable`，点击名称打开右侧 `SlSheet`；不得把详情长期放回表格下方。
 - 资源表格表头不得显示列间竖线或伪元素分隔线；表头使用浅中性表面，数据行使用轻量分隔线、留白、对齐、字重和 hover/selected 状态区分。
 - WorkbenchSection 标题、可选说明、分隔线和正文必须保持稳定间距；标题、表头或当前状态已经表达清楚的固定解释文案不得重复显示。
 - Drawer 的定位容器必须保持全视口宽度，`detail-drawer` / form sheet 类只能约束内部 dialog；桌面详情不得因宽度覆盖而从左边缘展开。
@@ -75,7 +75,7 @@ Web 是本地部署后的主要操作入口。用户不需要手写 Project 文�
 - 模板参数引用列表必须使用“术语 / 说明”两列行式布局；Solution 模板按基础参数和高级参数分组，620px 及以下折叠为单列。
 - SolutionTemplate 不再暴露顶层 `kind`；目录筛选、表格、详情和创建表单必须以 `manifest.provider` 为唯一执行类型来源，模板 JSON 规范化导出不得包含 `kind`，导入遇到顶层 `kind` 时必须拒绝并提示迁移。
 - 抽屉关闭动作必须位于滚动内容之外；375px/320px 滚动长表单时不得覆盖输入、下拉或操作按钮。
-- 交互控件使用共享胶囊/正圆 token；多行 Textarea 保留 14px 紧凑圆角，代码表面保留 10px 圆角。活跃表格、面板、编辑器和空态圆角保持在 4-12px，Checkbox 继续使用 4px 方形语义；工作台区块不使用装饰性阴影。Drawer 通过边界分离，Popover 和模态层允许克制的分离阴影。
+- 交互控件使用共享 5-8px 紧凑矩形 token；仅图标动作使用正圆，多行 Textarea 保留 6px 内容圆角，代码表面保留 8px 圆角。活跃表格、面板、编辑器和空态圆角保持在 4-12px，Checkbox 继续使用 4px 方形语义；工作台区块不使用装饰性阴影。Drawer 通过边界分离，Popover 和模态层允许克制的分离阴影。
 - Dataset 目录不得展示内部数据库 UUID；技术标识仅通过 API、导出或高级详情查看。
 - 指标编辑器在窄屏必须保持方向、范围标签单行可读，不得压缩成竖排或多行文字。
 - JSON、Manifest、Schema 和对象参数编辑器必须保留源码行结构，使用内部横向滚动而不是软换行。
@@ -146,7 +146,7 @@ docker compose -f infra/compose.yaml --env-file infra/.env.example up -d --build
 
 ### 定时任务与运行筛选
 
-定时任务目录以表格列出名称、Benchmark Plan、周期、下次运行、启停状态和通知策略。创建与编辑复用 HeroUI `Select`、`DateField`、`TimeField`、`Switch` 和共享 `Sheet`；编辑时 Plan 只读，周期仅支持每小时、每日和每周。停用保留任务，立即运行直接展示服务端 `executed/reused` 结果，不显示虚构的历史执行信息。浏览器回归入口为 `apps/web/e2e/schedules-and-run-sorting.spec.ts`，覆盖中英文 1440px 编辑与 1280/1440/1920px 运行目录。
+定时任务目录以表格列出名称、Benchmark Plan、周期、下次运行、启停状态和通知策略。创建与编辑复用 `@shenlan/ui` `SlSelect`、共享日期/时间 `SlInput` 适配、选择控件和 `SlSheet`；编辑时 Plan 只读，周期仅支持每小时、每日和每周。停用保留任务，立即运行直接展示服务端 `executed/reused` 结果，不显示虚构的历史执行信息。浏览器回归入口为 `apps/web/e2e/schedules-and-run-sorting.spec.ts`，覆盖中英文 1440px 编辑与 1280/1440/1920px 运行目录。
 
 运行结果目录提供 Plan 筛选、搜索和五种排序。默认创建时间最新在前；运行耗时、执行成功率和平均调用耗时排序均将缺失值放在最后，同值使用创建时间与 ID 稳定回退。Plan 筛选包含全部、已加载运行涉及的计划、未关联计划和不可用计划，切换筛选时保留搜索与排序。已验证范围为 Chromium 桌面视口和该页面的 mock API 闭环；真实部署数据、通知实际投递与跨浏览器行为不在本页自动化证据范围内。
 
@@ -241,7 +241,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 - Solution 保留基础/高级分组，object 和 string-list 参数可以逐项编辑；来源模板之外的参数保留在扩展区。
 - 双模式共用原始文本草稿。无效 JSON、根类型错误和未完成数值输入不能通过切换丢弃，也不能提交旧有效值。
 - 后续回归应覆盖六类默认模式、空对象新增、列表增删排序、扩展字段与 0/false/空值往返、错误后修正、失败保留和取消无写入；检查键盘、英文和 375/320px。未执行的检查必须在证据中标记。
-- 控件复用现有 Animate UI Tabs/Button、shadcn Input/Textarea、HeroUI Select/Checkbox/Drawer；层级结构使用语义 details。不引入新组件依赖，不持久化或备份草稿。
+- 控件复用 `@shenlan/ui` Tabs、Button、Input、Textarea、Select、Checkbox 与 Sheet 的共享适配；层级结构使用应用语义容器。不引入第二套组件皮肤，不持久化或备份草稿。
 
 
 ## 当前边界
@@ -266,7 +266,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 ## SaaS 设计稿回归（2026-10-14）
 
 - 本轮最终共享 token 使用中性灰文字和黑色主操作，白色阅读工作区与浅灰导航分层；目录计数无强调底色。
-- 资源表保持 HeroUI 与既有列，桌面行高 72px；移动仍隐藏次列并保留主字段比较摘要。
+- 资源表保持 `@shenlan/ui` SlTable 与既有列，桌面行高 72px；移动仍隐藏次列并保留主字段比较摘要。
 - 常规详情宽 640px、创建宽 720px，宽内容继续使用 wide；620px 以下抽屉全宽。标题和关闭始终在滚动层之外。
 - Drawer 背景使用轻遮罩且不模糊；模板参数保持两列文档式行，参数行采用透明表面与弱结构线，选中页签为内容宽度并带黑色下划线。
 - 新增 `matches the inspected SaaS drawer composition across languages and widths`，检查 1440/375/320px、中文/英文、参数表面、固定标题、关闭路由与尺寸。
@@ -276,7 +276,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 ## 黑白方向回归（2026-10-14）
 
-2026-10-15 全页面复查补充：当前目录行基准为 60px、单元格上下 10px；紧凑桌面限制名称说明宽度，避免辅助信息逐字换行。模板参数外层始终单列，内部保持术语与说明两列。数据集导入工具栏与字段组分别保持 12px / 16px 间距；共享字段中的 Select 不得依赖 180px 最小宽度。自定义错误使用 `workbench-field-error`，避免与 HeroUI 状态类冲突。中文实际加载自托管 MiSans VF，来源与官方许可在 `apps/web/public/fonts/misans/`；代码编辑器使用 IBM Plex Mono。检查记录见 `acceptance/evidence/web-ui-full-review-2026-10-15.md`。
+2026-10-15 全页面复查补充：当前目录行基准为 60px、单元格上下 10px；紧凑桌面限制名称说明宽度，避免辅助信息逐字换行。模板参数外层始终单列，内部保持术语与说明两列。数据集导入工具栏与字段组分别保持 12px / 16px 间距；共享字段中的 Select 不得依赖 180px 最小宽度。自定义错误使用 `workbench-field-error`，避免与 `@shenlan/ui` 状态槽冲突。中文实际加载自托管 MiSans VF，来源与官方许可在 `apps/web/public/fonts/misans/`；代码编辑器使用 IBM Plex Mono。检查记录见 `acceptance/evidence/web-ui-full-review-2026-10-15.md`。
 
 - 用户指定黑白美式 SaaS 后更新同一 OpenSpec change；不变更既有验收标准、组件库或门禁。
 - 高级参数与基础参数采用同一阅读轴；实例标量使用行内代码，包括 0，与参数名顶端对齐；模板默认值在最新稿还原修订中改为语义只读 `output`。对象保留源码结构，聚焦 E2E 保留可观察断言。
@@ -289,7 +289,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 - 以 `monochrome/catalog-drawer.png` 为参考，同为 1536×1024、DPR 1 的候选与测量记录位于 `acceptance/evidence/web-saas-design-refresh-v1/fidelity/round-04/`。保留 200px 导航、640px 详情、720px 创建、真实品牌和实际字段数量。
 - 桌面全局语言、刷新和数据状态移到左栏底部，手机保留顶部入口。目录不重复显示区块标题，搜索与筛选占据完整内容宽度；加载和筛选空态保持同一轴。无筛选栏的数据集目录也移除外框和重复标题，标题语义仍可访问。
-- 抽屉标题为桌面 30px、手机 24px，说明 16px，固定标题区不画横线；移除 HeroUI body 默认负边距，标题、元数据、页签和参数共用 32px 阅读轴。遮罩为 1% 中性黑，不模糊、不加侧边阴影。
+- 抽屉标题为桌面 30px、手机 24px，说明 16px，固定标题区不画横线；目标 Sheet 正文由共享桥接统一归零内边距，标题、元数据、页签和参数共用 32px 阅读轴。遮罩为 1% 中性黑，不模糊、不加侧边阴影。
 - 模板身份信息使用普通来源、执行方式、v 版本、数量及导出动作；参数组使用 20px 标题、相邻灰色计数、16px 参数名和两列列标题。默认值使用 `output`，字符串原文、0 和 false 保留；手机为单列。
 - 方案实例章节与模板保持同一层级，高级计数紧邻标题；英文模板导航自然单行。聚焦检查覆盖字号、计数表面、只读语义、两列对齐、空态筛选位置和抽屉关闭路由。
 - 动画检查等待可观察的有限动画完成再读取稳定几何；同一行的坐标在同一帧读取，不降低对齐断言或使用固定延迟。
@@ -304,7 +304,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 ## 评测要素删除回归（2026-10-16）
 
-- 数据集、任务、方案、计划及两类模板的详情阅读态均提供删除入口，统一使用 HeroUI AlertDialog 与 Animate UI 按钮。模板精确到版本，数据集覆盖所属全部版本。
+- 数据集、任务、方案、计划及两类模板的详情阅读态均提供删除入口，统一使用 `@shenlan/ui` `SlDialog` 的 `alertdialog` 适配与共享 Button。模板精确到版本，数据集覆盖所属全部版本。
 - 弹窗先取影响预览，显示计划名称、ID、版本与原因；加载和失败时禁止确认，无引用也需要确认。软删除移除目录与新建选项，保留配置、历史运行、结果和报告；受影响计划仍可阅读，执行按钮禁用并显示阻塞要素。
 - 确认时引用已变化必须重新预览并再次确认，不自动接受新影响；提交中不能关闭或重复提交。失败保留弹窗，离开路由后的迟到响应不能重定向用户。
 - 初始焦点落在取消，真实 Tab/Shift+Tab 在弹窗内循环，Escape/取消后归还删除按钮；长清单正文滚动，操作区始终可达。覆盖中英文和 1440/375/320px。
@@ -321,7 +321,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 检查新建和编辑计划的指标勾选、单公式与字段/函数联想、直接可见的异常处理选择、预览成功/失败、无效 JSON 保留、模板新修订、完整输出映射；各宽度不溢出。英文切换覆盖字段标签，用户公式保留原文。旧计划另存不自动运行，旧模板与 Hash 不改写。
 
-公式示例已移除。“计算公式”标题右侧的试算按钮打开 HeroUI Modal，与父 Drawer 共用 React Aria 浮层管理；按字段/JSON 样例、结果与具体错误均在弹窗内。复查菜单层级、滚动正文与固定操作区、关闭/Escape 只退出弹窗并归还按钮焦点、Tab/Shift+Tab 焦点约束、重开保留内存样例、修改后隐藏旧结果以及关闭/卸载后的旧响应隔离。证据见[公式试算弹窗记录](../../acceptance/evidence/formula-tryout-dialog-2026-10-20.md)。
+公式示例已移除。“计算公式”标题右侧的试算按钮打开 `@shenlan/ui` `SlDialog`，与父 Sheet 共用目标库浮层管理；按字段/JSON 样例、结果与具体错误均在弹窗内。复查菜单层级、滚动正文与固定操作区、关闭/Escape 只退出弹窗并归还按钮焦点、Tab/Shift+Tab 焦点约束、重开保留内存样例、修改后隐藏旧结果以及关闭/卸载后的旧响应隔离。证据见[公式试算弹窗记录](../../acceptance/evidence/formula-tryout-dialog-2026-10-20.md)。
 
 ## 历史公式引导（已替代）
 
@@ -374,7 +374,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 检查原默认开关、独立展开、重渲染保留、收起内容不可聚焦、JSON原文与嵌套草稿；错误必须阻止关闭，最终校验须揭示步骤和所有折叠祖先并聚焦。展开态overflow可见，选择器与公式候选不裁切。实际检查鼠标、Tab/Shift+Tab、Enter/Space、快速往返、reduced motion及中英1440/960/320px。回归位于 `disclosure.spec.ts`、`contentDisclosure.test.tsx` 和原工作台回归；记录见[统一内容折叠](../../acceptance/evidence/unified-content-disclosure-2026-10-21.md)。
 
-所有支持字段增删改查的结构化编辑统一复用 `EditableFieldList`（HeroUI Table）：名称、值、删除列，底部仅加号按钮新增并聚焦新行，不显示空白尾行或管理按钮；支持排序时在左侧附六点手柄，以鼠标/触屏拖动或键盘选取、方向键定位和确认排序。对象/数组、Task契约、模板Manifest/参数、指标参数/插件/人工评审、方案嵌套参数/输出映射、Plan切片/扩展均经过共享列表。复杂值与参数完整定义在行下方跨三列全宽常显，不提供折叠开关。评测模板的指标业务列表例外：名称、编辑、删除列，底部加号新增、名称行内改、左侧六点拖拽排序，参数只通过编辑按钮打开单指标弹窗；弹窗内部仍使用普通字段列表。固定资源表单及方案/评测方法选择保留业务流程；参评方案和评测方法底部加号新增，评测方法六点拖拽排序。
+所有支持字段增删改查的结构化编辑统一复用 `EditableFieldList`（应用语义表格 + `@shenlan/ui` 输入、选择、复选框和按钮）：名称、值、删除列，底部仅加号按钮新增并聚焦新行，不显示空白尾行或管理按钮；支持排序时在左侧附六点手柄，以鼠标/触屏拖动或键盘选取、方向键定位和确认排序。对象/数组、Task契约、模板Manifest/参数、指标参数/插件/人工评审、方案嵌套参数/输出映射、Plan切片/扩展均经过共享列表。复杂值与参数完整定义在行下方跨三列全宽常显，不提供折叠开关。评测模板的指标业务列表例外：名称、编辑、删除列，底部加号新增、名称行内改、左侧六点拖拽排序，参数只通过编辑按钮打开单指标弹窗；弹窗内部仍使用普通字段列表。固定资源表单及方案/评测方法选择保留业务流程；参评方案和评测方法底部加号新增，评测方法六点拖拽排序。
 
 公式（含旧无公式指标的配置入口）位于该指标全部普通/扩展字段及异常处理之后、独占整行。检查内置保护、点击加号新增并自动聚焦、无空白尾行、嵌套拖拽隔离、名称改名/空白/重复/保留键、类型变化、数组排序、数值校验、0/false/空对象/空数组/扩展及旧公式JSON往返、参数Manifest联动、输出映射optional、取消零写入。检查鼠标、Tab/Shift+Tab、错误聚焦、嵌套与试算返回焦点、中英1440/960/620/375/320px及reduced motion。规范见[全站设计](../../design.md)，证据见[三列字段列表](../../acceptance/evidence/inline-field-list-2026-10-21.md)。
 
@@ -407,6 +407,6 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 ### 数据集目录重做回归（待审核）
 
-第 06 项首版已否决并精确回退，当前为重做候选。检查目录区域标题可见且大于正文、右侧搜索宽度按用途分配、表头不小于正文，长名称完整换行；表格及单元格仍居中、不增加折叠或行分隔线。搜索/表格分别复用 HeroUI，重试/清除操作使用 Animate UI Button，统一问号保持图标 14px、目标 24px、标签间距 2px。
+第 06 项首版已否决并精确回退，当前为重做候选。检查目录区域标题可见且大于正文、右侧搜索宽度按用途分配、表头不小于正文，长名称完整换行；表格及单元格仍居中、不增加折叠或行分隔线。搜索、表格、重试与清除操作复用 `@shenlan/ui` 共享适配，统一问号保持图标 14px、目标 24px、标签间距 2px。
 
 运行 dataset-catalog.spec.ts：双语 × 1280/1440/1920、搜索名称/说明与无匹配、键盘进入搜索和表头问号、Escape、版本全分页数字最大值、不累加、加载/单行失败/重试中禁用及恢复、无版本与真实零、筛选选中/导出、晚到响应身份、mock 新建/保存/导入失效刷新。结合真实只读 API 截图与 CDP 实际字体核验，不用 computed family 代替真实字体。保留原编辑器与资源状态回归；写入场景完全 mock，不运行真实评测。动态记录和未验证范围见[本项验收](../../acceptance/evidence/dataset-catalog-review-2026-10-23.md)。

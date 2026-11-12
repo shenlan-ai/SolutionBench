@@ -1,7 +1,14 @@
 import { ResourceEditorWorkspace } from "../components/resource-editor-workspace";
 import { HelpTooltip } from "../components/help-tooltip";
-import { Textarea } from "../components/ui/textarea";
-import { Input } from "../components/ui/input";
+import {
+  Badge,
+  Input,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  Textarea
+} from "../components/shenlan-controls";
 import { useResourceDetail } from "../useResourceDetail";
 import { ResourceDetailState } from "../components/resource-detail-state";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -13,15 +20,8 @@ import { api } from "../api";
 import { DeleteResourceAction } from "../components/resource-deletion";
 import { DatasetEditor } from "../components/resource-editors";
 import { useResourceEditing } from "../useResourceEditing";
-import { Badge } from "../components/ui/badge";
 import { FilePicker, LibrarySearchField, LibrarySelect } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle
-} from "../components/ui/sheet";
 import { t, useI18n } from "../i18n";
 import { datasetVersionStatusLabel } from "../labels";
 import type { CaseRecord, Dataset, DatasetVersion, ImportSession } from "../types";

@@ -74,9 +74,9 @@ test("save and leave validates hidden stages and preserves invalid JSON without 
   await expect(confirmation.locator(".inline-error")).toContainText("请填写名称和版本。");
   await page.keyboard.press("Escape");
   await name.fill("JSON 校验任务");
-  await editor.locator('[data-editor-target="contract"]').click();
+  await editor.locator('[data-editor-target="contract"] button').click();
   await editor.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  const json = editor.locator("textarea.code-editor");
+  const json = editor.locator("textarea.code-editor, .code-editor textarea");
   await json.fill('{ "input_schema":');
   await editor.getByRole("button", { name: "关闭", exact: true }).click();
   await confirmation.getByRole("button", { name: "保存并离开", exact: true }).click();
@@ -84,7 +84,7 @@ test("save and leave validates hidden stages and preserves invalid JSON without 
   await expect(page).toHaveURL(/\/tasks\/text-classification$/);
   await page.keyboard.press("Escape");
   await expect(json).toHaveValue('{ "input_schema":');
-  await expect(editor.locator('[data-editor-target="contract"]')).toHaveAttribute("aria-current", "step");
+  await expect(editor.locator('[data-editor-target="contract"] button')).toHaveAttribute("aria-current", "step");
   expect(writes).toEqual([]);
 });
 
@@ -108,7 +108,11 @@ for (const language of ["zh-CN", "en"] as const) {
       const confirmation = page.getByRole("alertdialog", { name: english ? "Unsaved changes" : "有未保存的修改", exact: true });
       const saveAndLeave = confirmation.getByRole("button", { name: english ? "Save and leave" : "保存并离开", exact: true });
       await expect(confirmation).toBeVisible();
-      await expect(saveAndLeave).toBeFocused();
+      await expect(confirmation).toContainText(english
+        ? 'Changes to "文本分类" are not saved. Leaving will discard them.'
+        : "对「文本分类」的修改尚未保存。离开后，这些修改将丢失。");
+      await expect(confirmation.getByRole("button", { name: english ? "Continue editing" : "继续编辑", exact: true })).toBeFocused();
+      await expect(saveAndLeave).not.toBeFocused();
       await expect(page).toHaveURL(/\/tasks\/text-classification$/);
       await page.keyboard.press("Escape");
       await expect(confirmation).toHaveCount(0);
@@ -166,15 +170,15 @@ test("contract edits and invalid JSON remain protected without losing the stage"
   await mockWorkspace(page, true);
   await page.goto("/tasks/text-classification");
   const editor = page.getByRole("dialog").first();
-  await editor.locator('[data-editor-target="contract"]').click();
+  await editor.locator('[data-editor-target="contract"] button').click();
   await editor.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  const json = editor.locator("textarea.code-editor");
+  const json = editor.locator("textarea.code-editor, .code-editor textarea");
   await json.fill('{ "input_schema":');
   await editor.getByRole("button", { name: "关闭", exact: true }).click();
   const confirmation = page.getByRole("alertdialog", { name: "有未保存的修改", exact: true });
   await page.keyboard.press("Escape");
   await expect(json).toHaveValue('{ "input_schema":');
-  await expect(editor.locator('[data-editor-target="contract"]')).toHaveAttribute("aria-current", "step");
+  await expect(editor.locator('[data-editor-target="contract"] button')).toHaveAttribute("aria-current", "step");
 });
 
 test("save failure keeps protection and a successful revision bypasses it", async ({ page }) => {
@@ -191,7 +195,7 @@ test("save failure keeps protection and a successful revision bypasses it", asyn
   await page.goto("/tasks/text-classification");
   const editor = page.getByRole("dialog").first();
   await editor.getByRole("textbox", { name: "名称", exact: true }).fill("保存后的任务");
-  await editor.locator('[data-editor-target="contract"]').click();
+  await editor.locator('[data-editor-target="contract"] button').click();
   await editor.getByRole("button", { name: "另存 Task 修订", exact: true }).click();
   await expect(editor.locator(".inline-error")).toContainText("Task save unavailable");
   await editor.getByRole("button", { name: "关闭", exact: true }).click();

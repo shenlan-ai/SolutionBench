@@ -1,9 +1,8 @@
 import { ContentDisclosure } from "./content-disclosure";
 import { HelpTooltip } from "./help-tooltip";
 import { useEffect, useRef, useState } from "react";
-import { Modal } from "@heroui/react";
-import { Pressable } from "react-aria-components";
-import { Play, X } from "lucide-react";
+import { SlDialog } from "@shenlan/ui";
+import { Play } from "lucide-react";
 import { api } from "../api";
 import { t } from "../i18n";
 import { metricExampleFields, metricSample, type SampleField } from "../metricCalculation";
@@ -11,8 +10,7 @@ import { formulaFieldBindings, type FormulaField } from "../singleMetricFormula"
 import type { MetricCalculation } from "../types";
 import { Button, Field, InlineError, formatError } from "../ui";
 import { LibrarySelect } from "./library-controls";
-import { Input } from "./ui/input";
-import { Textarea } from "./ui/textarea";
+import { Input, Textarea } from "./shenlan-controls";
 
 type TryoutField = FormulaField & { sampleType?: SampleField["type"] };
 
@@ -52,16 +50,24 @@ export function MetricFormulaTryout({ calculation, source, text, fields }: { cal
       if (request === generation.current) { running.current = false; setPending(false); }
     }
   }
-  return <Modal isOpen={open} onOpenChange={changeOpen}>
-    <Pressable><Button type="button" variant="quiet" className="metric-tryout-trigger"><Play size={14} aria-hidden="true" />{t("试算公式")}</Button></Pressable>
-    <Modal.Backdrop className="formula-tryout-backdrop">
-      <Modal.Container className="formula-tryout-container" placement="center" scroll="inside" size="lg">
-        <Modal.Dialog className="formula-tryout-dialog">
-          <Modal.Header className="formula-tryout-header">
-            <div className="help-heading"><Modal.Heading>{t("试算公式")}</Modal.Heading><HelpTooltip label={t("试算公式")}>{t("仅计算样例，不运行方案。留空表示缺失，0 按零计算。")}</HelpTooltip></div>
-            <Button type="button" variant="ghost" className="formula-tryout-close" aria-label={t("关闭试算")} onClick={() => changeOpen(false)}><X size={18} aria-hidden="true" /></Button>
-          </Modal.Header>
-          <Modal.Body className="formula-tryout-body">
+  return <>
+    <Button type="button" variant="quiet" className="metric-tryout-trigger" onClick={() => changeOpen(true)}><Play size={14} aria-hidden="true" />{t("试算公式")}</Button>
+    <SlDialog
+      open={open}
+      onOpenChange={changeOpen}
+      title={t("试算公式")}
+      description={t("仅计算样例，不运行方案。留空表示缺失，0 按零计算。")}
+      size="lg"
+      closeOnBackdrop={!pending}
+      className="formula-tryout-dialog"
+      actions={
+        <>
+          <Button type="button" variant="quiet" onClick={() => changeOpen(false)}>{t("关闭")}</Button>
+          <Button type="button" variant="primary" pending={pending} disabled={pending} onClick={() => void calculate()}>{t("预览计算")}</Button>
+        </>
+      }
+    >
+      <div className="formula-tryout-body">
             <code className="formula-tryout-expression">{text}</code>
             <div className="formula-tryout-controls">
               <Field label={t("样例填写方式")}><LibrarySelect ariaLabel={t("样例填写方式")} value={mode} onChange={setMode} options={[{ value: "fields", label: t("按字段填写") }, { value: "json", label: t("批量 JSON（高级）") }]} /></Field>
@@ -81,13 +87,7 @@ export function MetricFormulaTryout({ calculation, source, text, fields }: { cal
               {Array.isArray(result.result.errors) && result.result.errors.length ? <InlineError>{result.result.errors.map(String).join(" · ")}</InlineError> : null}
               <ContentDisclosure validate={false} title={<>{t("查看计算明细")}</>}><pre className="metric-preview">{JSON.stringify(result.result, null, 2)}</pre></ContentDisclosure>
             </div> : null}
-          </Modal.Body>
-          <Modal.Footer className="formula-tryout-footer">
-            <Button type="button" variant="quiet" onClick={() => changeOpen(false)}>{t("关闭")}</Button>
-            <Button type="button" variant="primary" pending={pending} disabled={pending} onClick={() => void calculate()}>{t("预览计算")}</Button>
-          </Modal.Footer>
-        </Modal.Dialog>
-      </Modal.Container>
-    </Modal.Backdrop>
-  </Modal>;
+      </div>
+    </SlDialog>
+  </>;
 }

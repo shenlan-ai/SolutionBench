@@ -1,22 +1,24 @@
 #!/usr/bin/env node
 
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 
 const root = process.cwd();
 const webSource = join(root, "apps", "web", "src");
+const webPackagePath = join(root, "apps", "web", "package.json");
 const themePath = join(webSource, "theme.css");
 const mainPath = join(webSource, "main.tsx");
 const failures = [];
-const circularSharedSources = [
-  join(webSource, "components", "ui", "button.tsx"),
-  join(webSource, "components", "animate-ui", "components", "buttons", "button.tsx"),
-  join(webSource, "components", "ui", "input.tsx"),
-  join(webSource, "components", "ui", "select.tsx"),
-  join(webSource, "components", "ui", "tabs.tsx"),
-  join(webSource, "components", "animate-ui", "components", "animate", "tabs.tsx"),
-  join(webSource, "components", "ui", "toggle.tsx"),
-  join(webSource, "components", "ui", "toggle-group.tsx")
+const targetSharedSources = [
+  join(webSource, "ui.tsx"),
+  join(webSource, "components", "shenlan-controls.tsx"),
+  join(webSource, "components", "library-controls.tsx"),
+  join(webSource, "components", "resource-table.tsx"),
+  join(webSource, "components", "resource-deletion.tsx")
+];
+const legacyComponentDirectories = [
+  join(webSource, "components", "ui"),
+  join(webSource, "components", "animate-ui")
 ];
 
 function sourceFiles(directory, extensions) {
@@ -35,6 +37,8 @@ function fail(message) {
 const theme = readFileSync(themePath, "utf8");
 const main = readFileSync(mainPath, "utf8");
 const appShell = readFileSync(join(webSource, "AppShell.tsx"), "utf8");
+const app = readFileSync(join(webSource, "App.tsx"), "utf8");
+const webPackage = JSON.parse(readFileSync(webPackagePath, "utf8"));
 const requiredTokens = [
   "--ink",
   "--muted",
@@ -62,6 +66,24 @@ for (const token of requiredTokens) {
 
 if (!main.includes('import "./theme.css";')) {
   fail("main.tsx must import ./theme.css after the legacy stylesheet");
+}
+
+if (!main.includes('import "@shenlan/ui/styles.css";')) {
+  fail("main.tsx must import the @shenlan/ui stylesheet");
+}
+
+if (!webPackage.dependencies?.["@shenlan/ui"]?.startsWith("file:")) {
+  fail("apps/web/package.json must depend on the local @shenlan/ui package");
+}
+
+for (const legacyPackage of ["@heroui/react", "@base-ui/react", "@radix-ui/react-dialog"]) {
+  if (webPackage.dependencies?.[legacyPackage]) {
+    fail(`apps/web/package.json must not retain legacy dependency ${legacyPackage}`);
+  }
+}
+
+if (!app.includes("<SlProvider") || !app.includes('surface="workbench"')) {
+  fail("App.tsx must wrap the workbench with @shenlan/ui SlProvider");
 }
 
 if (
@@ -96,14 +118,18 @@ if (!theme.includes("width: min(264px, 88vw) !important;")) {
 
 for (const rule of [
   "--divider:",
-  "--radius-interactive: 999px;",
+  "--radius-interactive: 7px;",
   "--radius-interactive-circle: 50%;",
-  "padding: 18px 20px 15px;",
-  "padding: 16px 20px 20px;",
-  "padding: 16px 16px 13px;",
-  ".library-select .select__trigger .select__value",
-  ".library-search-field .search-field__group input:focus-visible",
-  ".library-search-field .search-field__group .search-field__clear-button:focus-visible",
+  "--sl-component-fill",
+  '[data-slot="input-surface"]',
+  '[data-slot="textarea-surface"]',
+  '[data-slot="select-surface"]',
+  '[data-slot="sheet-surface"]',
+  '[data-slot="table-scroller"]',
+  '[data-slot="tabs-list"]',
+  '[data-slot="badge"]',
+  'padding: 18px 20px 15px;',
+  'padding: 16px 20px 20px;',
   "align-self: center;",
   "text-overflow: ellipsis;",
   ".resource-data-table tbody tr:hover *",
@@ -111,8 +137,8 @@ for (const rule of [
   ".nav-link:hover *",
   ".selection-card:hover *",
   ".selection-card:hover small",
-  ".button-pending-spinner",
-  '[data-pending-mode="icon"][data-pending="true"]',
+  '.motion-button[data-pending="true"]',
+  '[data-slot="button-label"]',
   ".editor-step-actions > button { flex: 0 0 auto;",
   'html[data-input-modality="pointer"]',
   'html[data-input-modality="pointer"] :focus-visible',
@@ -139,26 +165,32 @@ if (
   fail("theme.css must suppress pointer focus halos on composite search fields");
 }
 
-for (const path of circularSharedSources) {
+for (const path of targetSharedSources) {
+  if (!existsSync(path)) {
+    fail(`${relative(root, path)} is missing from the @shenlan/ui adapter layer`);
+    continue;
+  }
   const source = readFileSync(path, "utf8");
-  if (!source.includes("rounded-full")) {
-    fail(`${relative(root, path)} must keep circular-first shared control geometry`);
+  if (!source.includes('from "@shenlan/ui"')) {
+    fail(`${relative(root, path)} must import @shenlan/ui`);
   }
 }
 
-const textarea = readFileSync(join(webSource, "components", "ui", "textarea.tsx"), "utf8");
-if (!textarea.includes("rounded-[14px]")) {
-  fail("textarea.tsx must keep compact multiline geometry instead of a pill");
-}
-
-const checkbox = readFileSync(join(webSource, "components", "ui", "checkbox.tsx"), "utf8");
-if (!checkbox.includes("rounded-[4px]")) {
-  fail("checkbox.tsx must preserve square selection semantics");
+for (const path of legacyComponentDirectories) {
+  if (existsSync(path) && sourceFiles(path, [".ts", ".tsx"]).length > 0) {
+    fail(`${relative(root, path)} must not retain the legacy component source`);
+  }
 }
 
 const rawColorPattern = /#[0-9a-fA-F]{3,8}\b|rgba?\(|oklch\(/;
 for (const file of sourceFiles(webSource, [".ts", ".tsx"])) {
   const source = readFileSync(file, "utf8");
+  const legacyImport = source.match(
+    /(?:from|import)\s+["'](?:@heroui\/|@base-ui\/|@radix-ui\/|\.{1,2}\/.*\/animate-ui\/|@\/components\/(?:ui|animate-ui)\/)/
+  );
+  if (legacyImport) {
+    fail(`${relative(root, file)} imports the legacy component system: ${legacyImport[0]}`);
+  }
   const match = source.match(rawColorPattern);
   if (match) {
     fail(

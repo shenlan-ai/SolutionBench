@@ -1,10 +1,9 @@
 /* eslint-disable react-refresh/only-export-components */
-import { Table } from "@heroui/react";
 import { LockKeyhole, Trash2 } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode, type HTMLAttributes } from "react";
 import { t } from "../i18n";
 import { Button } from "../ui";
-import { Input } from "./ui/input";
+import { Input } from "./shenlan-controls";
 import { ListAddButton, ListDragHandle, useListReorder } from "./editable-list-controls";
 
 export type EditableFieldRow = {
@@ -43,36 +42,45 @@ export function EditableFieldList({ label, rows, nameLabel = t("字段名称"), 
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
       const mainRows = Array.from(root.current?.querySelectorAll<HTMLElement>("[data-field-list-main-row]") ?? []).filter(row => row.closest(".editable-field-list") === root.current);
       const target = mainRows.at(-1);
-      (target?.querySelector<HTMLElement>('input:not([disabled]), textarea:not([disabled])') ?? target?.querySelector<HTMLElement>('.select__trigger:not([disabled]), button:not([disabled]):not(.field-list-drag-handle)'))?.focus();
+      (target?.querySelector<HTMLElement>('input:not([disabled]), textarea:not([disabled])') ?? target?.querySelector<HTMLElement>('[data-slot="select-trigger"]:not([disabled]), button:not([disabled]):not(.field-list-drag-handle)'))?.focus();
     }));
   }
   function addRow() { onAdd?.(); focusAddedRow(); }
   const reorderEnabled = !!onReorder;
   const columnCount = 1 + Number(reorderEnabled) + Number(valueColumn) + Number(editColumn) + 1;
-  return <Table ref={root} data-reorder-root className={`editable-field-list ${className}`} {...fieldEvents}>
-    <Table.ScrollContainer>
-      <Table.Content aria-label={label} selectionMode="none">
-        <Table.Header>
-          {reorderEnabled ? <Table.Column id="reorder" className="field-list-reorder"><span className="sr-only">{t("排序")}</span></Table.Column> : null}
-          <Table.Column id="name" isRowHeader className="field-list-name">{nameLabel}</Table.Column>
-          {valueColumn ? <Table.Column id="value" className="field-list-value">{valueLabel}</Table.Column> : null}
-          {editColumn ? <Table.Column id="edit" className="field-list-edit">{t("编辑")}</Table.Column> : null}
-          <Table.Column id="delete" className="field-list-delete">{t("删除")}</Table.Column>
-        </Table.Header>
-        <Table.Body>{rows.flatMap((row, index) => {
+  return <div ref={root} data-reorder-root data-field-list-label={label} className={`editable-field-list ${className}`} {...fieldEvents}>
+    <div className="field-list-scroll">
+      <table aria-label={label}>
+        <thead>
+          <tr>
+            {reorderEnabled ? <th className="field-list-reorder"><span className="sr-only">{t("排序")}</span></th> : null}
+            <th className="field-list-name">{nameLabel}</th>
+            {valueColumn ? <th className="field-list-value">{valueLabel}</th> : null}
+            {editColumn ? <th className="field-list-edit">{t("编辑")}</th> : null}
+            <th className="field-list-delete">{t("删除")}</th>
+          </tr>
+        </thead>
+        <tbody>{rows.flatMap((row, index) => {
           const canReorder = reorderEnabled && row.reorderable !== false && !row.draft;
-          return [<Table.Row key={row.id} id={row.id} className={`${row.draft ? "field-list-draft" : "field-list-row"}${dropIndex === index ? " field-list-drop-target" : ""}`} data-field-list-main-row data-list-reorder-index={canReorder ? index : undefined}>
-            {reorderEnabled ? <Table.Cell className="field-list-reorder"><div {...fieldEvents}>{canReorder ? <ListDragHandle index={index} label={row.reorderLabel} /> : null}</div></Table.Cell> : null}
-            <Table.Cell className="field-list-name"><div {...fieldEvents}>{row.name}</div></Table.Cell>
-            {valueColumn ? <Table.Cell className="field-list-value"><div className="field-list-value-content" {...fieldEvents}>{row.value}</div></Table.Cell> : null}
-            {editColumn ? <Table.Cell className="field-list-edit"><div {...fieldEvents}>{row.edit}</div></Table.Cell> : null}
-            <Table.Cell className="field-list-delete"><div {...fieldEvents}>{row.onRemove ? <Button type="button" variant="ghost" className="field-list-remove" aria-label={row.removeLabel ?? t("删除字段")} onClick={row.onRemove}><Trash2 size={14} aria-hidden="true" /></Button> : !row.draft ? <span className="field-list-lock" aria-label={t("内置字段不可删除")}><LockKeyhole size={14} aria-hidden="true" /></span> : null}</div></Table.Cell>
-          </Table.Row>, ...(row.details ? [<Table.Row key={`${row.id}-details`} id={`${row.id}-details`} className="field-list-detail-row"><Table.Cell colSpan={columnCount} className="field-list-detail"><div {...fieldEvents}>{row.details}</div></Table.Cell></Table.Row>] : [])];
-        })}</Table.Body>
-      </Table.Content>
-    </Table.ScrollContainer>
+          return [
+            <tr key={row.id} data-key={row.id} className={`${row.draft ? "field-list-draft" : "field-list-row"}${dropIndex === index ? " field-list-drop-target" : ""}`} data-field-list-main-row data-list-reorder-index={canReorder ? index : undefined}>
+              {reorderEnabled ? <td className="field-list-reorder"><div {...fieldEvents}>{canReorder ? <ListDragHandle index={index} label={row.reorderLabel} /> : null}</div></td> : null}
+              <td className="field-list-name"><div {...fieldEvents}>{row.name}</div></td>
+              {valueColumn ? <td className="field-list-value"><div className="field-list-value-content" {...fieldEvents}>{row.value}</div></td> : null}
+              {editColumn ? <td className="field-list-edit"><div {...fieldEvents}>{row.edit}</div></td> : null}
+              <td className="field-list-delete"><div {...fieldEvents}>{row.onRemove ? <Button type="button" variant="ghost" className="field-list-remove" aria-label={row.removeLabel ?? t("删除字段")} onClick={row.onRemove}><Trash2 size={14} aria-hidden="true" /></Button> : !row.draft ? <span className="field-list-lock" aria-label={t("内置字段不可删除")}><LockKeyhole size={14} aria-hidden="true" /></span> : null}</div></td>
+            </tr>,
+            ...(row.details ? [
+              <tr key={`${row.id}-details`} className="field-list-detail-row">
+                <td colSpan={columnCount} className="field-list-detail"><div {...fieldEvents}>{row.details}</div></td>
+              </tr>
+            ] : [])
+          ];
+        })}</tbody>
+      </table>
+    </div>
     {onAdd ? <ListAddButton label={addLabel} onAdd={addRow} /> : null}
-  </Table>;
+  </div>;
 }
 
 export function InlineFieldName({ value, onCommit, validate, draft = false, label = t("字段名称"), placeholder = t("新字段名称") }: {
@@ -84,6 +92,12 @@ export function InlineFieldName({ value, onCommit, validate, draft = false, labe
   const input = useRef<HTMLInputElement>(null);
   const errorID = useId();
   useEffect(() => { setText(value); setError(""); input.current?.setCustomValidity(""); }, [value]);
+  useEffect(() => {
+    const sync = () => input.current?.setCustomValidity(error);
+    sync();
+    const frame = window.requestAnimationFrame(sync);
+    return () => window.cancelAnimationFrame(frame);
+  }, [error]);
   function message(next: string) {
     return draft && next === "" ? "" : !next.trim() ? t("字段名不能为空或重复。") : validate?.(next.trim()) ?? "";
   }

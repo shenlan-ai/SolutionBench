@@ -11,13 +11,13 @@ test('long contextual help supports scrolling and closes without leaving the dra
   await page.goto('/evaluation-templates/long-help%401');
   const dialog = page.getByRole('dialog');
   await dialog.getByRole('button', { name: '帮助：Long help', exact: true }).click();
-  const tooltip = page.getByRole('tooltip');
-  await expect(tooltip).toHaveText(description);
-  await tooltip.hover();
+  const helpCard = page.getByRole('tooltip');
+  await expect(helpCard).toHaveText(description);
+  await helpCard.hover();
   await page.mouse.wheel(0, 500);
-  await expect.poll(() => tooltip.evaluate(element => element.scrollTop)).toBeGreaterThan(0);
+  await expect.poll(() => helpCard.locator('.help-tooltip-content').evaluate(element => element.scrollTop)).toBeGreaterThan(0);
   await page.keyboard.press('Escape');
-  await expect(tooltip).toHaveCount(0);
+  await expect(helpCard).toHaveCount(0);
   await expect(dialog.getByRole('heading', { name: '编辑评测模板', exact: true })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
@@ -42,7 +42,7 @@ async function audit(page: Page) {
 }
 
 async function stage(dialog: Locator, index: number) {
-  const buttons = dialog.locator('.editor-step-navigation > button');
+  const buttons = dialog.locator('.editor-step-navigation').getByRole('button');
   await buttons.nth(index).click();
   await expect(buttons.nth(index)).toHaveAttribute('aria-current', 'step');
   await expect(dialog.locator('.editor-section:visible').first()).toBeVisible();
@@ -82,12 +82,12 @@ for (const language of ['zh-CN', 'en'] as const) {
         const original = await name.inputValue();
         const draft = `${original} 长名称 long content `.repeat(5);
         await name.fill(draft);
-        const buttons = dialog.locator('.editor-step-navigation > button');
+        const buttons = dialog.locator('.editor-step-navigation').getByRole('button');
         const count = await buttons.count();
         if (count) {
           await expect(dialog.getByRole('button', { name: en ? 'Previous' : '上一步', exact: true })).toBeDisabled();
           const first = dialog.locator('.editor-section:visible').first();
-          await dialog.locator('.editor-drawer-body').evaluate(element => { element.scrollTop = element.scrollHeight; });
+          await dialog.locator('[data-slot="sheet-scroll"]').evaluate(element => { element.scrollTop = element.scrollHeight; });
           await expect(first).toBeVisible();
           await expect(buttons.first()).toHaveAttribute('aria-current', 'step');
           await dialog.getByRole('button', { name: en ? 'Next' : '下一步', exact: true }).click();
@@ -134,7 +134,7 @@ for (const language of ['zh-CN', 'en'] as const) {
         await create.click();
         const dialog = page.getByRole('dialog');
         if (path === '/solutions') await dialog.getByRole('textbox', { name: en ? 'Solution instance name' : '方案实例名称', exact: true }).fill('Wizard QA');
-        const buttons = dialog.locator('.editor-step-navigation > button');
+        const buttons = dialog.locator('.editor-step-navigation').getByRole('button');
         await expect(buttons.first()).toHaveAttribute('aria-current', 'step');
         const count = await buttons.count();
         expect(count).toBeGreaterThan(1);

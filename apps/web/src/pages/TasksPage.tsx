@@ -2,7 +2,7 @@ import { useResourceEditing } from "../useResourceEditing";
 import { ResourceEditorWorkspace } from "../components/resource-editor-workspace";
 import { ContentDisclosure } from "../components/content-disclosure";
 import { HelpTooltip } from "../components/help-tooltip";
-import { Input } from "../components/ui/input";
+import { Input, Sheet, SheetContent, SheetHeader, SheetTitle } from "../components/shenlan-controls";
 import { useResourceDetail } from "../useResourceDetail";
 import { ResourceDetailState } from "../components/resource-detail-state";
 import { useMutation } from "@tanstack/react-query";
@@ -16,12 +16,6 @@ import { api } from "../api";
 import { DeleteResourceAction } from "../components/resource-deletion";
 import { LibrarySearchField, LibrarySelect } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle
-} from "../components/ui/sheet";
 import { t, useI18n } from "../i18n";
 import { taskKindLabel } from "../labels";
 import type { Task } from "../types";
@@ -62,7 +56,6 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
   const [query, setQuery] = useState("");
   const [creating, setCreating] = useState(false);
   const editor = useResourceEditing(selectedId);
-  const draftGuard = useTaskDraftGuard(Boolean(selectedId));
   const [selectedTask, setSelectedTask] = useState<(typeof tasks)[number]>();
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
 
@@ -78,6 +71,7 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
   }, [query, tasks]);
   const routedTask = useResourceDetail("task", selectedId, tasks, api.task);
   const activeTask = selectedTask?.id === selectedId ? selectedTask : routedTask.data;
+  const draftGuard = useTaskDraftGuard(Boolean(selectedId), activeTask?.name);
   const closeTask = () => {
     if (editor.saving) return;
     setSelectedTask(undefined);

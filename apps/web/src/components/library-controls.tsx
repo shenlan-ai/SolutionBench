@@ -1,12 +1,7 @@
 import { HelpTooltip } from "./help-tooltip";
-import {
-  Label as HeroLabel,
-  ListBox,
-  SearchField,
-  Select
-} from "@heroui/react";
-import { Upload } from "lucide-react";
-import { useRef, type ReactNode } from "react";
+import { SlIconButton, SlInput, SlSelect } from "@shenlan/ui";
+import { Search, Upload, X } from "lucide-react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import { t } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -40,45 +35,30 @@ export function LibrarySelect({
   isInvalid?: boolean;
   describedBy?: string;
 }) {
-  const emptyOption = options.find((option) => option.value === "");
-  const effectivePlaceholder =
-    placeholder ??
-    (typeof emptyOption?.label === "string" ? emptyOption.label : undefined);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+
+    trigger.setAttribute("aria-label", ariaLabel);
+    if (describedBy) trigger.setAttribute("aria-describedby", describedBy);
+    else trigger.removeAttribute("aria-describedby");
+  }, [ariaLabel, describedBy]);
 
   return (
-    <Select
-      aria-label={ariaLabel}
+    <SlSelect
+      ref={triggerRef}
       className={cn("library-select", className)}
-      variant="secondary"
-      isDisabled={disabled}
-      isInvalid={isInvalid}
-      placeholder={effectivePlaceholder}
-      selectedKey={value || null}
-      onSelectionChange={(key) => onChange(key === null ? "" : String(key))}
-    >
-      <Select.Trigger aria-describedby={describedBy}>
-        <Select.Value />
-        <Select.Indicator />
-      </Select.Trigger>
-      <Select.Popover>
-        <ListBox className="library-select-list" aria-label={ariaLabel}>
-          {options.map((option) => (
-            <ListBox.Item
-              key={option.value}
-              id={option.value}
-              textValue={
-                option.textValue ??
-                (typeof option.label === "string" ? option.label : option.value)
-              }
-              isDisabled={option.disabled}
-            >
-              <HeroLabel>{option.label}</HeroLabel>
-              <ListBox.ItemIndicator />
-            </ListBox.Item>
-          ))}
-        </ListBox>
-      </Select.Popover>
-    </Select>
+      disabled={disabled}
+      invalid={isInvalid}
+      aria-label={ariaLabel}
+      aria-describedby={describedBy}
+      placeholder={placeholder}
+      value={value}
+      options={options}
+      onValueChange={onChange}
+    />
   );
 }
 
@@ -97,23 +77,41 @@ export function LibrarySearchField({
   onSubmit?: (value: string) => void;
   className?: string;
 }) {
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.setAttribute("aria-label", ariaLabel);
+  }, [ariaLabel]);
+
   return (
-    <SearchField
-      aria-label={ariaLabel}
-      className={cn("library-search-field", className)}
-      variant="secondary"
+    <SlInput
+      ref={inputRef}
+      label={ariaLabel}
+      className={cn("sl-compat-field", "library-search-field", className)}
       value={value}
-      onChange={onChange}
-      onSubmit={onSubmit}
-    >
-      <SearchField.Group>
-        <SearchField.SearchIcon />
-        <SearchField.Input aria-label={ariaLabel} placeholder={placeholder} />
-        <SearchField.ClearButton
-          aria-label={t("清除搜索")}
-        />
-      </SearchField.Group>
-    </SearchField>
+      type="search"
+      placeholder={placeholder}
+      prefix={<Search size={15} aria-hidden="true" />}
+      suffix={
+        value ? (
+          <SlIconButton
+            label={t("清除搜索")}
+            size="sm"
+            className="library-search-clear"
+            onPress={() => onChange("")}
+          >
+            <X size={14} aria-hidden="true" />
+          </SlIconButton>
+        ) : null
+      }
+      onValueChange={onChange}
+      onKeyDown={event => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          onSubmit?.(value);
+        }
+      }}
+    />
   );
 }
 

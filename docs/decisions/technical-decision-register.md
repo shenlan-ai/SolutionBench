@@ -97,7 +97,8 @@
 | D087 | 版本与发布 | 统一版本 `vX.Y.Z` | CONFIRMED | 平台与 Python SDK 统一发布，协议兼容独立声明 |
 | D088 | 首版任务与 Provider 范围 | 排除 Jev，保留通用文本、HTTP 和 Python 代码 | SUPERSEDED | 任务目录由 D090 替代；OpenAI Compatible、通用 HTTP 和 Python 代码 Provider 范围保留 |
 | D090 | 首版核心任务与评测模板目录 | OCR、TTS、ASR、分类 | CONFIRMED | 四个核心 Task 各保留一个任务专用自动评测模板，并共享一个 `human-review` 模板 |
-| D091 | 前端组件库优先级 | Animate UI 优先 + HeroUI 补齐 | CONFIRMED | 基础交互优先使用 Animate UI；Table、Drawer、Checkbox 等复杂组件使用 HeroUI；字体对齐 Animate UI 官网的 Outfit |
+| D091 | 前端组件库优先级 | Animate UI 优先 + HeroUI 补齐 | SUPERSEDED | 已由 D097 替代；历史结论仅保留追溯 |
+| D097 | 前端主组件库 | 本地 `@shenlan/ui` | CONFIRMED | `@shenlan/ui@0.1.0-alpha.0` 承担共享控件与数据展示；TanStack、Tailwind、Motion、Vitest 和 Playwright 保留 |
 
 ## D001：第一版交付形态
 
@@ -3289,7 +3290,8 @@ supersedes = D063, D088
 
 ```text
 D091 = Animate UI 优先 + HeroUI 补齐
-status = CONFIRMED
+status = SUPERSEDED
+superseded_by = D097
 supersedes = D027 的组件库部分
 ```
 
@@ -3300,6 +3302,21 @@ supersedes = D027 的组件库部分
 - 不再为这些复杂交互维护第二套自研实现。
 - Web 字体对齐 Animate UI 官网，使用本地打包的 Outfit，中文使用系统字体回退。
 - TanStack、Tailwind、Vitest 和 Playwright 等技术选择保持 D027 中的原约束。
+
+## D097：前端主组件库
+
+用户在 2026-11-12 明确要求新建独立分支，不使用当前组件库，改为本地自有 `@shenlan/ui` 组件库，并保留新旧界面供对比。
+
+```text
+D097 = @shenlan/ui@0.1.0-alpha.0
+status = CONFIRMED
+supersedes = D091 的组件库优先级
+```
+
+- Button、Input、Textarea、Checkbox、Select、Tabs、Tooltip、Progress、Table、Sheet、Dialog 和反馈控件以 `@shenlan/ui` 为唯一主实现来源。
+- SearchField、TimeField、Accordion、持久 Tabs、危险操作 `alertdialog` 语义和跨列字段列表使用共享应用适配器；适配器只组合目标库公开能力，不创建第二套可见组件皮肤。
+- TanStack、Tailwind、Motion、Lucide、Vitest 和 Playwright 保留。HeroUI、Radix/shadcn 和本地 Animate UI 业务源码不再作为可见控件来源。
+- 迁移先在 `feature/shenlan-ui-migration-v1` 提供可运行的新旧对比；用户比较和独立验收不替代后续归档、交付提交与合入门禁。
 
 ## D092：Graphite Ledger 前端视觉系统
 
@@ -3318,7 +3335,7 @@ supersedes = 纯黑白视觉限制
 - 颜色必须通过 `theme.css` token 使用，组件不得散落任意色值。
 - 英文界面继续使用 Outfit，代码继续使用 IBM Plex Mono，图标继续使用 Lucide。
 - 中文使用 `PingFang SC`、`Microsoft YaHei UI`、`Noto Sans CJK SC`、`Source Han Sans SC` 系统回退栈。
-- Animate UI、HeroUI 的组件职责、Table/Drawer 行为、路由、i18n、响应式和无障碍基线不因视觉更新而改变。
+- `@shenlan/ui` 的组件职责、Table/Drawer 行为、路由、i18n、响应式和无障碍基线不因视觉更新而改变。
 - 线条分为强结构线、普通边界线和轻量辅助线；同一位置只保留一级线。
 
 ## D093：资源目录合同与生产就绪边界

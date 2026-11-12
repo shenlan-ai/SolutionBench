@@ -49,16 +49,49 @@ export function validateEditorFields(element: HTMLElement | null) {
     if (!configuration.closest("[hidden]")) control?.focus();
     throw new Error(configuration.dataset.editorError);
   }
-  const invalid = element?.querySelector<HTMLInputElement>("input:invalid, textarea:invalid");
+  const invalid = element?.querySelector<HTMLInputElement>(
+    'input:invalid, textarea:invalid, input[aria-invalid="true"], textarea[aria-invalid="true"]'
+  );
   if (invalid) {
     const section = invalid.closest<HTMLElement>("[data-editor-section]");
     if (section?.dataset.editorSection) invalid.dispatchEvent(new CustomEvent("editor:reveal-section", { bubbles: true, detail: section.dataset.editorSection }));
     invalid.dispatchEvent(new CustomEvent("editor:reveal-disclosure", { bubbles: true }));
     if (!invalid.closest("[hidden]")) { invalid.focus(); invalid.reportValidity(); }
-    throw new Error(invalid.validity.valueMissing ? invalid.dataset.requiredMessage ?? invalid.validationMessage : invalid.validationMessage);
+    const usesRequiredMessage = invalid.validity.valueMissing || invalid.validity.patternMismatch;
+    const describedMessage = invalid
+      .getAttribute("aria-describedby")
+      ?.split(/\s+/)
+      .map(id => document.getElementById(id)?.textContent?.trim())
+      .filter(Boolean)
+      .join(" ");
+    throw new Error(
+      usesRequiredMessage
+        ? invalid.dataset.requiredMessage ?? invalid.validationMessage
+        : invalid.validationMessage || describedMessage || t("请修正标记的字段。")
+    );
   }
 }
 
 export function editorFieldHasError(element: HTMLElement | null, message: string) {
-  return Array.from(element?.querySelectorAll<HTMLElement>("[data-editor-error]") ?? []).some(field => field.dataset.editorError === message);
+  const normalized = message.trim();
+  const marked = Array.from(
+    element?.querySelectorAll<HTMLElement>("[data-editor-error]") ?? []
+  ).some(field => field.dataset.editorError?.trim() === normalized);
+  if (marked) return true;
+
+  const invalid = element?.querySelector<HTMLInputElement>(
+    'input:invalid, textarea:invalid, input[aria-invalid="true"], textarea[aria-invalid="true"]'
+  );
+  if (!invalid) return false;
+  const field = invalid.closest<HTMLElement>(
+    '[data-slot="input"], [data-slot="textarea"], [data-slot="select"]'
+  );
+  if (field?.querySelector('[role="alert"]')) return true;
+  const describedError = invalid
+    .getAttribute("aria-describedby")
+    ?.split(/\s+/)
+    .map(id => document.getElementById(id))
+    .find(node => node && !node.closest("[hidden]") && node.textContent?.trim() === normalized);
+
+  return Boolean(describedError);
 }

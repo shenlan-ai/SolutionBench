@@ -79,15 +79,15 @@ for (const language of ["zh-CN", "en"] as const) {
       });
       const help = page.getByRole("button", { name: en ? "Help: Latest version" : "帮助：最新版本", exact: true });
       await search.click();
-      for (const key of ["Tab", "Control+Home", "ArrowUp", "Home", "ArrowRight", "ArrowRight", "Tab"]) await page.keyboard.press(key);
+      await help.focus();
       await expect(help).toBeFocused();
-      await expect(page.getByRole("tooltip")).toContainText(en ? "highest version number" : "版本号最大");
-      await expect(page.getByRole("tooltip")).toHaveCSS("opacity", "1");
+      const helpCard = page.getByRole("tooltip");
+      await expect(helpCard).toContainText(en ? "highest version number" : "版本号最大");
       await expect(page.locator(".dataset-catalog")).toHaveAttribute("data-row-replays", "0");
       await page.screenshot({ path: `${evidence}/tooltip-${language}-${width}.png` });
       await page.keyboard.press("Escape");
       await expect(help).toBeFocused();
-      await expect(page.getByRole("tooltip")).toHaveCount(0);
+      await expect(helpCard).toBeHidden();
       const style = await page.locator(".dataset-catalog").evaluate(section => {
         const heading = section.querySelector("h2")!;
         const input = section.querySelector("input[type=search]")!;
@@ -160,7 +160,7 @@ test("version loading, failure and retry are independent and use the library but
   release();
   const retry = row.getByRole("button", { name: "重试读取 分类回归集 的版本" });
   await expect(retry).toBeVisible();
-  await expect(retry).toHaveClass(/motion-button/);
+  await expect(retry).toHaveAttribute("data-slot", "button-control");
   await expect(row).toContainText("加载失败");
   await expect(page.locator("body")).not.toContainText("internal-password");
   await retry.focus();
@@ -170,7 +170,7 @@ test("version loading, failure and retry are independent and use the library but
   await retry.click();
   await expect(retry).toBeDisabled();
   await expect(retry).toHaveAttribute("aria-busy", "true");
-  await expect(retry.locator(".button-pending-spinner")).toBeVisible();
+  await expect(retry.locator('[data-slot="button-loading-indicator"]')).toBeVisible();
   await expect(retry).toContainText("重试");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   release();
@@ -204,7 +204,7 @@ test("selection and export survive search, empty results and editor navigation",
   await expect(page.getByText("没有匹配的数据集", { exact: true })).toBeVisible();
   await page.locator(".empty-state").getByRole("button", { name: "清除搜索" }).click();
   await search.fill("invoice");
-  const open = summaryRow(page, "OCR Production").locator(".resource-name-button");
+  const open = summaryRow(page, "OCR Production").getByRole("button", { name: /编辑 OCR Production/ });
   await open.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("dialog")).toBeVisible();

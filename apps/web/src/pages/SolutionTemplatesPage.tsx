@@ -2,8 +2,15 @@ import { ResourceEditorWorkspace } from "../components/resource-editor-workspace
 import { ResourceDetailState } from "../components/resource-detail-state";
 import { useTemplateDetail } from "../useResourceDetail";
 import { HelpTooltip } from "../components/help-tooltip";
-import { Textarea } from "../components/ui/textarea";
-import { Input } from "../components/ui/input";
+import {
+  Badge,
+  Input,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  Textarea
+} from "../components/shenlan-controls";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { Download, Plus, Upload } from "lucide-react";
@@ -21,7 +28,6 @@ import { useWorkspaceData } from "../WorkspaceContext";
 import { parameterEditorState, parameterEditorValues, renameManifestParameter, validateManifestParameters } from "../templateParameterEditor";
 import { solutionTemplateParameters } from "../solutionInstanceName";
 import { useResourceEditing } from "../useResourceEditing";
-import { Badge } from "../components/ui/badge";
 import {
   FilePicker,
   LibrarySearchField,
@@ -29,12 +35,6 @@ import {
 } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
 
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle
-} from "../components/ui/sheet";
 import { t, useI18n } from "../i18n";
 import { localizedTemplateValue } from "../labels";
 import type {
@@ -437,7 +437,7 @@ function ImportSolutionTemplateForm({
       ) : null}
       {error ? <InlineError>{error}</InlineError> : null}
       <div className="sheet-actions">
-        
+
         <div className="help-heading editor-final-action"><Button
           variant="primary"
           pending={create.isPending}
@@ -544,11 +544,11 @@ function CreateSolutionTemplateForm({
         onChange={setManifestJSON}
         definition={manifestDefinitionForTasks(tasks)}
       />
-      
+
 </EditorSection>
       {error ? <InlineError>{error}</InlineError> : null}
       <div className="sheet-actions">
-        
+
         <EditorStepActions />
           <EditorFinalAction><Button
           variant="primary"

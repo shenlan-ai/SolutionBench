@@ -1,14 +1,12 @@
 import { ContentSection } from "./content-section";
-import { Checkbox } from "@heroui/react";
+import { Checkbox, Input, PersistentTabs, Textarea } from "./shenlan-controls";
 import { Braces, ListTree, Trash2 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { t } from "../i18n";
 import { Button, InlineError, formatError } from "../ui";
 import { emptyValue, parseConfiguration, validateEditorFields, valueKind, type ConfigurationField, type ValueKind } from "../configurationEditing";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "./animate-ui/components/animate/tabs";
 import { LibrarySelect } from "./library-controls";
-import { Input } from "./ui/input";
-import { Textarea } from "./ui/textarea";
 import { HelpTooltip } from "./help-tooltip";
 import { EditableFieldList, InlineFieldName, useFieldListKeys, type EditableFieldRow } from "./editable-field-list";
 
@@ -30,51 +28,65 @@ export function ConfigurationEditor({ label, hint, value, onChange, root = "obje
   const mode = controlledMode ?? internalMode;
   const [error, setError] = useState("");
   const container = useRef<HTMLElement>(null);
-  const visualTab = useRef<HTMLButtonElement>(null);
-  const jsonTab = useRef<HTMLButtonElement>(null);
-  const modeID = useId();
+  const activeEditor = useRef<HTMLElement>(null);
   const errorID = useId();
   let parsed: Record<string, unknown> | unknown[] | undefined;
   let parseError = "";
   try { parsed = parseConfiguration(value, root); validateValue?.(parsed); } catch (reason) { parsed = undefined; parseError = formatError(reason); }
   useEffect(() => {
-    container.current?.querySelector<HTMLTextAreaElement>("textarea.code-editor")?.setCustomValidity(parseError);
+    container.current?.querySelector<HTMLTextAreaElement>("textarea.code-editor, .code-editor textarea")?.setCustomValidity(parseError);
   }, [parseError, mode]);
   function changeMode(next: string) {
+    if (next === "visual" && parseError) {
+      setError("");
+      return false;
+    }
     try {
+      if (next === "json" && activeEditor.current?.isConnected) {
+        flushSync(() => activeEditor.current?.blur());
+        activeEditor.current = null;
+      }
       validateEditorFields(container.current);
-      if (next === "visual" && parseError) { setError(""); return false; }
       if (controlledMode === undefined) setMode(next);
       setError(""); onModeChange?.(next); return true;
     } catch (reason) { setError(formatError(reason)); return false; }
   }
-  return <section className="configuration-editor" aria-label={label} data-configuration-editor data-editor-error={parseError || undefined} ref={container}>
-    <Tabs value={mode} onValueChange={changeMode} className="configuration-tabs">
-      <div className="configuration-workspace">
-        <div className="configuration-mode-bar">
-          <div className="configuration-mode-row">
-            <div className="help-heading configuration-mode-heading"><strong className="configuration-mode-label">{hideHeading ? t("编辑方式") : label}</strong>{hint ? <HelpTooltip label={label}>{hint}</HelpTooltip> : null}</div>
-            <TabsList className="configuration-mode-options" aria-label={t("{name}编辑模式", { name: label })} onKeyDown={event => {
-              const next = event.key === "Home" ? "visual" : event.key === "End" ? "json" : ["ArrowLeft", "ArrowRight"].includes(event.key) ? mode === "visual" ? "json" : "visual" : undefined;
-              if (!next) return;
-              event.preventDefault();
-              if (changeMode(next)) (next === "visual" ? visualTab : jsonTab).current?.focus();
-            }}>
-              <TabsTrigger ref={visualTab} id={`${modeID}-visual`} type="button" value="visual" aria-selected={mode === "visual"} aria-controls={`${modeID}-panel`} tabIndex={mode === "visual" ? 0 : -1}><ListTree size={14} aria-hidden="true" />{t("可视化编辑")}</TabsTrigger>
-              <TabsTrigger ref={jsonTab} id={`${modeID}-json`} type="button" value="json" aria-selected={mode === "json"} aria-controls={`${modeID}-panel`} tabIndex={mode === "json" ? 0 : -1}><Braces size={14} aria-hidden="true" />{t("JSON 编辑")}</TabsTrigger>
-            </TabsList>
-          </div>
+  return <section className="configuration-editor" aria-label={label} data-configuration-editor data-editor-error={parseError || undefined} ref={container}
+    onFocusCapture={event => {
+      if (event.target instanceof HTMLElement && !event.target.closest('[role="tab"]')) activeEditor.current = event.target;
+    }}>
+    <div className="configuration-workspace">
+      <div className="configuration-mode-bar">
+        <div className="configuration-mode-row">
+          <div className="help-heading configuration-mode-heading"><strong className="configuration-mode-label">{hideHeading ? t("编辑方式") : label}</strong>{hint ? <HelpTooltip label={label}>{hint}</HelpTooltip> : null}</div>
         </div>
-        {mode === "visual" ? <TabsContent id={`${modeID}-panel`} aria-labelledby={`${modeID}-visual`} value="visual" className="configuration-panel" style={{ overflow: "visible" }}>
-          {parsed !== undefined ? renderVisual ? renderVisual(parsed as Record<string, unknown>) : <StructuredValueEditor value={parsed} onChange={next => onChange(JSON.stringify(next, null, 2))} definition={definition} path={label} /> : <InlineError>{parseError}</InlineError>}
-        </TabsContent> : <TabsContent id={`${modeID}-panel`} aria-labelledby={`${modeID}-json`} value="json" className="configuration-panel" style={{ overflow: "visible" }}>
-          <Textarea aria-label={label} className="code-editor" spellCheck={false} wrap="off" value={value}
-            aria-invalid={!!parseError} aria-describedby={parseError ? errorID : undefined} onChange={event => { setError(""); onChange(event.target.value); }} />
-          {parseError ? <div id={errorID}><InlineError>{parseError}</InlineError></div> : null}
-        </TabsContent>}
-        {error && error !== parseError ? <div className="configuration-mode-error"><InlineError>{error}</InlineError></div> : null}
       </div>
-    </Tabs>
+      <PersistentTabs
+        className="configuration-tabs"
+        value={mode}
+        ariaLabel={t("{name}编辑模式", { name: label })}
+        onValueChange={changeMode}
+        items={[
+          {
+            id: "visual",
+            label: <><ListTree size={14} aria-hidden="true" />{t("可视化编辑")}</>,
+            content: <div className="configuration-panel">
+              {parsed !== undefined ? renderVisual ? renderVisual(parsed as Record<string, unknown>) : <StructuredValueEditor value={parsed} onChange={next => onChange(JSON.stringify(next, null, 2))} definition={definition} path={label} /> : <InlineError>{parseError}</InlineError>}
+            </div>
+          },
+          {
+            id: "json",
+            label: <><Braces size={14} aria-hidden="true" />{t("JSON 编辑")}</>,
+            content: <div className="configuration-panel">
+              <Textarea aria-label={label} className="code-editor" spellCheck={false} wrap="off" value={value}
+                aria-invalid={!!parseError} aria-describedby={parseError ? errorID : undefined} onChange={event => { setError(""); onChange(event.target.value); }} />
+              {parseError ? <div id={errorID}><InlineError>{parseError}</InlineError></div> : null}
+            </div>
+          }
+        ]}
+      />
+      {error && error !== parseError ? <div className="configuration-mode-error"><InlineError>{error}</InlineError></div> : null}
+    </div>
   </section>;
 }
 
@@ -85,8 +97,8 @@ export function StructuredValueEditor({ value, onChange, definition = {}, path =
   if (definition.readOnly) return <output className="configuration-readonly">{definition.displayValue ? t(definition.displayValue) : String(value)}</output>;
   if (type === "object") return <ObjectFieldList value={value as Record<string, unknown>} onChange={onChange} definition={definition} path={path} depth={depth} />;
   if (type === "array") return <ArrayFields value={value as unknown[]} onChange={onChange} definition={definition} path={path} depth={depth} />;
-  if (type === "boolean") return <Checkbox className="parameter-editor-flag" aria-label={path} isSelected={value === true} onChange={onChange}>
-    <Checkbox.Content><Checkbox.Control><Checkbox.Indicator /></Checkbox.Control><span>{value ? t("已启用") : t("未启用")}</span></Checkbox.Content>
+  if (type === "boolean") return <Checkbox className="parameter-editor-flag" aria-label={path} checked={value === true} onCheckedChange={onChange}>
+    <span>{value ? t("已启用") : t("未启用")}</span>
   </Checkbox>;
   if (type === "null") return <span className="configuration-null">null</span>;
   if (type === "number") return <NumericValue value={value as number} onChange={onChange} path={path} />;
@@ -103,8 +115,15 @@ function NumericValue({ value, onChange, path }: { value: number; onChange: (val
   const [draft, setDraft] = useState(String(value));
   const [error, setError] = useState("");
   const errorID = useId();
+  const input = useRef<HTMLInputElement>(null);
   useEffect(() => { setDraft(current => current.trim() && Number(current) === value ? current : String(value)); }, [value]);
-  return <div className="configuration-number"><Input aria-label={path} inputMode="decimal" value={draft} aria-invalid={!!error} aria-describedby={error ? errorID : undefined}
+  useEffect(() => {
+    const sync = () => input.current?.setCustomValidity(error);
+    sync();
+    const frame = window.requestAnimationFrame(sync);
+    return () => window.cancelAnimationFrame(frame);
+  }, [error]);
+  return <div className="configuration-number"><Input ref={input} aria-label={path} inputMode="decimal" value={draft} aria-invalid={!!error} aria-describedby={error ? errorID : undefined}
     onChange={event => {
       const next = event.target.value;
       setDraft(next);

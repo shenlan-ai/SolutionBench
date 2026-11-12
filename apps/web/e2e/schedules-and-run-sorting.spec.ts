@@ -195,7 +195,7 @@ for (const language of ["zh-CN", "en"] as const) {
       ]);
 
       const planFilter = page.locator(
-        '.filter-row .select__trigger[aria-label="' + labels.planFilter + '"]'
+        '.filter-row [data-slot="select-trigger"][aria-label="' + labels.planFilter + '"]'
       );
       await planFilter.click();
       await expect(page.getByRole("option", { name: labels.allPlans, exact: true })).toBeVisible();
@@ -222,7 +222,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.getByRole("option", { name: labels.allPlans, exact: true }).click();
 
       const sort = page.locator(
-        '.filter-row .select__trigger[aria-label="' + labels.sort + '"]'
+        '.filter-row [data-slot="select-trigger"][aria-label="' + labels.sort + '"]'
       );
       await chooseOption(page, sort, labels.createdAsc);
       await expectPlanOrder(page, [
@@ -265,8 +265,8 @@ for (const language of ["zh-CN", "en"] as const) {
       );
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.locator(".filter-row .select__trigger").first().focus();
-      await expect(page.locator(".filter-row .select__trigger").first()).toBeFocused();
+      await page.locator('.filter-row [data-slot="select-trigger"]').first().focus();
+      await expect(page.locator('.filter-row [data-slot="select-trigger"]').first()).toBeFocused();
       await saveEvidence(page, `run-filter-sort-${language}-${width}.png`);
     });
   }

@@ -5,12 +5,11 @@ import { SolutionOutputMapping } from "./components/solution-output-mapping";
 /* eslint-disable react-refresh/only-export-components */
 import { t } from "@/i18n";
 import { Check } from "lucide-react";
-import { AnimatePresence, motion, useIsPresent, useReducedMotion, type Variants } from "motion/react";
+import { AnimatePresence, motion, useIsPresent, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { parseConfiguration } from "./configurationEditing";
 
-import { Badge } from "./components/ui/badge";
-import { Checkbox } from "./components/ui/checkbox";
+import { Badge, Checkbox, Input, Textarea } from "./components/shenlan-controls";
 import { LibrarySelect } from "./components/library-controls";
 import { StructuredValueEditor } from "./components/configuration-editor";
 import { localizedTemplateValue } from "./labels";
@@ -18,16 +17,6 @@ import type {
   TemplateParameter
 } from "./types";
 import { Field, InlineError, formatError, parseJSONObject } from "./ui";
-
-const workbenchSectionVariants: Variants = {
-  initial: { opacity: 0, y: 24, scale: 0.99 },
-  animate: (index: number) => ({
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.68, ease: [0.22, 1, 0.36, 1], delay: Math.min(index * 0.1, 0.32) }
-  })
-};
 
 export function PageHeader({
   title,
@@ -40,14 +29,8 @@ export function PageHeader({
   meta?: ReactNode;
   actions?: ReactNode;
 }) {
-  const reduceMotion = useReducedMotion();
   return (
-    <motion.header
-      className="page-header workbench-motion-header"
-      initial={reduceMotion ? false : { opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <header className="page-header workbench-motion-header">
       <div className="page-header-copy">
         <div className="page-header-title-row">
           <div className="help-heading page-header-heading"><h1 data-page-heading tabIndex={-1}>{title}</h1>{description ? <HelpTooltip label={title}>{description}</HelpTooltip> : null}</div>
@@ -55,7 +38,7 @@ export function PageHeader({
         </div>
       </div>
       {actions ? <div className="page-header-actions">{actions}</div> : null}
-    </motion.header>
+    </header>
   );
 }
 
@@ -103,7 +86,6 @@ function SelectionActionBarPresence({ children, reduceMotion }: { children: Reac
 
 export function WorkbenchSection({
   id,
-  motionOrder = 0,
   title,
   description,
   action,
@@ -120,15 +102,10 @@ export function WorkbenchSection({
   className?: string;
   tone?: "plain" | "quiet" | "signal";
 }) {
-  const reduceMotion = useReducedMotion();
   return (
-    <motion.section
+    <section
       id={id}
       className={`workbench-section workbench-section-${tone} workbench-motion-section ${className}`.trim()}
-      variants={workbenchSectionVariants}
-      initial={reduceMotion ? false : "initial"}
-      animate="animate"
-      custom={motionOrder}
     >
       <header className="workbench-section-header">
         <div>
@@ -137,7 +114,7 @@ export function WorkbenchSection({
         {action ? <div className="workbench-section-action">{action}</div> : null}
       </header>
       <div className="workbench-section-body">{children}</div>
-    </motion.section>
+    </section>
   );
 }
 
@@ -395,8 +372,9 @@ export function AdvancedJSON({
   const { field, error } = useJSONValidity(value, "array");
   return (
     <Field label={label} hint={hint} wide>
-      <textarea
+      <Textarea
         ref={field}
+        aria-label={label}
         data-editor-error={error || undefined}
         aria-invalid={!!error}
         className="code-editor"
@@ -422,8 +400,9 @@ export function JSONDisclosure({
   const { field, error } = useJSONValidity(value, "object");
   return (
     <ContentDisclosure className="json-disclosure" title={<>{summary}</>}>
-      <textarea
+      <Textarea
         ref={field}
+        aria-label={summary}
         data-editor-error={error || undefined}
         aria-invalid={!!error}
         className="code-editor"
@@ -544,7 +523,8 @@ function ParameterInput({
       hint={parameter.description}
       width={parameter.type === "number" || parameter.type === "integer" ? "compact" : "standard"}
     >
-      <input
+      <Input
+        aria-label={parameter.name}
         type={parameter.type === "number" || parameter.type === "integer" ? "number" : "text"}
         min={parameter.type === "number" || parameter.type === "integer" ? parameter.minimum : undefined}
         max={parameter.type === "number" || parameter.type === "integer" ? parameter.maximum : undefined}
@@ -584,8 +564,9 @@ function ObjectParameterInput({
       hint={parameter.description}
       wide
     >
-      <textarea
+      <Textarea
         ref={field}
+        aria-label={parameter.name}
         data-editor-error={error || undefined}
         aria-invalid={Boolean(error)}
         className="code-editor parameter-json"
@@ -623,7 +604,8 @@ function ListParameterInput({
       label={`${parameter.name}${parameter.required ? ` · ${t("必填")}` : ""}`}
       hint={parameter.description}
     >
-      <input
+      <Input
+        aria-label={parameter.name}
         value={draft}
         onChange={(event) => {
           const next = event.target.value;

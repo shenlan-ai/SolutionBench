@@ -1,5 +1,5 @@
-version: 95
-updated_at: "2026-11-11"
+version: 96
+updated_at: "2026-11-12"
 
 links:
   - criterion: ACC-FRONTEND-CIRCULAR-CONFORMANCE-001@2
@@ -16,17 +16,8 @@ links:
       - apps/web/src/components/resource-deletion.tsx
       - apps/web/src/pages/DatasetsPage.tsx
       - apps/web/src/pages/SchedulesPage.tsx
-      - apps/web/src/components/ui/button.tsx
-      - apps/web/src/components/ui/input.tsx
-      - apps/web/src/components/ui/select.tsx
-      - apps/web/src/components/ui/tabs.tsx
-      - apps/web/src/components/ui/toggle.tsx
-      - apps/web/src/components/ui/toggle-group.tsx
-      - apps/web/src/components/ui/textarea.tsx
-      - apps/web/src/components/ui/checkbox.tsx
-      - apps/web/src/components/ui/dialog.tsx
-      - apps/web/src/components/animate-ui/components/buttons/button.tsx
-      - apps/web/src/components/animate-ui/components/animate/tabs.tsx
+      - apps/web/src/components/shenlan-controls.tsx
+      - apps/web/src/components/library-controls.tsx
     tests:
       - apps/web/src/ui.test.tsx
       - apps/web/e2e/frontend-design-conformance.spec.ts
@@ -411,7 +402,6 @@ links:
     specs: [frontend-regression-guardrails, web-evaluation-workbench]
     code:
       - apps/web/src/components/content-disclosure.tsx
-      - apps/web/src/components/ui/accordion.tsx
       - apps/web/src/components/editable-field-list.tsx
       - apps/web/src/components/configuration-editor.tsx
       - apps/web/src/components/metric-calculation-editor.tsx
@@ -514,8 +504,7 @@ links:
     specs: [web-evaluation-workbench, frontend-regression-guardrails]
     code:
       - apps/web/src/components/help-tooltip.tsx
-      - apps/web/src/components/ui/tooltip.tsx
-      - apps/web/src/components/ui/sheet.tsx
+      - apps/web/src/components/shenlan-controls.tsx
       - apps/web/src/ui.tsx
       - apps/web/src/workbench.tsx
       - apps/web/src/components/configuration-editor.tsx
@@ -535,7 +524,7 @@ links:
     specs: [web-evaluation-workbench, frontend-regression-guardrails]
     code:
       - apps/web/src/components/metric-calculation-editor.tsx
-      - apps/web/src/components/ui/accordion.tsx
+      - apps/web/src/components/content-disclosure.tsx
       - apps/web/src/components/plan-configuration-fields.tsx
       - apps/web/src/theme.css
     tests: []
@@ -549,7 +538,7 @@ links:
     code:
       - apps/web/src/components/plan-configuration-fields.tsx
       - apps/web/src/planEditing.ts
-      - apps/web/src/components/ui/accordion.tsx
+      - apps/web/src/components/content-disclosure.tsx
       - apps/web/src/theme.css
       - apps/web/src/i18n.tsx
     tests: []
@@ -651,7 +640,7 @@ links:
     change: sidebar-editor-refinement-v1
     specs: [web-evaluation-workbench, frontend-regression-guardrails]
     code:
-      - apps/web/src/components/ui/sheet.tsx
+      - apps/web/src/components/shenlan-controls.tsx
       - apps/web/src/components/editor-section.tsx
       - apps/web/src/components/resource-editors.tsx
       - apps/web/src/configurationEditing.ts
@@ -921,7 +910,7 @@ links:
       - apps/web/src/App.tsx
       - apps/web/src/AppShell.tsx
       - apps/web/src/components/library-controls.tsx
-      - apps/web/src/components/ui/sheet.tsx
+      - apps/web/src/components/shenlan-controls.tsx
       - apps/web/src/labels.ts
       - apps/web/src/theme.css
     tests:
@@ -945,7 +934,7 @@ links:
       - apps/web/src/App.tsx
       - apps/web/src/AppShell.tsx
       - apps/web/src/components/library-controls.tsx
-      - apps/web/src/components/ui/sheet.tsx
+      - apps/web/src/components/shenlan-controls.tsx
       - apps/web/src/labels.ts
       - apps/web/src/pages/SolutionTemplatesPage.tsx
       - apps/web/src/pages/EvaluationTemplatesPage.tsx
@@ -2183,7 +2172,7 @@ links:
       - apps/web/src/components/resource-deletion.tsx
       - apps/web/src/pages/TasksPage.tsx
       - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/components/ui/sheet.tsx
+      - apps/web/src/components/shenlan-controls.tsx
       - apps/web/src/pages/PlansPage.tsx
       - apps/web/src/pages/DatasetsPage.tsx
       - apps/web/src/pages/SolutionsPage.tsx
@@ -2353,7 +2342,7 @@ links:
       - web-evaluation-workbench
     code:
       - apps/web/src/components/resource-table.tsx
-      - apps/web/src/components/ui/sheet.tsx
+      - apps/web/src/components/shenlan-controls.tsx
       - apps/web/src/i18n.tsx
       - apps/web/src/AppShell.tsx
       - apps/web/src/styles.css
@@ -2838,7 +2827,6 @@ links:
       - apps/web/src/components/editor-section.tsx
       - apps/web/src/pages/EvaluationTemplatesPage.tsx
       - apps/web/src/components/resource-table.tsx
-      - apps/web/src/components/ui/table.tsx
       - apps/web/src/theme.css
       - apps/web/src/styles.css
       - design.md
@@ -2847,3 +2835,35 @@ links:
       - apps/web/src/editor-draft.test.ts
     evidence:
       - acceptance/evidence/unchanged-revision-and-centered-tables-2026-10-22.md
+
+  - criterion: ACC-SHENLAN-UI-MIGRATION-001@1
+    change: shenlan-ui-migration-v1
+    specs: [frontend-visual-system, frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/package.json
+      - apps/web/src/main.tsx
+      - apps/web/src/App.tsx
+      - apps/web/src/ui.tsx
+      - apps/web/src/components/shenlan-controls.tsx
+      - apps/web/src/components/library-controls.tsx
+      - apps/web/src/components/resource-table.tsx
+      - apps/web/src/theme.css
+      - openspec/context/frontend-design.contract.yaml
+    tests:
+      - apps/web/src/ui.test.tsx
+      - apps/web/src/configurationEditing.test.ts
+      - apps/web/e2e/workspace.spec.ts
+      - apps/web/e2e/disclosure.spec.ts
+      - apps/web/e2e/shenlan-ui-comparison.spec.ts
+      - scripts/check-web-design-system.mjs
+    evidence:
+      - acceptance/evidence/assets/shenlan-ui-migration-v1/legacy-catalog-1440x900-zh-CN.png
+      - acceptance/evidence/assets/shenlan-ui-migration-v1/shenlan-catalog-1440x900-zh-CN.png
+      - acceptance/evidence/assets/shenlan-ui-migration-v1/legacy-drawer-1440x900-zh-CN.png
+      - acceptance/evidence/assets/shenlan-ui-migration-v1/shenlan-drawer-1440x900-zh-CN.png
+      - acceptance/evidence/assets/shenlan-ui-migration-v1/legacy-select-open-1440x900-zh-CN.png
+      - acceptance/evidence/assets/shenlan-ui-migration-v1/shenlan-select-open-1440x900-zh-CN.png
+      - acceptance/evidence/assets/shenlan-ui-migration-v1/legacy-search-no-match-1440x900-zh-CN.png
+      - acceptance/evidence/assets/shenlan-ui-migration-v1/shenlan-search-no-match-1440x900-zh-CN.png
+      - acceptance/evidence/shenlan-ui-migration-v1/comparison.md
+      - openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/verification.md

@@ -1,8 +1,7 @@
 import { ContentSection } from "./content-section";
 import { ContentDisclosure } from "./content-disclosure";
 import { HelpTooltip } from "./help-tooltip";
-import { Textarea } from "./ui/textarea";
-import { Input } from "./ui/input";
+import { Input, Textarea } from "./shenlan-controls";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api } from "../api";
@@ -59,14 +58,14 @@ function SaveForm<T>({ children, save, onSaved, onCancel, onSaving, label, hint,
     if (lastStep.current === wizard?.currentStep) return;
     lastStep.current = wizard?.currentStep;
     const frame = requestAnimationFrame(() => {
-      const root = form.current?.closest<HTMLElement>(".editor-drawer-body");
+      const root = form.current?.closest<HTMLElement>('[data-slot="sheet-scroll"]');
       if (root) root.scrollTop = 0;
       if (form.current?.contains(document.activeElement) && document.activeElement?.closest(".configuration-mode-options")) return;
       const section = form.current?.querySelector<HTMLElement>(`[data-editor-section="${wizard?.currentStep}"]`);
       const invalid = section?.querySelector<HTMLInputElement>("input:invalid, textarea:invalid");
       if (invalid) { invalid.focus({ preventScroll: true }); invalid.reportValidity(); return; }
       const heading = Array.from(section?.querySelectorAll<HTMLElement>("h3") ?? []).find(element => !element.closest("[hidden], .sr-only"));
-      (heading ?? section?.querySelector<HTMLElement>("textarea.code-editor"))?.focus({ preventScroll: true });
+      (heading ?? section?.querySelector<HTMLElement>("textarea.code-editor, .code-editor textarea"))?.focus({ preventScroll: true });
     });
     return () => cancelAnimationFrame(frame);
   }, [wizard?.currentStep]);

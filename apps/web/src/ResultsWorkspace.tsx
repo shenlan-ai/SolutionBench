@@ -2,19 +2,20 @@ import { ContentDisclosure } from "./components/content-disclosure";
 import { RunExecutionStatistics } from "./components/run-execution-statistics";
 import { HelpTooltip } from "./components/help-tooltip";
 import { ResourceTable, type ResourceTableColumn } from "./components/resource-table";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "./components/ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "./components/shenlan-controls";
 import { ReviewWorkspace } from "./ReviewWorkspace";
 import { downloadReport } from "./transport";
 import { restoreFocusAfterOverlay } from "./focusReturn";
 import { t } from "@/i18n";
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { SlButton, SlProgress, SlScrollArea, SlTabs } from "@shenlan/ui";
 import {
   AlertTriangle,
   Download,
   RefreshCw,
   Square
 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 
 import { api } from "./api";
 import {
@@ -23,19 +24,6 @@ import {
   solutionDisplayName,
   taskName
 } from "./labels";
-import {
-  Tabs,
-  TabsContent,
-  TabsContents,
-  TabsList,
-  TabsTrigger
-} from "./components/animate-ui/components/animate/tabs";
-import {
-  Progress,
-  ProgressLabel,
-  ProgressTrack
-} from "./components/animate-ui/components/base/progress";
-import { ScrollArea } from "./components/ui/scroll-area";
 import type {
   CaseResult,
   CaseRecord,
@@ -132,19 +120,33 @@ export function ResultsWorkspace({
   }, [selectedRunId, caseFilter]);
   useEffect(() => {
     if (resultSelection?.open || !resultSelection?.opener) return;
-    return restoreFocusAfterOverlay({
+    const openerLabel = resultSelection.opener.getAttribute("aria-label");
+    const cleanup = restoreFocusAfterOverlay({
       target: resultSelection.opener,
       overlay: () => document.querySelector<HTMLElement>(".case-detail-drawer"),
-      fallback: () =>
-        document.querySelector<HTMLElement>(
-          '.results-tabs [role="tab"][aria-selected="true"]'
-        ),
-      // Wait for React Aria to tear down the nested table's FocusScope before restoring.
-      // A focusin guard then catches any delayed restoration to the table row.
-      waitForRemoval: true,
+      fallback: () => {
+        const remountedOpener = openerLabel
+          ? Array.from(
+              document.querySelectorAll<HTMLElement>('[data-slot="button-control"]')
+            ).find(
+              element =>
+                element.getAttribute("aria-label") === openerLabel &&
+                element.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })
+            )
+          : undefined;
+        return (
+          remountedOpener ??
+          document.querySelector<HTMLElement>(
+            '.results-tabs [role="tab"][aria-selected="true"]'
+          )
+        );
+      },
+      // SlSheet keeps its host mounted after closing. Restore as soon as it is hidden,
+      // then keep a short focus guard for React Aria's delayed FocusScope teardown.
       stableFrames: 120,
       maxFrames: 600
     });
+    return cleanup;
   }, [resultSelection?.open, resultSelection?.opener]);
 
   const reportActions = run.data ? (
@@ -192,13 +194,17 @@ export function ResultsWorkspace({
             </Button>
           }
         />
-        <ScrollArea className="run-selector-scroll">
+        <SlScrollArea className="run-selector-scroll" label={t("运行选择器")} orientation="vertical">
           <div className="select-list run-selector">
             {runs.map((item) => (
-              <button
+              <SlButton
                 key={item.id}
+                variant={item.id === selectedRunId ? "secondary" : "ghost"}
+                size="lg"
+                shape="rounded"
                 className={item.id === selectedRunId ? "selected" : ""}
-                onClick={() => onSelectRun(item.id)}
+                ariaLabel={`${solutionDisplayName(solutions, item.solution_id, tasks)} · ${formatDate(item.created_at)}`}
+                onPress={() => onSelectRun(item.id)}
               >
                 <StatusBadge status={item.status} />
                 <span>
@@ -207,11 +213,11 @@ export function ResultsWorkspace({
                     {taskName(tasks, item.task_id)} · {item.completed_cases}/{item.total_cases} {t("用例")}</small>
                   <small>{formatDate(item.created_at)}</small>
                 </span>
-              </button>
+              </SlButton>
             ))}
             {runs.length === 0 && <EmptyState text={t("还没有运行记录")} compact />}
           </div>
-        </ScrollArea>
+        </SlScrollArea>
       </section>
 
       <section className="panel results-main">
@@ -230,14 +236,15 @@ export function ResultsWorkspace({
         {run.isLoading ? (
           <LoadingState text={t("正在加载运行详情")} />
         ) : run.data ? (
-          <Tabs defaultValue="summary" className="results-tabs">
-            <TabsList className="tabs">
-              <TabsTrigger value="summary">{t("摘要")}</TabsTrigger>
-              <TabsTrigger value="cases">{t("个案结果")}</TabsTrigger>
-              {hasReviews && <TabsTrigger value="review">{t("EvaluationTemplate 评审")}</TabsTrigger>}
-            </TabsList>
-            <TabsContents>
-            <TabsContent value="summary" className="tab-content">
+          <SlTabs
+            defaultValue="summary"
+            className="results-tabs"
+            ariaLabel={t("运行结果内容")}
+            items={[
+              {
+                id: "summary",
+                label: t("摘要"),
+                content: <div className="tab-content">
               <RunHeader
                 run={run.data}
                 tasks={tasks}
@@ -252,15 +259,19 @@ export function ResultsWorkspace({
               </div>
               {run.data.summary.computations?.length ? <section className="metric-definitions result-computations"><h3>{t("有效计算与覆盖")}</h3>{run.data.summary.computations.map(item => <ContentDisclosure validate={false} className="business-advanced" key={`${item.binding_name}:${item.name}`} title={<>{metricLabel(item.name)} · {t("参与 {evaluated}/{total}，跳过 {skipped}，错误 {errors}", { evaluated: item.evaluated, total: item.total, skipped: item.skipped, errors: item.error_count })}</>}><pre className="metric-preview">{JSON.stringify(item.calculation, null, 2)}</pre>{item.errors?.map((error, index) => <p className="workbench-field-error" role="alert" key={index}>{error}</p>)}</ContentDisclosure>)}</section> : null}
               {run.data.failed_cases > 0 && (
-                <div className="failure-banner-row"><button className="failure-banner" onClick={() => setCaseFilter("failed")}>
-                  <AlertTriangle size={16} />
+                <div className="failure-banner-row"><Button type="button" variant="quiet" className="failure-banner" onClick={() => setCaseFilter("failed")}>
+                  <AlertTriangle size={16} aria-hidden="true" />
                   <span>
                     <strong>{run.data.failed_cases} {t("个失败用例")}</strong>
                   </span>
-                </button><HelpTooltip label={t("失败用例")}>{t("进入个案结果查看错误类别和原始输出")}</HelpTooltip></div>
+                </Button><HelpTooltip label={t("失败用例")}>{t("进入个案结果查看错误类别和原始输出")}</HelpTooltip></div>
               )}
-            </TabsContent>
-            <TabsContent value="cases" className="tab-content">
+                </div>
+              },
+              {
+                id: "cases",
+                label: t("个案结果"),
+                content: <div className="tab-content">
               <div className="result-filter">
                   <Button variant={caseFilter === "all" ? "quiet" : "ghost"}
                     aria-pressed={caseFilter === "all"}
@@ -287,9 +298,12 @@ export function ResultsWorkspace({
                   {results.isFetchingNextPage ? t("正在加载") : t("加载更多")}
                 </Button>
               )}
-            </TabsContent>
-            {hasReviews && (
-              <TabsContent value="review" className="tab-content">
+                </div>
+              },
+              ...(hasReviews ? [{
+                id: "review",
+                label: t("EvaluationTemplate 评审"),
+                content: <div className="tab-content">
                 <ReviewWorkspace
                   runId={run.data.id}
                   sessions={reviews.data?.items ?? []}
@@ -297,15 +311,15 @@ export function ResultsWorkspace({
                     void queryClient.invalidateQueries({ queryKey: ["reviews", selectedRunId] });
                   }}
                 />
-              </TabsContent>
-            )}
-            </TabsContents>
-          </Tabs>
+                </div>
+              }] : [])
+            ]}
+          />
         ) : (
           <EmptyState text={t("选择运行后查看指标、个案和评审结果")} />
         )}
       </section>
-      <Sheet open={Boolean(resultSelection?.open)} onOpenChange={(open) => {
+      <Sheet open={Boolean(resultSelection?.open)} returnFocus={resultSelection?.opener} onOpenChange={(open) => {
         if (!open) {
           setResultSelection((selection) => selection ? { ...selection, open: false } : null);
         }
@@ -349,25 +363,22 @@ function RunHeader({
           </small>
         </span>
       </div>
-      <Progress value={percent} className="animated-progress run-completion-progress" aria-label={t("完成进度")}>
-        <div className="run-progress-summary">
-          <span className="help-heading"><ProgressLabel>{t("完成进度")}</ProgressLabel><HelpTooltip label={t("完成进度")}>{t("已完成个案数 ÷ 计划个案总数，包含成功和失败；100% 仅表示全部个案已处理，不代表调用成功或答案正确。")}</HelpTooltip></span>
-          <strong>{percent}%</strong>
-        </div>
-        <ProgressTrack className="progress-track" />
-      </Progress>
+      <div className="run-progress-summary">
+        <span className="help-heading"><span>{t("完成进度")}</span><HelpTooltip label={t("完成进度")}>{t("已完成个案数 ÷ 计划个案总数，包含成功和失败；100% 仅表示全部个案已处理，不代表调用成功或答案正确。")}</HelpTooltip></span>
+        <strong>{percent}%</strong>
+      </div>
+      <SlProgress
+        label={t("完成进度")}
+        value={percent}
+        valueLabel={`${percent}%`}
+        className="animated-progress run-completion-progress"
+      />
     </>
   );
 }
 
 function CaseEvidencePanel({ children }: { children: ReactNode }) {
-  const content = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    // This panel mounts inside the portal, after the drawer actually opens.
-    const frame = requestAnimationFrame(() => content.current?.closest('[role="dialog"]')?.querySelector<HTMLButtonElement>(".drawer-close")?.focus({ preventScroll: true }));
-    return () => cancelAnimationFrame(frame);
-  }, []);
-  return <div ref={content} className="case-evidence-panel">{children}</div>;
+  return <div className="case-evidence-panel">{children}</div>;
 }
 
 function ResultTable({

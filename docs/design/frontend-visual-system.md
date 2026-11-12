@@ -4,7 +4,7 @@
 
 全站阶段导航、标题层级及问号尺寸以[根设计规范](../../AGENTS.md)及当前 OpenSpec 为准：多阶段右侧编辑只通过按钮切换，静态说明统一使用相邻问号；字号按语义 token 而非 DOM 深度递减。当前桌面页标题32px、区块标题20px、子区块18px、正文14px、标签13px、辅助信息12px、代码13px；窄视口页面标题24px，正文和辅助文字不随视口缩小。
 
-内容折叠统一复用共享Accordion与`ContentDisclosure`：整行标题、右侧18px箭头、至少44px触发区，标题最低16px。禁止原生三角`details/summary`和小字目录；三列字段详情使用相同箭头及目标尺寸，保留默认展开、编辑草稿与校验揭示。
+内容折叠统一复用 `ContentDisclosure` 与 `@shenlan/ui` 按钮：整行标题、右侧18px箭头、至少44px触发区，标题最低16px。禁止原生三角`details/summary`和小字目录；三列字段详情使用相同箭头及目标尺寸，保留默认展开、编辑草稿与校验揭示。
 
 ## 设计北极星
 
@@ -80,8 +80,9 @@ SolutionBench Web 使用“精密实验台账”作为视觉北极星。用户�
 
 ## 组件和图标
 
-- Animate UI：Button、Tabs、Tooltip、Progress 和 Motion。
-- HeroUI：Table、Drawer、Checkbox、Select 和 SearchField。
+- `@shenlan/ui@0.1.0-alpha.0`：Button、Input、Textarea、Checkbox、Select、Tabs、Tooltip、Progress、Table、Sheet 和 Dialog 的主实现来源。
+- 应用共享适配层：搜索、时间输入、内容折叠、持久 Tabs、危险操作 `alertdialog` 语义和跨列字段列表；这些组合只复用目标库公开控件与语义结构。
+- Motion：保留分层转场、pending 和 reduced-motion 合同。
 - Lucide：通用图标，保持现有尺寸和描边体系。
 - 不新增组件库或图标库，不为单个页面创建等价控件。
 
@@ -108,7 +109,7 @@ SolutionBench Web 使用“精密实验台账”作为视觉北极星。用户�
 
 右侧 Drawer 的标题、说明与关闭按钮合并为固定顶部区域，正文独立滚动。运行详情沿用同一顶部区域，三个导出操作横排，指标版本带 v 前缀；计划详情的快照在桌面使用两列键值，方案区按内容高度呈现。手机链路使用独立编号列及 60px 步骤行。
 
-动效保留三种实用反馈：Animate UI 主操作 press、目录行 hover/selected、HeroUI Drawer 进入/退出。减少动效偏好下不增加位移动画；首次进入页面仅加载内容，不添加装饰出场。
+动效保留三种实用反馈：`@shenlan/ui` 主操作 press、目录行 hover/selected、目标 Drawer 进入/退出。减少动效偏好下不增加位移动画；首次进入页面仅加载内容，不添加装饰出场。
 
 证据与复验记录：`acceptance/evidence/web-workbench-visual-redesign-v1-2026-10-12.json`。使用已有 E2E 数据固定内容，截图不代表真实评测运行。保留中英文和全部既有资源保存语义。
 

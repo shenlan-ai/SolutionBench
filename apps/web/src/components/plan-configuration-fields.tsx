@@ -83,7 +83,7 @@ export function PlanConfigurationFields({ value, onChange, catalog, onDatasetCha
         const next = compatible.find(item => !revisions.some(ref => ref.solution_id === item.id));
         if (next) {
           setRevisions([...revisions, { solution_id: next.id, ...(modern ? { version: next.version } : {}) }]);
-          requestAnimationFrame(() => requestAnimationFrame(() => Array.from(solutionList.current?.querySelectorAll<HTMLElement>(".business-selection-row .select__trigger") ?? []).at(-1)?.focus()));
+          requestAnimationFrame(() => requestAnimationFrame(() => Array.from(solutionList.current?.querySelectorAll<HTMLElement>('.business-selection-row [data-slot="select-trigger"]') ?? []).at(-1)?.focus()));
         }
       }} />
       </div>

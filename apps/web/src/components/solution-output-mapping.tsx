@@ -1,8 +1,7 @@
 import { HelpTooltip } from "./help-tooltip";
-import { Checkbox } from "@heroui/react";
+import { Checkbox, Input } from "./shenlan-controls";
 import { t } from "../i18n";
 import { objectValue } from "../planEditing";
-import { Input } from "./ui/input";
 import { LibrarySelect } from "./library-controls";
 import { StructuredValueEditor } from "./configuration-editor";
 import { EditableFieldList, useFieldListKeys } from "./editable-field-list";
@@ -40,7 +39,7 @@ export function SolutionOutputMapping({ value, onChange, schema }: { value: unkn
       ...entries.map(([path, expression], index) => ({
         id: keys.ids[index],
         name: <LibrarySelect ariaLabel={t("任务输出字段")} value={path} options={options.some(option => option.value === path) ? options.filter(option => option.value === path || !entries.some(([old]) => old === option.value)) : [...available, { value: path, label: path }]} onChange={next => update(index, [next, expression])} />,
-        value: typeof expression === "string" ? <div className="field-list-mapping-value"><Input aria-label={t("服务响应路径或映射表达式")} value={expression.replace(/\s*\|\s*optional\s*$/, "")} onChange={event => update(index, [path, event.target.value + (/\|\s*optional\s*$/.test(expression) ? " | optional" : "")])} /><Checkbox className="parameter-editor-flag" aria-label={t("字段缺失时省略")} isSelected={/\|\s*optional\s*$/.test(expression)} onChange={selected => update(index, [path, expression.replace(/\s*\|\s*optional\s*$/, "") + (selected ? " | optional" : "")])}><Checkbox.Content><Checkbox.Control><Checkbox.Indicator /></Checkbox.Control><span>{t("字段缺失时省略")}</span></Checkbox.Content></Checkbox></div> : t("对象"),
+        value: typeof expression === "string" ? <div className="field-list-mapping-value"><Input aria-label={t("服务响应路径或映射表达式")} value={expression.replace(/\s*\|\s*optional\s*$/, "")} onChange={event => update(index, [path, event.target.value + (/\|\s*optional\s*$/.test(expression) ? " | optional" : "")])} /><Checkbox className="parameter-editor-flag" aria-label={t("字段缺失时省略")} checked={/\|\s*optional\s*$/.test(expression)} onCheckedChange={selected => update(index, [path, expression.replace(/\s*\|\s*optional\s*$/, "") + (selected ? " | optional" : "")])}><span>{t("字段缺失时省略")}</span></Checkbox></div> : t("对象"),
         details: typeof expression === "string" ? undefined : <StructuredValueEditor value={expression} onChange={value => update(index, [path, value])} />,
         removeLabel: t("移除 {name}", { name: path }), onRemove: () => { keys.remove(index); onChange(nest(entries.filter((_, current) => current !== index))); }
       }))

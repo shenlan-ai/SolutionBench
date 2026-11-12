@@ -33,7 +33,7 @@ for (const { language, width } of [{ language: "zh-CN", width: 1440 }, { languag
     await expect(table.getByRole("columnheader")).toHaveText(language === "en" ? ["No.", "Status", "Output or error", "Latency"] : ["序号", "状态", "输出或错误", "延迟"]);
     await expect(table).toContainText("0 ms");
     expect(await table.locator("th, td").evaluateAll(cells => cells.every(cell => getComputedStyle(cell).textAlign === "center"))).toBe(true);
-    const scrollContainer = table.locator('[data-slot="table-scroll-container"]');
+    const scrollContainer = table.locator('[data-slot="table-scroller"]');
     await expect(scrollContainer).toHaveCSS("overflow-x", "auto");
     expect(await table.locator("th").evaluateAll(cells => cells.every(cell => cell.getBoundingClientRect().width >= 70))).toBe(true);
     if (width === 320) {

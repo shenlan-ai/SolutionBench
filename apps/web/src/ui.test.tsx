@@ -1,9 +1,10 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, type Dirent } from "node:fs";
 import { resolve } from "node:path";
 import { RefreshCw } from "lucide-react";
 import { describe, expect, it, vi } from "vitest";
 
+import { Input, Textarea } from "./components/shenlan-controls";
 import { Button } from "./ui";
 
 function deferred() {
@@ -48,11 +49,14 @@ describe("shared Button", () => {
     );
 
     const button = screen.getByRole("button", { name: "刷新" });
+    const root = button.closest('[data-slot="button"]');
     expect(button).toBeDisabled();
     expect(button).toHaveAttribute("aria-busy", "true");
-    expect(button).toHaveAttribute("data-pending", "true");
-    expect(button).toHaveAttribute("data-pending-mode", "text");
-    expect(container.querySelector(".button-pending-spinner")).toBeInTheDocument();
+    expect(root).toHaveAttribute("data-pending", "true");
+    expect(root).toHaveAttribute("data-pending-mode", "text");
+    expect(
+      container.querySelector('[data-slot="button-loading-indicator"]')
+    ).toBeInTheDocument();
     expect(screen.getByTestId("action-icon")).toBeInTheDocument();
     expect(button).toHaveTextContent("刷新");
   });
@@ -65,10 +69,13 @@ describe("shared Button", () => {
     );
 
     const button = screen.getByRole("button", { name: "刷新全部数据" });
+    const root = button.closest('[data-slot="button"]');
     expect(button).toHaveAttribute("aria-busy", "true");
-    expect(button).toHaveAttribute("data-pending-mode", "icon");
+    expect(root).toHaveAttribute("data-pending-mode", "icon");
     expect(button).toBeDisabled();
-    expect(container.querySelector(".button-pending-spinner")).toBeInTheDocument();
+    expect(
+      container.querySelector('[data-slot="button-loading-indicator"]')
+    ).toBeInTheDocument();
   });
 
   it("tracks a returned promise and blocks duplicate activation", async () => {
@@ -85,18 +92,22 @@ describe("shared Button", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
 
     pending.resolve();
-    await waitFor(() => expect(button).not.toHaveAttribute("aria-busy"));
+    await waitFor(() => expect(button).toHaveAttribute("aria-busy", "false"));
     expect(button).toBeEnabled();
   });
 
   it("restores after an asynchronous rejection", async () => {
+    const reportError = vi.fn();
+    vi.stubGlobal("reportError", reportError);
     const onClick = vi.fn(() => Promise.reject(new Error("request failed")));
     render(<Button onClick={onClick}>提交</Button>);
     const button = screen.getByRole("button", { name: "提交" });
 
     fireEvent.click(button);
-    await waitFor(() => expect(button).not.toHaveAttribute("aria-busy"));
+    await waitFor(() => expect(button).toHaveAttribute("aria-busy", "false"));
     expect(button).toBeEnabled();
+    expect(reportError).toHaveBeenCalled();
+    vi.unstubAllGlobals();
   });
 
   it("does not update a button that unmounts before its action settles", async () => {
@@ -112,6 +123,47 @@ describe("shared Button", () => {
 
     expect(consoleError).not.toHaveBeenCalled();
     consoleError.mockRestore();
+  });
+});
+
+describe("Shenlan field adapters", () => {
+  it("preserves editor validation attributes on native input and textarea controls", () => {
+    const { container, rerender } = render(
+      <>
+        <Input
+          aria-label="Name"
+          data-editor-error="Name must be non-empty text"
+          data-required-message="Name is required"
+        />
+        <Textarea aria-label="JSON" data-editor-error="Invalid JSON" />
+      </>
+    );
+
+    const input = container.querySelector<HTMLInputElement>(
+      'input[data-slot="input-control"]'
+    );
+    const textarea = container.querySelector<HTMLTextAreaElement>(
+      'textarea[data-slot="textarea-control"]'
+    );
+    expect(input).toHaveAttribute(
+      "data-editor-error",
+      "Name must be non-empty text"
+    );
+    expect(input).toHaveAttribute(
+      "data-required-message",
+      "Name is required"
+    );
+    expect(textarea).toHaveAttribute("data-editor-error", "Invalid JSON");
+
+    rerender(
+      <>
+        <Input aria-label="Name" />
+        <Textarea aria-label="JSON" />
+      </>
+    );
+    expect(input).not.toHaveAttribute("data-editor-error");
+    expect(input).not.toHaveAttribute("data-required-message");
+    expect(textarea).not.toHaveAttribute("data-editor-error");
   });
 });
 
@@ -132,37 +184,53 @@ describe("semantic status contrast", () => {
   });
 });
 
-describe("circular-first shared controls", () => {
-  it("keeps shared actions, fields and selection controls on the approved radius roles", () => {
-    const sources = [
-      "src/components/ui/button.tsx",
-      "src/components/animate-ui/components/buttons/button.tsx",
-      "src/components/ui/input.tsx",
-      "src/components/ui/select.tsx",
-      "src/components/ui/tabs.tsx",
-      "src/components/animate-ui/components/animate/tabs.tsx",
-      "src/components/ui/toggle-group.tsx",
-      "src/components/ui/toggle.tsx"
-    ].map((path) => readFileSync(resolve(process.cwd(), path), "utf8"));
-    const textarea = readFileSync(
-      resolve(process.cwd(), "src/components/ui/textarea.tsx"),
+describe("Shenlan UI adoption", () => {
+  it("uses the local Shenlan package and removes the legacy component systems", () => {
+    const packageJson = JSON.parse(
+      readFileSync(resolve(process.cwd(), "package.json"), "utf8")
+    ) as { dependencies?: Record<string, string> };
+    const sharedUi = readFileSync(resolve(process.cwd(), "src/ui.tsx"), "utf8");
+    const controls = readFileSync(
+      resolve(process.cwd(), "src/components/shenlan-controls.tsx"),
       "utf8"
     );
-    const checkbox = readFileSync(resolve(process.cwd(), "src/components/ui/checkbox.tsx"), "utf8");
+    const table = readFileSync(
+      resolve(process.cwd(), "src/components/resource-table.tsx"),
+      "utf8"
+    );
 
-    expect(sources).toHaveLength(8);
-    for (const source of sources) expect(source).toContain("rounded-full");
-    expect(sources[0]).toMatch(/"icon(?:-(?:xs|sm|lg))?":\s*"size-\d+ rounded-full/);
-    expect(sources[1]).toMatch(/'icon(?:-(?:sm|lg))?':\s*'size-\d+ rounded-full/);
-    expect(textarea).toContain("rounded-[14px]");
-    expect(checkbox).toContain("rounded-[4px]");
+    expect(packageJson.dependencies?.["@shenlan/ui"]).toBe(
+      "file:../../../shenlan-UI-library/packages/ui"
+    );
+    for (const dependency of [
+      "@base-ui-components/react",
+      "@floating-ui/react",
+      "@heroui/react",
+      "@radix-ui/react-tabs",
+      "class-variance-authority",
+      "radix-ui",
+      "react-aria-components"
+    ]) {
+      expect(packageJson.dependencies).not.toHaveProperty(dependency);
+    }
 
-    const theme = readFileSync(resolve(process.cwd(), "src/theme.css"), "utf8");
-    expect(theme).toContain('[data-pending-mode="icon"][data-pending="true"]');
-    expect(theme).toContain(".button-pending-spinner");
-    expect(theme).toContain(".editor-step-actions > button { flex: 0 0 auto;");
+    expect(sharedUi).toContain('from "@shenlan/ui"');
+    expect(controls).toContain("SlInput");
+    expect(controls).toContain("SlCheckbox");
+    expect(controls).toContain("SlSheet");
+    expect(table).toContain("SlTable");
+    expect(filesUnder(resolve(process.cwd(), "src/components/ui"))).toHaveLength(0);
+    expect(filesUnder(resolve(process.cwd(), "src/components/animate-ui"))).toHaveLength(0);
   });
 });
+
+function filesUnder(path: string): string[] {
+  if (!existsSync(path)) return [];
+  return readdirSync(path, { withFileTypes: true }).flatMap((entry: Dirent) => {
+    const child = resolve(path, entry.name);
+    return entry.isDirectory() ? filesUnder(child) : [child];
+  });
+}
 
 function themeToken(theme: string, token: string) {
   const match = theme.match(new RegExp(`${token}:\\s*([^;]+);`));

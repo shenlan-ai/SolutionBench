@@ -11,10 +11,10 @@ import { LibrarySearchField, LibrarySelect } from "../components/library-control
 import {
   Sheet,
   SheetContent,
+  SheetDescription,
   SheetHeader,
-  SheetTitle,
-  SheetDescription
-} from "../components/ui/sheet";
+  SheetTitle
+} from "../components/shenlan-controls";
 import { t, useI18n } from "../i18n";
 import { solutionDisplayName } from "../labels";
 import { ResultsWorkspace } from "../ResultsWorkspace";

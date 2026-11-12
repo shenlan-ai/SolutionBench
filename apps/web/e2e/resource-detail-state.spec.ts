@@ -11,6 +11,27 @@ const resources = [
   { catalog: "evaluation-templates", heading: ["编辑评测模板", "Edit evaluation template"] }
 ];
 
+test("closing a catalog-opened drawer restores the source action", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await mockWorkspace(page, true, { language: "zh-CN" });
+  await page.goto("/evaluation-templates");
+  const trigger = page.getByRole("button", { name: "编辑 分类评测", exact: true });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+
+  await dialog.getByRole("button", { name: "关闭", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+
+  await trigger.press("Enter");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+});
+
 for (const language of ["zh-CN", "en"] as const) {
   resources.forEach((resource, index) => {
     test(`detail states recover without writes ${resource.catalog} ${language}`, async ({ page }) => {
@@ -182,8 +203,8 @@ test("leaving a pending detail and opening another resource ignores the late res
   await expect(dialog.locator(".resource-detail-state")).toHaveAttribute("data-state", "loading");
   await dialog.getByRole("button", { name: "返回目录", exact: true }).click();
   await expect(page).toHaveURL(/\/tasks$/);
-  await page.locator(".resource-name-button").first().focus();
-  await page.keyboard.press("Enter");
+  await expect(dialog).toHaveCount(0);
+  await page.locator(".resource-name-button").first().getByRole("button").press("Enter");
   await expect(page).toHaveURL(/\/tasks\/text-classification$/);
   await expect(dialog.getByRole("textbox", { name: "名称", exact: true })).toHaveValue(task.name);
   const response = page.waitForResponse("**/api/v1/tasks/late");

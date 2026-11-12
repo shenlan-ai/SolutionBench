@@ -4,6 +4,7 @@ import { useResourceDetail } from "../useResourceDetail";
 import { ResourceDetailState } from "../components/resource-detail-state";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
+import { SlTabs } from "@shenlan/ui";
 import { Download, Plus } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
@@ -17,18 +18,11 @@ import { useResourceEditing } from "../useResourceEditing";
 import { LibrarySearchField, LibrarySelect } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
 import {
-  Tabs,
-  TabsContent,
-  TabsContents,
-  TabsList,
-  TabsTrigger
-} from "../components/animate-ui/components/animate/tabs";
-import {
   Sheet,
   SheetContent,
   SheetHeader,
   SheetTitle
-} from "../components/ui/sheet";
+} from "../components/shenlan-controls";
 import { t, useI18n } from "../i18n";
 import { localizedTemplateValue } from "../labels";
 import type { Solution, SolutionTemplate, Task, TemplateParameter } from "../types";
@@ -292,26 +286,28 @@ function SolutionDetailPanel({
           <strong>{formatDate(solution.created_at)}</strong>
         </div>
       </div>
-      <Tabs
+      <SlTabs
         key={`${solution.id}@${solution.version}`}
-        defaultValue="parameters"
         className="solution-detail-tabs"
-      >
-        <TabsList aria-label={t("方案详情内容")}>
-          <TabsTrigger value="parameters">{t("参数")}</TabsTrigger>
-          <TabsTrigger value="config">{t("执行配置")}</TabsTrigger>
-        </TabsList>
-        <TabsContents>
-          <TabsContent value="parameters">
-            <ResolvedParameterList solution={solution} templates={templates} />
-          </TabsContent>
-          <TabsContent value="config">
-            <pre className="solution-config-code">
-              <code>{JSON.stringify(config, null, 2)}</code>
-            </pre>
-          </TabsContent>
-        </TabsContents>
-      </Tabs>
+        defaultValue="parameters"
+        ariaLabel={t("方案详情内容")}
+        items={[
+          {
+            id: "parameters",
+            label: t("参数"),
+            content: <ResolvedParameterList solution={solution} templates={templates} />
+          },
+          {
+            id: "config",
+            label: t("执行配置"),
+            content: (
+              <pre className="solution-config-code">
+                <code>{JSON.stringify(config, null, 2)}</code>
+              </pre>
+            )
+          }
+        ]}
+      />
     </>
   );
 }
@@ -564,7 +560,7 @@ function CreateSolutionForm({
           {parameterError && !parameterSyntaxError && advanced.trim() !== "{}" ? <InlineError>{parameterError}</InlineError> : null}
           {error ? <InlineError>{error}</InlineError> : null}
           <div className="form-action-row">
-            
+
             <EditorStepActions />
           <EditorFinalAction><Button
               variant="primary"

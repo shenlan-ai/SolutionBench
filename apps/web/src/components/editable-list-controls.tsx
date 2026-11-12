@@ -34,12 +34,18 @@ export function useListReorder(root: RefObject<HTMLElement | null>, onReorder?: 
       const row = node?.closest<HTMLElement>("[data-list-reorder-index]") ?? null;
       return owns(row) ? Number(row!.dataset.listReorderIndex) : null;
     };
+    const focusControl = (node: HTMLElement) =>
+      node.matches("button, [tabindex]")
+        ? node
+        : node.querySelector<HTMLElement>("button:not([disabled]), [tabindex]:not([tabindex='-1'])") ?? node;
     const reset = () => { source.current = null; activePointer = null; keyboardTarget = null; draggedHandle = null; setTarget(null); };
     const finish = (index: number | null) => {
       const from = source.current, focus = draggedHandle;
       reset();
       if (from !== null && index !== null && from !== index) callback.current?.(from, index);
-      requestAnimationFrame(() => focus?.focus({ preventScroll: true }));
+      requestAnimationFrame(() => {
+        if (focus) focusControl(focus).focus({ preventScroll: true });
+      });
     };
     const pointerDown = (event: PointerEvent) => {
       if (!event.isPrimary || event.button !== 0) return;
@@ -47,7 +53,7 @@ export function useListReorder(root: RefObject<HTMLElement | null>, onReorder?: 
       if (!node) return;
       source.current = Number(node.dataset.listDragIndex); draggedHandle = node; activePointer = event.pointerId;
       node.setPointerCapture(event.pointerId);
-      node.focus({ preventScroll: true });
+      focusControl(node).focus({ preventScroll: true });
       event.preventDefault(); event.stopPropagation();
     };
     const pointerMove = (event: PointerEvent) => {

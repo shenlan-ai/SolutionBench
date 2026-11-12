@@ -1,5 +1,6 @@
 import { HelpTooltip } from "./components/help-tooltip";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
+import { SlIconButton, SlTooltip } from "@shenlan/ui";
 import {
   BarChart3,
   Boxes,
@@ -21,13 +22,8 @@ import {
 import { MotionConfig } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger
-} from "./components/animate-ui/components/animate/tooltip";
 import { Button } from "./ui";
+import { restoreDeferredSheetFocus } from "./components/shenlan-controls";
 import { t, useI18n } from "./i18n";
 import { WorkspaceProvider, useWorkspaceData } from "./WorkspaceContext";
 
@@ -58,9 +54,7 @@ export function AppShell() {
   return (
     <WorkspaceProvider>
       <MotionConfig reducedMotion="user">
-        <TooltipProvider>
-          <AppLayout />
-        </TooltipProvider>
+        <AppLayout />
       </MotionConfig>
     </WorkspaceProvider>
   );
@@ -93,6 +87,7 @@ function AppLayout() {
   };
 
   useEffect(() => setNavigationOpen(false), [pathname]);
+  useEffect(() => restoreDeferredSheetFocus(), [pathname]);
   useEffect(() => {
     document.title = `${breadcrumb(pathname)} · SolutionBench`;
   }, [language, pathname]);
@@ -118,30 +113,25 @@ function AppLayout() {
               <strong>SolutionBench</strong>
             </span>
           </Link>
-          <Button
-            variant="ghost"
+          <SlIconButton
+            label={t("关闭导航")}
+            tooltip={t("关闭导航")}
+            size="sm"
             className="rail-close"
-            aria-label={t("关闭导航")}
-            onClick={() => setNavigationOpen(false)}
+            onPress={() => setNavigationOpen(false)}
           >
             <X size={19} />
-          </Button>
-          <Tooltip side="right">
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                className="rail-collapse-toggle"
-                aria-label={railCollapsed ? t("展开导航") : t("收起导航")}
-                aria-expanded={!railCollapsed}
-                onClick={toggleRail}
-              >
-                {railCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent className="rail-tooltip" role="tooltip">
-              {railCollapsed ? t("展开导航") : t("收起导航")}
-            </TooltipContent>
-          </Tooltip>
+          </SlIconButton>
+          <SlIconButton
+            label={railCollapsed ? t("展开导航") : t("收起导航")}
+            tooltip={railCollapsed ? t("展开导航") : t("收起导航")}
+            size="sm"
+            className="rail-collapse-toggle"
+            aria-expanded={!railCollapsed}
+            onPress={toggleRail}
+          >
+            {railCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+          </SlIconButton>
         </div>
 
         <nav className="app-navigation" aria-label={t("主导航")}>
@@ -150,6 +140,7 @@ function AppLayout() {
               <Link
                 key={item.to}
                 to={item.to}
+                startTransition
                 className={activePath === item.to ? "nav-link nav-link-active" : "nav-link"}
                 aria-label={t(item.label)}
                 aria-current={activePath === item.to ? "page" : undefined}
@@ -161,10 +152,9 @@ function AppLayout() {
             );
 
             return railCollapsed && !navigationOpen ? (
-              <Tooltip key={item.to} side="right">
-                <TooltipTrigger asChild>{link}</TooltipTrigger>
-                <TooltipContent className="rail-tooltip" role="tooltip">{t(item.label)}</TooltipContent>
-              </Tooltip>
+              <SlTooltip key={item.to} content={t(item.label)} placement="right" className="rail-tooltip">
+                {link}
+              </SlTooltip>
             ) : link;
           })}
         </nav>
@@ -173,15 +163,16 @@ function AppLayout() {
 
         <div className="app-main">
           <header className="app-toolbar">
-          <Button
-            variant="ghost"
+          <SlIconButton
+            label={t("打开导航")}
+            tooltip={t("打开导航")}
+            size="sm"
             className="navigation-toggle"
-            aria-label={t("打开导航")}
             aria-expanded={navigationOpen}
-            onClick={() => setNavigationOpen(true)}
+            onPress={() => setNavigationOpen(true)}
           >
             <Menu size={20} />
-          </Button>
+          </SlIconButton>
           <Link to="/overview" className="mobile-brand">
             <span className="brand-glyph"><Workflow size={18} strokeWidth={2.5} /></span>
             <strong>SolutionBench</strong>
@@ -199,30 +190,19 @@ function AppLayout() {
                   ? t("正在同步")
                   : t("数据已加载")}
             </span>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant="quiet"
-                  aria-label={t("切换语言")}
-                  onClick={() => setLanguage(language === "zh-CN" ? "en" : "zh-CN")}
-                >
-                  <Languages size={15} />
-                  <span>{language === "zh-CN" ? "EN" : "ZH"}</span>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>
-                {language === "zh-CN" ? t("切换语言") : t("切换语言")}
-              </TooltipContent>
-            </Tooltip>
-            <Tooltip>
-              <TooltipTrigger asChild>
-                <Button variant="quiet" aria-label={t("刷新全部数据")} onClick={invalidateWorkspace}>
-                  <RefreshCw size={15} />
-                  <span className="refresh-label">{t("刷新")}</span>
-                </Button>
-              </TooltipTrigger>
-              <TooltipContent>{t("重新加载工作台资源")}</TooltipContent>
-            </Tooltip>
+            <Button
+              variant="quiet"
+              aria-label={t("切换语言")}
+              title={t("切换语言")}
+              onClick={() => setLanguage(language === "zh-CN" ? "en" : "zh-CN")}
+            >
+              <Languages size={15} />
+              <span>{language === "zh-CN" ? "EN" : "ZH"}</span>
+            </Button>
+            <Button variant="quiet" aria-label={t("刷新全部数据")} title={t("重新加载工作台资源")} onClick={invalidateWorkspace}>
+              <RefreshCw size={15} />
+              <span className="refresh-label">{t("刷新")}</span>
+            </Button>
           </div>
           </header>
           <main id="main-content" className="workspace" tabIndex={-1}>

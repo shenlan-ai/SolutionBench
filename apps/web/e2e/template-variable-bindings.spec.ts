@@ -12,7 +12,7 @@ test("new plan metric JSON rejects removed settings and keeps variable mapping",
   await page.goto("/plans");
   await page.getByRole("button", { name: "新建计划", exact: true }).click();
   const drawer = page.getByRole("dialog");
-  await drawer.locator('[data-editor-target="plan-evaluations"]').click();
+  await drawer.locator('[data-editor-target="plan-evaluations"] button').click();
   await drawer.locator(".selection-card").filter({ hasText: template.name }).click();
   const editor = drawer.locator('[data-configuration-editor]').filter({ has: page.getByRole("tablist", { name: "指标配置编辑模式" }) });
   await expect(editor.getByText("指标阈值与权重", { exact: true })).toHaveCount(0);
@@ -29,7 +29,7 @@ test("new plan metric JSON rejects removed settings and keeps variable mapping",
   await expect(editor.locator(".metric-variable-mappings")).toBeVisible();
 });
 
-async function stage(drawer: Locator, key: string) { await drawer.locator(`[data-editor-target="${key}"]`).click(); }
+async function stage(drawer: Locator, key: string) { await drawer.locator(`[data-editor-target="${key}"] button`).click(); }
 async function capture(page: import("@playwright/test").Page, name: string) {
   if (!process.env.VARIABLE_BINDING_EVIDENCE) return;
   await fs.mkdir(process.env.VARIABLE_BINDING_EVIDENCE, { recursive: true });
@@ -55,7 +55,7 @@ for (const language of ["zh-CN", "en"] as const) for (const width of [1440, 390,
     await stage(drawer, "metrics");
     await drawer.getByRole("button", { name: label("编辑指标 accuracy", "Edit metric accuracy"), exact: true }).click();
     const modal = page.getByRole("dialog", { name: label("编辑指标", "Edit metric"), exact: true });
-    const list = modal.getByRole("grid", { name: label("公式变量", "Formula variables"), exact: true }).locator("xpath=../..");
+    const list = modal.locator(`[data-field-list-label="${label("公式变量", "Formula variables")}"]`);
     const names = list.getByRole("textbox", { name: label("变量名称", "Variable name"), exact: true });
     await expect(list.getByRole("columnheader", { name: label("说明", "Description"), exact: true })).toBeVisible();
     await expect(list.getByRole("columnheader", { name: label("值", "Value"), exact: true })).toHaveCount(0);
@@ -139,7 +139,7 @@ for (const language of ["zh-CN", "en"] as const) for (const width of [1440, 390,
     await drawer.getByRole("textbox", { name: label("重复次数", "Repetitions"), exact: true }).fill("2");
     await expect(save).toBeEnabled();
     await save.click();
-    await expect(drawer.locator('[data-editor-target="plan-evaluations"]')).toHaveAttribute("aria-current", "step");
+    await expect(drawer.locator('[data-editor-target="plan-evaluations"] button')).toHaveAttribute("aria-current", "step");
     await expect(drawer.getByRole("alert").first()).toContainText(label("请完成指标 accuracy 的变量映射。", "Complete variable mappings for metric accuracy."));
     expect(saved).toHaveLength(0);
     await expect(drawer.getByRole("combobox", { name: label("计算公式", "Calculation formula"), exact: true })).toHaveCount(0);
@@ -155,9 +155,10 @@ for (const language of ["zh-CN", "en"] as const) for (const width of [1440, 390,
     await expect(metric).toHaveAttribute("data-metric-enabled", "true");
     const variableHelp = drawer.getByRole("button", { name: label("帮助：prediction", "Help: prediction"), exact: true });
     await variableHelp.click();
-    await expect(drawer.getByRole("tooltip")).toContainText("Predicted label");
+    const variableTooltip = page.locator(".help-tooltip-content").filter({ hasText: "Predicted label" });
+    await expect(variableTooltip).toContainText("Predicted label");
     await variableHelp.press("Escape");
-    await expect(drawer.getByRole("tooltip")).toBeHidden();
+    await expect(variableTooltip).toBeHidden();
     async function mapVariables() {
       for (const [variable, option] of [["prediction", label("输出字段 · output", "output fields · output")], ["expected", label("答案字段 · output", "Answer fields · output")]]) {
         const runtimeLabel = label(`变量 ${variable} 的运行字段`, `Runtime field for ${variable}`);
@@ -179,7 +180,7 @@ for (const language of ["zh-CN", "en"] as const) for (const width of [1440, 390,
     await tryout.getByRole("button", { name: label("预览计算", "Preview calculation"), exact: true }).click();
     await expect(tryout.locator(".metric-preview-result")).toContainText("1");
     expect(previews.at(-1)).toMatchObject({ calculation: { ...calculation, bindings: { prediction: "output.output", expected: "answer.output" } } });
-    await tryout.getByRole("button", { name: label("关闭", "Close"), exact: true }).click();
+    await tryout.locator('[data-slot="dialog-close"]').click();
     await expect(tryout).toHaveCount(0);
     expect(await drawer.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

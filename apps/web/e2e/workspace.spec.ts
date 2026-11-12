@@ -7,8 +7,12 @@ import fs from "node:fs/promises";
 
 
 async function editorStage(dialog: import("@playwright/test").Locator, key: string) {
-  const buttons = dialog.locator(".editor-step-navigation > button");
-  const target = key === "last" ? buttons.last() : dialog.locator(`[data-editor-target="${key}"]`);
+  const buttons = dialog.locator(".editor-step-navigation").getByRole("button");
+  const target =
+    key === "last"
+      ? buttons.last()
+      : dialog.locator(`[data-editor-target="${key}"]`).getByRole("button");
+  await expect(target).toBeVisible({ timeout: 30000 });
   await target.click();
   await expect(target).toHaveAttribute("aria-current", "step");
 }
@@ -118,7 +122,11 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.getByRole("option", { name: en ? "Deterministic metrics" : "确定性指标", exact: true }).click();
       await expect(page.getByRole("option")).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-      expect(await drawer.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      expect(
+        await drawer
+          .locator(".resource-editor-workspace")
+          .evaluate(el => el.scrollWidth <= el.clientWidth + 1)
+      ).toBe(true);
     });
   }
 }
@@ -154,14 +162,17 @@ test("metric field types reject invalid numeric drafts and keep nested tryout is
   await first.getByRole("button", { name: "试算公式", exact: true }).click();
   const tryout = page.getByRole("dialog", { name: "试算公式", exact: true });
   await expect(tryout).toBeVisible();
-  await tryout.getByRole("button", { name: "关闭", exact: true }).focus();
+  await tryout
+    .locator('[data-slot="dialog-actions"]')
+    .getByRole("button", { name: "关闭", exact: true })
+    .focus();
   await page.keyboard.press("Escape");
   await expect(tryout).toHaveCount(0);
   await expect(first.getByRole("button", { name: "试算公式", exact: true })).toBeFocused();
   await expect(modal).toBeVisible();
   await modal.getByRole("button", { name: "完成", exact: true }).click();
   await expect(edit).toBeFocused();
-  await expect(drawer.locator('[data-editor-target="metrics"]')).toHaveAttribute("aria-current", "step");
+  await expect(drawer.locator('[data-editor-target="metrics"] button')).toHaveAttribute("aria-current", "step");
   const config = drawer.getByRole("region", { name: "完整指标定义", exact: true });
   await config.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
   expect(JSON.parse(await config.getByRole("textbox").inputValue())[0]).toEqual({ ...formulaTemplate.metrics[0], calculation: variableFormula, multiplier: 0 });
@@ -185,11 +196,11 @@ test("metric dialog validates names and discards close and Escape drafts before 
   await editorStage(drawer, "metrics");
   const edit = drawer.getByRole("button", { name: "编辑指标 total_tokens", exact: true });
   const modal = page.getByRole("dialog", { name: "编辑指标", exact: true });
-  for (const action of ["关闭指标编辑", "Escape"]) {
+  for (const action of ["dialog-close", "Escape"]) {
     await edit.click();
     await modal.getByRole("textbox", { name: "指标字段.name", exact: true }).fill("discard");
     if (action === "Escape") await page.keyboard.press("Escape");
-    else await modal.getByRole("button", { name: action, exact: true }).click();
+    else await modal.locator('[data-slot="dialog-close"]').click();
     await expect(modal).toHaveCount(0);
     await expect(edit).toBeFocused();
   }
@@ -240,7 +251,12 @@ for (const language of ["zh-CN", "en"] as const) {
       const first = modal.locator(".template-metric-properties");
       const list = first.locator(":scope > .configuration-field-list");
       await expect(modal).toBeVisible();
-      expect(await modal.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+      expect(
+        await modal
+          .locator('[data-slot="dialog-scroll"]')
+          .evaluate(element => element.scrollWidth <= element.clientWidth + 1)
+      ).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       await expect(drawer.getByRole("button", { name: /Manage fields|管理字段/ })).toHaveCount(0);
       await expect(modal.locator('.field-list-expand[aria-expanded="false"]')).toHaveCount(0);
       await expect(list.locator(":scope > div > table > thead th")).toHaveText(en ? ["Field name", "Value", "Delete"] : ["字段名称", "值", "删除"]);
@@ -331,7 +347,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(dialog.getByRole("heading", { name: en ? "Edit solution template" : "编辑方案模板", exact: true })).toBeVisible();
       await editorStage(dialog, "advanced");
       const listPath = en ? "Template manifest.extra.list" : "模板清单.extra.list";
-      const list = dialog.getByRole("grid", { name: listPath, exact: true }).locator("xpath=../..");
+      const list = dialog.locator(`[data-field-list-label="${listPath}"]`);
       await list.locator(":scope > .field-list-add-bar button").click();
       const tail = list.getByRole("textbox", { name: `${listPath}[4]`, exact: true });
       await tail.pressSequentially("abc");
@@ -355,7 +371,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(mapping.getByRole("checkbox", { name: en ? "Omit when missing" : "字段缺失时省略", exact: true }).last()).toBeChecked();
       await mapping.getByRole("button", { name: en ? "Remove label" : "移除 label", exact: true }).click();
       await dialog.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
-      expect(JSON.parse(await dialog.locator("textarea.code-editor").inputValue()).output_mapping).toEqual({ tokens: "$.response.tokens | optional" });
+      expect(JSON.parse(await dialog.locator("textarea.code-editor, .code-editor textarea").inputValue()).output_mapping).toEqual({ tokens: "$.response.tokens | optional" });
       expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
     });
   }
@@ -394,8 +410,9 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(dialog.getByRole("heading", { name: en ? "Edit benchmark plan" : "编辑评测计划", exact: true })).toBeVisible();
       const workspace = dialog.locator(".configuration-workspace");
       const toolbar = dialog.locator(".configuration-mode-bar");
-      const visual = toolbar.getByRole("tab", { name: en ? "Visual editor" : "可视化编辑", exact: true });
-      const jsonTab = toolbar.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true });
+      const tabs = workspace.locator(".configuration-tabs");
+      const visual = tabs.getByRole("tab", { name: en ? "Visual editor" : "可视化编辑", exact: true });
+      const jsonTab = tabs.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true });
       await expect(toolbar.getByText(en ? "Editing mode" : "编辑方式", { exact: true })).toBeVisible();
       await expect(workspace.locator(".configuration-mode-bar")).toHaveCount(1);
       await expect(workspace.locator('[role="tabpanel"]')).toBeVisible();
@@ -510,9 +527,22 @@ for (const language of ["zh-CN", "en"] as const) {
         await page.keyboard.press("Shift+Tab");
         await expect(name).toBeFocused();
         expect(await name.evaluate(element => {
-          const style = getComputedStyle(element);
-          return { outlineStyle: style.outlineStyle, outlineWidth: style.outlineWidth, outlineOffset: style.outlineOffset, shadow: style.boxShadow };
-        })).toEqual({ outlineStyle: "solid", outlineWidth: "2px", outlineOffset: "0px", shadow: "none" });
+          const inputStyle = getComputedStyle(element);
+          const surface = element.closest<HTMLElement>('[data-slot="input-surface"]');
+          const surfaceStyle = surface ? getComputedStyle(surface) : undefined;
+          return {
+            inputOutlineStyle: inputStyle.outlineStyle,
+            inputShadow: inputStyle.boxShadow,
+            surfaceShadow: surfaceStyle?.boxShadow
+          };
+        })).toMatchObject({
+          inputOutlineStyle: "none",
+          inputShadow: "none"
+        });
+        expect(await name.evaluate(element => {
+          const surface = element.closest<HTMLElement>('[data-slot="input-surface"]');
+          return surface ? getComputedStyle(surface).boxShadow : "none";
+        })).not.toBe("none");
         const box = (await name.boundingBox())!;
         const footer = (await actions.boundingBox())!;
         expect(box.y + box.height).toBeLessThanOrEqual(footer.y + 1);
@@ -574,7 +604,7 @@ test("plan metric selection preserves calculations when disabled", async ({ page
   await expect(dialog.getByRole("heading", { name: "编辑评测计划", exact: true })).toBeVisible();
   await editorStage(dialog, "plan-evaluations");
   const checkbox = dialog.getByRole("checkbox", { name: "总 Token", exact: true });
-  await dialog.locator('.metric-enabled-control .checkbox__content').click();
+  await dialog.locator('.metric-enabled-control [data-slot="checkbox-control"]').click();
   await expect(checkbox).not.toBeChecked();
   await expect(dialog.locator(".metric-calculation-form")).toBeHidden();
   await dialog.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
@@ -582,7 +612,7 @@ test("plan metric selection preserves calculations when disabled", async ({ page
   let config = JSON.parse(await json.inputValue());
   expect(config.evaluation_bindings[0].metrics[0]).toMatchObject({ enabled: false, calculation: fieldFormula });
   await dialog.getByRole("tab", { name: "可视化编辑", exact: true }).click();
-  await dialog.locator('.metric-enabled-control .checkbox__content').click();
+  await dialog.locator('.metric-enabled-control [data-slot="checkbox-control"]').click();
   await expect(checkbox).toBeChecked();
   await expect(dialog.getByRole("combobox", { name: "计算公式", exact: true })).toHaveCount(0);
   await expect(dialog.getByRole("button", { name: /变量 output.total_tokens 的运行字段$/ })).toContainText("Token total");
@@ -593,7 +623,7 @@ test("plan metric selection preserves calculations when disabled", async ({ page
   await dialog.getByRole("tab", { name: "可视化编辑", exact: true }).click();
   await dialog.getByRole("button", { name: "试算公式", exact: true }).click();
   const tryout = page.getByRole("dialog", { name: "试算公式", exact: true });
-  await expect(tryout.locator('.select__trigger[aria-label^="样例值类型"]')).toContainText("数值");
+  await expect(tryout.locator('[data-slot="select-trigger"][aria-label^="样例值类型"]')).toContainText("数值");
 });
 
 test("legacy OCR formula converts to independent variables without changing historical definition", async ({ page }) => {
@@ -628,11 +658,17 @@ test("legacy OCR formula converts to independent variables without changing hist
   await tryout.getByRole("button", { name: "预览计算", exact: true }).click();
   await expect(tryout.locator(".metric-preview-result")).toContainText("0.5");
   expect(previews.some(item => JSON.stringify(item).includes('"engine":"metric-formula/v3"') && JSON.stringify(item).includes('"answer_text":'))).toBe(true);
-  await tryout.getByRole("button", { name: "关闭", exact: true }).click();
+  await tryout
+    .locator('[data-slot="dialog-actions"]')
+    .getByRole("button", { name: "关闭", exact: true })
+    .click();
   await expression.fill("mean(equal([answer_text], [output_text]))");
   await editor.getByRole("button", { name: "试算公式", exact: true }).click();
   await expect(tryout.locator(".metric-preview-result")).toHaveCount(0);
-  await tryout.getByRole("button", { name: "关闭", exact: true }).click();
+  await tryout
+    .locator('[data-slot="dialog-actions"]')
+    .getByRole("button", { name: "关闭", exact: true })
+    .click();
   await modal.getByRole("button", { name: "完成", exact: true }).click();
   await configuration.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
   expect(JSON.parse(await configuration.getByRole("textbox").inputValue())[0].calculation).toMatchObject({ engine: "metric-formula/v3", expression: "mean(equal([answer_text], [output_text]))", missing: "skip", extension: { preserved: true } });
@@ -716,7 +752,7 @@ test("field sample preview submits typed values and hides stale results", async 
   const editor = modal.locator(".metric-calculation-form");
   await editor.getByRole("button", { name: "试算公式", exact: true }).click();
   const tryout = page.getByRole("dialog", { name: "试算公式", exact: true });
-  await tryout.locator('.select__trigger[aria-label="样例值类型 output_total_tokens"]').click();
+  await tryout.locator('[data-slot="select-trigger"][aria-label="样例值类型 output_total_tokens"]').click();
   await page.getByRole("option", { name: "数值", exact: true }).click();
   const input = tryout.getByRole("textbox", { name: "output_total_tokens", exact: true });
   await input.fill("10");
@@ -784,11 +820,17 @@ for (const language of ["zh-CN", "en"] as const) {
       const tryout = page.getByRole("dialog", { name: label("试算公式", "Try formula"), exact: true });
       await tryout.getByRole("button", { name: label("预览计算", "Preview calculation"), exact: true }).click();
       await expect(tryout.locator(".metric-preview-result")).toContainText("1.5");
-      await tryout.getByRole("button", { name: label("关闭", "Close"), exact: true }).click();
+      await tryout
+        .locator('[data-slot="dialog-actions"]')
+        .getByRole("button", { name: label("关闭", "Close"), exact: true })
+        .click();
       await expression.fill("sum([output_total_tokens])");
       await editor.getByRole("button", { name: label("试算公式", "Try formula"), exact: true }).click();
       await expect(tryout.locator(".metric-preview-result")).toHaveCount(0);
-      await tryout.getByRole("button", { name: label("关闭", "Close"), exact: true }).click();
+      await tryout
+        .locator('[data-slot="dialog-actions"]')
+        .getByRole("button", { name: label("关闭", "Close"), exact: true })
+        .click();
       if (process.env.SOLUTIONBENCH_CAPTURE_METRICS === "true") {
         await expression.scrollIntoViewIfNeeded();
         await page.screenshot({ path: "../../acceptance/evidence/single-formula/" + language + "-" + width + ".png" });
@@ -810,10 +852,10 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(dialog.getByText(reference, { exact: true }).first()).toBeVisible();
       await expect(dialog.getByText(attachment, { exact: true }).first()).toBeVisible();
       await dialog.getByRole("button", { name: en ? `Help: ${reference}` : "帮助：参考输出结构", exact: true }).click();
-      await expect(page.getByRole("tooltip")).toContainText(en ? /Actual reference outputs belong/ : /实际参考输出保存在数据集中/);
+      await expect(page.locator(".help-tooltip-content")).toContainText(en ? /Actual reference outputs belong/ : /实际参考输出保存在数据集中/);
       await page.keyboard.press("Escape");
       await dialog.getByRole("button", { name: en ? `Help: ${attachment}` : "帮助：资源附件结构", exact: true }).click();
-      await expect(page.getByRole("tooltip").filter({ hasText: en ? /Files are linked through/ : /此处不上传文件/ })).toContainText(en ? /Files are linked through/ : /此处不上传文件/);
+      await expect(page.locator(".help-tooltip-content").filter({ hasText: en ? /Files are linked through/ : /此处不上传文件/ })).toContainText(en ? /Files are linked through/ : /此处不上传文件/);
       await page.keyboard.press("Escape");
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       if (process.env.SOLUTIONBENCH_CAPTURE_TASK_LABELS === "true") {
@@ -882,21 +924,27 @@ for (const language of ["zh-CN", "en"] as const) {
       const parameterName = header("base_url").getByRole("textbox", { name: label("参数名称", "Parameter name"), exact: true });
       await parameterName.fill("endpoint"); await parameterName.press("Enter");
       await row("endpoint").getByRole("textbox", { name: label("参数说明", "Parameter description"), exact: true }).fill("可选服务地址 / optional endpoint");
-      await row("endpoint").getByText(label("必填参数", "Required parameter"), { exact: true }).click();
-      await row("endpoint").getByText(label("高级参数", "Advanced parameters"), { exact: true }).click();
+      const endpointFlag = (text: string) =>
+        row("endpoint").locator(".parameter-editor-flag").filter({ hasText: text });
+      await endpointFlag(label("必填参数", "Required parameter"))
+        .locator('[data-slot="checkbox-control"]')
+        .click();
+      await endpointFlag(label("高级参数", "Advanced parameters"))
+        .locator('[data-slot="checkbox-control"]')
+        .click();
       await row("endpoint").getByRole("textbox", { name: label("默认值", "Default value"), exact: false }).fill("https://new.example/v1");
-      await row("endpoint").locator(".parameter-constraints [data-slot=accordion-trigger]").click();
+      await row("endpoint").locator(".parameter-constraints .content-disclosure-trigger button").click();
       await row("endpoint").getByRole("textbox", { name: label("枚举选项", "Enum options"), exact: false }).fill("https://new.example/v1\nhttps://other.example/v1");
-      await row("temperature").locator(".library-select .select__trigger").first().click();
+      await row("temperature").locator('.library-select [data-slot="select-trigger"]').first().click();
       await page.getByRole("option", { name: "integer", exact: true }).click();
       await row("temperature").getByRole("textbox", { name: label("默认值", "Default value"), exact: false }).fill("2");
-      await row("temperature").locator(".parameter-constraints [data-slot=accordion-trigger]").click();
+      await row("temperature").locator(".parameter-constraints .content-disclosure-trigger button").click();
       await row("temperature").getByRole("textbox", { name: label("最大值", "Maximum"), exact: false }).fill("10");
-      await row("enabled").locator(".library-select .select__trigger").last().click();
+      await row("enabled").locator('.library-select [data-slot="select-trigger"]').last().click();
       await page.getByRole("option", { name: "true", exact: true }).click();
       await row("labels").getByRole("tab", { name: label("JSON 编辑", "JSON editor"), exact: true }).click();
       await row("labels").getByRole("textbox", { name: label("默认值", "Default value"), exact: false }).fill('["prod"]');
-      await row("labels").locator(".parameter-constraints [data-slot=accordion-trigger]").click();
+      await row("labels").locator(".parameter-constraints .content-disclosure-trigger button").click();
       await row("labels").getByRole("textbox", { name: label("最小项数", "Minimum items"), exact: false }).fill("1");
       await row("settings").getByRole("tab", { name: label("JSON 编辑", "JSON editor"), exact: true }).click();
       await row("settings").getByRole("textbox", { name: label("默认值", "Default value"), exact: false }).fill('{"nested":{"enabled":false}}');
@@ -907,7 +955,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(row("parameter_1")).toHaveCount(0);
       const jsonButton = dialog.getByRole("button", { name: label("编辑参数 JSON", "Edit parameter JSON"), exact: true });
       await jsonButton.click();
-      const json = dialog.locator("textarea.code-editor").first();
+      const json = dialog.locator("textarea.code-editor, .code-editor textarea").first();
       const values = JSON.parse(await json.inputValue());
       values[0].extension = { preserved: true };
       await json.fill("{");
@@ -920,13 +968,19 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(selectedFlag.locator('[data-slot="checkbox-control"]')).toHaveCSS("background-color", "rgb(23, 23, 23)");
       await expect(selectedFlag.locator("svg")).toHaveCSS("color", "rgb(255, 255, 255)");
       await expect(row("endpoint").locator('.parameter-editor-flag:not(:has(input:checked)) [data-slot="checkbox-control"]').first()).toHaveCSS("border-top-color", "rgb(153, 153, 153)");
-      await dialog.locator('[data-slot="drawer-body"]').evaluate(body => {
-        const flag = body.querySelector('[data-parameter-editor="settings"] .parameter-editor-flag:has(input:checked)')!;
-        const footer = body.querySelector('.sheet-actions')!;
+      await dialog.evaluate(host => {
+        const body = host.querySelector<HTMLElement>('[data-slot="sheet-scroll"]')!;
+        const flag = host.querySelector<HTMLElement>('[data-parameter-editor="settings"] .parameter-editor-flag:has(input:checked)')!;
+        const footer = host.querySelector<HTMLElement>(".sheet-actions")!;
+        if (!body || !flag || !footer) {
+          throw new Error(
+            `Missing sheet geometry element: body=${Boolean(body)} flag=${Boolean(flag)} footer=${Boolean(footer)}`
+          );
+        }
         body.scrollTop += flag.getBoundingClientRect().y - footer.getBoundingClientRect().y - 20;
       });
       const covered = await dialog.locator('.parameter-editor-flag:has(input:checked) svg').evaluateAll(icons => {
-        const footer = document.querySelector('.sheet-actions')!;
+        const footer = icons[0].closest<HTMLElement>('[data-slot="sheet"]')!.querySelector<HTMLElement>(".sheet-actions")!;
         const bounds = footer.getBoundingClientRect();
         return icons.map(icon => icon.getBoundingClientRect()).filter(rect => rect.width && rect.y >= bounds.y && rect.bottom <= bounds.bottom)
           .map(rect => footer.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)));
@@ -989,8 +1043,11 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.goto("/solutions");
       await page.getByRole("button", { name: en ? "Create Solution" : "创建方案", exact: true }).click();
       const dialog = page.getByRole("dialog");
-      const name = dialog.getByLabel(en ? "Solution instance name" : "方案实例名称", { exact: true });
-      expect(await dialog.locator("input:visible").first().getAttribute("aria-label")).toBe(en ? "Solution instance name" : "方案实例名称");
+      const name = dialog.getByRole("textbox", {
+        name: en ? "Solution instance name" : "方案实例名称",
+        exact: true
+      });
+      await expect(name).toBeVisible();
       await expect(name).toHaveAttribute("required", "");
       await expect(name).toBeEmpty();
       const create = dialog.getByRole("button", { name: en ? "Create Solution" : "创建方案", exact: true });
@@ -1007,20 +1064,21 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(name).toBeFocused();
       await expect(dialog.getByRole("button", { name: en ? "Next" : "下一步", exact: true })).toBeEnabled();
       for (const option of ["HTTP alternate", "OpenAI Compatible Chat"]) {
-        await dialog.locator(".library-select .select__trigger").first().click();
+        await dialog.locator('.library-select [data-slot="select-trigger"]').first().click();
         await page.getByRole("option", { name: new RegExp(option) }).click();
         await expect(name).toHaveValue("命名测试 A");
       }
       await editorStage(dialog, "parameters");
-      const json = dialog.locator("textarea.code-editor");
-      await dialog.locator(".content-disclosure").filter({ hasText: en ? "Use JSON parameters directly" : "直接使用 JSON 参数" }).locator('[data-slot=accordion-trigger]').click();
+      const json = dialog.locator("textarea.code-editor, .code-editor textarea");
+      await dialog.locator(".content-disclosure").filter({ hasText: en ? "Use JSON parameters directly" : "直接使用 JSON 参数" }).locator(".content-disclosure-trigger button").click();
       await json.fill(JSON.stringify({ base_url: "https://api.example.com/v1" }));
       await expect(create).toBeDisabled();
       await expect(dialog.locator(".inline-error")).toContainText(en ? "Solution instance name" : "方案实例名称");
       await json.fill(JSON.stringify({ name: 7, base_url: "https://api.example.com/v1" }));
       await expect(create).toBeDisabled();
       await json.fill(JSON.stringify({ name: "命名测试 JSON", base_url: "https://api.example.com/v1" }));
-      await expect(name).toHaveValue("命名测试 JSON");
+      const hiddenName = dialog.locator('[data-editor-section="basics"] input').first();
+      await expect(hiddenName).toHaveValue("命名测试 JSON");
       await create.click();
       await expect.poll(() => writes.length).toBe(1);
       expect((writes[0].parameters as Record<string, unknown>).name).toBe("命名测试 JSON");
@@ -1029,7 +1087,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(name).toHaveValue("分类服务");
       await editorStage(dialog, "parameters");
       await dialog.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
-      const editJSON = dialog.locator("textarea.code-editor");
+      const editJSON = dialog.locator("textarea.code-editor, .code-editor textarea");
       const originalParameters = JSON.parse(await editJSON.inputValue());
       delete originalParameters.name;
       await editJSON.fill(JSON.stringify(originalParameters));
@@ -1076,7 +1134,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(first).toHaveAttribute("data-parameter-name", "name");
       await editorStage(dialog, "parameters");
       await dialog.getByRole("button", { name: en ? "Edit parameter JSON" : "编辑参数 JSON", exact: true }).click();
-      expect(JSON.parse(await dialog.locator("textarea.code-editor").first().inputValue()).some((parameter: { name: string }) => parameter.name === "name")).toBe(false);
+      expect(JSON.parse(await dialog.locator("textarea.code-editor, .code-editor textarea").first().inputValue()).some((parameter: { name: string }) => parameter.name === "name")).toBe(false);
       await editorStage(dialog, "advanced");
       await dialog.getByRole("button", { name: en ? "Save template revision" : "另存模板版本", exact: true }).click();
       await expect.poll(() => writes.length).toBe(1);
@@ -1368,7 +1426,7 @@ for (const language of ["zh-CN", "en"] as const) {
         await expect(dialog.getByRole("heading", { name: labels[0], exact: true })).toBeVisible();
         await waitForStablePaint(page);
         const titleBox = await dialog.locator(".drawer-title").boundingBox();
-        const firstInputBox = await dialog.locator("input:visible:not([type=checkbox])").first().boundingBox();
+        const firstInputBox = await dialog.locator('[data-slot="input"]:visible').first().boundingBox();
         if (kind === "datasets" || kind === "plans") {
           const panelBox = await dialog.locator(".configuration-workspace [role=tabpanel]").first().boundingBox();
           expect(firstInputBox!.x).toBeGreaterThanOrEqual(panelBox!.x);
@@ -1399,16 +1457,16 @@ for (const language of ["zh-CN", "en"] as const) {
         if (kind === "plans") {
           await editorStage(dialog, "plan-solutions");
           await dialog.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
-          expect(JSON.parse(await dialog.locator("textarea.code-editor").inputValue())).toMatchObject({ solution_revisions: plan.solution_revisions });
+          expect(JSON.parse(await dialog.locator("textarea.code-editor, .code-editor textarea").inputValue())).toMatchObject({ solution_revisions: plan.solution_revisions });
           await editorStage(dialog, "plan-evaluations");
-          expect(JSON.parse(await dialog.locator("textarea.code-editor").inputValue())).toMatchObject({ evaluation_bindings: plan.evaluation_bindings });
+          expect(JSON.parse(await dialog.locator("textarea.code-editor, .code-editor textarea").inputValue())).toMatchObject({ evaluation_bindings: plan.evaluation_bindings });
           await editorStage(dialog, "plan-execution");
         }
         if (kind === "solution-templates") {
           await editorStage(dialog, "advanced");
           await dialog.locator('[data-editor-section="advanced"]').getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
         }
-        const field = kind === "datasets" ? dialog.getByRole("textbox", { name: en ? "Name" : "名称", exact: true }) : dialog.locator("textarea.code-editor").last();
+        const field = kind === "datasets" ? dialog.getByRole("textbox", { name: en ? "Name" : "名称", exact: true }) : dialog.locator("textarea.code-editor, .code-editor textarea").last();
         const initialValue = await field.inputValue();
         const conflictValue = kind === "datasets" ? "Revised dataset"
           : kind === "solutions" ? initialValue
@@ -1539,7 +1597,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(dialog.getByRole("textbox", { name: en ? "Name" : "名称", exact: true })).toHaveValue(original.name);
       await editorStage(dialog, "contract");
       await dialog.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
-      const editor = dialog.locator("textarea.code-editor");
+      const editor = dialog.locator("textarea.code-editor, .code-editor textarea");
       expect(JSON.parse(await editor.inputValue()).input_schema).toEqual(original.input_schema);
       await editorStage(dialog, "basics");
       await dialog.getByRole("textbox", { name: en ? "Name" : "名称", exact: true }).fill("discarded draft");
@@ -1712,13 +1770,15 @@ test("renders the actual workbench fonts in content and portals", async ({ page 
   expect(await renderedFonts(".drawer-title")).toContain("MiSans VF");
   await editorStage(page.getByRole("dialog"), "advanced");
   await page.getByRole("dialog").locator('[data-editor-section="advanced"]').getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  expect(await renderedFonts("textarea.code-editor", true)).toContain("IBM Plex Mono");
+  expect(await renderedFonts("textarea.code-editor, .code-editor textarea", true)).toContain("IBM Plex Mono");
   await editorStage(page.getByRole("dialog"), "basics");
   await page.getByRole("dialog").locator(".library-select button").first().click();
   await expect(page.getByRole("listbox")).toBeVisible();
   await waitForStablePaint(page);
   await page.evaluate(() => document.fonts.ready);
-  const portalFonts = await renderedFonts('[role="listbox"] [data-slot="label"]');
+  const portalFonts = await renderedFonts(
+    '[role="listbox"] [data-slot="select-option-label"]'
+  );
   expect(portalFonts).toContain("MiSans VF");
   expect(portalFonts.some(font => font.startsWith("Outfit"))).toBe(true);
 });
@@ -1774,7 +1834,7 @@ for (const language of ["zh-CN", "en"] as const) {
       }
       await editorStage(page.getByRole("dialog"), "basics");
       const headerGap = await page.getByRole("dialog").evaluate(el => {
-        const description = el.querySelector('.drawer-header')!.getBoundingClientRect();
+        const description = el.querySelector('.drawer-header, [data-slot="sheet-header"]')!.getBoundingClientRect();
         const firstField = el.querySelector('.sheet-form .field-label')!.getBoundingClientRect();
         return firstField.top - description.bottom;
       });
@@ -1792,7 +1852,13 @@ for (const language of ["zh-CN", "en"] as const) {
       }
       await page.goto("/solutions");
       await page.locator(".page-header-actions button").first().click();
-      await page.getByRole("dialog").getByLabel(language === "en" ? "Solution instance name" : "方案实例名称", {exact:true}).fill("QA name");
+      await page
+        .getByRole("dialog")
+        .getByRole("textbox", {
+          name: language === "en" ? "Solution instance name" : "方案实例名称",
+          exact: true
+        })
+        .fill("QA name");
       await editorStage(page.getByRole("dialog"), "parameters");
       await page.getByRole("dialog").locator(".parameter-grid input").first().fill("");
       const parameterError = page.getByRole("dialog").locator(".workbench-field-error");
@@ -2141,14 +2207,14 @@ async function waitForTabContentHeight(page: import("@playwright/test").Page) {
 async function expectSelectValuesCentered(
   root: import("@playwright/test").Page | import("@playwright/test").Locator
 ) {
-  const triggers = root.locator(".library-select .select__trigger:visible");
+  const triggers = root.locator('.library-select [data-slot="select-trigger"]:visible');
   const count = await triggers.count();
   expect(count).toBeGreaterThan(0);
 
   for (let index = 0; index < count; index += 1) {
     const metrics = await triggers.nth(index).evaluate((trigger) => {
-      const value = trigger.querySelector(".select__value");
-      const indicator = trigger.querySelector(".select__indicator");
+      const value = trigger.querySelector('[data-slot="select-value"]');
+      const indicator = trigger.querySelector(":scope > svg");
       if (!(value instanceof HTMLElement)) {
         return { hasValue: false };
       }
@@ -2171,7 +2237,7 @@ async function expectSelectValuesCentered(
 
     expect(metrics.hasValue).toBe(true);
     expect(metrics.alignItems).toBe("center");
-    expect(metrics.valueDisplay).toBe("flex");
+    expect(["block", "flex"]).toContain(metrics.valueDisplay);
     expect(metrics.valueOverflow).toBe("hidden");
     expect(metrics.valueTextOverflow).toBe("ellipsis");
     expect(metrics.centerDelta).toBeLessThanOrEqual(1);
@@ -2471,8 +2537,9 @@ test("shows a Solution source, parameters, and fixed execution configuration", a
   await expect(dialog.getByText("OpenAI 兼容对话")).toBeVisible();
   await expect(dialog.getByText("目标任务", { exact: true })).toBeVisible();
   await expect(dialog.getByRole("tab", { name: "参数" })).toBeVisible();
-  await expect(dialog.getByText("base_url", { exact: true })).toBeVisible();
-  await expect(dialog.getByText("https://api.example.com/v1", { exact: true })).toBeVisible();
+  const parameterPanel = dialog.getByRole("tabpanel", { name: "参数" });
+  await expect(parameterPanel.getByText("base_url", { exact: true })).toBeVisible();
+  await expect(parameterPanel.getByText("https://api.example.com/v1", { exact: true })).toBeVisible();
   const parameterRow = dialog.locator(".solution-parameter-item").first();
   expect(
     (await parameterRow.evaluate((element) => getComputedStyle(element).gridTemplateColumns))
@@ -2593,7 +2660,7 @@ test("opens and closes the resource navigation on mobile", async ({ page }) => {
   await page.getByRole("button", { name: "新建任务" }).first().click();
   const dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "新建任务" })).toBeVisible();
-  const taskType = dialog.locator(".library-select .select__trigger").first();
+  const taskType = dialog.locator('.library-select [data-slot="select-trigger"]').first();
   await expect(taskType).toContainText("OCR");
   await taskType.click();
   await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(4);
@@ -2657,9 +2724,12 @@ test("collapses desktop navigation to accessible icon tabs and remembers the cho
   await expect(rail).toHaveCSS("width", "72px");
   const overview = rail.getByRole("link", { name: "总览", exact: true });
   await overview.focus();
+  const tooltipSurface = page
+    .getByRole("tooltip")
+    .locator('[data-slot="tooltip"]');
   await expect(page.getByRole("tooltip")).toHaveText("总览");
-  await expect(page.getByRole("tooltip")).toHaveCSS("background-color", "rgb(23, 23, 23)");
-  await expect(page.getByRole("tooltip")).toHaveCSS("color", "rgb(255, 255, 255)");
+  await expect(tooltipSurface).toHaveCSS("background-color", "rgb(23, 23, 23)");
+  await expect(tooltipSurface).toHaveCSS("color", "rgb(255, 255, 255)");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("tooltip")).toHaveCount(0);
   const activeMarker = await overview.evaluate((link) => {
@@ -2756,7 +2826,7 @@ test("keeps the Task authoring draft across field and JSON modes", async ({ page
   const properties = dialog.locator('.configuration-field-list').filter({ has: page.locator('table[aria-label="完整任务数据契约.input_schema.properties"]') }).last();
   await appendField(properties, "image");
   await dialog.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  const jsonEditor = dialog.locator(".sheet-form textarea.code-editor");
+  const jsonEditor = dialog.locator(".sheet-form textarea.code-editor, .sheet-form .code-editor textarea");
   await expect(jsonEditor).toHaveValue(/"image"/);
 
   await jsonEditor.fill("{");
@@ -2912,9 +2982,12 @@ test("separates filtered-empty state and row action semantics", async ({ page })
   await mockWorkspace(page, true);
   await page.goto("/tasks");
 
-  await expect(
-    page.getByRole("checkbox", { name: "选择任务 文本分类" })
-  ).toBeVisible();
+  const taskRow = page.locator(".resource-data-table tbody tr").first();
+  await expect(taskRow.locator('[data-slot="checkbox-indicator"]')).toBeVisible();
+  await expect(taskRow.locator('input[type="checkbox"]')).toHaveAttribute(
+    "aria-label",
+    "选择任务 文本分类"
+  );
   await expect(
     page.getByRole("button", { name: "编辑 文本分类" })
   ).toBeVisible();
@@ -2943,14 +3016,14 @@ test("keeps drawer actions outside the scrollable form layer", async ({ page }) 
   await page.getByRole("button", { name: "新建任务" }).first().click();
   const dialog = page.getByRole("dialog");
   await waitForDrawerSettled(page);
-  await dialog.locator(".drawer-content-body").evaluate((element) => {
+  await dialog.locator('[data-slot="sheet-scroll"]').evaluate((element) => {
     element.scrollTop = 460;
   });
 
   const overlappingTargets = await page.evaluate(() => {
     const dialog = document.querySelector('[role="dialog"]');
-    const close = dialog?.querySelector(".drawer-close");
-    const body = dialog?.querySelector('[data-slot="drawer-body"]');
+    const close = dialog?.querySelector('[data-slot="sheet-close"]');
+    const body = dialog?.querySelector('[data-slot="sheet-scroll"]');
     if (!dialog || !close || !body) return ["missing drawer close action"];
     const closeBounds = close.getBoundingClientRect();
     const bodyBounds = body.getBoundingClientRect();
@@ -2976,23 +3049,22 @@ test("keeps drawer actions outside the scrollable form layer", async ({ page }) 
 
   const closePlacement = await page.evaluate(() => {
     const dialog = document.querySelector('[role="dialog"]');
-    const topbar = dialog?.querySelector(".drawer-topbar");
-    const close = dialog?.querySelector(".drawer-close");
-    const body = dialog?.querySelector('[data-slot="drawer-body"]');
+    const topbar = dialog?.querySelector('[data-slot="sheet-header"]');
+    const close = dialog?.querySelector('[data-slot="sheet-close"]');
+    const body = dialog?.querySelector('[data-slot="sheet-scroll"]');
     if (!dialog || !topbar || !close || !body) return null;
     const closeBounds = close.getBoundingClientRect();
     const bodyBounds = body.getBoundingClientRect();
     return {
-      insideTopbar: topbar.contains(close),
       aboveBody: closeBounds.bottom <= bodyBounds.top + 1
     };
   });
-  expect(closePlacement).toEqual({ insideTopbar: true, aboveBody: true });
-  const header = dialog.locator(".drawer-topbar-with-header .drawer-header");
+  expect(closePlacement).toEqual({ aboveBody: true });
+  const header = dialog.locator('[data-slot="sheet-header"]');
   await expect(header).toBeVisible();
   expect(await header.evaluate((element) =>
     element.getBoundingClientRect().bottom <=
-      element.closest('[role="dialog"]')!.querySelector('.drawer-content-body')!
+      element.closest('[role="dialog"]')!.querySelector('[data-slot="sheet-scroll"]')!
         .getBoundingClientRect().top + 1
   )).toBe(true);
 });
@@ -3105,9 +3177,9 @@ test("keeps resource row hover readable and free of descendant backgrounds", asy
   await row.hover();
   await page.waitForTimeout(200);
 
-  await row
-    .getByRole("checkbox", { name: "选择数据集 分类回归集" })
-    .check({ force: true });
+  const datasetCheckbox = row.locator('input[type="checkbox"]');
+  await expect(datasetCheckbox).toHaveAttribute("aria-label", "选择数据集 分类回归集");
+  await datasetCheckbox.check({ force: true });
   await expect(row).toHaveAttribute("data-selected", "true");
   await page.waitForTimeout(200);
   const selectedState = await row.evaluate((element) => ({
@@ -3145,7 +3217,7 @@ for (const language of ["zh-CN", "en"] as const) {
         }
       }
       const run = page.locator(".resource-data-table tbody tr").first();
-      await run.getByRole("checkbox").focus();
+      await run.locator('input[type="checkbox"]').focus();
       await page.keyboard.press("Space");
       await expect(run).toHaveAttribute("data-selected", "true");
       await run.hover();
@@ -3162,7 +3234,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.goto("/solution-templates");
       await page.locator(".page-header-actions .primary-button").click();
       const dialog = page.getByRole("dialog");
-      await dialog.locator(".select__trigger").first().click();
+      await dialog.locator('[data-slot="select-trigger"]').first().click();
       const options = page.getByRole("option");
       expect(await options.count()).toBeGreaterThan(0);
       for (const option of await options.all()) {
@@ -3372,7 +3444,7 @@ test("keeps every primary route within the monochrome token palette", async ({ p
     });
   expect(tableHeader).toEqual({
     color: "rgb(99, 99, 99)",
-    background: "rgb(246, 246, 246)"
+    background: "rgb(243, 243, 243)"
   });
 
   for (const width of [1440, 375]) {
@@ -3406,7 +3478,7 @@ test("keeps narrow authoring controls readable", async ({ page }) => {
   await editorStage(metricDialog, "metrics");
   await appendField(metricDialog.locator(".template-metric-list"), "latency");
   await metricDialog.getByRole("button", { name: "编辑指标 latency", exact: true }).click();
-  const direction = page.getByRole("dialog", { name: "编辑指标", exact: true }).locator('.select__trigger[aria-label="指标字段.direction"]').first();
+  const direction = page.getByRole("dialog", { name: "编辑指标", exact: true }).locator('[data-slot="select-trigger"][aria-label="指标字段.direction"]').first();
   await direction.click();
   await page.getByRole("option", { name: "越低越好", exact: true }).click();
   await expect(direction).toContainText("越低越好");
@@ -3414,14 +3486,16 @@ test("keeps narrow authoring controls readable", async ({ page }) => {
   expect(directionBounds).not.toBeNull();
   expect(directionBounds!.height).toBeLessThanOrEqual(42);
   expect(
-    await direction.evaluate((element) => element.scrollHeight <= element.clientHeight + 1)
+    await direction.locator('[data-slot="select-value"]').evaluate(
+      (element) => element.scrollWidth <= element.clientWidth + 1
+    )
   ).toBe(true);
 
   await page.goto("/solution-templates");
   await page.getByRole("button", { name: "创建模板" }).click();
   await editorStage(page.getByRole("dialog"), "advanced");
   await page.getByRole("dialog").locator('[data-editor-section="advanced"]').getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  const codeEditor = page.getByRole("dialog").locator("textarea.code-editor").first();
+  const codeEditor = page.getByRole("dialog").locator("textarea.code-editor, .code-editor textarea").first();
   expect(await codeEditor.getAttribute("wrap")).toBe("off");
   expect(
     await codeEditor.evaluate((element) => getComputedStyle(element).whiteSpace)
@@ -3438,7 +3512,7 @@ test("renders plan solution choices without undefined metadata", async ({ page }
   await expect(dialog.getByText(/undefined/)).toHaveCount(0);
 });
 
-test("uses HeroUI controls for every visible search and select field", async ({ page }) => {
+test("uses Shenlan UI controls for every visible search and select field", async ({ page }) => {
   await mockWorkspace(page, true);
   for (const path of [
     "/tasks",
@@ -3563,11 +3637,11 @@ test("keeps Select values centered and ordinary structure quiet", async ({ page 
   await page.goto("/solutions");
   await page.getByRole("button", { name: "创建方案" }).first().click();
   const solutionDialog = page.getByRole("dialog");
-  const longTrigger = solutionDialog.locator(".library-select .select__trigger").first();
+  const longTrigger = solutionDialog.locator('.library-select [data-slot="select-trigger"]').first();
   await expect(longTrigger).toBeVisible();
   const truncation = await longTrigger.evaluate((trigger) => {
-    const value = trigger.querySelector(".select__value") as HTMLElement;
-    const indicator = trigger.querySelector(".select__indicator")!;
+    const value = trigger.querySelector('[data-slot="select-value"]') as HTMLElement;
+    const indicator = trigger.querySelector(":scope > svg")!;
     return {
       hasOverflow: value.scrollWidth > value.clientWidth,
       valueInsideTrigger:
@@ -3604,7 +3678,7 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
   const search = page.getByRole("searchbox", { name: "搜索评测模板" });
   await search.focus();
   const searchFocus = await search.evaluate((input) => {
-    const group = input.closest(".search-field__group")!;
+    const group = input.closest('[data-slot="input-surface"]')!;
     const inputStyle = getComputedStyle(input);
     const groupStyle = getComputedStyle(group);
     return {
@@ -3636,7 +3710,7 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
   await clear.evaluate((button) => button.focus());
   const clearFocus = await clear.evaluate((button) => {
     const style = getComputedStyle(button);
-    const group = button.closest(".search-field__group")!;
+    const group = button.closest('[data-slot="input-surface"]')!;
     return {
       outlineWidth: style.outlineWidth,
       outlineStyle: style.outlineStyle,
@@ -3650,12 +3724,16 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
   expect(clearFocus.groupRing).not.toBe("none");
 
   await page.goto("/solution-templates");
-  const selectTrigger = page.locator(".library-select .select__trigger").first();
+  const selectTrigger = page.locator('.library-select [data-slot="select-trigger"]').first();
   await selectTrigger.focus();
   const selectFocus = await selectTrigger.evaluate((trigger) => {
-    const value = trigger.querySelector(".select__value")!;
-    const indicator = trigger.querySelector(".select__indicator")!;
+    const surface = trigger.closest('[data-slot="select-surface"]')!;
+    const value = trigger.querySelector('[data-slot="select-value"]')!;
+    const indicator = trigger.querySelector(":scope > svg")!;
     return {
+      surfaceOutlineWidth: getComputedStyle(surface).outlineWidth,
+      surfaceOutlineStyle: getComputedStyle(surface).outlineStyle,
+      surfaceBoxShadow: getComputedStyle(surface).boxShadow,
       triggerOutlineWidth: getComputedStyle(trigger).outlineWidth,
       triggerOutlineStyle: getComputedStyle(trigger).outlineStyle,
       triggerBoxShadow: getComputedStyle(trigger).boxShadow,
@@ -3667,9 +3745,12 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
       indicatorBoxShadow: getComputedStyle(indicator).boxShadow
     };
   });
-  const triggerHasOutline = selectFocus.triggerOutlineStyle !== "none" && selectFocus.triggerOutlineWidth !== "0px";
-  const triggerHasBoxShadow = selectFocus.triggerBoxShadow !== "none";
-  expect(Number(triggerHasOutline) + Number(triggerHasBoxShadow)).toBe(1);
+  const surfaceHasOutline =
+    selectFocus.surfaceOutlineStyle !== "none" && selectFocus.surfaceOutlineWidth !== "0px";
+  const surfaceHasBoxShadow = selectFocus.surfaceBoxShadow !== "none";
+  expect(Number(surfaceHasOutline) + Number(surfaceHasBoxShadow)).toBe(1);
+  expect(selectFocus.triggerOutlineStyle).toBe("none");
+  expect(selectFocus.triggerBoxShadow).toBe("none");
   expect(selectFocus.valueOutlineStyle).toBe("none");
   expect(selectFocus.valueBoxShadow).toBe("none");
   expect(selectFocus.indicatorOutlineStyle).toBe("none");
@@ -3796,11 +3877,12 @@ test("synchronizes late SolutionTemplate options with the controlled value", asy
   await page.goto("/solutions");
   await page.getByRole("button", { name: "创建方案" }).click();
   const dialog = page.getByRole("dialog");
-  await expect(dialog.locator(".library-select .select__trigger").first()).toContainText(
+  await expect(dialog.locator('.library-select [data-slot="select-trigger"]').first()).toContainText(
     "OpenAI Compatible Chat"
   );
-  await expect(dialog.getByLabel("base_url · 必填", { exact: true })).toBeHidden();
-  await expect(dialog.getByLabel("base_url · 必填", { exact: true })).toHaveValue(
+  await dialog.getByLabel("方案实例名称", { exact: true }).fill("Late template solution");
+  await editorStage(dialog, "parameters");
+  await expect(dialog.getByLabel("base_url", { exact: true })).toHaveValue(
     "https://api.example.com/v1"
   );
 });
@@ -3889,9 +3971,16 @@ test("selects template rows and exports them as a batch", async ({ page }) => {
   await mockWorkspace(page);
   await page.goto("/solution-templates");
 
+  const templateCheckbox = page.getByRole("checkbox", {
+    name: "选择模板 OpenAI Compatible Chat",
+    exact: true
+  });
   await page
-    .getByRole("checkbox", { name: "选择模板 OpenAI Compatible Chat" })
-    .check({ force: true });
+    .locator('[data-slot="checkbox"]')
+    .filter({ has: templateCheckbox })
+    .locator('[data-slot="checkbox-control"]')
+    .click();
+  await expect(templateCheckbox).toBeChecked();
   await expect(page.getByText("已选择 1 项")).toBeVisible();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "导出选中" }).click();
@@ -3926,9 +4015,16 @@ test("imports and exports evaluation templates in batch", async ({ page }) => {
   await mockWorkspace(page);
   await page.goto("/evaluation-templates");
 
+  const evaluationCheckbox = page.getByRole("checkbox", {
+    name: "选择评测模板 分类评测",
+    exact: true
+  });
   await page
-    .getByRole("checkbox", { name: "选择评测模板 分类评测" })
-    .check({ force: true });
+    .locator('[data-slot="checkbox"]')
+    .filter({ has: evaluationCheckbox })
+    .locator('[data-slot="checkbox-control"]')
+    .click();
+  await expect(evaluationCheckbox).toBeChecked();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "导出选中" }).click();
   expect((await download).suggestedFilename()).toBe("evaluation-templates-1.json");
@@ -4011,11 +4107,11 @@ test("matches the inspected SaaS drawer composition across languages and widths"
     await expect(dialog).toBeVisible();
     await waitForDrawerSettled(page);
     const bounds = await dialog.boundingBox();
-    expect(bounds!.width).toBe(width > 620 ? 720 : width);
-    await expect(dialog.locator(".drawer-topbar .drawer-title")).toHaveCSS(
+    expect(bounds!.width).toBe(width > 620 ? 760 : width);
+    await expect(dialog.locator('[data-slot="sheet-header"] .drawer-title')).toHaveCSS(
       "font-size", width > 620 ? "24px" : "22px"
     );
-    await expect(dialog.locator(".drawer-topbar")).toHaveCSS("border-bottom-width", "0px");
+    await expect(dialog.locator('[data-slot="sheet-header"]')).toHaveCSS("border-bottom-width", "0px");
     await expect(dialog.getByRole("textbox", { name: "名称", exact: true })).toHaveValue("OpenAI Compatible Chat");
     await expect(dialog.locator(".resource-editor-identity")).toContainText("v1");
     await editorStage(dialog, "parameters");
@@ -4027,14 +4123,14 @@ test("matches the inspected SaaS drawer composition across languages and widths"
     const titleLeft = await dialog.locator(".drawer-title").boundingBox();
     const identityLeft = await dialog.locator(".resource-editor-identity").boundingBox();
     expect(Math.abs(titleLeft!.x - identityLeft!.x)).toBeLessThan(1);
-    await expect(page.locator('[data-slot="drawer-backdrop"]')).toHaveCSS("backdrop-filter", "none");
+    await expect(page.locator('[data-slot="sheet-overlay"]')).toHaveCSS("backdrop-filter", "none");
     const referenceRow = dialog.locator(".parameter-reference-row").first();
     await expect(referenceRow).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     await expect(referenceRow).toHaveCSS("border-top-width", "0px");
     const step = dialog.locator('.editor-step-navigation [aria-current="step"]');
     await expect(step).toBeVisible();
     const titleBefore = await dialog.locator(".drawer-title").boundingBox();
-    await dialog.locator(".drawer-content-body").evaluate(element => { element.scrollTop = element.scrollHeight; });
+    await dialog.locator('[data-slot="sheet-scroll"]').evaluate(element => { element.scrollTop = element.scrollHeight; });
     const titleAfter = await dialog.locator(".drawer-title").boundingBox();
     expect(titleAfter!.y).toBe(titleBefore!.y);
     await page.screenshot({ path: test.info().outputPath(`${width}-saas-drawer-zh.png`) });
@@ -4209,7 +4305,10 @@ test.describe("quiet workbench interaction evidence", () => {
     await page.goto("/tasks");
     const row = page.locator(".resource-data-table tbody tr").first();
     await row.hover();
-    await page.getByRole("checkbox", { name: "选择任务 文本分类" }).check({ force: true });
+    const taskCheckbox = row.locator('input[type="checkbox"]');
+    await expect(row.locator('[data-slot="checkbox-indicator"]')).toBeVisible();
+    await expect(taskCheckbox).toHaveAttribute("aria-label", "选择任务 文本分类");
+    await taskCheckbox.check({ force: true });
     await expect(row).toHaveAttribute("data-selected", "true");
     await expect(row.locator(".resource-mobile-summary")).toHaveCSS("color", "rgb(54, 54, 54)");
     await expect(row.locator(".resource-mobile-summary-label").first()).toHaveCSS("color", "rgb(54, 54, 54)");
@@ -4224,10 +4323,10 @@ test.describe("quiet workbench interaction evidence", () => {
     await create.click();
     await waitForDrawerSettled(page);
     const dialog = page.getByRole("dialog");
-    const title = dialog.locator(".drawer-topbar .drawer-title");
+    const title = dialog.locator('[data-slot="sheet-header"] .drawer-title');
     await expect(title).toBeVisible();
     const before = await title.boundingBox();
-    await dialog.locator(".drawer-content-body").evaluate((element) => {
+    await dialog.locator('[data-slot="sheet-scroll"]').evaluate((element) => {
       element.scrollTop = 500;
     });
     const after = await title.boundingBox();

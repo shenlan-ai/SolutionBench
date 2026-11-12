@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { api } from "./api";
 import { t } from "./i18n";
 import { reviewModeLabel, reviewStatusLabel, reviewVerdictLabel, reviewVisibilityLabel } from "./labels";
-import { Checkbox } from "./components/ui/checkbox";
+import { Checkbox, Input } from "./components/shenlan-controls";
 import { LibrarySelect } from "./components/library-controls";
 import type { ReviewItem, ReviewSession } from "./types";
 import { Button, Field, EmptyState, DefinitionGrid, formatCell, formatError, InlineError, LoadingState } from "./ui";
@@ -273,7 +273,11 @@ function ReviewRow({
         />
       </td>
       <td>
-        <input value={reviewer} onChange={(event) => setReviewer(event.target.value)} />
+        <Input
+          aria-label={t("评审员")}
+          value={reviewer}
+          onChange={(event) => setReviewer(event.target.value)}
+        />
       </td>
       <td>
         <div className="review-output-fields">
@@ -329,7 +333,8 @@ function ReviewRow({
               return (
                 <label key={name}>
                   <span>{name}</span>
-                  <input
+                  <Input
+                    aria-label={name}
                     type="number"
                     value={typeof value === "number" ? value : ""}
                     onChange={(event) =>
@@ -342,14 +347,15 @@ function ReviewRow({
             return (
               <label key={name}>
                 <span>{name}</span>
-                <input
+                <Input
+                  aria-label={name}
                   value={typeof value === "string" ? value : value === undefined ? "" : String(value)}
                   onChange={(event) => change(event.target.value)}
                 />
               </label>
             );
           })}
-          <input
+          <Input
             aria-label={t("备注")}
             placeholder={t("备注")}
             value={notes}
@@ -383,7 +389,8 @@ function ReviewRow({
                   { value: "uncertain", label: reviewVerdictLabel("uncertain") }
                 ]}
               />
-              <input
+              <Input
+                aria-label={t("仲裁人")}
                 placeholder={t("仲裁人")}
                 value={adjudicator}
                 onChange={(event) => setAdjudicator(event.target.value)}

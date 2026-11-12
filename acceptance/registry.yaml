@@ -1,5 +1,5 @@
-version: 85
-updated_at: "2026-11-11"
+version: 86
+updated_at: "2026-11-12"
 
 criteria:
   - id: ACC-FRONTEND-CIRCULAR-CONFORMANCE-001
@@ -74,7 +74,7 @@ criteria:
     statement: >
       工作台导航、页头、业务区块、适用目录行、流程步骤、详情层内容与真实核心操作结果 SHALL 提供分层且可中断的进场/落定反馈；
       七类资源目录的多选操作栏 SHALL 随真实选择状态建立/收束，统一编辑 Drawer 配置与上下文 SHALL 以面板进入动效衔接；
-      SHALL 保持 Router 与 HeroUI Drawer 的焦点、状态语义，筛选和普通刷新不重播整页，长列表错峰有界且键盘焦点立即显现；
+      SHALL 保持 Router 与 `@shenlan/ui` Drawer 的焦点、状态语义，筛选和普通刷新不重播整页，长列表错峰有界且键盘焦点立即显现；
       Run 真实进度 SHALL 平滑变化到业务值且在 100% 有可观察的完成收束。
       prefers-reduced-motion 启用或运行中切换 SHALL 即时呈现完整内容及真实业务状态。
     verification:
@@ -93,7 +93,7 @@ criteria:
     statement: >
       数据集目录 SHALL 按名称和说明搜索，区分无匹配与空目录，并展示版本号最大的已发布版本及其用例数。
       SHALL 不依赖接口排序、不累加历史版本、保留真实零；版本加载失败 SHALL 提供组件库重试且不得伪显示 0。
-      SHALL 使用 HeroUI 搜索与表格、Animate UI 操作按钮、相邻统一问号，显示有层级的区域标题、可读表头和完整长名称。
+      SHALL 使用 `@shenlan/ui` 搜索、表格与操作按钮、相邻统一问号，显示有层级的区域标题、可读表头和完整长名称。
       本项首版曾否决并精确回退；2026-10-24 用户明确通过重做版本，作为当前已保留行为。
     verification:
       - command: pnpm --dir apps/web exec playwright test e2e/dataset-catalog.spec.ts --project=chromium
@@ -396,7 +396,7 @@ criteria:
     status: active
     statement: >
       共享指标配置 SHALL 移除公式示例，将试算按钮放在计算公式标题右侧，并直接展示异常处理方式。
-      HeroUI 试算弹窗 SHALL 支持当前公式的字段/JSON 样例、真实结果及错误，防止重复提交和旧响应覆盖。
+      `@shenlan/ui` 试算弹窗 SHALL 支持当前公式的字段/JSON 样例、真实结果及错误，防止重复提交和旧响应覆盖。
       关闭 SHALL 保留父草稿并归还按钮焦点，重开保留内存样例；双语、键盘、滚动与320px布局 SHALL 可达。
     verification:
       - command: go run ./packages/dev/cmd/solutionbench-dev build
@@ -1323,10 +1323,10 @@ criteria:
 
   - id: ACC-WEB-ANIMATE-001
     version: 1
-    title: Animate UI 工作台视觉系统
+    title: Shenlan UI 工作台视觉系统
     status: active
     statement: |
-      The Web application SHALL use Animate UI registry components and Motion
+      The Web application SHALL use `@shenlan/ui` components and Motion
       for navigation, tabs, tooltips, progress, and numeric feedback while
       preserving keyboard accessibility, responsive operation, semantic
       business behavior, and prefers-reduced-motion handling.
@@ -1360,12 +1360,12 @@ criteria:
 
   - id: ACC-WEB-MONOCHROME-001
     version: 1
-    title: Animate UI 风格黑白工作台
+    title: Shenlan UI 黑白工作台
     status: active
     statement: |
       The Web application SHALL use white, black, and neutral gray as its
       dominant palette, following the restrained visual language of the
-      Animate UI website. Primary actions, navigation selection, progress,
+      `@shenlan/ui` workbench system. Primary actions, navigation selection, progress,
       and active states SHALL use black. Failure and running states MAY use
       limited semantic colors, but no decorative or brand accent color SHALL
       dominate the interface.
@@ -1789,12 +1789,12 @@ criteria:
     title: 表格优先、抽屉详情与中英文切换
     status: active
     statement: |
-      Resource directory pages SHALL use HeroUI tables as the primary
-      comparison surface, SHALL open details and authoring forms in HeroUI
+      Resource directory pages SHALL use `@shenlan/ui` tables as the primary
+      comparison surface, SHALL open details and authoring forms in `@shenlan/ui`
       Drawers, SHALL support selected-row template export and multi-file
       template import, and SHALL render every static interface string in the
-      selected Chinese or English language. Animate UI SHALL be used first
-      for interactions it provides.
+      selected Chinese or English language. Shared `@shenlan/ui` controls SHALL
+      be used for interactions they provide.
     verification:
       - command: node scripts/check-web-i18n.mjs
       - command: pnpm --dir apps/web test
@@ -1834,7 +1834,7 @@ criteria:
       The Web application SHALL use the Graphite Ledger visual system with
       near-black ink, cool neutral surfaces, white content surfaces, a
       restrained cobalt accent, semantic status colors, Outfit, IBM Plex Mono,
-      Lucide, HeroUI, and Animate UI; SHALL keep colors tokenized; and SHALL
+      Lucide and `@shenlan/ui`; SHALL keep colors tokenized; and SHALL
       remain stable at 320, 375, 960, 1100, and 1440px widths and 200% text
       scaling.
     verification:
@@ -2108,7 +2108,7 @@ criteria:
     status: active
     statement: >
       对象/数组、Task契约、模板参数/Manifest、指标/插件/人工评审、方案嵌套参数/输出映射及Plan扩展
-      SHALL 复用HeroUI字段列表，底部加号新增并聚焦新行，无管理按钮或空白尾行；
+      SHALL 复用 `@shenlan/ui` 字段控件与共享字段列表组合，底部加号新增并聚焦新行，无管理按钮或空白尾行；
       指标、数组、参数和计划评测方法 SHALL 使用左侧六点手柄拖动排序，支持触屏与键盘，并隔离嵌套列表。普通复杂值 SHALL 默认在行下方全宽展开；
       评测模板指标业务列表 SHALL 使用名称、编辑、删除列，具体参数 SHALL 在单指标弹窗中沿用普通三列字段列表；
       固定保护、改名校验、类型、排序、0/false、空集合、JSON、Manifest联动与optional SHALL 保持，
@@ -2225,3 +2225,26 @@ criteria:
       - command: pnpm --dir apps/web lint
       - command: pnpm --dir apps/web build
     introduced_by: openspec/changes/workbench-typography-layout-v1
+
+  - id: ACC-SHENLAN-UI-MIGRATION-001
+    version: 1
+    title: 工作台切换到 Shenlan UI 组件库
+    status: active
+    statement: >
+      Web 工作台 SHALL 以本地 `@shenlan/ui@0.1.0-alpha.0` 作为共享按钮、表单、选择、复选框、表格、Tabs、Tooltip、Drawer、Dialog 和反馈控件的主实现来源，
+      SHALL 移除 HeroUI、Base UI、Radix/shadcn 包装层和本地 Animate UI 源码依赖，并 SHALL 仅保留无法由目标库公开能力等价替代的应用语义组合或不可见原生输入。
+      迁移 SHALL 保持路由、不可变资源编辑、双语、键盘与指针焦点、pending、校验、危险操作确认和桌面目标视口行为；
+      SHALL 提供同一 fixture、语言与视口下的 legacy/current 截图，并记录目标库造成的预期视觉差异与未验证限制。
+    verification:
+      - command: node scripts/check-web-design-system.mjs
+      - command: pnpm --dir apps/web test
+      - command: pnpm --dir apps/web typecheck
+      - command: pnpm --dir apps/web lint
+      - command: pnpm --dir apps/web build
+      - command: pnpm --dir apps/web exec playwright test e2e/workspace.spec.ts --project=chromium --workers=1
+      - command: pnpm --dir apps/web exec playwright test e2e/disclosure.spec.ts --project=chromium --workers=1
+      - command: pnpm --dir apps/web exec playwright test e2e/shenlan-ui-comparison.spec.ts --project=chromium --workers=1
+      - command: pnpm --dir apps/web test:e2e -- --project=chromium --workers=4
+      - command: D:\Devtools\openspec\openspec.cmd validate --all --strict --no-interactive
+      - command: go run ./packages/dev/cmd/solutionbench-dev verify
+    introduced_by: openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1

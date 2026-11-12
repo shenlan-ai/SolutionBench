@@ -189,7 +189,9 @@ describe("App", () => {
     expect(within(dialog).getByRole("textbox", { name: "名称" })).toHaveValue("OpenAI Compatible Chat");
     expect(within(dialog).getByRole("button", { name: "导出 JSON" })).toBeInTheDocument();
     expect(within(dialog).queryByRole("button", { name: "编辑方案模板" })).not.toBeInTheDocument();
-    fireEvent.click(dialog.querySelector('[data-editor-target="parameters"]')!);
+    fireEvent.click(
+      dialog.querySelector('[data-editor-target="parameters"] button')!
+    );
     expect(dialog.querySelectorAll(".template-parameter-editor .field-list-row")).toHaveLength(2);
     expect(within(dialog).getAllByDisplayValue("base_url")).toHaveLength(1);
     expect(within(dialog).getAllByDisplayValue("temperature")).toHaveLength(1);
@@ -201,7 +203,9 @@ describe("App", () => {
     fireEvent.click(await screen.findByRole("button", { name: "编辑 分类评测" }));
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getByRole("heading", { name: "编辑评测模板" })).toBeInTheDocument();
-    fireEvent.click(dialog.querySelector('[data-editor-target="metrics"]')!);
+    fireEvent.click(
+      dialog.querySelector('[data-editor-target="metrics"] button')!
+    );
     expect(within(dialog).getByRole("textbox", { name: "指标名称" })).toHaveValue("accuracy");
     expect(within(dialog).getByRole("button", { name: "编辑指标 accuracy" })).toBeInTheDocument();
   });
@@ -212,12 +216,12 @@ describe("App", () => {
     fireEvent.click(await screen.findByRole("button", { name: "编辑 分类服务" }));
     const dialog = await screen.findByRole("dialog");
     expect(await within(dialog).findByRole("textbox", { name: "方案实例名称" })).toHaveValue("分类服务");
-    fireEvent.mouseDown(within(dialog).getByRole("tab", { name: "固化快照" }), { button: 0, ctrlKey: false });
+    fireEvent.click(within(dialog).getByRole("tab", { name: "固化快照" }));
     await waitFor(() => expect(within(dialog).getByText("来源模板", { exact: true })).toBeVisible());
     expect(within(dialog).getByText("目标任务", { exact: true })).toBeVisible();
     fireEvent.click(within(dialog).getByRole("tab", { name: "执行配置" }));
     expect(dialog.querySelector(".solution-config-code")?.textContent).toContain("temperature");
-    fireEvent.mouseDown(within(dialog).getByRole("tab", { name: "配置" }), { button: 0, ctrlKey: false });
+    fireEvent.click(within(dialog).getByRole("tab", { name: "配置" }));
     expect(within(dialog).getByRole("textbox", { name: "方案实例名称" })).toHaveValue("分类服务");
   });
 
@@ -227,7 +231,9 @@ describe("App", () => {
     fireEvent.click(await screen.findByRole("button", { name: "编辑 OCR" }));
     const dialog = await screen.findByRole("dialog");
     expect(within(dialog).getByRole("textbox", { name: "名称" })).toHaveValue("OCR");
-    fireEvent.click(dialog.querySelector('[data-editor-target="contract"]')!);
+    fireEvent.click(
+      dialog.querySelector('[data-editor-target="contract"] button')!
+    );
     expect(within(dialog).getByRole("heading", { name: "数据契约" })).toBeVisible();
     expect(within(dialog).getByText("参考输出结构", { exact: true })).toBeVisible();
     expect(within(dialog).getByText("资源附件结构", { exact: true })).toBeVisible();

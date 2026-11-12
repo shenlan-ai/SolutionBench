@@ -1,13 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
-import {
-  DateField,
-  Label,
-  Switch,
-  TimeField
-} from "@heroui/react";
-import { I18nProvider as AriaI18nProvider } from "react-aria-components";
-import type { CalendarDate, Time } from "@internationalized/date";
+import { SlSwitch } from "@shenlan/ui";
+import { parseDate, parseTime, type CalendarDate, type Time } from "@internationalized/date";
 import {
   CalendarClock,
   Check,
@@ -19,17 +13,17 @@ import {
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
 import { api } from "../api";
-import { Badge } from "../components/ui/badge";
-import { Input } from "../components/ui/input";
-import { LibrarySearchField, LibrarySelect } from "../components/library-controls";
-import { ResourceTable } from "../components/resource-table";
 import {
+  Badge,
+  Input,
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle
-} from "../components/ui/sheet";
+} from "../components/shenlan-controls";
+import { LibrarySearchField, LibrarySelect } from "../components/library-controls";
+import { ResourceTable } from "../components/resource-table";
 import { t, useI18n } from "../i18n";
 import {
   defaultScheduleWallTime,
@@ -387,7 +381,6 @@ function ScheduleEditor({
   onSaved: (schedule: RegressionSchedule) => void | Promise<void>;
   onPendingChange: (pending: boolean) => void;
 }) {
-  const { language } = useI18n();
   const { plans } = useWorkspaceData();
   const form = useRef<HTMLFormElement>(null);
   const initialTimeZone =
@@ -440,7 +433,7 @@ function ScheduleEditor({
       requestAnimationFrame(() => {
         form.current
           ?.querySelector<HTMLElement>(
-            'input[aria-invalid="true"], [data-invalid="true"] input, [data-invalid="true"] [role="spinbutton"], [data-invalid="true"] .select__trigger'
+            'input[aria-invalid="true"], [data-invalid="true"] input, [data-invalid="true"] [role="spinbutton"], [data-invalid="true"] [data-slot="select-trigger"]'
           )
           ?.focus({ preventScroll: true });
       });
@@ -460,7 +453,6 @@ function ScheduleEditor({
   };
 
   return (
-    <AriaI18nProvider locale={language}>
     <form
       ref={form}
       className="sheet-form editor-form schedule-editor"
@@ -553,34 +545,38 @@ function ScheduleEditor({
             />
           </Field>
           <Field label={t("下次运行日期")}>
-            <DateField
+            <Input
+              type="text"
               aria-label={t("下次运行日期")}
-              value={date}
-              onChange={setDate}
-              isDisabled={mutation.isPending}
-              isInvalid={Boolean(errors.next_run_at)}
-            >
-              <DateField.Group>
-                <DateField.Input>
-                  {(segment) => <DateField.Segment segment={segment} />}
-                </DateField.Input>
-              </DateField.Group>
-            </DateField>
+              value={date ? `${date.year}-${String(date.month).padStart(2, "0")}-${String(date.day).padStart(2, "0")}` : ""}
+              disabled={mutation.isPending}
+              aria-invalid={Boolean(errors.next_run_at)}
+              placeholder="YYYY-MM-DD"
+              onChange={event => {
+                try {
+                  setDate(parseDate(event.target.value));
+                } catch {
+                  setDate(null);
+                }
+              }}
+            />
           </Field>
           <Field label={t("下次运行时间")}>
-            <TimeField
+            <Input
+              type="text"
               aria-label={t("下次运行时间")}
-              value={time}
-              onChange={setTime}
-              isDisabled={mutation.isPending}
-              isInvalid={Boolean(errors.next_run_at)}
-            >
-              <TimeField.Group>
-                <TimeField.Input>
-                  {(segment) => <TimeField.Segment segment={segment} />}
-                </TimeField.Input>
-              </TimeField.Group>
-            </TimeField>
+              value={time ? `${String(time.hour).padStart(2, "0")}:${String(time.minute).padStart(2, "0")}` : ""}
+              disabled={mutation.isPending}
+              aria-invalid={Boolean(errors.next_run_at)}
+              placeholder="HH:mm"
+              onChange={event => {
+                try {
+                  setTime(parseTime(event.target.value));
+                } catch {
+                  setTime(null);
+                }
+              }}
+            />
           </Field>
         </div>
         {errors.next_run_at ? (
@@ -632,16 +628,13 @@ function ScheduleEditor({
             <strong>{t("启用自动调度")}</strong>
             <small>{t("停用后仍可编辑或重新启用，但不会触发。")}</small>
           </div>
-          <Switch
-            isSelected={enabled}
-            isDisabled={mutation.isPending}
-            onChange={setEnabled}
+          <SlSwitch
+            checked={enabled}
+            disabled={mutation.isPending}
+            onCheckedChange={setEnabled}
           >
-            <Switch.Content>
-              <Switch.Control><Switch.Thumb /></Switch.Control>
-              <Label>{enabled ? t("已启用") : t("已停用")}</Label>
-            </Switch.Content>
-          </Switch>
+            {enabled ? t("已启用") : t("已停用")}
+          </SlSwitch>
         </div>
       </section>
 
@@ -656,7 +649,6 @@ function ScheduleEditor({
         </Button>
       </div>
     </form>
-    </AriaI18nProvider>
   );
 }
 

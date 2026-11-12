@@ -47,7 +47,7 @@ export function EditorForm({ as: Root = "div", steps, children, disabled = false
     if (previous.current === currentStep) return;
     previous.current = currentStep;
     const frame = requestAnimationFrame(() => {
-      const body = root.current?.closest<HTMLElement>(".editor-drawer-body");
+      const body = root.current?.closest<HTMLElement>('[data-slot="sheet-scroll"]');
       if (body) body.scrollTop = 0;
       const section = root.current?.querySelector<HTMLElement>(`[data-editor-section="${currentStep}"]`);
       const invalid = section?.querySelector<HTMLInputElement>("input:invalid, textarea:invalid");

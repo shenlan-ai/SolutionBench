@@ -15,7 +15,7 @@ for (const language of ["zh-CN", "en"] as const) {
       });
       await page.goto("/plans/plan-1");
       const drawer = page.getByRole("dialog");
-      await drawer.locator('[data-editor-target="plan-execution"]').click();
+      await drawer.locator('[data-editor-target="plan-execution"] button').click();
       await expect(drawer.getByRole("button", { name: language === "en" ? "Slices and advanced policies" : "切片与高级策略", exact: true })).toHaveCount(0);
       const fixed = drawer.locator("[data-plan-execution-fields]");
       await expect(fixed.locator("input")).toHaveCount(10);
@@ -27,12 +27,12 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.keyboard.press("Shift+Tab");
       await expect(concurrency).toBeFocused();
       await concurrency.fill("");
-      await drawer.locator('[data-editor-target="basics"]').click();
+      await drawer.locator('[data-editor-target="basics"] button').click();
       await expect(concurrency).toBeVisible();
       await expect(concurrency).toHaveAttribute("aria-invalid", "true");
       await concurrency.fill("8");
       await drawer.getByRole("tab", { name: language === "en" ? "JSON editor" : "JSON 编辑", exact: true }).click();
-      expect(JSON.parse(await drawer.locator("textarea.code-editor").inputValue()).execution_policy).toEqual({ concurrency: 8 });
+      expect(JSON.parse(await drawer.locator("textarea.code-editor, .code-editor textarea").inputValue()).execution_policy).toEqual({ concurrency: 8 });
       await drawer.getByRole("tab", { name: language === "en" ? "Visual editor" : "可视化编辑", exact: true }).click();
       await expect(concurrency).toHaveValue("8");
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -52,7 +52,7 @@ test("new plans use the same fixed execution fields", async ({ page }) => {
   await page.goto("/plans");
   await page.getByRole("button", { name: "新建计划", exact: true }).click();
   const drawer = page.getByRole("dialog");
-  await drawer.locator('[data-editor-target="plan-execution"]').click();
+  await drawer.locator('[data-editor-target="plan-execution"] button').click();
   const fixed = drawer.locator("[data-plan-execution-fields]");
   await expect(fixed.locator("input")).toHaveCount(10);
   await expect(fixed.locator("button, [role=combobox]")).toHaveCount(0);

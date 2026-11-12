@@ -1,28 +1,17 @@
 import { useBlocker } from "@tanstack/react-router";
-import { AlertDialog } from "@heroui/react";
-import { Focusable } from "react-aria-components";
+import { SlDialog } from "@shenlan/ui";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { t } from "./i18n";
 import { Button, formatError, InlineError } from "./ui";
 
-export function useTaskDraftGuard(active: boolean) {
+export function useTaskDraftGuard(active: boolean, resourceName?: string) {
+  const dialogRef = useRef<HTMLElement>(null);
   const dirty = useRef(false);
   const saveHandler = useRef<(() => Promise<void>) | undefined>(undefined);
   const savingRef = useRef(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const registerSave = useCallback((handler: (() => Promise<void>) | undefined) => { saveHandler.current = handler; }, []);
-  const returnFocus = useRef<HTMLElement | null>(null);
-  const restoreFocus = useRef(false);
-  const restoreFrame = useRef(0);
-  useEffect(() => () => cancelAnimationFrame(restoreFrame.current), []);
-  const backdropRef = useCallback((element: HTMLDivElement | null) => {
-    if (element || !restoreFocus.current) return;
-    restoreFrame.current = requestAnimationFrame(() => {
-      restoreFocus.current = false;
-      if (returnFocus.current?.isConnected) returnFocus.current.focus({ preventScroll: true });
-    });
-  }, []);
   const setDirty = useCallback((value: boolean) => { dirty.current = value; }, []);
   const blocker = useBlocker({
     disabled: !active,
@@ -30,13 +19,25 @@ export function useTaskDraftGuard(active: boolean) {
     enableBeforeUnload: () => dirty.current,
     shouldBlockFn: ({ current, next }) => {
       if (!dirty.current || current.pathname === next.pathname) return false;
-      returnFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       return true;
     }
   });
+  useEffect(() => {
+    if (blocker.status !== "blocked") return;
+    let frame = window.requestAnimationFrame(() => {
+      dialogRef.current?.setAttribute("role", "alertdialog");
+      frame = window.requestAnimationFrame(() => {
+        const actions = dialogRef.current?.querySelectorAll<HTMLButtonElement>(
+          '[data-slot="dialog-actions"] button:not([disabled])'
+        );
+        actions?.[0]?.focus({ preventScroll: true });
+      });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [blocker.status]);
   const stay = () => {
     if (savingRef.current) return;
-    if (blocker.status === "blocked") { setError(""); restoreFocus.current = true; blocker.reset(); }
+    if (blocker.status === "blocked") { setError(""); blocker.reset(); }
   };
   const saveAndLeave = async () => {
     if (savingRef.current || blocker.status !== "blocked" || !saveHandler.current) return;
@@ -53,23 +54,28 @@ export function useTaskDraftGuard(active: boolean) {
       setSaving(false);
     }
   };
-  const dialog = <AlertDialog isOpen={blocker.status === "blocked"} onOpenChange={open => { if (!open) stay(); }}>
-    <AlertDialog.Backdrop ref={backdropRef} className="task-draft-backdrop" isDismissable={false} isKeyboardDismissDisabled={saving}>
-      <AlertDialog.Container className="task-draft-container" placement="center" size="md">
-        <AlertDialog.Dialog className="task-draft-confirmation">
-          <div aria-busy={saving} onKeyDown={event => {
-            if (event.key === "Escape") { event.preventDefault(); event.stopPropagation(); stay(); }
-          }}>
-            <AlertDialog.Header className="task-draft-header"><AlertDialog.Heading level={2}>{t("有未保存的修改")}</AlertDialog.Heading></AlertDialog.Header>
-            <AlertDialog.Body className="task-draft-body"><p>{t("是否保存本次任务修改？")}</p>{error ? <InlineError>{error}</InlineError> : null}</AlertDialog.Body>
-            <AlertDialog.Footer className="task-draft-footer">
-              <Button variant="quiet" disabled={saving} onClick={() => { if (!savingRef.current && blocker.status === "blocked") blocker.proceed(); }}>{t("放弃修改")}</Button>
-              <Focusable autoFocus><Button variant="primary" pending={saving} disabled={saving} onClick={() => void saveAndLeave()}>{t("保存并离开")}</Button></Focusable>
-            </AlertDialog.Footer>
-          </div>
-        </AlertDialog.Dialog>
-      </AlertDialog.Container>
-    </AlertDialog.Backdrop>
-  </AlertDialog>;
+  const dialog = <SlDialog
+    ref={dialogRef}
+    open={blocker.status === "blocked"}
+    onOpenChange={open => { if (!open) stay(); }}
+    title={t("有未保存的修改")}
+    description={t("对「{name}」的修改尚未保存。离开后，这些修改将丢失。", {
+      name: resourceName || t("当前 Task")
+    })}
+    size="md"
+    closeOnBackdrop={!saving}
+    className="task-draft-confirmation"
+    actions={
+      <>
+        <Button variant="quiet" disabled={saving} onClick={stay}>{t("继续编辑")}</Button>
+        <Button variant="quiet" disabled={saving} onClick={() => { if (!savingRef.current && blocker.status === "blocked") blocker.proceed(); }}>{t("放弃修改")}</Button>
+        <Button variant="primary" pending={saving} disabled={saving} onClick={() => void saveAndLeave()}>{t("保存并离开")}</Button>
+      </>
+    }
+  >
+    <div className="task-draft-body" aria-busy={saving}>
+      {error ? <InlineError>{error}</InlineError> : null}
+    </div>
+  </SlDialog>;
   return { setDirty, registerSave, dialog };
 }

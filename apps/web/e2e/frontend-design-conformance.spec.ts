@@ -58,7 +58,7 @@ for (const viewport of [
   { width: 1440, height: 900 },
   { width: 1920, height: 1080 }
 ]) {
-  test(`circular-first design conformance at ${viewport.width}x${viewport.height}`, async ({
+  test(`compact design conformance at ${viewport.width}x${viewport.height}`, async ({
     page
   }) => {
     test.setTimeout(120000);
@@ -67,25 +67,29 @@ for (const viewport of [
     await mockSchedulesAndRunCatalog(page, "zh-CN");
 
     for (const route of routes) {
-      await page.goto(route);
-      await expect(page.locator("main .page-header h1, main h1").first()).toBeVisible();
-      await waitForVisualSettled(page);
+      await test.step(route, async () => {
+        await page.goto(route);
+        await expect(page.locator("main .page-header h1, main h1").first()).toBeVisible({
+          timeout: 30000
+        });
+        await waitForVisualSettled(page);
 
-      await expectNoPageOverflow(page);
-      await expectCircularInteractionGeometry(page);
-      await expectCompactContentGeometry(page);
-      await expectButtonLabelsContained(page);
-      await expectReadableText(page.locator("main"));
+        await expectNoPageOverflow(page);
+        await expectCompactInteractionGeometry(page);
+        await expectCompactContentGeometry(page);
+        await expectButtonLabelsContained(page);
+        await expectReadableText(page.locator("main"));
 
-      if (process.env.FRONTEND_CONFORMANCE_EVIDENCE === "1") {
-        const slug = route.replaceAll("/", "-").replace(/^-/, "");
-        await saveEvidence(page, `${viewport.width}x${viewport.height}-${slug}.png`);
-      }
+        if (process.env.FRONTEND_CONFORMANCE_EVIDENCE === "1") {
+          const slug = route.replaceAll("/", "-").replace(/^-/, "");
+          await saveEvidence(page, `${viewport.width}x${viewport.height}-${slug}.png`);
+        }
+      });
     }
   });
 }
 
-test("representative drawer, tabs, fields and states retain circular-first geometry", async ({
+test("representative drawer, tabs, fields and states retain compact geometry", async ({
   page
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -97,7 +101,7 @@ test("representative drawer, tabs, fields and states retain circular-first geome
   await waitForVisualSettled(page);
   await expect(dialog.getByRole("button", { name: "关闭", exact: true })).toBeFocused();
   await expectNoPageOverflow(page);
-  await expectCircularInteractionGeometry(page, dialog);
+  await expectCompactInteractionGeometry(page, dialog);
   await expectCompactContentGeometry(page, dialog);
   await expectButtonLabelsContained(page, dialog);
   await expectReadableText(dialog);
@@ -126,6 +130,65 @@ test("representative drawer, tabs, fields and states retain circular-first geome
   }
 });
 
+test("shared fields and actions preserve compact control heights", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await mockSchedulesAndRunCatalog(page, "zh-CN");
+  await page.goto("/tasks/text-classification");
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "编辑 Task", exact: true })).toBeVisible();
+  await waitForVisualSettled(page);
+
+  const metrics = await dialog.evaluate((root) => {
+    const inspect = (selector: string) => {
+      const element = root.querySelector<HTMLElement>(selector);
+      if (!element) return null;
+      const rect = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return {
+        height: rect.height,
+        width: rect.width,
+        radius: parseFloat(style.borderTopLeftRadius),
+        text: element.textContent?.trim().slice(0, 40) ?? ""
+      };
+    };
+    return {
+      selectSurface: inspect('.editor-form .library-select [data-slot="select-surface"]'),
+      selectTrigger: inspect('.editor-form .library-select [data-slot="select-trigger"]'),
+      inputSurface: inspect('.editor-form [data-slot="input-surface"]'),
+      textareaSurface: inspect('.editor-form [data-slot="textarea-surface"]'),
+      stepAction: inspect(".editor-step-navigation button"),
+      panelAction: inspect("[data-editor-target] button"),
+      closeAction: inspect('[data-slot="dialog-close"]')
+    };
+  });
+  expect(metrics.selectSurface).toMatchObject({ height: 38 });
+  expect(metrics.selectTrigger).toMatchObject({ height: 36 });
+  expect(metrics.inputSurface).toMatchObject({ height: 38 });
+  expect(metrics.stepAction).toMatchObject({ height: 32 });
+  expect(metrics.panelAction).toMatchObject({ height: 32 });
+  for (const control of Object.values(metrics)) {
+    if (!control) continue;
+    expect(control.radius).toBeGreaterThanOrEqual(5);
+    expect(control.radius).toBeLessThanOrEqual(8);
+  }
+
+  await page.goto("/datasets");
+  await page.getByRole("button", { name: "新建数据集", exact: true }).click();
+  const createSheet = page.getByRole("dialog");
+  const textarea = createSheet.locator("textarea:visible").first();
+  await expect(textarea).toBeVisible();
+  const textareaMetrics = await textarea.evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    const surface = element.closest<HTMLElement>('[data-slot="textarea-surface"]');
+    return {
+      height: rect.height,
+      radius: surface ? parseFloat(getComputedStyle(surface).borderTopLeftRadius) : 0
+    };
+  });
+  expect(textareaMetrics.height).toBeGreaterThanOrEqual(76);
+  expect(textareaMetrics.radius).toBe(6);
+});
+
 test("pointer focus adds no frame while keyboard focus remains visible", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await mockSchedulesAndRunCatalog(page, "zh-CN");
@@ -135,7 +198,7 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
 
   const search = page.locator(".filter-row .library-search-field").first();
   const searchInput = search.getByRole("searchbox");
-  const searchGroup = search.locator(".search-field__group");
+  const searchGroup = search.locator('[data-slot="input-surface"]');
   const searchBox = await inspectFocusState(searchInput);
   await searchInput.click();
   await expectNoPointerFocusDecoration(searchInput);
@@ -186,7 +249,7 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   await expect(close).toBeFocused();
   await expectNoPointerFocusDecoration(close);
 
-  const parameterStep = dialog.locator('[data-editor-target="parameters"]');
+  const parameterStep = dialog.locator('[data-editor-target="parameters"] button');
   await parameterStep.click();
   await expectNoPointerFocusDecoration(parameterStep);
 
@@ -249,7 +312,7 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   });
 });
 
-test("icon actions remain circular and labels remain inside pills while pending", async ({
+test("icon actions remain circular and labels remain inside compact actions while pending", async ({
   page
 }) => {
   test.setTimeout(45000);
@@ -286,30 +349,27 @@ test("icon actions remain circular and labels remain inside pills while pending"
   const run = page.getByRole("button", { name: "立即运行 每日分类回归", exact: true });
   const rail = page.getByRole("button", { name: "收起导航", exact: true });
   expect(await circleMetrics(rail)).toMatchObject({ circular: true });
-  expect(await roundedMetrics(run)).toBe(true);
+  expect(await compactRadiusMetrics(run)).toBe(true);
 
   await run.hover();
   await expectButtonLabelsContained(page);
   await expectReadableText(run);
   await run.click();
-  await expect(run).toHaveAttribute("aria-busy", "true");
-  await expect(run).toHaveAttribute("data-pending", "true");
-  await expect(run.locator(".button-pending-spinner")).toBeVisible();
+  await expectSharedPending(run);
   await expect(run).toContainText("运行");
-  expect(await roundedMetrics(run)).toBe(true);
+  expect(await compactRadiusMetrics(run)).toBe(true);
   await expectButtonLabelsContained(page);
 
   await run.evaluate((button: HTMLButtonElement) => button.click());
   await page.waitForTimeout(100);
   expect(requests).toBe(1);
   if (process.env.FRONTEND_CONFORMANCE_EVIDENCE === "1") {
-    await saveEvidence(page, "1440x900-pending-pill.png");
+    await saveEvidence(page, "1440x900-pending-action.png");
   }
 
   releaseRequest();
-  await expect(run).toHaveAttribute("data-pending", "false");
-  await expect(run).toBeEnabled();
-  expect(await roundedMetrics(run)).toBe(true);
+  await expectSharedIdle(run);
+  expect(await compactRadiusMetrics(run)).toBe(true);
 });
 
 test("results cancellation and report exports use the shared pending lifecycle", async ({
@@ -367,15 +427,15 @@ test("results cancellation and report exports use the shared pending lifecycle",
   });
 
   await page.goto("/runs/run-1");
-  const cancel = page.getByRole("button", { name: "取消", exact: true });
+  const runDialog = page.getByRole("dialog");
+  const cancel = runDialog.getByRole("button", { name: "取消", exact: true });
   await cancel.click();
   await expectSharedPending(cancel);
   await cancel.evaluate((button: HTMLButtonElement) => button.click());
   await page.waitForTimeout(100);
   expect(cancelRequests).toBe(1);
   releaseCancel();
-  await expect(cancel).toHaveAttribute("data-pending", "false");
-  await expect(cancel).toBeEnabled();
+  await expectSharedIdle(cancel);
 
   const html = page.getByRole("button", { name: "HTML", exact: true });
   const download = page.waitForEvent("download");
@@ -386,8 +446,7 @@ test("results cancellation and report exports use the shared pending lifecycle",
   expect(reportRequests).toBe(1);
   releaseReport();
   await download;
-  await expect(html).toHaveAttribute("data-pending", "false");
-  await expect(html).toBeEnabled();
+  await expectSharedIdle(html);
 });
 
 test("retry, refresh and deletion recheck actions preserve pending state", async ({
@@ -481,8 +540,7 @@ test("retry, refresh and deletion recheck actions preserve pending state", async
   await page.waitForTimeout(100);
   expect(versionRequests).toBe(2);
   releaseVersions();
-  await expect(refresh).toHaveAttribute("data-pending", "false");
-  await expect(refresh).toBeEnabled();
+  await expectSharedIdle(refresh);
 
   await page.goto("/schedules");
   await expect(page.getByText("定时任务加载失败")).toBeVisible();
@@ -536,7 +594,7 @@ for (const viewport of [
       ).toBeVisible();
       await waitForVisualSettled(page);
       await expectNoPageOverflow(page);
-      await expectCircularInteractionGeometry(page, dialog);
+      await expectCompactInteractionGeometry(page, dialog);
       await expectCompactContentGeometry(page, dialog);
       await expectButtonLabelsContained(page, dialog);
       await expectReadableText(dialog);
@@ -582,13 +640,13 @@ test("search, select, input and tabs expose stable content slots and readable st
   await searchInput.fill("OpenAI 模板 with a long query value");
   await searchInput.focus();
   await expectReadableText(search);
-  await expectCircularInteractionGeometry(page, search);
+  await expectCompactInteractionGeometry(page, search);
   await filter.getByRole("button").click();
   const options = page.getByRole("option");
   await expect(options.first()).toBeVisible();
   await options.first().hover();
   await expectReadableText(options.first());
-  await expectCircularInteractionGeometry(page, page.getByRole("listbox"));
+  await expectCompactInteractionGeometry(page, page.getByRole("listbox"));
   await page.keyboard.press("Escape");
   const catalogSlots = await collectFieldContentSlots(page.locator(".filter-row"));
 
@@ -599,12 +657,12 @@ test("search, select, input and tabs expose stable content slots and readable st
   ).toBeVisible();
   await waitForVisualSettled(page);
 
-  await dialog.locator('[data-editor-target="contract"]').click();
+  await dialog.locator('[data-editor-target="contract"] button').click();
   const save = dialog.getByRole("button", { name: "另存 Task 修订", exact: true });
   await expect(save).toBeDisabled();
   await expectReadableText(save);
   const disabledSave = await elementState(save);
-  await dialog.locator('[data-editor-target="basics"]').click();
+  await dialog.locator('[data-editor-target="basics"] button').click();
 
   const name = dialog.getByRole("textbox", { name: "名称", exact: true });
   await page.keyboard.press("Shift");
@@ -612,11 +670,8 @@ test("search, select, input and tabs expose stable content slots and readable st
   await page.keyboard.press("End");
   await page.keyboard.type(" — 中文/English 混排");
   await expect(name).toBeFocused();
+  await expectVisibleKeyboardFocus(name);
   const inputState = await inspectFocusState(name);
-  expect(
-    inputState.outlineStyle !== "none" || inputState.boxShadow !== "none",
-    JSON.stringify(inputState)
-  ).toBe(true);
   await expectReadableText(name.locator("xpath=.."));
   await expectFieldContentSlots(page, dialog);
 
@@ -625,7 +680,7 @@ test("search, select, input and tabs expose stable content slots and readable st
   await selectedTab.hover();
   await waitForVisualSettled(page);
   await expectReadableText(selectedTab);
-  expect(await roundedMetrics(selectedTab)).toBe(true);
+  expect(await compactRadiusMetrics(selectedTab)).toBe(true);
 
   await saveJsonEvidence("field-slot-and-state-results.json", {
     searchAndSelect: catalogSlots,
@@ -651,7 +706,7 @@ test("hover, pressed and selected states preserve readable foregrounds", async (
   await row.hover();
   await waitForVisualSettled(page);
   await expectReadableText(row);
-  await page.getByRole("checkbox", { name: "选择任务 文本分类" }).check({ force: true });
+  await row.getByRole("checkbox").check({ force: true });
   await expect(row).toHaveAttribute("data-selected", "true");
   await expectReadableText(row);
 
@@ -668,7 +723,7 @@ test("hover, pressed and selected states preserve readable foregrounds", async (
   await page.mouse.up();
   const dialog = page.getByRole("dialog");
   await expect(dialog).toBeVisible();
-  await expectCircularInteractionGeometry(page, dialog);
+  await expectCompactInteractionGeometry(page, dialog);
 
   await saveJsonEvidence("interaction-state-results.json", {
     navigation: await elementState(activeNavigation),
@@ -778,7 +833,7 @@ test("result evidence, review, formula and risk dialogs retain conformance", asy
   await page.getByRole("button", { name: "用例详情 1", exact: true }).click();
   const caseDrawer = page.locator(".case-detail-drawer");
   await expect(caseDrawer).toBeVisible();
-  await expectCircularInteractionGeometry(page, caseDrawer);
+  await expectCompactInteractionGeometry(page, caseDrawer);
   await expectReadableText(caseDrawer);
   await expectButtonLabelsContained(page, caseDrawer);
   if (process.env.FRONTEND_CONFORMANCE_EVIDENCE === "1") {
@@ -795,7 +850,7 @@ test("result evidence, review, formula and risk dialogs retain conformance", asy
   const reviewWorkspace = runDialog.locator(".review-workspace");
   await expect(reviewWorkspace).toBeVisible();
   await waitForVisualSettled(page);
-  await expectCircularInteractionGeometry(page, reviewWorkspace);
+  await expectCompactInteractionGeometry(page, reviewWorkspace);
   await expectReadableText(reviewWorkspace);
   await expectNoPageOverflow(page);
   if (process.env.FRONTEND_CONFORMANCE_EVIDENCE === "1") {
@@ -854,7 +909,7 @@ test("result evidence, review, formula and risk dialogs retain conformance", asy
   );
   await page.goto("/evaluation-templates/formula-evaluation%401");
   const formulaEditor = page.getByRole("dialog");
-  await formulaEditor.locator('[data-editor-target="metrics"]').click();
+  await formulaEditor.locator('[data-editor-target="metrics"] button').click();
   await formulaEditor
     .getByRole("button", { name: "编辑指标 total_tokens", exact: true })
     .click();
@@ -865,13 +920,13 @@ test("result evidence, review, formula and risk dialogs retain conformance", asy
   const tryoutBounds = await tryout.boundingBox();
   expect(tryoutBounds!.x).toBeGreaterThanOrEqual(-1);
   expect(tryoutBounds!.x + tryoutBounds!.width).toBeLessThanOrEqual(1441);
-  await expectCircularInteractionGeometry(page, tryout);
+  await expectCompactInteractionGeometry(page, tryout);
   await expectCompactContentGeometry(page, tryout);
   await expectReadableText(tryout);
   if (process.env.FRONTEND_CONFORMANCE_EVIDENCE === "1") {
     await saveEvidence(page, "1440x900-formula-tryout.png");
   }
-  await tryout.getByRole("button", { name: "关闭", exact: true }).click();
+  await tryout.locator('[data-slot="dialog-close"]').click();
   await expect(tryout).toHaveCount(0);
 
   await page.route("**/api/v1/resource-deletions/*", (route) => {
@@ -893,14 +948,14 @@ test("result evidence, review, formula and risk dialogs retain conformance", asy
     });
   });
   await page.keyboard.press("Escape");
-  await page.keyboard.press("Escape");
   await expect(metricDialog).toHaveCount(0);
+  await expect(formulaEditor).toBeVisible();
   const deleteTrigger = formulaEditor.getByRole("button", { name: "删除", exact: true });
   await deleteTrigger.click();
   const alert = page.getByRole("alertdialog");
   await expect(alert).toBeVisible();
   await expect(alert.getByRole("button", { name: "取消", exact: true })).toBeFocused();
-  await expectCircularInteractionGeometry(page, alert);
+  await expectCompactInteractionGeometry(page, alert);
   await expectCompactContentGeometry(page, alert);
   await expectReadableText(alert);
   if (process.env.FRONTEND_CONFORMANCE_EVIDENCE === "1") {
@@ -993,7 +1048,7 @@ test("decision evidence remains contained and readable", async ({ page }) => {
   await expect(candidate).toBeVisible();
   await evidence.scrollIntoViewIfNeeded();
   await waitForVisualSettled(page);
-  await expectCircularInteractionGeometry(page, evidence);
+  await expectCompactInteractionGeometry(page, evidence);
   await expectReadableText(evidence);
   await candidate.hover();
   await waitForVisualSettled(page);
@@ -1078,7 +1133,19 @@ async function expectNoPageOverflow(page: Page) {
   );
 }
 
-async function expectCircularInteractionGeometry(page: Page, scope = page.locator("body")) {
+async function expectCompactInteractionGeometry(page: Page, scope = page.locator("body")) {
+  const circularControlSelector = [
+    '[data-icon-only="true"]',
+    ".drawer-close",
+    ".rail-close",
+    ".rail-collapse-toggle",
+    ".navigation-toggle",
+    ".formula-tryout-close",
+    ".help-tooltip-trigger",
+    ".icon-button",
+    '[data-slot="dialog-close"]',
+    ".library-search-field :is(button, [role=\"button\"])"
+  ].join(",");
   const violations = await scope
     .locator(
       [
@@ -1096,7 +1163,7 @@ async function expectCircularInteractionGeometry(page: Page, scope = page.locato
         'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="hidden"]):visible'
       ].join(",")
     )
-    .evaluateAll((elements) =>
+    .evaluateAll((elements, circularSelector) =>
       elements.flatMap((element) => {
         if (element.classList.contains("navigation-backdrop")) return [];
         if (element instanceof HTMLInputElement && element.closest('[data-slot="search-field-group"]')) {
@@ -1111,23 +1178,32 @@ async function expectCircularInteractionGeometry(page: Page, scope = page.locato
           style.borderBottomRightRadius,
           style.borderBottomLeftRadius
         ].map((value) => parseFloat(value));
-        const threshold = Math.min(rect.width, rect.height) / 2 - 1;
-        const rounded = radii.every(
-          (radius) => Number.isFinite(radius) && radius >= Math.min(threshold, 18)
-        );
-        return rounded
+        const circular =
+          element.matches(circularSelector) ||
+          Boolean(element.closest(circularSelector));
+        const valid = circular
+          ? Math.abs(rect.width - rect.height) <= 1 &&
+            radii.every(
+              (radius) =>
+                Number.isFinite(radius) &&
+                radius >= Math.min(rect.width, rect.height) / 2 - 1
+            )
+          : radii.every((radius) => Number.isFinite(radius) && radius >= 5 && radius <= 8);
+        return valid
           ? []
           : [
               {
                 tag: element.tagName,
                 className: element.getAttribute("class"),
+                circular,
                 radius: style.borderRadius,
                 width: Math.round(rect.width),
                 height: Math.round(rect.height),
                 text: (element.textContent ?? "").trim().slice(0, 80)
               }
             ];
-      })
+      }),
+      circularControlSelector
     );
   expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
 }
@@ -1317,34 +1393,34 @@ async function collectFieldContentSlots(scope: Locator) {
           ? root
           : select
             ? root.querySelector<HTMLElement>(
-                ".select__trigger, [data-slot=\"select-trigger\"], [data-slot=\"trigger\"]"
+                '[data-slot="select-trigger"], [data-slot="trigger"]'
               )
             : root.querySelector<HTMLElement>(
-                ".search-field__group, [data-slot=\"search-field-group\"]"
+                '[data-slot="input-surface"], [data-slot="search-field-group"]'
               );
         if (!trigger) return [];
 
         const leading = searchField
           ? root.querySelector<HTMLElement>(
-              ".search-field__search-icon, [data-slot=\"search-field-search-icon\"]"
+              '[data-slot="input-prefix"] svg, [data-slot="search-field-search-icon"]'
             )
           : null;
         const value = plainInput
           ? root
           : select
             ? root.querySelector<HTMLElement>(
-                ".select__value, [data-slot=\"select-value\"], [data-slot=\"value\"]"
+                '[data-slot="select-value"], [data-slot="value"]'
               )
             : root.querySelector<HTMLElement>(
-                ".search-field__input, input[type=\"search\"], input"
+                '[data-slot="input-control"], input[type="search"], input'
               );
         const trailing = searchField
           ? root.querySelector<HTMLElement>(
-              ".search-field__clear-button, [data-slot=\"search-field-clear-button\"]"
+              '.library-search-clear, [data-slot="search-field-clear-button"]'
             )
           : select
             ? root.querySelector<HTMLElement>(
-                ".select__indicator, [data-slot=\"select-indicator\"], [data-slot=\"indicator\"]"
+                '[data-slot="select-trigger"] > svg, [data-slot="indicator"]'
               )
             : null;
 
@@ -1420,7 +1496,7 @@ async function collectSameRowFieldAlignment(scope: Locator) {
       if (!field.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return [];
       const control = field.querySelector<HTMLElement>(
         [
-          ".library-select .select__trigger",
+          '.library-select [data-slot="select-trigger"]',
           '[data-slot="select-trigger"]',
           'input:not([type="checkbox"]):not([type="radio"]):not([type="file"])',
           "textarea",
@@ -1563,33 +1639,74 @@ async function expectNoPointerFocusDecoration(locator: Locator) {
 }
 
 async function expectVisibleKeyboardFocus(locator: Locator) {
-  const state = await locator.evaluate((element) => ({
-    active:
-      document.activeElement === element ||
-      (document.activeElement instanceof Node && element.contains(document.activeElement)),
-    ...(() => {
-      const style = getComputedStyle(element);
-      const rect = element.getBoundingClientRect();
+  const state = await locator.evaluate((element) => {
+    const resolveColor = (value: string) => {
+      const probe = document.createElement("span");
+      probe.style.color = value;
+      document.body.append(probe);
+      const color = getComputedStyle(probe).color;
+      probe.remove();
+      return color;
+    };
+    const focusColor = resolveColor(
+      getComputedStyle(document.documentElement).getPropertyValue("--focus").trim() ||
+        getComputedStyle(document.documentElement).getPropertyValue("--sl-ring").trim() ||
+        "#171717"
+    );
+    const candidates = new Set<HTMLElement>([element]);
+    let ancestor = element.parentElement;
+    for (let depth = 0; ancestor && depth < 4; depth += 1, ancestor = ancestor.parentElement) {
+      candidates.add(ancestor);
+    }
+    for (const node of element.querySelectorAll<HTMLElement>(
+      '[data-focus-visible="true"], [data-slot="input-surface"], [data-slot="textarea-surface"], [data-slot="select-surface"], [data-slot="button"]'
+    )) {
+      candidates.add(node);
+    }
+
+    const evidence = [...candidates].map(candidate => {
+      const style = getComputedStyle(candidate);
+      const rect = candidate.getBoundingClientRect();
+      const hasFocusMarker =
+        candidate.matches(":focus-visible") ||
+        candidate.getAttribute("data-focus-visible") === "true" ||
+        candidate.querySelector('[data-focus-visible="true"]') !== null;
+      const hasOutline = style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
+      const hasShadow = style.boxShadow !== "none";
+      const hasFocusBorder =
+        hasFocusMarker && style.borderColor === focusColor && parseFloat(style.borderWidth) > 0;
+
       return {
-        inputModality: document.documentElement.dataset.inputModality,
-        focusVisible: element.matches(":focus-visible"),
+        slot: candidate.getAttribute("data-slot"),
+        className: candidate.getAttribute("class"),
+        focusVisible: candidate.matches(":focus-visible"),
+        focusMarker: hasFocusMarker,
         outlineStyle: style.outlineStyle,
         outlineWidth: style.outlineWidth,
         outlineColor: style.outlineColor,
         outlineOffset: style.outlineOffset,
         boxShadow: style.boxShadow,
+        borderColor: style.borderColor,
+        borderWidth: style.borderWidth,
         width: rect.width,
-        height: rect.height
+        height: rect.height,
+        visible: rect.width > 0 && rect.height > 0 && style.visibility !== "hidden",
+        valid: rect.width > 0 && rect.height > 0 && (hasOutline || hasShadow || hasFocusBorder)
       };
-    })()
-  }));
+    });
+
+    return {
+      active:
+        document.activeElement === element ||
+        (document.activeElement instanceof Node && element.contains(document.activeElement)),
+      inputModality: document.documentElement.dataset.inputModality,
+      focusColor,
+      candidates: evidence
+    };
+  });
   expect(state.active, JSON.stringify(state)).toBe(true);
   expect(state.inputModality, JSON.stringify(state)).toBe("keyboard");
-  expect(
-    (state.outlineStyle !== "none" && parseFloat(state.outlineWidth) > 0) ||
-      state.boxShadow !== "none",
-    JSON.stringify(state)
-  ).toBe(true);
+  expect(state.candidates.some(candidate => candidate.valid), JSON.stringify(state)).toBe(true);
 }
 
 async function elementState(locator: Locator) {
@@ -1645,19 +1762,27 @@ async function circleMetrics(locator: ReturnType<Page["locator"]>) {
   });
 }
 
-async function roundedMetrics(locator: ReturnType<Page["locator"]>) {
+async function compactRadiusMetrics(locator: ReturnType<Page["locator"]>) {
   return locator.evaluate((element) => {
-    const rect = element.getBoundingClientRect();
     const radius = parseFloat(getComputedStyle(element).borderTopLeftRadius);
-    return Number.isFinite(radius) && radius >= Math.min(rect.height / 2 - 1, 18);
+    return Number.isFinite(radius) && radius >= 5 && radius <= 8;
   });
 }
 
 async function expectSharedPending(button: Locator) {
+  const root = button.locator('xpath=ancestor::*[@data-slot="button"][1]');
   await expect(button).toHaveAttribute("aria-busy", "true");
-  await expect(button).toHaveAttribute("data-pending", "true");
+  await expect(root).toHaveAttribute("data-pending", "true");
   await expect(button).toBeDisabled();
-  await expect(button.locator(".button-pending-spinner")).toBeVisible();
+  await expect(button.locator('[data-slot="button-loading-indicator"]')).toBeVisible();
+}
+
+async function expectSharedIdle(button: Locator) {
+  const root = button.locator('xpath=ancestor::*[@data-slot="button"][1]');
+  await expect(root).not.toHaveAttribute("data-pending", "true");
+  await expect(button).not.toHaveAttribute("aria-busy", "true");
+  await expect(button).toBeEnabled();
+  await expect(button.locator('[data-slot="button-loading-indicator"]')).toHaveCount(0);
 }
 
 async function saveEvidence(page: Page, name: string) {

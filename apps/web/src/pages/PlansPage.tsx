@@ -2,7 +2,14 @@ import { validateMetricBindings } from "../planEditing";
 import { ResourceEditorWorkspace } from "../components/resource-editor-workspace";
 import { EditorForm, EditorSection, EditorStepActions, EditorFinalAction } from "../components/editor-section";
 import { HelpTooltip } from "../components/help-tooltip";
-import { Input } from "../components/ui/input";
+import {
+  Badge,
+  Input,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle
+} from "../components/shenlan-controls";
 import { validateEditorFields } from "../configurationEditing";
 import { ConfigurationEditor } from "../components/configuration-editor";
 import { PlanMetricFields } from "../components/metric-calculation-editor";
@@ -27,15 +34,8 @@ import { api } from "../api";
 import { DeleteResourceAction } from "../components/resource-deletion";
 import { PlanEditor } from "../components/resource-editors";
 import { useResourceEditing } from "../useResourceEditing";
-import { Badge } from "../components/ui/badge";
 import { LibrarySearchField, LibrarySelect } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle
-} from "../components/ui/sheet";
 import { t, useI18n } from "../i18n";
 import { metricLabel, taskName } from "../labels";
 import type {

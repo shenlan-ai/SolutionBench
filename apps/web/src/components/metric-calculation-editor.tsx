@@ -1,9 +1,9 @@
 import { HelpTooltip } from "./help-tooltip";
 /* eslint-disable react-refresh/only-export-components */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Checkbox, Modal } from "@heroui/react";
-import { Pressable } from "react-aria-components";
-import { Pencil, X } from "lucide-react";
+import { Checkbox, Input } from "./shenlan-controls";
+import { Pencil } from "lucide-react";
+import { SlDialog } from "@shenlan/ui";
 
 import { api, APIError } from "../api";
 import { t } from "../i18n";
@@ -19,7 +19,6 @@ import { EditableFieldList, InlineFieldName, useFieldListKeys } from "./editable
 import { MetricFormulaInput, type FormulaSyntaxStatus } from "./metric-formula-input";
 import { MetricFormulaTryout } from "./metric-formula-tryout";
 import { displayMetricFormula, fullMetricFormula, singleMetricCalculation, storeMetricFormula } from "../singleMetricFormula";
-import { Input } from "./ui/input";
 import { formulaVariables, mappedCalculation, planVariableMappings, renameFormulaVariable, templateCalculation, variablePreview } from "../metricVariables";
 import { ContentSection } from "./content-section";
 
@@ -35,7 +34,7 @@ function MetricConfigurationSection({ children, label, hint, enabled = true, onE
   }
   return <div ref={container} className="metric-config-details metric-config-integrated" data-metric-enabled={enabled}>
     <ContentSection headingLevel={headingLevel} title={label} actions={<>
-      {onEnabledChange ? <Checkbox className="parameter-editor-flag metric-enabled-control" aria-label={label} isSelected={enabled} onChange={next => next ? onEnabledChange(next) : validateThen(() => onEnabledChange(next))}><Checkbox.Content><Checkbox.Control><Checkbox.Indicator /></Checkbox.Control></Checkbox.Content></Checkbox> : null}
+      {onEnabledChange ? <Checkbox className="parameter-editor-flag metric-enabled-control" aria-label={label} checked={enabled} onCheckedChange={next => next ? onEnabledChange(next) : validateThen(() => onEnabledChange(next))} /> : null}
       {hint ? <HelpTooltip label={label}>{hint}</HelpTooltip> : null}{actions}
     </>}>
       {error ? <InlineError>{error}</InlineError> : null}{children}
@@ -194,7 +193,10 @@ function TemplateMetricDialog({ metric, onChange, validateName }: {
       validateEditorFields(body.current);
       const name = String(draft.name ?? "").trim();
       if (!name || !validateName(name)) {
-        body.current?.querySelector<HTMLInputElement>(`input[aria-label="${t("指标字段")}.name"]`)?.focus();
+        const namePath = `${t("指标字段")}.name`;
+        Array.from(body.current?.querySelectorAll<HTMLInputElement>("input") ?? [])
+          .find(input => input.closest<HTMLElement>("[data-key]")?.dataset.key === namePath)
+          ?.focus();
         throw new Error(t("字段名不能为空或重复。"));
       }
       if (draft.calculation) {
@@ -205,36 +207,28 @@ function TemplateMetricDialog({ metric, onChange, validateName }: {
     } catch (reason) { setError(formatError(reason)); }
     finally { saving.current = false; setPending(false); }
   }
-  return <Modal isOpen={open} onOpenChange={changeOpen}>
-    <Pressable><Button type="button" variant="ghost" className="field-list-edit-button" aria-label={t("编辑指标 {name}", { name: String(metric.name) })}><Pencil size={18} aria-hidden="true" /></Button></Pressable>
-    <Modal.Backdrop className="formula-tryout-backdrop metric-parameter-backdrop">
-      <Modal.Container className="formula-tryout-container metric-parameter-container" placement="center" scroll="inside" size="lg">
-        <Modal.Dialog className="formula-tryout-dialog metric-parameter-dialog">
-          <div className="metric-parameter-content" onKeyDownCapture={event => {
-            if (event.key !== "Escape" || event.nativeEvent.isComposing) return;
-            const target = event.target as HTMLElement;
-            if (target.closest('[role="dialog"]') !== body.current?.closest('[role="dialog"]')) return;
-            const nativeEvent = event.nativeEvent;
-            // Table cells stop Escape propagation; let child editors consume it before dismissing.
-            window.setTimeout(() => { if (!nativeEvent.defaultPrevented) changeOpen(false); }, 0);
-          }} onKeyDown={event => { if (event.key !== "Escape") event.stopPropagation(); }}>
-          <Modal.Header className="formula-tryout-header">
-            <Modal.Heading>{t("编辑指标")}</Modal.Heading>
-            <Button type="button" variant="ghost" className="formula-tryout-close" aria-label={t("关闭指标编辑")} onClick={() => changeOpen(false)}><X size={18} aria-hidden="true" /></Button>
-          </Modal.Header>
-          <Modal.Body ref={body} className="formula-tryout-body">
-            <TemplateMetricProperties metric={draft} onChange={next => { setDraft(next); setError(""); }} />
-            {error ? <InlineError>{error}</InlineError> : null}
-          </Modal.Body>
-          <Modal.Footer className="formula-tryout-footer">
-            <Button type="button" variant="quiet" onClick={() => changeOpen(false)}>{t("取消")}</Button>
-            <Button type="button" variant="primary" pending={pending} disabled={pending} onClick={() => void complete()}>{t("完成")}</Button>
-          </Modal.Footer>
-          </div>
-        </Modal.Dialog>
-      </Modal.Container>
-    </Modal.Backdrop>
-  </Modal>;
+  return <>
+    <Button type="button" variant="ghost" className="field-list-edit-button" aria-label={t("编辑指标 {name}", { name: String(metric.name) })} onClick={() => changeOpen(true)}><Pencil size={18} aria-hidden="true" /></Button>
+    <SlDialog
+      open={open}
+      onOpenChange={changeOpen}
+      title={t("编辑指标")}
+      size="lg"
+      closeOnBackdrop={!pending}
+      className="metric-parameter-dialog"
+      actions={
+        <>
+          <Button type="button" variant="quiet" onClick={() => changeOpen(false)}>{t("取消")}</Button>
+          <Button type="button" variant="primary" pending={pending} disabled={pending} onClick={() => void complete()}>{t("完成")}</Button>
+        </>
+      }
+    >
+      <div ref={body} className="formula-tryout-body metric-parameter-content">
+        <TemplateMetricProperties metric={draft} onChange={next => { setDraft(next); setError(""); }} />
+        {error ? <InlineError>{error}</InlineError> : null}
+      </div>
+    </SlDialog>
+  </>;
 }
 
 export function TemplateMetricFields({ value, onChange }: { value: unknown; onChange: (value: unknown) => void }) {

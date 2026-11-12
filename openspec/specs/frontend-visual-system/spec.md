@@ -220,56 +220,41 @@ The Web application SHALL keep every visible success, warning, danger, and infor
 - **THEN** its text, icon, spinner, border, and focus indicator SHALL use the paired state foreground and effective background
 - **AND** the state SHALL remain distinguishable without relying on color alone
 
-### Requirement: Interactive controls use circular-first geometry
+### Requirement: Shenlan UI primary visual system
 
-The `web-workbench` SHALL render text buttons, icon-only actions, search fields, inputs, selects, tabs, segmented controls, navigation items, compact filters and status badges with pill geometry, and icon-only controls with circular geometry.
+The `web-workbench` SHALL use `@shenlan/ui` as its primary component and token source for shared controls while preserving the Graphite Ledger page hierarchy, typography roles, neutral surfaces, compact content geometry and semantic status communication.
 
-#### Scenario: Primary routes share circular interaction controls
+#### Scenario: Render shared controls
 
-- **WHEN** the user opens Overview, a resource catalog, a run result, review or decision evidence at a supported desktop viewport
-- **THEN** equivalent interactive controls SHALL use the same pill or circular radius role
-- **AND** equivalent controls SHALL NOT alternate between square, rounded-rectangle and pill geometry
+- **WHEN** a primary route, editor, dialog or drawer renders a shared button, input, select, checkbox, switch, table, tab, tooltip, progress or feedback control
+- **THEN** the control SHALL inherit `@shenlan/ui` workbench theme, surface, typography and state behavior through the shared adapter
+- **AND** page-specific styles SHALL NOT create a second visible component skin
 
-#### Scenario: Icon actions remain circular in default and pending states
+#### Scenario: Preserve content hierarchy
 
-- **WHEN** an icon-only action is shown in default, hover, focus, pressed, disabled or pending state
-- **THEN** its visible box SHALL remain circular
-- **AND** its icon or pending spinner SHALL remain centered, visible and inside the box
+- **WHEN** the primary component library changes
+- **THEN** page title, section title, body, label, helper, table metadata and code typography SHALL retain their semantic relationships
+- **AND** all visible regular text SHALL remain at least `4.5:1`
+- **AND** tables, panels, editors and overlays SHALL keep compact content radii rather than becoming pill-shaped surfaces
 
-#### Scenario: Square semantics are preserved selectively
+### Requirement: Shenlan UI controls use compact component-library geometry
 
-- **WHEN** an interaction represents a checkbox or another meaning fixed to a square glyph
-- **THEN** that glyph MAY remain square or lightly rounded
-- **AND** its row, label and surrounding action targets SHALL still follow the circular-first interaction system where applicable
+The `web-workbench` SHALL use the target library's frozen compact geometry for text buttons, fields, selects, tabs, segmented controls, navigation items, compact filters and status badges, SHALL keep content surfaces within their distinct compact radius roles, and SHALL preserve a stable circular box only where the Design Freeze defines an icon-only circular action.
 
-### Requirement: Content surfaces keep compact workbench geometry
+#### Scenario: Equivalent controls share target-library geometry
 
-The `web-workbench` SHALL keep tables, panels, content sections, editors, Drawers, Dialogs and code or data surfaces within the contract's compact content radius roles rather than converting every surface into a pill.
+- **WHEN** the user visits a primary route, Drawer or Dialog
+- **THEN** equivalent interactive controls SHALL use the same target-library height and radius role
+- **AND** page-specific styles SHALL NOT alternate between the target-library rectangle and a second pill or circular skin
 
-#### Scenario: Content and action geometry remain distinguishable
+#### Scenario: Content and controls remain distinguishable
 
-- **WHEN** a page combines content surfaces, fields and actions
-- **THEN** content surfaces SHALL retain their compact radius and boundaries
-- **AND** interactive controls SHALL remain visually distinguishable through pill or circular geometry
+- **WHEN** a page combines tables, panels, editors, fields and actions
+- **THEN** content surfaces SHALL retain their compact content radii
+- **AND** interactive controls SHALL remain distinguishable through the frozen target-library action or control geometry
 
-#### Scenario: Elevated surfaces remain readable and contained
+#### Scenario: State changes preserve control containment
 
-- **WHEN** a Drawer, Dialog, popover or code surface is open
-- **THEN** its long text, controls and actions SHALL remain contained within the available viewport
-- **AND** increased rounding SHALL NOT clip labels, focus indicators, overlays or business content
-
-### Requirement: Shared visual roles remain consistent across pages
-
-The `web-workbench` SHALL apply the circular-first interaction system through shared tokens and components so primary routes, Drawers, Dialogs and compatibility layouts retain the existing typography, monochrome palette, semantic status colors and page archetypes.
-
-#### Scenario: Control family changes do not split by page
-
-- **WHEN** the same button, search, select, tab, navigation item or badge family appears on another page or inside a Drawer
-- **THEN** it SHALL inherit the same radius, height, content slots and state pairs
-- **AND** a page-specific override SHALL NOT create a second visual recipe
-
-#### Scenario: Existing content hierarchy remains intact
-
-- **WHEN** the interaction geometry changes
-- **THEN** page title, section title, body, helper, label, table metadata and action hierarchy SHALL retain their existing semantic size relationships
-- **AND** no visible regular text SHALL fall below 4.5:1 contrast
+- **WHEN** a control enters hover, focus, pressed, selected, disabled or pending state
+- **THEN** its radius, height, label and icon slots SHALL remain stable within 1 CSS pixel
+- **AND** labels, icons, spinners and focus indicators SHALL remain visible and inside the control

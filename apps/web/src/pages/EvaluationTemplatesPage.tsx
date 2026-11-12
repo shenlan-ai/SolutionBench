@@ -4,8 +4,15 @@ import { ResourceDetailState } from "../components/resource-detail-state";
 import { useTemplateDetail } from "../useResourceDetail";
 import { ContentDisclosure } from "../components/content-disclosure";
 import { HelpTooltip } from "../components/help-tooltip";
-import { Textarea } from "../components/ui/textarea";
-import { Input } from "../components/ui/input";
+import {
+  Badge,
+  Input,
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  Textarea
+} from "../components/shenlan-controls";
 import { TemplateMetricFields, defaultCalculation } from "../components/metric-calculation-editor";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
@@ -20,19 +27,12 @@ import { editorDraftSnapshot } from "../editor-draft";
 import { humanReviewDefinition, metricsDefinition, parameterListDefinition, pluginDefinition, schemaFieldPaths } from "../resourceConfiguration";
 import { useWorkspaceData } from "../WorkspaceContext";
 import { editorFieldHasError, validateEditorFields } from "../configurationEditing";
-import { Badge } from "../components/ui/badge";
 import {
   FilePicker,
   LibrarySearchField,
   LibrarySelect
 } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle
-} from "../components/ui/sheet";
 import { t, useI18n } from "../i18n";
 import { localizedTemplateValue } from "../labels";
 import type {
@@ -573,7 +573,7 @@ function ImportEvaluationTemplatesForm({
       ) : null}
       {error ? <InlineError>{error}</InlineError> : null}
       <div className="sheet-actions">
-        
+
         <div className="help-heading editor-final-action"><Button
           variant="primary"
           pending={create.isPending}

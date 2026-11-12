@@ -1,7 +1,7 @@
-version: 1
+version: 2
 status: ready
 preset: existing-solutionbench-workbench
-updated: "2026-11-10"
+updated: "2026-11-11"
 
 brand_exceptions:
   - Monochrome workbench: use neutral grays for navigation, structure, tables and primary actions; reserve semantic colors for success, warning, danger and information.
@@ -249,9 +249,9 @@ density:
   preference: "Operational data is compact; forms and Drawer bodies use standard spacing."
 
 components:
-  primary_library: HeroUI
-  version: "3.2.6"
-  theme_integration: "Import @heroui/react/styles; wrap shared controls; own visible colors and dimensions through theme.css tokens."
+  primary_library: "@shenlan/ui"
+  version: "0.1.0-alpha.0"
+  theme_integration: "Import @shenlan/ui/styles.css; wrap the workbench with SlProvider surface=workbench and active locale; bridge Graphite Ledger tokens through target data-slot selectors without a second component skin."
   focus_policy:
     modality_tracking: "Track the latest pointerdown or keydown in capture phase before focus moves; default to keyboard for initial and programmatic focus."
     pointer_activation: "A mouse, pen or touch pointer SHALL NOT add an outline, focus ring, halo, inset focus frame or duplicate focus border to a focused control or composite focus-within wrapper."
@@ -261,11 +261,11 @@ components:
     composite_controls: "Search, Select, Combobox and compound date fields SHALL draw at most one keyboard focus indicator at their outer visible boundary; pointer focus SHALL draw none."
   shared_wrappers:
     table: "ResourceTable, EditableFieldList"
-    drawer: "Sheet patterns in components/ui and resource editor workspace"
+    drawer: "Shared Sheet compatibility adapter backed by SlSheet"
     select: "LibrarySelect"
     search: "LibrarySearchField"
-    checkbox: "HeroUI Checkbox"
-    buttons: "src/ui.tsx Button over Animate UI primitive"
+    checkbox: "Target SlCheckbox through the shared compatibility adapter"
+    buttons: "src/ui.tsx Button and target SlButton/SlIconButton"
   icon_library: "Lucide React"
   motion_library: "Motion 13"
   button_loading:
@@ -293,6 +293,9 @@ components:
   exceptions:
     - "Native hidden file input remains behind the localized FilePicker presentation."
     - "Mutation and dialog actions may pass a controlled pending boolean while Promise-returning shared Button handlers derive the same lifecycle automatically."
+    - "SearchField, TimeField, Accordion and cross-column editable detail rows use shared application adapters composed from @shenlan/ui public primitives because the target package has no direct single-component export."
+    - "Resource editor Tabs use SlTabs for tab interaction and render persistent application-owned panels because SlTabs does not expose force-mounted panels and switching must preserve unsaved drafts."
+    - "Risk confirmations based on SlDialog apply alertdialog semantics at the application boundary because the target dialog exposes role=dialog but the existing draft-loss contract requires an alert dialog."
 
 shell:
   navigation:

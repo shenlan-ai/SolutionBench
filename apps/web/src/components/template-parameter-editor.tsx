@@ -1,5 +1,5 @@
 import { ContentDisclosure } from "./content-disclosure";
-import { Checkbox } from "@heroui/react";
+import { Checkbox, Input, Textarea } from "./shenlan-controls";
 import { useRef, useState } from "react";
 import { t } from "../i18n";
 import { Button, Field, InlineError, formatError } from "../ui";
@@ -7,8 +7,6 @@ import { AdvancedJSON } from "../workbench";
 import { parameterDraft, parameterTypes, toggleParameterMode, type ParameterDraft, type ParameterEditorState } from "../templateParameterEditor";
 import { LibrarySelect } from "./library-controls";
 import { SolutionInstanceNameDefinition } from "./solution-instance-name";
-import { Input } from "./ui/input";
-import { Textarea } from "./ui/textarea";
 import { ConfigurationEditor } from "./configuration-editor";
 import { validateEditorFields } from "../configurationEditing";
 import { EditableFieldList, InlineFieldName } from "./editable-field-list";
@@ -24,8 +22,8 @@ export function TemplateParameterEditor({ value, onChange, onRename }: {
     onChange({ ...value, rows: value.rows.map(item => item.key === row.key ? { ...item, ...patch } : item) });
   }
   function flag(row: ParameterDraft, key: "required" | "advanced" | "hasDefault", label: string) {
-    return <Checkbox className="parameter-editor-flag" aria-label={label} isSelected={row[key]} onChange={checked => update(row, { [key]: checked })}>
-      <Checkbox.Content><Checkbox.Control><Checkbox.Indicator /></Checkbox.Control><span>{label}</span></Checkbox.Content>
+    return <Checkbox className="parameter-editor-flag" aria-label={label} checked={row[key]} onCheckedChange={checked => update(row, { [key]: checked })}>
+      <span>{label}</span>
     </Checkbox>;
   }
   function uniqueParameterName() {

@@ -27,7 +27,7 @@ for (const language of ["zh-CN", "en"] as const) {
         const editor = page.getByRole("dialog").first();
         const name = editor.getByRole("textbox", { name: resource.path.startsWith("/solutions/") ? english ? "Solution instance name" : "方案实例名称" : english ? "Name" : "名称", exact: true });
         const original = await name.inputValue();
-        const steps = editor.locator('[data-editor-target]');
+        const steps = editor.locator('[data-editor-target] button');
         const save = editor.getByRole("button", { name: resource.save[english ? 1 : 0], exact: true });
         const next = editor.getByRole("button", { name: english ? "Next" : "下一步", exact: true });
         if (await next.count()) { await expect(next).toBeEnabled(); await next.click(); }
@@ -62,11 +62,11 @@ test("JSON formatting and key order alone do not enable dataset or plan saves", 
     await page.goto(path);
     const editor = page.getByRole("dialog");
     await editor.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-    const json = editor.locator("textarea.code-editor");
+    const json = editor.locator("textarea.code-editor, .code-editor textarea");
     const original = await json.inputValue();
     const reversed = Object.fromEntries(Object.entries(JSON.parse(original)).reverse());
     await json.fill(JSON.stringify(reversed));
-    const steps = editor.locator('[data-editor-target]');
+        const steps = editor.locator('[data-editor-target] button');
     if (await steps.count()) await steps.last().click();
     await expect(editor.getByRole("button", { name: path.startsWith("/datasets") ? "保存数据集" : "另存计划修订", exact: true })).toBeDisabled();
     await expect(editor.locator(".editor-save-status")).toBeEmpty();

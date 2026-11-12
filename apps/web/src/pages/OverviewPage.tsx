@@ -15,7 +15,7 @@ import { api } from "../api";
 import { HelpTooltip } from "../components/help-tooltip";
 import { t, useI18n } from "../i18n";
 import { nameFor, taskName } from "../labels";
-import { Badge } from "../components/ui/badge";
+import { Badge } from "../components/shenlan-controls";
 import { formatDate, LoadingState, StatusBadge } from "../ui";
 import { PageHeader, WorkbenchSection } from "../workbench";
 import { useWorkspaceData } from "../WorkspaceContext";

@@ -1,18 +1,17 @@
 /* eslint-disable react-refresh/only-export-components */
 import clsx from "clsx";
-import { isValidElement, useEffect, useRef, useState } from "react";
+import React from "react";
 import { HelpTooltip } from "./components/help-tooltip";
 import { AlertCircle, LoaderCircle, Rows3 } from "lucide-react";
 
-import { Alert, AlertDescription } from "./components/ui/alert";
-import { Badge as BaseBadge } from "./components/ui/badge";
-import { Button as BaseButton } from "./components/animate-ui/components/buttons/button";
-import { Card, CardContent } from "./components/ui/card";
-import { Empty, EmptyDescription, EmptyHeader, EmptyMedia } from "./components/ui/empty";
-import { Label } from "./components/ui/label";
-import { Progress } from "./components/ui/progress";
-import { Separator } from "./components/ui/separator";
-import { CountingNumber } from "./components/animate-ui/primitives/texts/counting-number";
+import {
+  SlAlert,
+  SlBadge,
+  SlButton,
+  SlEmptyState,
+  SlProgress,
+  SlSeparator
+} from "@shenlan/ui";
 import { getLanguage, t } from "./i18n";
 import { metricDirectionLabel, metricLabel } from "./labels";
 import type { MetricAggregate, RunStatus } from "./types";
@@ -53,7 +52,7 @@ export function PageSection({
   return (
     <section className={clsx("page-section", className)}>
       <PanelTitle title={title} detail={detail ?? ""} action={action} />
-      <Separator className="page-section-rule" />
+      <SlSeparator className="page-section-rule" />
       {children}
     </section>
   );
@@ -86,24 +85,23 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <Empty className={clsx("empty-state", compact && "empty-state-compact")}>
-      <EmptyHeader>
-        <EmptyMedia variant="icon">
-          <Rows3 size={compact ? 16 : 22} />
-        </EmptyMedia>
-        <EmptyDescription>{text}</EmptyDescription>
-      </EmptyHeader>
-      {action}
-    </Empty>
+    <SlEmptyState
+      title={text}
+      icon={<Rows3 size={compact ? 16 : 22} />}
+      action={action}
+      className={clsx("empty-state", compact && "empty-state-compact")}
+    />
   );
 }
 
 export function InlineError({ children }: { children: React.ReactNode }) {
   return (
-    <Alert variant="destructive" className="inline-error">
-      <AlertCircle size={15} />
-      <AlertDescription>{children}</AlertDescription>
-    </Alert>
+    <SlAlert
+      title={t("错误")}
+      description={<><AlertCircle size={15} />{children}</>}
+      tone="danger"
+      className="inline-error"
+    />
   );
 }
 
@@ -134,71 +132,44 @@ export function MetricCard({ metric }: { metric: MetricAggregate }) {
     metric.name.includes("rate") ||
     ["accuracy", "macro_precision", "macro_recall", "macro_f1"].includes(metric.name);
   return (
-    <Card className="result-metric">
-      <CardContent>
-        <span>{metricLabel(metric.name)}</span>
-        <strong>{percentage ? `${(metric.value * 100).toFixed(2)}%` : metric.value.toFixed(3)}</strong>
-        {percentage ? <Progress value={metric.value * 100} className="metric-progress" /> : null}
-        <small>
-          {t("{count} 个样本", { count: metric.sample_count })}
-          {metric.direction ? ` · ${metricDirectionLabel(metric.direction)}` : ""}
-        </small>
-      </CardContent>
-    </Card>
+    <div className="result-metric">
+      <span>{metricLabel(metric.name)}</span>
+      <strong>{percentage ? `${(metric.value * 100).toFixed(2)}%` : metric.value.toFixed(3)}</strong>
+      {percentage ? (
+        <SlProgress
+          label={metricLabel(metric.name)}
+          value={metric.value * 100}
+          size="sm"
+          className="metric-progress"
+        />
+      ) : null}
+      <small>
+        {t("{count} 个样本", { count: metric.sample_count })}
+        {metric.direction ? ` · ${metricDirectionLabel(metric.direction)}` : ""}
+      </small>
+    </div>
   );
 }
 
 export type ButtonVariant = "primary" | "quiet" | "danger" | "ghost";
 
 const buttonVariantMap = {
-  primary: "default",
-  quiet: "outline",
-  danger: "destructive",
+  primary: "primary",
+  quiet: "secondary",
+  danger: "danger",
   ghost: "ghost"
 } as const;
 
 type SharedButtonProps = Omit<
-  React.ComponentProps<typeof BaseButton>,
-  "variant" | "size" | "asChild" | "onClick" | "children"
+  React.ComponentProps<"button">,
+  "onClick" | "children" | "disabled"
 > & {
   variant?: ButtonVariant;
   pending?: boolean;
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void | Promise<unknown>;
   children?: React.ReactNode;
+  disabled?: boolean;
 };
-
-function isPromiseLike(value: unknown): value is PromiseLike<unknown> {
-  return (
-    (typeof value === "object" || typeof value === "function") &&
-    value !== null &&
-    "then" in value &&
-    typeof value.then === "function"
-  );
-}
-
-function includesVisibleText(node: React.ReactNode): boolean {
-  if (typeof node === "string") {
-    return node.trim().length > 0;
-  }
-  if (typeof node === "number") {
-    return true;
-  }
-  if (Array.isArray(node)) {
-    return node.some(includesVisibleText);
-  }
-  if (
-    isValidElement<{
-      children?: React.ReactNode;
-      "aria-hidden"?: boolean | "true" | "false";
-    }>(node)
-  ) {
-    if (node.props["aria-hidden"] === true || node.props["aria-hidden"] === "true") {
-      return false;
-    }
-    return includesVisibleText(node.props.children);
-  }
-  return false;
-}
 
 export function Button({
   variant = "quiet",
@@ -209,73 +180,93 @@ export function Button({
   children,
   ...props
 }: SharedButtonProps) {
-  const [automaticPending, setAutomaticPending] = useState(false);
-  const inFlight = useRef(false);
-  const mounted = useRef(false);
-  const isPending = pending || automaticPending;
-  const pendingMode = includesVisibleText(children) ? "text" : "icon";
+  const buttonRef = React.useRef<HTMLButtonElement>(null);
+  const mountedRef = React.useRef(true);
+  const [localPending, setLocalPending] = React.useState(false);
+  const {
+    "aria-label": ariaLabel,
+    "aria-busy": ariaBusy,
+    "aria-controls": ariaControls,
+    "aria-current": ariaCurrent,
+    "aria-expanded": ariaExpanded,
+    "aria-haspopup": ariaHaspopup,
+    "aria-pressed": ariaPressed,
+    autoFocus,
+    form,
+    id,
+    name,
+    title,
+    type,
+    value,
+    style,
+    ...dataProps
+  } = props;
+  const isPending = pending || localPending;
+  const pendingMode = hasVisibleButtonText(children) ? "text" : "icon";
 
-  useEffect(() => {
-    mounted.current = true;
+  React.useEffect(() => {
+    mountedRef.current = true;
     return () => {
-      mounted.current = false;
+      mountedRef.current = false;
     };
   }, []);
 
-  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
-    if (disabled || isPending || inFlight.current) {
-      event.preventDefault();
-      event.stopPropagation();
-      return;
-    }
-    if (!onClick) {
-      return;
-    }
-
-    inFlight.current = true;
-    setAutomaticPending(true);
-
-    let result: void | Promise<unknown>;
-    try {
-      result = onClick(event);
-    } catch (error) {
-      inFlight.current = false;
-      if (mounted.current) {
-        setAutomaticPending(false);
-      }
-      throw error;
-    }
-
-    if (isPromiseLike(result)) {
-      void Promise.resolve(result)
-        .then(
-          () => undefined,
-          () => undefined
-        )
-        .finally(() => {
-          inFlight.current = false;
-          if (mounted.current) {
-            setAutomaticPending(false);
-          }
-        });
-      return;
-    }
-
-    inFlight.current = false;
-    setAutomaticPending(false);
-  };
-
   return (
-    <BaseButton
+    <SlButton
+      ref={buttonRef}
       variant={buttonVariantMap[variant]}
       size="sm"
-      hoverScale={1}
-      tapScale={0.98}
-      {...props}
+      interaction="press"
+      {...dataProps}
       disabled={disabled || isPending}
-      onClick={handleClick}
-      aria-busy={isPending || undefined}
-      data-pending={isPending ? "true" : "false"}
+      loading={isPending}
+      onPress={() => {
+        const result = onClick?.({
+          currentTarget: buttonRef.current as HTMLButtonElement,
+          target: buttonRef.current as HTMLButtonElement,
+          preventDefault: () => undefined,
+          stopPropagation: () => undefined,
+          nativeEvent: {},
+          bubbles: true,
+          cancelable: true,
+          defaultPrevented: false,
+          eventPhase: 3,
+          isTrusted: true,
+          isDefaultPrevented: () => false,
+          isPropagationStopped: () => false,
+          persist: () => undefined,
+          timeStamp: Date.now(),
+          type: "click"
+        } as unknown as React.MouseEvent<HTMLButtonElement>);
+        if (result && typeof (result as PromiseLike<unknown>).then === "function") {
+          setLocalPending(true);
+          void Promise.resolve(result).then(
+            () => {
+              if (mountedRef.current) setLocalPending(false);
+            },
+            () => {
+              if (mountedRef.current) setLocalPending(false);
+            }
+          );
+        }
+        return result;
+      }}
+      ariaLabel={ariaLabel}
+      aria-busy={ariaBusy === true || ariaBusy === "true"}
+      aria-controls={ariaControls}
+      aria-current={ariaCurrent}
+      aria-expanded={normalizeBooleanAttribute(ariaExpanded)}
+      aria-haspopup={ariaHaspopup}
+      aria-pressed={normalizeBooleanAttribute(ariaPressed)}
+      autoFocus={autoFocus}
+      form={form}
+      id={id}
+      name={name}
+      title={title}
+      type={type}
+      {...(value !== undefined ? { value: String(value) } : {})}
+      style={style}
+      data-pending={isPending ? "true" : undefined}
       data-pending-mode={pendingMode}
       className={clsx(
         "motion-button",
@@ -286,16 +277,8 @@ export function Button({
         className
       )}
     >
-      {isPending ? (
-        <LoaderCircle
-          className="button-pending-spinner spin"
-          size={16}
-          strokeWidth={2}
-          aria-hidden="true"
-        />
-      ) : null}
       {children}
-    </BaseButton>
+    </SlButton>
   );
 }
 
@@ -308,23 +291,18 @@ export function AnimatedNumber({
   decimals?: number;
   suffix?: string;
 }) {
-  return (
-    <span className="animated-number">
-      <CountingNumber
-        number={value}
-        decimalPlaces={decimals}
-        transition={{ stiffness: 130, damping: 24 }}
-      />
-      {suffix}
-    </span>
-  );
+  return <span className="animated-number">{value.toFixed(decimals)}{suffix}</span>;
 }
 
 export function StatusBadge({ status }: { status: RunStatus | string }) {
   return (
-    <BaseBadge variant="outline" className={clsx("status-badge", `status-${status}`)}>
+    <SlBadge
+      tone={statusTone(status)}
+      shape="pill"
+      className={clsx("status-badge", `status-${status}`)}
+    >
       {statusLabel(status)}
-    </BaseBadge>
+    </SlBadge>
   );
 }
 
@@ -343,10 +321,19 @@ export function Field({
 }) {
   return (
     <div className={clsx("field-label", `field-size-${width}`, wide && "field-wide")}>
-      <Label className="field-control"><span>{label}</span>{children}</Label>
+      <div className="field-control">
+        <span>{label}</span>
+        <FieldLabelContext.Provider value={label}>{children}</FieldLabelContext.Provider>
+      </div>
       {hint ? <HelpTooltip label={label}>{hint}</HelpTooltip> : null}
     </div>
   );
+}
+
+const FieldLabelContext = React.createContext<string | undefined>(undefined);
+
+export function useFieldLabel() {
+  return React.useContext(FieldLabelContext);
 }
 
 export function statusLabel(status: RunStatus | string) {
@@ -365,6 +352,14 @@ export function statusLabel(status: RunStatus | string) {
       uncertain: t("不确定")
     }[status] ?? status
   );
+}
+
+function statusTone(status: RunStatus | string): "neutral" | "success" | "warning" | "danger" | "brand" {
+  if (status === "succeeded" || status === "pass" || status === "completed") return "success";
+  if (status === "failed" || status === "fail") return "danger";
+  if (status === "running" || status === "pending" || status === "queued") return "warning";
+  if (status === "open" || status === "uncertain") return "brand";
+  return "neutral";
 }
 
 export function formatDate(value?: string) {
@@ -411,14 +406,14 @@ export function OutputSummary({
   };
 }) {
   if (result.error) {
-    return <BaseBadge variant="destructive">{result.error.code}</BaseBadge>;
+    return <SlBadge tone="danger">{result.error.code}</SlBadge>;
   }
   const output = result.normalized_output ?? {};
   if (typeof output.label === "string" && output.label) {
-    return <BaseBadge variant="secondary">{output.label}</BaseBadge>;
+    return <SlBadge tone="neutral">{output.label}</SlBadge>;
   }
   if (typeof output.status === "string" && output.status) {
-    return <BaseBadge variant="outline">{output.status}</BaseBadge>;
+    return <SlBadge tone="neutral">{output.status}</SlBadge>;
   }
   if (typeof output.text === "string") {
     return <span className="output-summary-text">{output.text}</span>;
@@ -439,4 +434,23 @@ export function parseJSONObject(value: string): Record<string, unknown> {
 
 export function formatError(error: unknown) {
   return error instanceof Error ? error.message : String(error);
+}
+
+function normalizeBooleanAttribute(
+  value: React.AriaAttributes["aria-expanded"] | React.AriaAttributes["aria-pressed"]
+): boolean | undefined {
+  if (value === true || value === "true") return true;
+  if (value === false || value === "false") return false;
+  return undefined;
+}
+
+function hasVisibleButtonText(children: React.ReactNode): boolean {
+  return React.Children.toArray(children).some(child => {
+    if (typeof child === "string" || typeof child === "number") {
+      return String(child).trim().length > 0;
+    }
+    return React.isValidElement<{ children?: React.ReactNode }>(child)
+      ? hasVisibleButtonText(child.props.children)
+      : false;
+  });
 }

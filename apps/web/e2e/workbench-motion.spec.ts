@@ -93,14 +93,110 @@ test("navigation choreography remains interruptible across consecutive destinati
   await page.waitForTimeout(300);
 });
 
+for (const viewport of [
+  { width: 1280, height: 720 },
+  { width: 1440, height: 900 },
+  { width: 1920, height: 1080 }
+]) {
+  test(`production navigation has no long task above 50ms at ${viewport.width}x${viewport.height}`, async ({
+    page
+  }) => {
+    test.skip(!process.env.PLAYWRIGHT_BASE_URL, "Production preview URL is required.");
+    test.setTimeout(60_000);
+    await page.setViewportSize(viewport);
+    await mockWorkspace(page, true, { language: "en" });
+
+    for (let trial = 1; trial <= 3; trial += 1) {
+      await page.goto("/overview");
+      await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+      await page.evaluate(async () => {
+        await Promise.all(
+          document
+            .getAnimations()
+            .map((animation) => animation.finished.catch(() => undefined))
+        );
+      });
+
+      await page.evaluate(() => {
+        const target = window as Window & {
+          __workbenchLongTasks?: number[];
+        };
+        target.__workbenchLongTasks = [];
+        new PerformanceObserver((list) => {
+          target.__workbenchLongTasks?.push(...list.getEntries().map((entry) => entry.duration));
+        }).observe({ type: "longtask", buffered: false });
+      });
+
+      await page.locator('nav a[href="/datasets"]').click();
+      await expect(page.getByRole("heading", { name: "Datasets and Versions" }).first()).toBeVisible();
+      await page.waitForTimeout(800);
+
+      const longTasks = await page.evaluate(
+        () =>
+          (
+            window as Window & {
+              __workbenchLongTasks?: number[];
+            }
+          ).__workbenchLongTasks ?? []
+      );
+      expect(
+        longTasks.filter((duration) => duration > 50),
+        `trial ${trial}: ${JSON.stringify(longTasks)}`
+      ).toEqual([]);
+    }
+  });
+}
+
+test("runtime reduced motion settles in-progress entrance animation immediately", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await mockWorkspace(page, true, { language: "en" });
+  await page.goto("/overview");
+  const header = page.locator(".workbench-motion-header");
+  const section = page.locator(".workbench-motion-section").first();
+  await expect(header).toBeVisible();
+  await page.waitForTimeout(40);
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const state = await Promise.all(
+    [header, section].map((node) =>
+      node.evaluate((element) => {
+        const style = getComputedStyle(element);
+        return {
+          animationName: style.animationName,
+          opacity: style.opacity,
+          transform: style.transform
+        };
+      })
+    )
+  );
+
+  expect(state).toEqual([
+    { animationName: "none", opacity: "1", transform: "none" },
+    { animationName: "none", opacity: "1", transform: "none" }
+  ]);
+  const activeFiniteAnimations = await page.evaluate(
+    () =>
+      document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation.playState === "running" &&
+            animation.effect?.getComputedTiming().iterations !== Infinity
+        ).length
+  );
+  expect(activeFiniteAnimations).toBe(0);
+});
+
 test("resource tables and plan detail groups use capped entrance choreography", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await mockWorkspace(page, true, { language: "zh-CN" });
   await page.goto("/datasets");
   const row = page.locator(".resource-data-table [data-slot='table-row']").first();
-  await expect(row).toHaveCSS("animation-name", "resource-row-arrive");
+  await expect(row).toHaveAttribute("data-row-entrance", "slide-up");
+  await expect(row).toHaveAttribute("data-row-entrance-state", /entering|settled/);
+  await expect(row).toHaveCSS("opacity", "1", { timeout: 2000 });
   const lastRow = page.locator(".resource-data-table [data-slot='table-row']").last();
-  expect(await lastRow.evaluate((element) => Number.parseFloat(getComputedStyle(element).animationDelay))).toBeLessThanOrEqual(0.5);
+  expect(await lastRow.evaluate((element) => Number(element.dataset.rowMotionIndex))).toBeLessThanOrEqual(8);
   await page.locator('nav a[href="/plans"]').click();
   await expect(page.getByRole("heading", { name: "评测计划" }).first()).toBeVisible();
   await page.locator(".resource-name-button").first().click();

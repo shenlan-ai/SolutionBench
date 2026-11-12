@@ -64,9 +64,9 @@ for (const language of ["zh-CN", "en"] as const) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.keyboard.press("Escape");
       await expect(page).toHaveURL(/\/runs$/);
+      await expect(page.getByRole("dialog")).toHaveCount(0);
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await rows.nth(0).locator(".resource-name-button").focus();
-      await page.keyboard.press("Enter");
+      await rows.nth(0).locator(".resource-name-button").getByRole("button").press("Enter");
       await expect(page.getByRole("region", { name: en ? "System execution statistics" : "系统执行统计" })).toContainText("75%");
     });
   }
