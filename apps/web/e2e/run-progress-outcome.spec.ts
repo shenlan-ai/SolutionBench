@@ -37,7 +37,10 @@ for (const language of ["zh-CN", "en"] as const) {
       const errors: string[] = [];
       page.on("pageerror", error => errors.push(error.message));
       await page.goto("/runs");
-      const statusHelp = page.getByRole("columnheader", { name: en ? /Run status/ : /运行状态/ }).getByRole("button");
+      const statusHelp = page.getByRole("button", {
+        name: en ? "Help: Run status" : "帮助：运行状态",
+        exact: true
+      });
       const statusHelpText = en ? "Completed does not mean every call succeeded" : "已完成不代表所有调用成功";
       const statusTooltip = page.locator('[data-slot="tooltip-overlay"]:not([data-exiting]) .help-tooltip-content').filter({ hasText: statusHelpText });
       await statusHelp.hover();

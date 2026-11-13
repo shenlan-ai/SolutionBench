@@ -1,0 +1,119 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "initialRows": 11,
+    "initialDrafts": 0,
+    "beforeAddSearch": {
+      "rowsAfterSearch": 0,
+      "noResults": true,
+      "rowsAfterClear": 11
+    },
+    "add": {
+      "rowsAfterAdd": 12,
+      "draftsAfterAdd": 1,
+      "addedRowKey": "227e729a-4c3d-4c99-b8bf-22ce0100ea6b",
+      "valueBeforeSearch": "zzzz-unsaved-local-name"
+    },
+    "afterSearch": {
+      "rowsAfterSearch": 12,
+      "draftsAfterSearch": 1,
+      "addedRowMountedAfterSearch": true,
+      "addedInputMountedAfterSearch": true,
+      "valueAfterSearch": "zzzz-unsaved-local-name",
+      "noResults": false,
+      "filteredBeforeDraftProbe": 0
+    },
+    "filterResult": {
+      "attempted": true,
+      "rowsAfterFilter": 12,
+      "draftsAfterFilter": 1
+    },
+    "pageMetrics": {
+      "clientWidth": 1280,
+      "scrollWidth": 1280,
+      "noPageOverflow": true
+    },
+    "screenshot": "D:\\MyProject\\shenlan-ai\\SolutionBench\\acceptance\\evidence\\assets\\shenlan-table-native-controls\\independent-attempt-2-20261113\\independent-draft-edit-after-search-1280x720.png"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "initialRows": 11,
+    "initialDrafts": 0,
+    "beforeAddSearch": {
+      "rowsAfterSearch": 0,
+      "noResults": true,
+      "rowsAfterClear": 11
+    },
+    "add": {
+      "rowsAfterAdd": 12,
+      "draftsAfterAdd": 1,
+      "addedRowKey": "ee003c01-6ddf-4aad-bcec-39bc1d7fecac",
+      "valueBeforeSearch": "zzzz-unsaved-local-name"
+    },
+    "afterSearch": {
+      "rowsAfterSearch": 12,
+      "draftsAfterSearch": 1,
+      "addedRowMountedAfterSearch": true,
+      "addedInputMountedAfterSearch": true,
+      "valueAfterSearch": "zzzz-unsaved-local-name",
+      "noResults": false,
+      "filteredBeforeDraftProbe": 0
+    },
+    "filterResult": {
+      "attempted": true,
+      "rowsAfterFilter": 12,
+      "draftsAfterFilter": 1
+    },
+    "pageMetrics": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440,
+      "noPageOverflow": true
+    },
+    "screenshot": "D:\\MyProject\\shenlan-ai\\SolutionBench\\acceptance\\evidence\\assets\\shenlan-table-native-controls\\independent-attempt-2-20261113\\independent-draft-edit-after-search-1440x900.png"
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "initialRows": 11,
+    "initialDrafts": 0,
+    "beforeAddSearch": {
+      "rowsAfterSearch": 0,
+      "noResults": true,
+      "rowsAfterClear": 11
+    },
+    "add": {
+      "rowsAfterAdd": 12,
+      "draftsAfterAdd": 1,
+      "addedRowKey": "5f5672ba-a475-43b4-9a72-9c6ef5219a21",
+      "valueBeforeSearch": "zzzz-unsaved-local-name"
+    },
+    "afterSearch": {
+      "rowsAfterSearch": 12,
+      "draftsAfterSearch": 1,
+      "addedRowMountedAfterSearch": true,
+      "addedInputMountedAfterSearch": true,
+      "valueAfterSearch": "zzzz-unsaved-local-name",
+      "noResults": false,
+      "filteredBeforeDraftProbe": 0
+    },
+    "filterResult": {
+      "attempted": true,
+      "rowsAfterFilter": 12,
+      "draftsAfterFilter": 1
+    },
+    "pageMetrics": {
+      "clientWidth": 1920,
+      "scrollWidth": 1920,
+      "noPageOverflow": true
+    },
+    "screenshot": "D:\\MyProject\\shenlan-ai\\SolutionBench\\acceptance\\evidence\\assets\\shenlan-table-native-controls\\independent-attempt-2-20261113\\independent-draft-edit-after-search-1920x1080.png"
+  }
+]

@@ -36,7 +36,8 @@ for (const language of ["zh-CN", "en"] as const) {
         await expect(rows.nth(3).locator("td").nth(2)).toHaveText("100%");
         await expect(rows.nth(3).locator("td").nth(3)).toHaveText("0 ms");
         const help = page.getByRole("button", { name: en ? "Help: Execution success rate" : "帮助：执行成功率", exact: true });
-        expect(await help.locator("..").evaluate(el => getComputedStyle(el).color)).toBe("rgb(99, 99, 99)");
+        expect(await help.evaluate(el => getComputedStyle(el).color)).toBe("rgb(99, 99, 99)");
+        expect(await help.locator("svg").evaluate(el => getComputedStyle(el).color)).toBe("rgb(99, 99, 99)");
         await help.focus();
         await expect(page.getByRole("tooltip")).toContainText(en ? "pending cases are excluded" : "待处理个案不计入分母");
         await page.keyboard.press("Escape");

@@ -34,7 +34,7 @@ import { api } from "../api";
 import { DeleteResourceAction } from "../components/resource-deletion";
 import { PlanEditor } from "../components/resource-editors";
 import { useResourceEditing } from "../useResourceEditing";
-import { LibrarySearchField, LibrarySelect } from "../components/library-controls";
+import { LibrarySelect } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
 import { t, useI18n } from "../i18n";
 import { metricLabel, taskName } from "../labels";
@@ -81,21 +81,10 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
     solutionsLoading,
     invalidatePlanning
   } = useWorkspaceData();
-  const [query, setQuery] = useState("");
   const [builderOpen, setBuilderOpen] = useState(false);
   const editor = useResourceEditing(selectedId);
   const [selectedPlan, setSelectedPlan] = useState<BenchmarkPlan>();
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) return plans;
-    return plans.filter((plan) =>
-      [plan.name, taskName(tasks, plan.task_id), plan.version]
-        .join(" ")
-        .toLowerCase()
-        .includes(normalized)
-    );
-  }, [plans, query, tasks]);
   const selectedPlans = plans.filter((plan) => selectedKeys.has(plan.id));
   const planningLoading =
     plansLoading || tasksLoading || datasetsLoading || solutionsLoading;
@@ -134,18 +123,7 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
         }
       />
 
-      <WorkbenchSection
-        title={t("实验计划")}
-        action={
-          <LibrarySearchField
-            className="search-field-compact"
-            ariaLabel={t("搜索 Plan")}
-            placeholder={t("搜索名称或 Task")}
-            value={query}
-            onChange={setQuery}
-          />
-        }
-      >
+      <WorkbenchSection title={t("实验计划")}>
         {planningLoading ? (
           <LoadingState text={t("正在加载 Plan")} />
         ) : plans.length === 0 ? (
@@ -160,8 +138,6 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
               {t("新建 Plan")}
             </Button>
           </div>
-        ) : filtered.length === 0 ? (
-          <EmptyState text={t("没有匹配的 Plan")} compact />
         ) : (
           <>
             <SelectionActionBar visible={selectedPlans.length > 0}>
@@ -184,7 +160,7 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
             </SelectionActionBar>
             <div className="resource-table-shell">
               <ResourceTable
-                items={filtered}
+                items={plans}
                 rowKey={(plan) => plan.id}
                 onOpen={openPlan}
                 selectedKeys={selectedKeys}
@@ -196,11 +172,21 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
                 openRowLabel={(plan) =>
                   t("编辑 {name}", { name: plan.name })
                 }
+                searchText={(plan) => [plan.name, taskName(tasks, plan.task_id), plan.version]}
+                searchPlaceholder={t("搜索名称或 Task")}
+                filters={[{
+                  id: "task",
+                  label: t("Task"),
+                  options: tasks.map(task => ({ value: task.id, label: task.name })),
+                  value: plan => plan.task_id
+                }]}
+                noResultsContent={t("没有匹配的 Plan")}
                 columns={[
                   {
                     id: "name",
                     header: t("Plan"),
                     primary: true,
+                    sortValue: plan => plan.name,
                     cell: (plan) => (
                       <span>
                         <span className="resource-cell-primary">{plan.name}</span>
@@ -213,12 +199,16 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
                   {
                     id: "task",
                     header: t("Task"),
+                    sortValue: plan => taskName(tasks, plan.task_id),
                     cell: (plan) => taskName(tasks, plan.task_id)
                   },
                   {
                     id: "solutions",
                     header: t("Solutions"),
                     align: "right",
+                    sortValue: plan =>
+                      (plan.solution_revisions ?? []).length ||
+                      plan.candidate_solution_ids.length,
                     cell: (plan) =>
                       (plan.solution_revisions ?? []).length ||
                       plan.candidate_solution_ids.length
@@ -227,12 +217,14 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
                     id: "evaluations",
                     header: t("评测绑定"),
                     align: "right",
+                    sortValue: plan => plan.evaluation_bindings?.length ?? 0,
                     cell: (plan) => plan.evaluation_bindings?.length ?? 0
                   },
                   {
                     id: "created",
                     header: t("固定时间"),
                     align: "right",
+                    sortValue: plan => plan.created_at,
                     cell: (plan) => formatDate(plan.created_at)
                   }
                 ]}

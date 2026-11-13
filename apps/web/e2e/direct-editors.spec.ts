@@ -99,7 +99,9 @@ test("saving locks context and delete, failure retains the draft and success unl
   await expect(dialog.getByRole("button", { name: "删除", exact: true })).toBeDisabled();
   await expect(dialog.getByRole("button", { name: "关闭", exact: true })).toBeDisabled();
   release();
-  await expect(dialog.locator(".inline-error")).toContainText("Dataset save unavailable");
+  await expect(
+    dialog.locator(".inline-error").filter({ visible: true })
+  ).toContainText("Dataset save unavailable");
   await expect(name).toHaveValue("Updated dataset");
   fail = false;
   await dialog.getByRole("button", { name: "保存数据集", exact: true }).click();
@@ -113,5 +115,7 @@ test("saving locks context and delete, failure retains the draft and success unl
   await name.fill("Updated dataset");
   await expect(dialog.getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
   await dialog.getByRole("tab", { name: "数据版本", exact: true }).click();
-  await expect(dialog.locator(".data-table-wrap tbody tr")).toHaveCount(12);
+  const casesTable = dialog.locator('.dataset-cases-table [data-slot="table"]');
+  await expect(casesTable.locator('[data-slot="table-body"] [data-slot="table-row"]')).toHaveCount(10);
+  await expect(casesTable).toHaveAttribute("data-page-count", "2");
 });

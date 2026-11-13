@@ -1,8 +1,9 @@
 /* eslint-disable react-refresh/only-export-components */
 import { LockKeyhole, Trash2 } from "lucide-react";
-import { useEffect, useId, useRef, useState, type ReactNode, type HTMLAttributes } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type HTMLAttributes } from "react";
 import { t } from "../i18n";
 import { Button } from "../ui";
+import { ResourceTable, type ResourceTableColumn } from "./resource-table";
 import { Input } from "./shenlan-controls";
 import { ListAddButton, ListDragHandle, useListReorder } from "./editable-list-controls";
 
@@ -31,12 +32,22 @@ export function EditableFieldList({ label, rows, nameLabel = t("字段名称"), 
   onAdd?: () => void; addLabel?: string; onReorder?: (from: number, to: number) => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
+  const pendingAdd = useRef<Set<string> | null>(null);
+  const [addedRowIDs, setAddedRowIDs] = useState<Set<string>>(() => new Set());
   useEffect(() => {
     const element = root.current;
     const restore = (event: Event) => event.stopPropagation();
     element?.addEventListener("react-aria-focus-scope-restore", restore, true);
     return () => element?.removeEventListener("react-aria-focus-scope-restore", restore, true);
   }, []);
+  useEffect(() => {
+    const previous = pendingAdd.current;
+    if (!previous) return;
+    const added = rows.map(row => row.id).filter(id => !previous.has(id));
+    if (!added.length) return;
+    pendingAdd.current = null;
+    setAddedRowIDs(current => new Set([...current, ...added]));
+  }, [rows]);
   const dropIndex = useListReorder(root, onReorder);
   function focusAddedRow() {
     window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
@@ -45,42 +56,104 @@ export function EditableFieldList({ label, rows, nameLabel = t("字段名称"), 
       (target?.querySelector<HTMLElement>('input:not([disabled]), textarea:not([disabled])') ?? target?.querySelector<HTMLElement>('[data-slot="select-trigger"]:not([disabled]), button:not([disabled]):not(.field-list-drag-handle)'))?.focus();
     }));
   }
-  function addRow() { onAdd?.(); focusAddedRow(); }
+  function addRow() {
+    pendingAdd.current = new Set(rows.map(row => row.id));
+    onAdd?.();
+    focusAddedRow();
+  }
   const reorderEnabled = !!onReorder;
-  const columnCount = 1 + Number(reorderEnabled) + Number(valueColumn) + Number(editColumn) + 1;
-  return <div ref={root} data-reorder-root data-field-list-label={label} className={`editable-field-list ${className}`} {...fieldEvents}>
-    <div className="field-list-scroll">
-      <table aria-label={label}>
-        <thead>
-          <tr>
-            {reorderEnabled ? <th className="field-list-reorder"><span className="sr-only">{t("排序")}</span></th> : null}
-            <th className="field-list-name">{nameLabel}</th>
-            {valueColumn ? <th className="field-list-value">{valueLabel}</th> : null}
-            {editColumn ? <th className="field-list-edit">{t("编辑")}</th> : null}
-            <th className="field-list-delete">{t("删除")}</th>
-          </tr>
-        </thead>
-        <tbody>{rows.flatMap((row, index) => {
-          const canReorder = reorderEnabled && row.reorderable !== false && !row.draft;
-          return [
-            <tr key={row.id} data-key={row.id} className={`${row.draft ? "field-list-draft" : "field-list-row"}${dropIndex === index ? " field-list-drop-target" : ""}`} data-field-list-main-row data-list-reorder-index={canReorder ? index : undefined}>
-              {reorderEnabled ? <td className="field-list-reorder"><div {...fieldEvents}>{canReorder ? <ListDragHandle index={index} label={row.reorderLabel} /> : null}</div></td> : null}
-              <td className="field-list-name"><div {...fieldEvents}>{row.name}</div></td>
-              {valueColumn ? <td className="field-list-value"><div className="field-list-value-content" {...fieldEvents}>{row.value}</div></td> : null}
-              {editColumn ? <td className="field-list-edit"><div {...fieldEvents}>{row.edit}</div></td> : null}
-              <td className="field-list-delete"><div {...fieldEvents}>{row.onRemove ? <Button type="button" variant="ghost" className="field-list-remove" aria-label={row.removeLabel ?? t("删除字段")} onClick={row.onRemove}><Trash2 size={14} aria-hidden="true" /></Button> : !row.draft ? <span className="field-list-lock" aria-label={t("内置字段不可删除")}><LockKeyhole size={14} aria-hidden="true" /></span> : null}</div></td>
-            </tr>,
-            ...(row.details ? [
-              <tr key={`${row.id}-details`} className="field-list-detail-row">
-                <td colSpan={columnCount} className="field-list-detail"><div {...fieldEvents}>{row.details}</div></td>
-              </tr>
-            ] : [])
-          ];
-        })}</tbody>
-      </table>
+  const entries = rows.map((row, index) => {
+    const draft = row.draft === true || addedRowIDs.has(row.id);
+    return {
+      id: row.id,
+      index,
+      row,
+      draft,
+      canReorder: reorderEnabled && row.reorderable !== false && !draft
+    };
+  });
+  const columns = useMemo<ResourceTableColumn<(typeof entries)[number]>[]>(() => [{
+    id: "field",
+    header: nameLabel,
+    primary: true,
+    sortValue: entry => reactNodeText(entry.row.name),
+    cell: entry => <div
+      className={[
+        "field-list-cell-content",
+        reorderEnabled ? "has-reorder" : "",
+        valueColumn ? "has-value" : "",
+        editColumn ? "has-edit" : "",
+        entry.row.details ? "has-details" : ""
+      ].filter(Boolean).join(" ")}
+    >
+      <div className="field-list-main-grid">
+        {reorderEnabled ? <div className="field-list-reorder" {...fieldEvents}>
+          {entry.canReorder ? <ListDragHandle index={entry.index} label={entry.row.reorderLabel} /> : null}
+        </div> : null}
+        <div className="field-list-name" {...fieldEvents}>{entry.row.name}</div>
+        {valueColumn ? <div className="field-list-value" {...fieldEvents}>
+          <div className="field-list-value-content">{entry.row.value}</div>
+        </div> : null}
+        {editColumn ? <div className="field-list-edit" {...fieldEvents}>{entry.row.edit}</div> : null}
+        <div className="field-list-delete" {...fieldEvents}>
+          {entry.row.onRemove ? <Button type="button" variant="ghost" className="field-list-remove" aria-label={entry.row.removeLabel ?? t("删除字段")} onClick={entry.row.onRemove}><Trash2 size={14} aria-hidden="true" /></Button> : !entry.draft ? <span className="field-list-lock" aria-label={t("内置字段不可删除")}><LockKeyhole size={14} aria-hidden="true" /></span> : null}
+        </div>
+      </div>
+      {entry.row.details ? <div className="field-list-detail" {...fieldEvents}>{entry.row.details}</div> : null}
     </div>
+  }], [editColumn, nameLabel, reorderEnabled, valueColumn]);
+  return <div ref={root} data-reorder-root data-field-list-label={label} className={`editable-field-list ${className}`} {...fieldEvents}>
+    <ResourceTable
+      items={entries}
+      columns={columns}
+      rowKey={entry => entry.id}
+      selectAllLabel={label}
+      selectRowLabel={entry => `${nameLabel} ${reactNodeText(entry.row.name)}`}
+      searchText={entry => [
+        reactNodeText(entry.row.name),
+        reactNodeText(entry.row.value),
+        reactNodeText(entry.row.edit)
+      ]}
+      searchPlaceholder={
+        valueColumn
+          ? t("搜索{name}或{value}", { name: nameLabel, value: valueLabel })
+          : t("搜索{name}", { name: nameLabel })
+      }
+      filters={[{
+        id: "state",
+        label: t("字段状态"),
+        options: [
+          { value: "saved", label: t("已保存") },
+          { value: "draft", label: t("草稿") }
+        ],
+        value: entry => entry.draft ? "draft" : "saved"
+      }]}
+      preserveRow={entry => entry.draft}
+      rowEntrance="none"
+      rowClassName={entry => [
+        entry.draft ? "field-list-draft" : "field-list-row",
+        dropIndex === entry.index ? "field-list-drop-target" : ""
+      ].filter(Boolean).join(" ")}
+      rowAttributes={entry => ({
+        "data-key": entry.id,
+        "data-field-list-main-row": true,
+        "data-list-reorder-index": entry.canReorder ? entry.index : undefined
+      })}
+      pageSize={Math.max(1, entries.length)}
+      noResultsContent={t("没有匹配的字段")}
+    />
     {onAdd ? <ListAddButton label={addLabel} onAdd={addRow} /> : null}
   </div>;
+}
+
+function reactNodeText(node: ReactNode): string {
+  if (node === null || node === undefined || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(reactNodeText).join(" ");
+  if (typeof node === "object" && "props" in node) {
+    return reactNodeText((node as { props?: { children?: ReactNode } }).props?.children);
+  }
+  return "";
 }
 
 export function InlineFieldName({ value, onCommit, validate, draft = false, label = t("字段名称"), placeholder = t("新字段名称") }: {

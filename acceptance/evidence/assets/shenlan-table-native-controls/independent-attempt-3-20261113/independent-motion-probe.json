@@ -1,0 +1,570 @@
+{
+  "regularSamples": [
+    {
+      "elapsedSampleMs": 0,
+      "dialogVisible": false,
+      "animations": [
+        {
+          "playState": "finished",
+          "currentTime": 620,
+          "duration": 620,
+          "easing": "linear",
+          "targetTag": "DIV",
+          "targetClass": "rail-header",
+          "animationName": "shell-surface-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 500,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 545,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 590,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 635,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 679.9999999999999,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link nav-link-active active",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 725,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 770,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 815,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 815,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 620,
+          "duration": 620,
+          "easing": "linear",
+          "targetTag": "HEADER",
+          "targetClass": "app-toolbar",
+          "animationName": "shell-surface-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 480,
+          "duration": 480,
+          "easing": "linear",
+          "targetTag": "HEADER",
+          "targetClass": "page-header workbench-motion-header",
+          "animationName": "workbench-header-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 560,
+          "duration": 560,
+          "easing": "linear",
+          "targetTag": "SECTION",
+          "targetClass": "workbench-section workbench-section-plain workbench-motion-section",
+          "animationName": "workbench-section-arrive",
+          "transitionDuration": "0s"
+        }
+      ]
+    },
+    {
+      "elapsedSampleMs": 60,
+      "dialogVisible": true,
+      "animations": [
+        {
+          "playState": "finished",
+          "currentTime": 620,
+          "duration": 620,
+          "easing": "linear",
+          "targetTag": "DIV",
+          "targetClass": "rail-header",
+          "animationName": "shell-surface-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 500,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 545,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 590,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 635,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 679.9999999999999,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link nav-link-active active",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 725,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 770,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 815,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 815,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 620,
+          "duration": 620,
+          "easing": "linear",
+          "targetTag": "HEADER",
+          "targetClass": "app-toolbar",
+          "animationName": "shell-surface-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 480,
+          "duration": 480,
+          "easing": "linear",
+          "targetTag": "HEADER",
+          "targetClass": "page-header workbench-motion-header",
+          "animationName": "workbench-header-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 560,
+          "duration": 560,
+          "easing": "linear",
+          "targetTag": "SECTION",
+          "targetClass": "workbench-section workbench-section-plain workbench-motion-section",
+          "animationName": "workbench-section-arrive",
+          "transitionDuration": "0s"
+        }
+      ]
+    },
+    {
+      "elapsedSampleMs": 240,
+      "dialogVisible": true,
+      "animations": [
+        {
+          "playState": "finished",
+          "currentTime": 620,
+          "duration": 620,
+          "easing": "linear",
+          "targetTag": "DIV",
+          "targetClass": "rail-header",
+          "animationName": "shell-surface-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 500,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 545,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 590,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 635,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 679.9999999999999,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link nav-link-active active",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 725,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 770,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 815,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 815,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 620,
+          "duration": 620,
+          "easing": "linear",
+          "targetTag": "HEADER",
+          "targetClass": "app-toolbar",
+          "animationName": "shell-surface-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 480,
+          "duration": 480,
+          "easing": "linear",
+          "targetTag": "HEADER",
+          "targetClass": "page-header workbench-motion-header",
+          "animationName": "workbench-header-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 560,
+          "duration": 560,
+          "easing": "linear",
+          "targetTag": "SECTION",
+          "targetClass": "workbench-section workbench-section-plain workbench-motion-section",
+          "animationName": "workbench-section-arrive",
+          "transitionDuration": "0s"
+        }
+      ]
+    },
+    {
+      "elapsedSampleMs": 700,
+      "dialogVisible": true,
+      "animations": [
+        {
+          "playState": "finished",
+          "currentTime": 620,
+          "duration": 620,
+          "easing": "linear",
+          "targetTag": "DIV",
+          "targetClass": "rail-header",
+          "animationName": "shell-surface-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 500,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 545,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 590,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 635,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 679.9999999999999,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link nav-link-active active",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 725,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 770,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 815,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 815,
+          "duration": 500,
+          "easing": "linear",
+          "targetTag": "A",
+          "targetClass": "nav-link",
+          "animationName": "rail-link-arrive",
+          "transitionDuration": "0.14s, 0.14s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 620,
+          "duration": 620,
+          "easing": "linear",
+          "targetTag": "HEADER",
+          "targetClass": "app-toolbar",
+          "animationName": "shell-surface-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 480,
+          "duration": 480,
+          "easing": "linear",
+          "targetTag": "HEADER",
+          "targetClass": "page-header workbench-motion-header",
+          "animationName": "workbench-header-arrive",
+          "transitionDuration": "0s"
+        },
+        {
+          "playState": "finished",
+          "currentTime": 560,
+          "duration": 560,
+          "easing": "linear",
+          "targetTag": "SECTION",
+          "targetClass": "workbench-section workbench-section-plain workbench-motion-section",
+          "animationName": "workbench-section-arrive",
+          "transitionDuration": "0s"
+        }
+      ]
+    }
+  ],
+  "reducedSamples": [
+    {
+      "elapsedSampleMs": 0,
+      "dialogVisible": false,
+      "animations": []
+    },
+    {
+      "elapsedSampleMs": 60,
+      "dialogVisible": true,
+      "animations": []
+    },
+    {
+      "elapsedSampleMs": 240,
+      "dialogVisible": true,
+      "animations": []
+    },
+    {
+      "elapsedSampleMs": 700,
+      "dialogVisible": true,
+      "animations": []
+    }
+  ]
+}

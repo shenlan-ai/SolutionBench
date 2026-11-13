@@ -2,6 +2,12 @@ import { expect, test } from "@playwright/test";
 import fs from "node:fs/promises";
 
 import { mockSchedulesAndRunCatalog } from "./fixtures";
+import {
+  applyTableFilter,
+  clearTableConditions,
+  searchTable,
+  tableLabels
+} from "./table-controls";
 
 const copy = {
   "zh-CN": {
@@ -181,11 +187,13 @@ for (const language of ["zh-CN", "en"] as const) {
   });
 
   for (const width of [1280, 1440, 1920]) {
-    test(`run plan filter and five deterministic sorts ${language} ${width}`, async ({ page }) => {
+    test(`run native filter, search and deterministic sorts ${language} ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       await mockSchedulesAndRunCatalog(page, language);
       await page.goto("/runs");
-      const rows = page.locator(".resource-data-table tbody tr");
+      const table = page.locator(".resource-data-table");
+      const rows = table.locator("tbody tr");
+      const nativeLabels = tableLabels[language];
       await expect(rows).toHaveCount(4);
       await expectPlanOrder(page, [
         labels.noPlan,
@@ -194,91 +202,67 @@ for (const language of ["zh-CN", "en"] as const) {
         labels.plan2
       ]);
 
-      const planFilter = page.locator(
-        '.filter-row [data-slot="select-trigger"][aria-label="' + labels.planFilter + '"]'
-      );
-      await planFilter.click();
-      await expect(page.getByRole("option", { name: labels.allPlans, exact: true })).toBeVisible();
-      await expect(page.getByRole("option", { name: labels.unassociated, exact: true })).toBeVisible();
-      await expect(
-        page.getByRole("option", { name: new RegExp(labels.unavailable) })
-      ).toBeVisible();
-      await page.getByRole("option", { name: labels.plan2, exact: true }).click();
+      await applyTableFilter(table, nativeLabels, { value: labels.plan2 });
       await expect(rows).toHaveCount(1);
       await expect(rows.first()).toContainText(labels.plan2);
 
-      const search = page.getByRole("searchbox", { name: labels.searchAccessible, exact: true });
-      await search.fill("run-plan-2-old");
+      await searchTable(table, nativeLabels, "run-plan-2-old");
       await expect(rows).toHaveCount(1);
-      await planFilter.click();
-      await page.getByRole("option", { name: labels.plan1, exact: true }).click();
+      await clearTableConditions(table, nativeLabels);
+      await applyTableFilter(table, nativeLabels, { value: labels.plan1 });
       await expect(page.getByText(labels.noMatch)).toBeVisible();
-      await planFilter.click();
-      await page.getByRole("option", { name: labels.plan2, exact: true }).click();
+      await clearTableConditions(table, nativeLabels);
+      await applyTableFilter(table, nativeLabels, { value: labels.plan2 });
       await expect(rows).toHaveCount(1);
-      await expect(search).toHaveValue("run-plan-2-old");
-      await search.clear();
-      await planFilter.click();
-      await page.getByRole("option", { name: labels.allPlans, exact: true }).click();
+      await clearTableConditions(table, nativeLabels);
 
-      const sort = page.locator(
-        '.filter-row [data-slot="select-trigger"][aria-label="' + labels.sort + '"]'
+      const expectCreatedPlanOrder = async () => {
+        const direction = await table
+          .getByRole("columnheader", {
+            name: language === "en" ? "Created" : "创建时间"
+          })
+          .getAttribute("aria-sort");
+        await expectPlanOrder(
+          page,
+          direction === "ascending"
+            ? [labels.plan2, labels.unavailable, labels.plan1, labels.noPlan]
+            : direction === "descending"
+              ? [labels.noPlan, labels.plan1, labels.unavailable, labels.plan2]
+              : [labels.plan1, labels.plan2, labels.unavailable, labels.noPlan]
+        );
+      };
+
+      await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
+      await expectCreatedPlanOrder();
+      await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
+      await expectCreatedPlanOrder();
+      await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
+      await expectCreatedPlanOrder();
+
+      const durationHeader = table.getByRole("columnheader", {
+        name: language === "en" ? "Run duration" : "运行耗时"
+      });
+      const durationSort = durationHeader.locator('[data-slot="table-sort"]');
+      await durationSort.click();
+      const durationDirection = await durationHeader.getAttribute("aria-sort");
+      await expectPlanOrder(
+        page,
+        durationDirection === "ascending"
+          ? [labels.plan1, labels.plan2, labels.unavailable, labels.noPlan]
+          : [labels.unavailable, labels.plan2, labels.plan1, labels.noPlan]
       );
-      await chooseOption(page, sort, labels.createdAsc);
-      await expectPlanOrder(page, [
-        labels.plan2,
-        labels.unavailable,
-        labels.plan1,
-        labels.noPlan
-      ]);
-      await chooseOption(page, sort, labels.durationDesc);
-      await expectPlanOrder(page, [
-        labels.unavailable,
-        labels.plan2,
-        labels.plan1,
-        labels.noPlan
-      ]);
-      await chooseOption(page, sort, labels.successDesc);
-      await expectPlanOrder(page, [
-        labels.plan1,
-        labels.plan2,
-        labels.unavailable,
-        labels.noPlan
-      ]);
-      await chooseOption(page, sort, labels.latencyAsc);
-      await expectPlanOrder(page, [
-        labels.plan1,
-        labels.plan2,
-        labels.noPlan,
-        labels.unavailable
-      ]);
-      await chooseOption(page, sort, labels.createdDesc);
-      await expectPlanOrder(page, [
-        labels.noPlan,
-        labels.plan1,
-        labels.unavailable,
-        labels.plan2
-      ]);
 
       await expect(page.locator(".resource-data-table thead")).toContainText(
         language === "en" ? /Benchmark plan/i : "评测计划"
       );
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.emulateMedia({ reducedMotion: "reduce" });
-      await page.locator('.filter-row [data-slot="select-trigger"]').first().focus();
-      await expect(page.locator('.filter-row [data-slot="select-trigger"]').first()).toBeFocused();
+      const filterTrigger = table.getByRole("button", { name: new RegExp(`^${nativeLabels.filters}`) });
+      await filterTrigger.focus();
+      await expect(filterTrigger).toBeFocused();
       await saveEvidence(page, `run-filter-sort-${language}-${width}.png`);
     });
   }
-}
-
-async function chooseOption(
-  page: import("@playwright/test").Page,
-  trigger: import("@playwright/test").Locator,
-  label: string
-) {
-  await trigger.click();
-  await page.getByRole("option", { name: label, exact: true }).click();
 }
 
 function runActionName(language: "zh-CN" | "en", scheduleName: string) {

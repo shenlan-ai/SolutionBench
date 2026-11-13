@@ -1,0 +1,83 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "noResultsVisible": false,
+    "noResultsRows": [
+      {
+        "key": null,
+        "selected": null,
+        "text": "没有匹配的任务清除全部条件"
+      }
+    ],
+    "noResultsText": "搜索\n选择当前页全部任务\n\t\n名称\n\t\n输入字段\n\t\n输出字段\n\t\n参考字段\n\t\n方案\n\t\n评测计划\n\n\n没有匹配的任务\n清除全部条件",
+    "selectedKey": null,
+    "selectedNoResultsVisible": false,
+    "selectedNoResultsRows": [
+      {
+        "key": null,
+        "selected": null,
+        "text": "没有匹配的任务清除全部条件"
+      }
+    ],
+    "selectionText": 1,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "noResultsVisible": false,
+    "noResultsRows": [
+      {
+        "key": null,
+        "selected": null,
+        "text": "没有匹配的任务清除全部条件"
+      }
+    ],
+    "noResultsText": "搜索\n选择当前页全部任务\n\t\n名称\n\t\n输入字段\n\t\n输出字段\n\t\n参考字段\n\t\n方案\n\t\n评测计划\n\n\n没有匹配的任务\n清除全部条件",
+    "selectedKey": null,
+    "selectedNoResultsVisible": false,
+    "selectedNoResultsRows": [
+      {
+        "key": null,
+        "selected": null,
+        "text": "没有匹配的任务清除全部条件"
+      }
+    ],
+    "selectionText": 1,
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "noResultsVisible": false,
+    "noResultsRows": [
+      {
+        "key": null,
+        "selected": null,
+        "text": "没有匹配的任务清除全部条件"
+      }
+    ],
+    "noResultsText": "搜索\n选择当前页全部任务\n\t\n名称\n\t\n输入字段\n\t\n输出字段\n\t\n参考字段\n\t\n方案\n\t\n评测计划\n\n\n没有匹配的任务\n清除全部条件",
+    "selectedKey": null,
+    "selectedNoResultsVisible": false,
+    "selectedNoResultsRows": [
+      {
+        "key": null,
+        "selected": null,
+        "text": "没有匹配的任务清除全部条件"
+      }
+    ],
+    "selectionText": 1,
+    "consoleErrors": [],
+    "pageErrors": []
+  }
+]

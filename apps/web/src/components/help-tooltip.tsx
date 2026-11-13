@@ -40,6 +40,7 @@ export function HelpTooltip({ label, children }: { label: string; children: Reac
     const keepOpenOnFocus = () => {
       if (suppressHoverRef.current) return;
       window.clearTimeout(closeTimer);
+      setOpen(true);
     };
 
     button?.addEventListener("pointerenter", openOnHover);

@@ -1494,7 +1494,35 @@ Object.assign(english, {
   "导入评测模板": "Import evaluation templates",
   "模板 id、version、name 与 method_kind 不能为空":
     "Template id, version, name, and method_kind are required.",
-  "模板必须声明至少一个指标": "A template must declare at least one metric."
+  "模板必须声明至少一个指标": "A template must declare at least one metric.",
+  "包含": "contains",
+  "在个案结果中按状态筛选失败项，查看错误类别和原始输出":
+    "Filter case results by status to inspect failures, error categories, and raw output.",
+  "大于": "is greater than",
+  "字段状态": "Field status",
+  "导入预览": "Import preview",
+  "小于": "is less than",
+  "已保存": "Saved",
+  "搜索 Case、评审员或备注": "Search cases, reviewers, or notes",
+  "搜索 Case、输入或参考数据": "Search cases, inputs, or reference data",
+  "搜索{name}": "Search {name}",
+  "搜索{name}或{value}": "Search {name} or {value}",
+  "搜索状态、输出或错误": "Search status, output, or error",
+  "搜索表格": "Search table",
+  "搜索运行、资格或指标": "Search runs, eligibility, or metrics",
+  "搜索预览数据": "Search preview data",
+  "数据版本 Cases": "Dataset version cases",
+  "没有个案结果": "No case results",
+  "没有匹配的 Case": "No matching cases",
+  "没有匹配的候选证据": "No matching candidate evidence",
+  "没有匹配的字段": "No matching fields",
+  "没有匹配的结果": "No matching results",
+  "没有匹配的评审项": "No matching review items",
+  "没有匹配的预览行": "No matching preview rows",
+  "等于": "equals",
+  "评审项": "Review items",
+  "需要仲裁": "Needs adjudication",
+  "预览第 {row} 行": "Preview row {row}"
 });
 
 const chinese: Record<string, string> = {

@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { mockWorkspace } from "./fixtures";
+import { searchTable, tableLabels } from "./table-controls";
 
 test.use({ video: "on" });
 
@@ -83,8 +84,11 @@ test("navigation choreography remains interruptible across consecutive destinati
   await page.goto("/overview");
   await page.locator('nav a[href="/datasets"]').click();
   await expect(page.getByRole("heading", { name: "Datasets and Versions" }).first()).toBeVisible();
-  const search = page.getByRole("searchbox", { name: "Search datasets" });
-  await search.fill("分类");
+  await searchTable(
+    page.locator(".resource-data-table"),
+    tableLabels.en,
+    "分类"
+  );
   await expect(page.getByRole("row").filter({ hasText: "分类回归集" })).toBeVisible();
   await page.locator('nav a[href="/runs"]').click();
   await expect(page.getByRole("heading", { name: "Runs and Evidence" }).first()).toBeVisible();

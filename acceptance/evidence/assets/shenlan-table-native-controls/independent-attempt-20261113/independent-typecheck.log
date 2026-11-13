@@ -1,0 +1,4 @@
+
+> @solutionbench/web@0.1.0 typecheck D:\MyProject\shenlan-ai\SolutionBench\apps\web
+> tsc -b --pretty false
+

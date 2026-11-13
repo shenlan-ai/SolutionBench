@@ -38,7 +38,12 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await expect.poll(() => page.evaluate(() => document.getAnimations().filter(animation => animation.playState === "running" && animation.effect?.getComputedTiming().iterations !== Infinity).length)).toBe(0);
       if (process.env.EXECUTION_FIELDS_EVIDENCE) await page.screenshot({ path: `${process.env.EXECUTION_FIELDS_EVIDENCE}/${language}-${width}.png` });
-      await drawer.locator('button[type=submit]').click();
+      await drawer
+        .getByRole("button", {
+          name: language === "en" ? "Save plan revision" : "另存计划修订",
+          exact: true
+        })
+        .click();
       await expect.poll(() => saved.length).toBe(1);
       expect(saved[0]).toMatchObject({ repetitions: 1, random_seed: 42, execution_policy: { concurrency: 8 }, decision_policy: {}, slices: [] });
       expect(saved[0].execution_policy).toEqual({ concurrency: 8 });

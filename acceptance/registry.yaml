@@ -1,7 +1,27 @@
-version: 86
-updated_at: "2026-11-12"
+version: 87
+updated_at: "2026-11-13"
 
 criteria:
+  - id: ACC-TABLE-NATIVE-CONTROLS-001
+    version: 1
+    title: 全站业务表格使用 SlTable 原生数据控制
+    status: active
+    statement: >
+      Web 的资源目录、Dataset 用例与导入预览、Run 结果、Review、Decision Evidence 和结构化编辑表
+      SHALL 全部通过 `@shenlan/ui` `SlTable` 渲染，并使用其原生搜索、字段过滤、排序与分页，
+      页面 SHALL NOT 保留重复的目录级搜索或表格过滤控件。
+      原生查询 SHALL 保持行打开、跨结果选择、批量动作、加载/空/无匹配/错误状态、长内容局部滚动和右侧 Drawer 路由；
+      结构化编辑表 SHALL 保留所有草稿行、嵌套详情、添加、删除和重排能力，搜索或过滤 SHALL NOT 静默移除未保存草稿。
+      指针操作 SHALL NOT 新增焦点框，键盘操作 SHALL 保留单一可见焦点，控件文字与状态 SHALL 保持可读，
+      原生筛选浮层与数据行 SHALL 无主转场长任务并尊重 reduced motion。
+      本次迁移 SHALL 不新增 API 写请求、后端筛选规则或测试夹具之外的数据变更。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/components/resource-table.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-native-controls-evidence.spec.ts e2e/dataset-catalog.spec.ts e2e/case-results.spec.ts e2e/editable-lists.spec.ts e2e/schedules-and-run-sorting.spec.ts --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate --all --strict --no-interactive
+    introduced_by: openspec/changes/archive/2026-11-13-shenlan-table-native-controls
+
   - id: ACC-FRONTEND-CIRCULAR-CONFORMANCE-001
     version: 2
     title: 圆形优先交互控件与整站设计合同收敛

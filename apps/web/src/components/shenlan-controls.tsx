@@ -47,7 +47,7 @@ function isVisibleFocusTarget(element: HTMLElement | null): element is HTMLEleme
   );
 }
 
-function resolveSheetReturnFocus(target: SheetFocusTarget | null) {
+function resolveSheetReturnFocus(target: SheetFocusTarget | null, allowPageFallback = true) {
   const element = target?.element ?? null;
   if (isVisibleFocusTarget(element)) return element;
   const label = target?.label ?? null;
@@ -60,6 +60,7 @@ function resolveSheetReturnFocus(target: SheetFocusTarget | null) {
     );
     if (remounted) return remounted;
   }
+  if (!allowPageFallback) return null;
   const heading = document.querySelector<HTMLElement>("main h1[data-page-heading]");
   if (heading && !heading.hasAttribute("tabindex")) heading.tabIndex = -1;
   return heading;
@@ -550,25 +551,25 @@ export function Sheet({
   const sheetRef = useRef<HTMLElement>(null);
   const wasOpen = useRef(open);
   const capturedReturnFocus = useRef<SheetFocusTarget | null>(null);
-  const observedOpen = useRef(open);
-  if (open !== observedOpen.current) {
-    if (open) {
-      const candidate =
-        returnFocus ??
-        pendingSheetReturnFocus?.element ??
-        (document.activeElement instanceof HTMLElement
-          ? document.activeElement
-          : null);
-      pendingSheetReturnFocus = null;
-      capturedReturnFocus.current =
-        candidate && candidate !== document.body
-          ? {
-              element: candidate,
-              label: candidate.getAttribute("aria-label")
-            }
-          : null;
-    }
-    observedOpen.current = open;
+  const capturedForOpen = useRef(false);
+  if (open && !capturedForOpen.current) {
+    const candidate =
+      returnFocus ??
+      pendingSheetReturnFocus?.element ??
+      (document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null);
+    pendingSheetReturnFocus = null;
+    capturedReturnFocus.current =
+      candidate && candidate !== document.body
+        ? {
+            element: candidate,
+            label: candidate.getAttribute("aria-label")
+          }
+        : null;
+    capturedForOpen.current = true;
+  } else if (!open) {
+    capturedForOpen.current = false;
   }
   const beginFocusReturn = useCallback(() => {
     const captured = capturedReturnFocus.current;
@@ -578,10 +579,12 @@ export function Sheet({
           label: returnFocus.getAttribute("aria-label")
         }
       : captured;
+    const fallbackStartedAt = performance.now();
     return restoreFocusAfterOverlay({
       target: target?.element ?? null,
       overlay: () => null,
-      fallback: () => resolveSheetReturnFocus(target),
+      fallback: () =>
+        resolveSheetReturnFocus(target, performance.now() - fallbackStartedAt >= 1_000),
       stableFrames: 60,
       maxFrames: 120,
       guardMs: 1000

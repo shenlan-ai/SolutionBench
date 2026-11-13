@@ -54,11 +54,23 @@ export async function expectReadableText(root: Locator) {
         foreground, background,
         ratio: (Math.max(front, back) + 0.05) / (Math.min(front, back) + 0.05) }];
     };
-    const rendered = (rect: DOMRect) =>
-      rect.width > 0.5 &&
-      rect.height > 0.5 &&
-      rect.right > -1 &&
-      rect.left < document.documentElement.scrollWidth + 1;
+    const rendered = (rect: DOMRect, node: Element) => {
+      if (rect.width <= 0.5 || rect.height <= 0.5) return false;
+      let left = Math.max(rect.left, 0);
+      let right = Math.min(rect.right, window.innerWidth);
+      let top = Math.max(rect.top, 0);
+      let bottom = Math.min(rect.bottom, window.innerHeight);
+      for (let ancestor = node.parentElement; ancestor; ancestor = ancestor.parentElement) {
+        const style = getComputedStyle(ancestor);
+        if (style.overflowX === "visible" && style.overflowY === "visible") continue;
+        const box = ancestor.getBoundingClientRect();
+        left = Math.max(left, box.left);
+        right = Math.min(right, box.right);
+        top = Math.max(top, box.top);
+        bottom = Math.min(bottom, box.bottom);
+      }
+      return right > left + 0.5 && bottom > top + 0.5;
+    };
 
     return [element, ...element.querySelectorAll("*")].flatMap(node => {
       if (!node.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return [];
@@ -67,7 +79,7 @@ export async function expectReadableText(root: Locator) {
         if (child.nodeType !== Node.TEXT_NODE || !child.textContent?.trim()) return false;
         const range = document.createRange();
         range.selectNodeContents(child);
-        return [...range.getClientRects()].some(rendered);
+        return [...range.getClientRects()].some(rect => rendered(rect, node));
       });
       if (texts.length) {
         entries.push(...inspect(

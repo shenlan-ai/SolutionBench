@@ -1,0 +1,101 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "pointerFocus": {
+      "modality": "pointer",
+      "activeName": "",
+      "indicators": []
+    },
+    "keyboardFocus": {
+      "modality": "keyboard",
+      "activeName": "",
+      "indicators": [
+        {
+          "tag": "FORM",
+          "slot": "table-search-form",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.14) 0px 0px 0px 3px"
+        }
+      ]
+    },
+    "filterReturn": {
+      "tag": "BUTTON",
+      "label": "筛选条件",
+      "slot": "button-control"
+    },
+    "drawerReturn": {
+      "tag": "BUTTON",
+      "label": "编辑 文本分类 · 多字段输出",
+      "slot": "button-control"
+    }
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "pointerFocus": {
+      "modality": "pointer",
+      "activeName": "",
+      "indicators": []
+    },
+    "keyboardFocus": {
+      "modality": "keyboard",
+      "activeName": "",
+      "indicators": [
+        {
+          "tag": "FORM",
+          "slot": "table-search-form",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.14) 0px 0px 0px 3px"
+        }
+      ]
+    },
+    "filterReturn": {
+      "tag": "BUTTON",
+      "label": "筛选条件",
+      "slot": "button-control"
+    },
+    "drawerReturn": {
+      "tag": "BUTTON",
+      "label": "编辑 文本分类 · 多字段输出",
+      "slot": "button-control"
+    }
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "pointerFocus": {
+      "modality": "pointer",
+      "activeName": "",
+      "indicators": []
+    },
+    "keyboardFocus": {
+      "modality": "keyboard",
+      "activeName": "",
+      "indicators": [
+        {
+          "tag": "FORM",
+          "slot": "table-search-form",
+          "outline": "rgb(0, 0, 0) none 3px",
+          "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.14) 0px 0px 0px 3px"
+        }
+      ]
+    },
+    "filterReturn": {
+      "tag": "BUTTON",
+      "label": "筛选条件",
+      "slot": "button-control"
+    },
+    "drawerReturn": {
+      "tag": "BUTTON",
+      "label": "编辑 文本分类 · 多字段输出",
+      "slot": "button-control"
+    }
+  }
+]

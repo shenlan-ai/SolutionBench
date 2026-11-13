@@ -1,7 +1,48 @@
-version: 96
-updated_at: "2026-11-12"
+version: 97
+updated_at: "2026-11-13"
 
 links:
+  - criterion: ACC-TABLE-NATIVE-CONTROLS-001@1
+    change: shenlan-table-native-controls
+    specs: [frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/src/components/resource-table.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/components/editable-list-controls.tsx
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/components/resource-editors.tsx
+      - apps/web/src/pages/TasksPage.tsx
+      - apps/web/src/pages/DatasetsPage.tsx
+      - apps/web/src/pages/SolutionTemplatesPage.tsx
+      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/src/ResultsWorkspace.tsx
+      - apps/web/src/ReviewWorkspace.tsx
+      - apps/web/src/DecisionEvidence.tsx
+    tests:
+      - apps/web/src/components/resource-table.test.tsx
+      - apps/web/e2e/table-controls.ts
+      - apps/web/e2e/table-native-controls-evidence.spec.ts
+      - apps/web/e2e/dataset-catalog.spec.ts
+      - apps/web/e2e/case-results.spec.ts
+      - apps/web/e2e/editable-lists.spec.ts
+      - apps/web/e2e/schedules-and-run-sorting.spec.ts
+    evidence:
+      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-native-table-dom-audit.json
+      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-focus-probe.json
+      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-draft-edit-probe.json
+      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-tasks-filter-probe.json
+      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-state-color-probe.json
+      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/real-input-table-performance-probe.json
+      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-tasks-1440x900.png
+      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-dataset-cases-1440x900.png
+      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-run-review-draft-1440x900.png
+      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-structured-editor-1440x900.png
+      - openspec/changes/archive/2026-11-13-shenlan-table-native-controls/verification.md
+
   - criterion: ACC-FRONTEND-CIRCULAR-CONFORMANCE-001@2
     change: frontend-design-conformance-v1
     specs: [frontend-visual-system, frontend-regression-guardrails]

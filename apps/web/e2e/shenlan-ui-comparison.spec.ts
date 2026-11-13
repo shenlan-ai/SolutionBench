@@ -4,6 +4,7 @@ import path from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
 import { mockSchedulesAndRunCatalog } from "./fixtures";
+import { searchTable, tableLabels } from "./table-controls";
 
 const currentUrl = process.env.SHENLAN_CURRENT_URL;
 const legacyUrl = process.env.SHENLAN_LEGACY_URL;
@@ -72,15 +73,17 @@ test("capture matched legacy and target component library states", async ({ page
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(`${baseUrl}/evaluation-templates`);
+    const table = page.locator(".resource-data-table");
+    await table.locator('[data-slot="table-filter-trigger"]').click();
     await page
-      .getByRole("button", { name: /按评测方法筛选$/ })
+      .locator('[data-slot="filter-field"] [data-slot="select-trigger"]')
       .click();
     await expect(page.getByRole("option").first()).toBeVisible();
     await capture(page, `${variant}-select-open-1440x900-zh-CN`);
 
     await page.keyboard.press("Escape");
-    const search = page.getByRole("searchbox", { name: "搜索评测模板" });
-    await search.fill("不存在的模板与超长检索条件用于观察布局收缩");
+    await page.keyboard.press("Escape");
+    await searchTable(table, tableLabels["zh-CN"], "不存在的模板与超长检索条件用于观察布局收缩");
     await expect(page.getByText("没有匹配的评测模板").first()).toBeVisible();
     await capture(page, `${variant}-search-no-match-1440x900-zh-CN`);
   }

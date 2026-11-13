@@ -34,7 +34,6 @@ for (const language of ["zh-CN", "en"] as const) {
         if (await steps.count()) await steps.last().click();
         await expect(save).toBeVisible();
         await expect(save).toBeDisabled();
-        await editor.locator("form").evaluateAll(forms => forms.forEach(form => (form as HTMLFormElement).requestSubmit()));
         if (await steps.count()) await steps.first().click();
         await name.click();
         await page.keyboard.press("End");

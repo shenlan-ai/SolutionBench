@@ -57,7 +57,8 @@ for (const language of ["zh-CN", "en"] as const) for (const width of [1440, 390,
     const modal = page.getByRole("dialog", { name: label("编辑指标", "Edit metric"), exact: true });
     const list = modal.locator(`[data-field-list-label="${label("公式变量", "Formula variables")}"]`);
     const names = list.getByRole("textbox", { name: label("变量名称", "Variable name"), exact: true });
-    await expect(list.getByRole("columnheader", { name: label("说明", "Description"), exact: true })).toBeVisible();
+    await expect(list.getByRole("columnheader", { name: label("变量名称", "Variable name"), exact: true })).toBeVisible();
+    await expect(list.getByRole("columnheader", { name: label("说明", "Description"), exact: true })).toHaveCount(0);
     await expect(list.getByRole("columnheader", { name: label("值", "Value"), exact: true })).toHaveCount(0);
     const description = label("用于绑定方案预测的分类标签", "Bind the solution's predicted classification label");
     await list.getByRole("textbox", { name: label("变量 prediction 的说明", "Description for prediction"), exact: true }).fill(description);
@@ -78,7 +79,11 @@ for (const language of ["zh-CN", "en"] as const) for (const width of [1440, 390,
     expect(await list.locator("[role=columnheader], [role=gridcell]").evaluateAll(cells => cells.every(cell => getComputedStyle(cell).textAlign === "center"))).toBe(true);
     await formula.focus(); await formula.press("End"); await formula.pressSequentially(" ");
     await expect(formula).toBeFocused();
-    expect(await list.getByRole("columnheader").evaluateAll(headers => headers.every(header => getComputedStyle(header).position === "static"))).toBe(true);
+    expect(await list.getByRole("columnheader").evaluateAll(headers => headers.every(header => {
+      const headerRect = header.getBoundingClientRect();
+      const tableRect = header.closest("table")!.getBoundingClientRect();
+      return headerRect.top >= tableRect.top - 1 && headerRect.bottom <= tableRect.bottom + 1;
+    }))).toBe(true);
     expect(await modal.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
     await capture(page, `template-${language}-${width}`);
     await modal.getByRole("button", { name: label("完成", "Done"), exact: true }).click();

@@ -43,9 +43,15 @@ export function useListReorder(root: RefObject<HTMLElement | null>, onReorder?: 
       const from = source.current, focus = draggedHandle;
       reset();
       if (from !== null && index !== null && from !== index) callback.current?.(from, index);
-      requestAnimationFrame(() => {
-        if (focus) focusControl(focus).focus({ preventScroll: true });
-      });
+      if (!focus) return;
+      const focusIndex = index ?? from;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        const moved = focusIndex === null
+          ? null
+          : Array.from(element.querySelectorAll<HTMLElement>("[data-list-drag-index]"))
+              .find(node => owns(node) && Number(node.dataset.listDragIndex) === focusIndex);
+        focusControl(moved ?? focus).focus({ preventScroll: true });
+      }));
     };
     const pointerDown = (event: PointerEvent) => {
       if (!event.isPrimary || event.button !== 0) return;

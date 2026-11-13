@@ -1,6 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { mockWorkspace, task } from "./fixtures";
 import fs from "node:fs/promises";
+import { clearTableSearch, searchTable, tableLabels } from "./table-controls";
 
 test.use({ hasTouch: true, video: "on" });
 
@@ -36,6 +37,13 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(list.locator(".field-list-draft")).toHaveCount(0);
       await list.getByRole("button", { name: en ? "Add metric" : "添加指标", exact: true }).click();
       await expect(names.last()).toBeFocused();
+      await expect(names).toHaveCount(3);
+      await expect(list.locator(".field-list-draft")).toHaveCount(1);
+      const labels = tableLabels[language];
+      await searchTable(list, labels, "zzzz-no-saved-metric");
+      await expect(names).toHaveCount(3);
+      await expect(list.locator(".field-list-draft")).toHaveCount(1);
+      await clearTableSearch(list, labels);
       await expect(names).toHaveCount(3);
       expect(await list.locator(".field-list-add-bar").evaluate(bar => bar.getBoundingClientRect().top >= bar.previousElementSibling!.getBoundingClientRect().bottom)).toBe(true);
       await handles.first().dragTo(list.locator(".field-list-row").nth(1));
@@ -112,10 +120,12 @@ for (const language of ["zh-CN", "en"] as const) {
     const inner = drawer.locator(`[data-field-list-label="${path}[0]"]`);
     await inner.locator(".field-list-drag-handle button").first().dragTo(inner.locator(".field-list-row").nth(1));
     await expect(inner.getByRole("textbox", { name: `${path}[0][0]`, exact: true })).toHaveValue("2");
-    const outerRows = outer.locator(":scope > div > table > tbody > .field-list-row");
     await expect(outer.locator(".field-list-expand")).toHaveCount(0);
-    await expect(outer.locator(":scope > div > table > tbody > .field-list-detail-row")).toHaveCount(2);
-    await outerRows.first().locator(".field-list-drag-handle button").dragTo(outerRows.nth(1));
+    await expect(outer.locator(".field-list-detail")).toHaveCount(2);
+    const dragLabel = en ? "Drag to reorder" : "拖动调整";
+    await outer
+      .getByRole("button", { name: `${dragLabel} ${path}[0]`, exact: true })
+      .dragTo(outer.getByRole("button", { name: `${dragLabel} ${path}[1]`, exact: true }));
     await expect(outer.getByRole("textbox", { name: `${path}[1][0]`, exact: true })).toHaveValue("2");
     await drawer.getByRole("region", { name: en ? "Template manifest" : "模板清单", exact: true }).getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
     expect(JSON.parse(await drawer.locator("textarea.code-editor, .code-editor textarea").inputValue()).matrix).toEqual([[3, 4], [2, 1]]);

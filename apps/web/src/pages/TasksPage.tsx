@@ -8,13 +8,13 @@ import { ResourceDetailState } from "../components/resource-detail-state";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Download, Plus } from "lucide-react";
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useTaskDraftGuard } from "../use-task-draft-guard";
 import { editorDraftSnapshot } from "../editor-draft";
 
 import { api } from "../api";
 import { DeleteResourceAction } from "../components/resource-deletion";
-import { LibrarySearchField, LibrarySelect } from "../components/library-controls";
+import { LibrarySelect } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
 import { t, useI18n } from "../i18n";
 import { taskKindLabel } from "../labels";
@@ -53,22 +53,11 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
     plans,
     invalidateTasks
   } = useWorkspaceData();
-  const [query, setQuery] = useState("");
   const [creating, setCreating] = useState(false);
   const editor = useResourceEditing(selectedId);
   const [selectedTask, setSelectedTask] = useState<(typeof tasks)[number]>();
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
 
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    if (!normalized) return tasks;
-    return tasks.filter((task) =>
-      [task.name, task.id, task.kind, ...task.labels]
-        .join(" ")
-        .toLowerCase()
-        .includes(normalized)
-    );
-  }, [query, tasks]);
   const routedTask = useResourceDetail("task", selectedId, tasks, api.task);
   const activeTask = selectedTask?.id === selectedId ? selectedTask : routedTask.data;
   const draftGuard = useTaskDraftGuard(Boolean(selectedId), activeTask?.name);
@@ -103,18 +92,7 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
         }
       />
 
-      <WorkbenchSection
-        title={t("数据契约")}
-        action={
-          <LibrarySearchField
-            className="search-field-compact"
-            ariaLabel={t("搜索 Task")}
-            value={query}
-            placeholder={t("搜索名称、类型或标签")}
-            onChange={setQuery}
-          />
-        }
-      >
+      <WorkbenchSection title={t("数据契约")}>
         <SelectionActionBar visible={selectedTasks.length > 0}>
             <span>{t("已选择 {count} 项", { count: selectedTasks.length })}</span>
             <div className="selection-bar-actions">
@@ -134,16 +112,10 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
           <LoadingState text={t("正在加载 Task")} />
         ) : tasks.length === 0 ? (
           <TaskEmpty onCreate={() => setCreating(true)} />
-        ) : filtered.length === 0 ? (
-          <div className="compact-empty">
-            <div>
-              <div className="help-heading"><strong>{t("没有匹配的 Task")}</strong><HelpTooltip label={t("没有匹配的 Task")}>{t("换一个名称、类型或标签继续查找。")}</HelpTooltip></div>
-            </div>
-          </div>
         ) : (
           <div className="resource-table-shell">
             <ResourceTable
-              items={filtered}
+              items={tasks}
               rowKey={(task) => task.id}
               onOpen={openTask}
               selectedKeys={selectedKeys}
@@ -151,11 +123,21 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
               selectAllLabel={t("选择当前页全部 Task")}
               selectRowLabel={(task) => t("选择 Task {name}", { name: task.name })}
               openRowLabel={(task) => t("编辑 {name}", { name: task.name })}
+              searchText={(task) => [task.name, task.id, task.kind, taskKindLabel(task.kind), ...task.labels]}
+              searchPlaceholder={t("搜索名称、类型或标签")}
+              filters={[{
+                id: "kind",
+                label: t("Task 类型"),
+                options: taskKinds.map(kind => ({ value: kind, label: taskKindLabel(kind) })),
+                value: task => task.kind
+              }]}
+              noResultsContent={t("没有匹配的 Task")}
               columns={[
                 {
                   id: "name",
                   header: t("名称"),
                   primary: true,
+                  sortValue: task => task.name,
                   cell: (task) => (
                     <span>
                       <span className="resource-cell-primary">{task.name}</span>
@@ -169,24 +151,29 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
                   id: "input",
                   header: t("输入字段"),
                   align: "right",
+                  sortValue: task => fieldCount(task.input_schema),
                   cell: (task) => fieldCount(task.input_schema)
                 },
                 {
                   id: "output",
                   header: t("输出字段"),
                   align: "right",
+                  sortValue: task => fieldCount(task.output_schema),
                   cell: (task) => fieldCount(task.output_schema)
                 },
                 {
                   id: "reference",
                   header: t("参考字段"),
                   align: "right",
+                  sortValue: task => fieldCount(task.reference_schema),
                   cell: (task) => fieldCount(task.reference_schema)
                 },
                 {
                   id: "solutions",
                   header: t("Solution"),
                   align: "right",
+                  sortValue: task =>
+                    solutions.filter((solution) => solution.task_id === task.id).length,
                   cell: (task) =>
                     solutions.filter((solution) => solution.task_id === task.id).length
                 },
@@ -194,6 +181,8 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
                   id: "plans",
                   header: t("BenchmarkPlan"),
                   align: "right",
+                  sortValue: task =>
+                    plans.filter((plan) => plan.task_id === task.id).length,
                   cell: (task) =>
                     plans.filter((plan) => plan.task_id === task.id).length
                 }

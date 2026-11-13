@@ -50,7 +50,7 @@ for (const language of ["zh-CN", "en"] as const) {
       const modal = page.getByRole("dialog", { name: en ? "Edit metric" : "编辑指标", exact: true });
       await expect(modal).toBeVisible();
       await expect(modal.locator(".field-list-expand, .content-disclosure-body table")).toHaveCount(0);
-      const extension = modal.locator(".template-metric-properties > .configuration-field-list .field-list-detail-row").first();
+      const extension = modal.locator(".template-metric-properties > .configuration-field-list .field-list-detail").first();
       await expect(extension).toBeVisible();
       await expect(extension.getByRole("textbox").first()).toBeVisible();
       await expect(modal.locator(".field-list-preview").first()).toHaveCSS("font-size", "16px");

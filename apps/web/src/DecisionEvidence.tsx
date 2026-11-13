@@ -37,13 +37,45 @@ export function DecisionEvidence({ executionId }: { executionId?: string }) {
       {(report.candidates ?? []).length === 0 ? <EmptyState text={t("没有候选证据")} compact /> : <ResourceTable items={report.candidates ?? []} rowKey={(item) => item.run_id}
         onOpen={(item) => { void navigate({ to: "/runs/$runId", params: { runId: item.run_id } }); }}
         selectAllLabel={t("候选决策")} selectRowLabel={(item) => item.run_id}
+        searchText={(item) => [
+          item.run_id,
+          item.solution_id,
+          item.eligible ? t("符合约束") : t("未符合约束"),
+          item.pareto ? "Pareto" : "",
+          ...(item.eligibility_reasons ?? []).map(decisionMessage),
+          ...(item.confidence_intervals ?? []).map(interval => interval.metric_name)
+        ]}
+        searchPlaceholder={t("搜索运行、资格或指标")}
+        filters={[
+          {
+            id: "eligibility",
+            label: t("候选资格"),
+            options: [
+              { value: true, label: t("符合约束") },
+              { value: false, label: t("未符合约束") }
+            ],
+            value: item => item.eligible
+          },
+          {
+            id: "pareto",
+            label: "Pareto",
+            options: [
+              { value: true, label: t("是") },
+              { value: false, label: t("否") }
+            ],
+            value: item => item.pareto
+          }
+        ]}
+        initialSorting={{ columnId: "quality", direction: "desc" }}
+        pageSize={10}
+        noResultsContent={t("没有匹配的候选证据")}
         columns={[
-          { id: "run", header: t("来源运行"), primary: true, cell: (item) => solutionDisplayName(solutions, item.solution_id, tasks) },
-          { id: "eligibility", header: t("候选资格"), cell: (item) => <span>{item.eligible ? t("符合约束") : t("未符合约束")} · {item.pareto ? "Pareto" : "—"}<br /><small>{(item.eligibility_reasons ?? []).map(decisionMessage).join(" · ")}</small></span> },
-          { id: "quality", header: t("成功率"), cell: (item) => `${(item.success_rate * 100).toFixed(1)}%`, mobileCell: (item) => <span>{(item.success_rate * 100).toFixed(1)}% · ${item.cost_per_success_usd.toFixed(4)} · P95 {item.latency_p95_ms.toFixed(1)} ms<br />{t("置信区间")}: {(item.confidence_intervals ?? []).map((interval) => interval.available ? `${interval.metric_name} ${interval.lower?.toFixed(3)}–${interval.upper?.toFixed(3)}` : t(interval.reason ?? "insufficient_sample")).join(" · ")}</span> },
-          { id: "cost", header: t("每次成功成本"), cell: (item) => `$${item.cost_per_success_usd.toFixed(4)}` },
-          { id: "latency", header: "P95 (ms)", cell: (item) => item.latency_p95_ms.toFixed(1) },
-          { id: "intervals", header: t("置信区间"), cell: (item) => <div>{(item.confidence_intervals ?? []).map((interval) => <p key={interval.metric_name}>{interval.metric_name}: {interval.available ? `${interval.lower?.toFixed(3)}–${interval.upper?.toFixed(3)} (${Math.round(interval.confidence * 100)}%)` : t(interval.reason ?? "insufficient_sample")}</p>)}</div> }
+          { id: "run", header: t("来源运行"), primary: true, sortValue: item => solutionDisplayName(solutions, item.solution_id, tasks), cell: (item) => solutionDisplayName(solutions, item.solution_id, tasks) },
+          { id: "eligibility", header: t("候选资格"), sortValue: item => item.eligible, cell: (item) => <span>{item.eligible ? t("符合约束") : t("未符合约束")} · {item.pareto ? "Pareto" : "—"}<br /><small>{(item.eligibility_reasons ?? []).map(decisionMessage).join(" · ")}</small></span> },
+          { id: "quality", header: t("成功率"), sortValue: item => item.success_rate, cell: (item) => `${(item.success_rate * 100).toFixed(1)}%`, mobileCell: (item) => <span>{(item.success_rate * 100).toFixed(1)}% · ${item.cost_per_success_usd.toFixed(4)} · P95 {item.latency_p95_ms.toFixed(1)} ms<br />{t("置信区间")}: {(item.confidence_intervals ?? []).map((interval) => interval.available ? `${interval.metric_name} ${interval.lower?.toFixed(3)}–${interval.upper?.toFixed(3)}` : t(interval.reason ?? "insufficient_sample")).join(" · ")}</span> },
+          { id: "cost", header: t("每次成功成本"), sortValue: item => item.cost_per_success_usd, cell: (item) => `$${item.cost_per_success_usd.toFixed(4)}` },
+          { id: "latency", header: "P95 (ms)", sortValue: item => item.latency_p95_ms, cell: (item) => item.latency_p95_ms.toFixed(1) },
+          { id: "intervals", header: t("置信区间"), sortValue: item => (item.confidence_intervals ?? []).map(interval => interval.metric_name).join(" "), cell: (item) => <div>{(item.confidence_intervals ?? []).map((interval) => <p key={interval.metric_name}>{interval.metric_name}: {interval.available ? `${interval.lower?.toFixed(3)}–${interval.upper?.toFixed(3)} (${Math.round(interval.confidence * 100)}%)` : t(interval.reason ?? "insufficient_sample")}</p>)}</div> }
         ]} />}
     </>}
   </WorkbenchSection>;

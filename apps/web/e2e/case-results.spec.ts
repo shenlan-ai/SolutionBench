@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { mockWorkspace } from "./fixtures";
+import {
+  applyTableFilter,
+  clearTableConditions,
+  searchTable,
+  tableLabels
+} from "./table-controls";
 
 for (const { language, width } of [{ language: "zh-CN", width: 1440 }, { language: "en", width: 320 }] as const) {
   test(`case result table pagination, evidence and narrow content ${language} ${width}`, async ({ page }) => {
@@ -66,7 +72,14 @@ for (const { language, width } of [{ language: "zh-CN", width: 1440 }, { languag
     await expect(drawer.getByRole("heading", { name: "业务用例 A", exact: true })).toBeVisible();
     await expect(drawer).not.toContainText("Second case timed out");
     await drawer.getByRole("button", { name: language === "en" ? "Close" : "关闭", exact: true }).click();
-    await page.locator('.result-filter button[aria-pressed="false"]').click();
+    const labels = tableLabels[language];
+    await applyTableFilter(table, labels, {
+      field: language === "en" ? "Status" : "状态",
+      value: language === "en" ? "Failed" : "失败"
+    });
+    await expect(table.locator("tbody tr")).toHaveCount(1);
+    await clearTableConditions(table, labels);
+    await searchTable(table, labels, "no matching case result");
     await expect(page.getByText(language === "en" ? "No matching case results" : "没有符合条件的个案结果", { exact: true })).toBeVisible();
     listState = "error";
     await page.reload();

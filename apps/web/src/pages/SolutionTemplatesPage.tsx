@@ -30,7 +30,6 @@ import { solutionTemplateParameters } from "../solutionInstanceName";
 import { useResourceEditing } from "../useResourceEditing";
 import {
   FilePicker,
-  LibrarySearchField,
   LibrarySelect
 } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
@@ -49,7 +48,6 @@ import {
 } from "../solutionTemplateFile";
 import {
   Button,
-  EmptyState,
   Field,
   formatError,
   InlineError,
@@ -72,26 +70,12 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
     queryKey: ["solution-templates"],
     queryFn: () => api.solutionTemplates()
   });
-  const [query, setQuery] = useState("");
-  const [provider, setProvider] = useState("");
   const [adding, setAdding] = useState(false);
   const [importing, setImporting] = useState(false);
   const [selectedTemplate, setSelectedTemplate] = useState<SolutionTemplate>();
   const editor = useResourceEditing(selectedId);
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
   const items = useMemo(() => templates.data?.items ?? [], [templates.data]);
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    return items.filter((template) => {
-      if (provider && template.manifest.provider !== provider) return false;
-      if (!normalized) return true;
-      return [template.name, template.id, template.description, template.manifest.provider]
-        .join(" ")
-        .toLowerCase()
-        .includes(normalized);
-    });
-  }, [items, provider, query]);
-
   const routedTemplate = useTemplateDetail("solution-template", selectedId, items, api.solutionTemplate, templates.isLoading);
   const activeTemplate = selectedTemplate && templateKey(selectedTemplate) === selectedId ? selectedTemplate : routedTemplate.data;
   const closeTemplate = () => {
@@ -135,31 +119,7 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
         }
       />
 
-      <WorkbenchSection
-        title={t("模板目录")}
-        action={
-          <div className="filter-row">
-            <LibrarySearchField
-              ariaLabel={t("搜索 Solution 模板")}
-              placeholder={t("搜索模板")}
-              value={query}
-              onChange={setQuery}
-            />
-            <LibrarySelect
-              ariaLabel={t("按执行方式筛选")}
-              value={provider}
-              onChange={setProvider}
-              options={[
-                { value: "", label: t("全部执行方式") },
-                ...solutionProviders.map((item) => ({
-                  value: item,
-                  label: solutionProviderLabel(item)
-                }))
-              ]}
-            />
-          </div>
-        }
-      >
+      <WorkbenchSection title={t("模板目录")}>
         <SelectionActionBar visible={selectedTemplates.length > 0}>
             <span>
               {t("已选择 {count} 项", { count: selectedTemplates.length })}
@@ -183,12 +143,10 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
           <InlineError>
             {t("模板加载失败：{message}", { message: formatError(templates.error) })}
           </InlineError>
-        ) : filtered.length === 0 ? (
-          <EmptyState text={t("没有匹配的 Solution 模板")} compact />
         ) : (
           <div className="resource-table-shell">
             <ResourceTable
-              items={filtered}
+              items={items}
               rowKey={templateKey}
               onOpen={openTemplate}
               selectedKeys={selectedKeys}
@@ -202,11 +160,30 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
                   name: localizedTemplateValue(template.name, template.source, "未提供说明")
                 })
               }
+              searchText={(template) => [
+                template.name,
+                template.id,
+                template.description,
+                template.manifest.provider,
+                solutionProviderLabel(template.manifest.provider)
+              ]}
+              searchPlaceholder={t("搜索模板")}
+              filters={[{
+                id: "provider",
+                label: t("执行方式"),
+                options: solutionProviders.map(provider => ({
+                  value: provider,
+                  label: solutionProviderLabel(provider)
+                })),
+                value: template => template.manifest.provider
+              }]}
+              noResultsContent={t("没有匹配的 Solution 模板")}
               columns={[
                 {
                   id: "name",
                   header: t("名称"),
                   primary: true,
+                  sortValue: template => template.name,
                   help: template => ({ label: localizedTemplateValue(template.name, template.source, "未提供说明"), text: localizedTemplateValue(template.description, template.source, "未提供说明") }),
                   cell: (template) => (
                     <span>
@@ -220,11 +197,13 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "provider",
                   header: t("执行方式"),
+                  sortValue: template => template.manifest.provider,
                   cell: (template) => solutionProviderLabel(template.manifest.provider)
                 },
                 {
                   id: "source",
                   header: t("版本来源"),
+                  sortValue: template => template.source,
                   mobileCell: (template) => template.source === "builtin" ? t("内置") : t("用户"),
                   cell: (template) => (
                     <Badge
@@ -239,12 +218,14 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
                   id: "parameters",
                   header: t("参数数量"),
                   align: "right",
+                  sortValue: template => solutionTemplateParameters(template.parameters).length,
                   cell: (template) => solutionTemplateParameters(template.parameters).length
                 },
                 {
                   id: "revision",
                   header: t("版本"),
                   align: "right",
+                  sortValue: template => Number(template.version),
                   cell: (template) => `v${template.version}`
                 }
               ]}

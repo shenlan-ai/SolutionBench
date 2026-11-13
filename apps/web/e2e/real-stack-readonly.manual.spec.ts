@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import fs from "node:fs/promises";
+import { applyTableFilter, tableLabels } from "./table-controls";
 
 const evidenceDirectory = "../../acceptance/evidence/assets/schedules-and-run-sorting/real-stack";
 
@@ -51,28 +52,26 @@ test("real stack read-only schedules and runs desktop QA", async ({ page }) => {
 
     await page.goto("/runs");
     await expect(page.getByRole("heading", { name: "运行与证据", exact: true })).toBeVisible();
-    const rows = page.locator(".resource-data-table tbody tr");
+    const table = page.locator(".resource-data-table");
+    const rows = table.locator("tbody tr");
     await expect(rows.first()).toBeVisible();
-  const planFilter = page.locator('.filter-row [data-slot="select-trigger"][aria-label="按评测计划筛选"]');
-  const sort = page.locator('.filter-row [data-slot="select-trigger"][aria-label="运行排序"]');
-    await expect(planFilter).toBeVisible();
-    await expect(sort).toContainText("创建时间：最新在前");
-
-    await planFilter.click();
-    await page.getByRole("option", { name: /gpt 分组/ }).click();
+    await applyTableFilter(table, tableLabels["zh-CN"], {
+      field: "评测计划",
+      value: "gpt 分组"
+    });
     await expect(rows).toHaveCount(10);
 
     const sortModes = [
-      ["created_desc", "创建时间：最新在前"],
-      ["created_asc", "创建时间：最早在前"],
-      ["duration_desc", "运行耗时：最长在前"],
-      ["success_rate_desc", "执行成功率：最高在前"],
-      ["latency_mean_asc", "平均调用耗时：最低在前"],
+      ["created", "创建时间"],
+      ["duration", "运行耗时"],
+      ["success-rate", "执行成功率"],
+      ["latency-mean", "平均调用耗时"],
     ] as const;
     for (const [key, label] of sortModes) {
-      await sort.click();
-      await page.getByRole("option", { name: label, exact: true }).click();
-      await expect(sort).toContainText(label);
+      await table.getByRole("button", { name: label, exact: true }).click();
+      await expect(
+        table.getByRole("columnheader", { name: label, exact: true })
+      ).not.toHaveAttribute("aria-sort", "none");
       await expect(rows).toHaveCount(10);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.screenshot({

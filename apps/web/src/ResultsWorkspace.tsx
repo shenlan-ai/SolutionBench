@@ -64,7 +64,6 @@ export function ResultsWorkspace({
   embedded?: boolean;
 }) {
   const queryClient = useQueryClient();
-  const [caseFilter, setCaseFilter] = useState<"all" | "failed">("all");
   const [resultSelection, setResultSelection] = useState<{ id: string; opener: HTMLElement | null; open: boolean } | null>(null);
   const selectedResultId = resultSelection?.id ?? "";
   const [error, setError] = useState("");
@@ -88,9 +87,9 @@ export function ResultsWorkspace({
       )
     : t("数据版本");
   const results = useInfiniteQuery({
-    queryKey: ["run-results", selectedRunId, caseFilter],
+    queryKey: ["run-results", selectedRunId],
     initialPageParam: "",
-    queryFn: ({ pageParam }) => api.runResultsPage(selectedRunId!, pageParam, caseFilter === "failed" ? "failed" : ""),
+    queryFn: ({ pageParam }) => api.runResultsPage(selectedRunId!, pageParam),
     getNextPageParam: (page) => page.next_cursor || undefined,
     enabled: Boolean(selectedRunId)
   });
@@ -117,7 +116,7 @@ export function ResultsWorkspace({
   useRunEvents(selectedRunId);
   useEffect(() => {
     setResultSelection(null);
-  }, [selectedRunId, caseFilter]);
+  }, [selectedRunId]);
   useEffect(() => {
     if (resultSelection?.open || !resultSelection?.opener) return;
     const openerLabel = resultSelection.opener.getAttribute("aria-label");
@@ -259,12 +258,12 @@ export function ResultsWorkspace({
               </div>
               {run.data.summary.computations?.length ? <section className="metric-definitions result-computations"><h3>{t("有效计算与覆盖")}</h3>{run.data.summary.computations.map(item => <ContentDisclosure validate={false} className="business-advanced" key={`${item.binding_name}:${item.name}`} title={<>{metricLabel(item.name)} · {t("参与 {evaluated}/{total}，跳过 {skipped}，错误 {errors}", { evaluated: item.evaluated, total: item.total, skipped: item.skipped, errors: item.error_count })}</>}><pre className="metric-preview">{JSON.stringify(item.calculation, null, 2)}</pre>{item.errors?.map((error, index) => <p className="workbench-field-error" role="alert" key={index}>{error}</p>)}</ContentDisclosure>)}</section> : null}
               {run.data.failed_cases > 0 && (
-                <div className="failure-banner-row"><Button type="button" variant="quiet" className="failure-banner" onClick={() => setCaseFilter("failed")}>
+                <div className="failure-banner-row"><div className="failure-banner">
                   <AlertTriangle size={16} aria-hidden="true" />
                   <span>
                     <strong>{run.data.failed_cases} {t("个失败用例")}</strong>
                   </span>
-                </Button><HelpTooltip label={t("失败用例")}>{t("进入个案结果查看错误类别和原始输出")}</HelpTooltip></div>
+                </div><HelpTooltip label={t("失败用例")}>{t("在个案结果中按状态筛选失败项，查看错误类别和原始输出")}</HelpTooltip></div>
               )}
                 </div>
               },
@@ -272,20 +271,6 @@ export function ResultsWorkspace({
                 id: "cases",
                 label: t("个案结果"),
                 content: <div className="tab-content">
-              <div className="result-filter">
-                  <Button variant={caseFilter === "all" ? "quiet" : "ghost"}
-                    aria-pressed={caseFilter === "all"}
-                    onClick={() => setCaseFilter("all")}
-                  >
-                    {t("全部")} <span className="case-filter-count">{run.data.total_cases}</span>
-                  </Button>
-                  <Button variant={caseFilter === "failed" ? "quiet" : "ghost"}
-                    aria-pressed={caseFilter === "failed"}
-                    onClick={() => setCaseFilter("failed")}
-                  >
-                    {t("失败")} <span className="case-filter-count">{run.data.failed_cases}</span>
-                  </Button>
-              </div>
               {results.isPending ? <LoadingState text={t("正在加载")} /> : results.isError && resultItems.length === 0 ? <InlineError>{formatError(results.error)}</InlineError> : <ResultTable
                 results={resultItems}
                 onSelect={(id, trigger) => {
@@ -388,20 +373,19 @@ function ResultTable({
   results: CaseResult[];
   onSelect: (resultId: string, trigger?: HTMLElement) => void;
 }) {
-  if (results.length === 0) return <EmptyState text={t("没有符合条件的个案结果")} compact />;
   const rows = results.map((result, index) => ({ ...result, position: index + 1 }));
   const columns: ResourceTableColumn<(typeof rows)[number]>[] = [
-    { id: "position", header: t("序号"), primary: true, className: "case-position-column", cell: (result) => <span className="case-result-position">{result.position}</span> },
-    { id: "status", header: t("状态"), className: "case-status-column", cell: (result) => <StatusBadge status={result.status} /> },
-    { id: "output", header: t("输出或错误"), className: "case-output-column", cell: (result) => (
+    { id: "position", header: t("序号"), primary: true, className: "case-position-column", sortValue: result => result.position, cell: (result) => <span className="case-result-position">{result.position}</span> },
+    { id: "status", header: t("状态"), className: "case-status-column", sortValue: result => result.status, cell: (result) => <StatusBadge status={result.status} /> },
+    { id: "output", header: t("输出或错误"), className: "case-output-column", sortValue: result => result.error?.message || JSON.stringify(result.normalized_output ?? {}), cell: (result) => (
       <div className="case-output-preview" title={result.error?.message || JSON.stringify(result.normalized_output ?? {})}>
         <OutputSummary result={result} />
       </div>
     ) },
-    { id: "latency", header: t("延迟"), className: "case-latency-column", cell: (result) => <span className="case-latency">{result.latency_ms} ms</span> }
+    { id: "latency", header: t("延迟"), className: "case-latency-column", sortValue: result => result.latency_ms, cell: (result) => <span className="case-latency">{result.latency_ms} ms</span> }
   ];
   if (results.some((result) => audioMetadataSummary(result.normalized_output) !== "—")) {
-    columns.push({ id: "audio", header: t("音频元数据"), cell: (result) => audioMetadataSummary(result.normalized_output) });
+    columns.push({ id: "audio", header: t("音频元数据"), sortValue: result => audioMetadataSummary(result.normalized_output), cell: (result) => audioMetadataSummary(result.normalized_output) });
   }
   return (
     <div className="case-results-table">
@@ -413,6 +397,30 @@ function ResultTable({
         selectAllLabel={t("个案结果")}
         selectRowLabel={(result) => `${t("Case")} ${result.position}`}
         openRowLabel={(result) => `${t("Case 详情")} ${result.position}`}
+        searchText={result => [
+          result.status,
+          result.error?.class ?? "",
+          result.error?.code ?? "",
+          result.error?.message ?? "",
+          JSON.stringify(result.normalized_output ?? {}),
+          String(result.latency_ms)
+        ]}
+        searchPlaceholder={t("搜索状态、输出或错误")}
+        filters={[
+          {
+            id: "status",
+            label: t("状态"),
+            options: [
+              { value: "succeeded", label: t("已完成") },
+              { value: "failed", label: t("失败") }
+            ],
+            value: result => result.status
+          }
+        ]}
+        initialSorting={{ columnId: "position", direction: "asc" }}
+        pageSize={10}
+        noResultsContent={t("没有符合条件的个案结果")}
+        emptyContent={t("没有个案结果")}
       />
     </div>
   );

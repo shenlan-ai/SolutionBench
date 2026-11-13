@@ -44,14 +44,16 @@ describe("content disclosure", () => {
 
   it("keeps table details visible and focuses invalid fields without a collapse control", () => {
     const { container, rerender } = render(<ContentSection title="Group"><EditableFieldList label="Fields" rows={[{ id: "nested", name: "Nested", value: "Object", details: <input aria-label="Nested draft" required defaultValue="valid" /> }]} /></ContentSection>);
-    expect(screen.queryByRole("button", { expanded: true })).toBeNull();
-    expect(screen.queryByRole("button", { expanded: false })).toBeNull();
+    expect(container.querySelector(".content-section-heading button")).toBeNull();
     const input = screen.getByLabelText("Nested draft");
     fireEvent.change(input, { target: { value: "" } });
+    const mountedInput = input;
     act(() => expect(() => validateEditorFields(container)).toThrow());
     expect(input).toBeVisible();
     expect(input).toHaveFocus();
     rerender(<ContentSection title="Group"><EditableFieldList label="Fields" rows={[{ id: "nested", name: "Renamed", value: "Object", details: <input aria-label="Nested draft" required defaultValue="valid" /> }]} /></ContentSection>);
+    const nextInput = screen.getByLabelText("Nested draft");
+    expect(nextInput).toBe(mountedInput);
     expect(screen.getByLabelText("Nested draft")).toHaveValue("");
     expect(screen.getByLabelText("Nested draft")).toBeVisible();
   });

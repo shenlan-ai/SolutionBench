@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ClipboardCheck, Download } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { api } from "./api";
+import { ResourceTable, type ResourceTableColumn } from "./components/resource-table";
 import { t } from "./i18n";
 import { reviewModeLabel, reviewStatusLabel, reviewVerdictLabel, reviewVisibilityLabel } from "./labels";
 import { Checkbox, Input } from "./components/shenlan-controls";
@@ -145,71 +146,340 @@ function ReviewTable({
   items: ReviewItem[];
   onChanged: () => void;
 }) {
+  const [drafts, setDrafts] = useState<Record<string, ReviewDraft>>({});
+  const dirtyIDs = useMemo(
+    () => new Set(Object.entries(drafts).filter(([, draft]) => draft.dirty).map(([id]) => id)),
+    [drafts]
+  );
+
+  useEffect(() => {
+    setDrafts(current => {
+      const next: Record<string, ReviewDraft> = {};
+      for (const item of items) {
+        next[item.id] =
+          current[item.id]?.dirty === true ? current[item.id] : reviewDraft(item);
+      }
+      return next;
+    });
+  }, [items]);
+
+  const draftFor = (item: ReviewItem) => drafts[item.id] ?? reviewDraft(item);
+  const updateDraft = (item: ReviewItem, patch: Partial<ReviewDraft>) => {
+    setDrafts(current => ({
+      ...current,
+      [item.id]: {
+        ...(current[item.id] ?? reviewDraft(item)),
+        ...patch,
+        dirty: true
+      }
+    }));
+  };
+  const markSaved = (itemID: string) => {
+    setDrafts(current =>
+      current[itemID] ? { ...current, [itemID]: { ...current[itemID], dirty: false } } : current
+    );
+    onChanged();
+  };
   if (items.length === 0) return <EmptyState text={t("评审项正在生成")} />;
-  return (
-    <div className="table-wrap review-table">
-      <table>
-        <thead>
-          <tr>
-            <th>{t("Case")}</th>
-            <th>{t("输入")}</th>
-            <th>{t("输出")}</th>
-            <th>{t("判定")}</th>
-            <th>{t("评分")}</th>
-            <th>{t("评审员")}</th>
-            <th>{t("备注")}</th>
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {items.map((item) => (
-            <ReviewRow
-              key={item.id}
-              runId={runId}
-              session={session}
-              item={item}
-              onChanged={onChanged}
+
+  const columns: ResourceTableColumn<ReviewItem>[] = [
+    {
+      id: "case",
+      header: t("Case"),
+      primary: true,
+      sortValue: item => item.external_id,
+      cell: item => <span className="mono">{item.external_id}</span>
+    },
+    {
+      id: "input",
+      header: t("输入"),
+      sortValue: item => formatCell(item.input),
+      cell: item => (
+        <span className="review-cell-truncate" title={formatCell(item.input)}>
+          {formatCell(item.input)}
+        </span>
+      )
+    },
+    {
+      id: "output",
+      header: t("输出"),
+      sortValue: item => formatCell(item.normalized_output),
+      cell: item => (
+        <span className="review-cell-truncate" title={formatCell(item.normalized_output)}>
+          {formatCell(item.normalized_output)}
+          {item.solution_name ? <small className="cell-note">{item.solution_name}</small> : null}
+        </span>
+      )
+    },
+    {
+      id: "verdict",
+      header: t("判定"),
+      sortValue: item => draftFor(item).verdict,
+      cell: item => (
+        <LibrarySelect
+          ariaLabel={t("判定")}
+          value={draftFor(item).verdict}
+          onChange={nextValue =>
+            updateDraft(item, { verdict: nextValue as ReviewItem["verdict"] })
+          }
+          options={[
+            { value: "pending", label: reviewVerdictLabel("pending") },
+            { value: "pass", label: reviewVerdictLabel("pass") },
+            { value: "fail", label: reviewVerdictLabel("fail") },
+            { value: "uncertain", label: reviewVerdictLabel("uncertain") }
+          ]}
+        />
+      )
+    },
+    {
+      id: "score",
+      header: t("评分"),
+      sortValue: item => draftFor(item).score,
+      cell: item => (
+        <LibrarySelect
+          ariaLabel={t("评分")}
+          value={String(draftFor(item).score)}
+          onChange={nextValue => updateDraft(item, { score: Number(nextValue) })}
+          options={[
+            { value: "0", label: t("未评分") },
+            ...[1, 2, 3, 4, 5].map(value => ({ value: String(value), label: String(value) }))
+          ]}
+        />
+      )
+    },
+    {
+      id: "reviewer",
+      header: t("评审员"),
+      sortValue: item => draftFor(item).reviewer,
+      cell: item => (
+        <Input
+          aria-label={t("评审员")}
+          value={draftFor(item).reviewer}
+          onChange={event => updateDraft(item, { reviewer: event.target.value })}
+        />
+      )
+    },
+    {
+      id: "notes",
+      header: t("备注"),
+      sortValue: item => draftFor(item).notes,
+      cell: item => {
+        const draft = draftFor(item);
+        return (
+          <div className="review-output-fields">
+            {reviewOutputProperties(session.review_config?.output_schema).map(([name, schema]) => {
+              const value = draft.reviewOutput[name];
+              const options = Array.isArray(schema.enum)
+                ? schema.enum.filter((option): option is string => typeof option === "string")
+                : [];
+              const change = (next: unknown) => {
+                updateDraft(item, {
+                  reviewOutput: { ...draft.reviewOutput, [name]: next },
+                  ...(name === "verdict" && typeof next === "string"
+                    ? { verdict: next as ReviewItem["verdict"] }
+                    : {}),
+                  ...(name === "score" && typeof next === "number" ? { score: next } : {})
+                });
+              };
+              if (options.length > 0) {
+                return (
+                  <label key={name}>
+                    <span>{name}</span>
+                    <LibrarySelect
+                      ariaLabel={name}
+                      value={typeof value === "string" ? value : ""}
+                      onChange={change}
+                      placeholder={t("请选择")}
+                      options={[
+                        { value: "", label: t("请选择") },
+                        ...options.map(option => ({
+                          value: option,
+                          label:
+                            name === "verdict" ? reviewVerdictLabel(option) : t(option)
+                        }))
+                      ]}
+                    />
+                  </label>
+                );
+              }
+              if (schema.type === "boolean") {
+                return (
+                  <label key={name} className="checkbox-field">
+                    <Checkbox
+                      aria-label={name}
+                      checked={value === true}
+                      onCheckedChange={checked => change(checked === true)}
+                    />
+                    {name}
+                  </label>
+                );
+              }
+              if (schema.type === "number" || schema.type === "integer") {
+                return (
+                  <label key={name}>
+                    <span>{name}</span>
+                    <Input
+                      aria-label={name}
+                      type="number"
+                      value={typeof value === "number" ? value : ""}
+                      onChange={event =>
+                        change(
+                          event.target.value === "" ? undefined : Number(event.target.value)
+                        )
+                      }
+                    />
+                  </label>
+                );
+              }
+              return (
+                <label key={name}>
+                  <span>{name}</span>
+                  <Input
+                    aria-label={name}
+                    value={
+                      typeof value === "string"
+                        ? value
+                        : value === undefined
+                          ? ""
+                          : String(value)
+                    }
+                    onChange={event => change(event.target.value)}
+                  />
+                </label>
+              );
+            })}
+            <Input
+              aria-label={t("备注")}
+              placeholder={t("备注")}
+              value={draft.notes}
+              onChange={event => updateDraft(item, { notes: event.target.value })}
             />
-          ))}
-        </tbody>
-      </table>
+          </div>
+        );
+      }
+    },
+    {
+      id: "actions",
+      header: t("操作"),
+      sortable: false,
+      align: "right",
+      cell: item => (
+        <ReviewRowActions
+          runId={runId}
+          session={session}
+          item={item}
+          draft={draftFor(item)}
+          onDraftChange={patch => updateDraft(item, patch)}
+          onSaved={() => markSaved(item.id)}
+        />
+      )
+    }
+  ];
+
+  return (
+    <div className="review-table resource-table-shell">
+      <ResourceTable
+        items={items}
+        columns={columns}
+        rowKey={item => item.id}
+        selectAllLabel={t("评审项")}
+        selectRowLabel={item => `${t("Case")} ${item.external_id}`}
+        searchText={item => {
+          const draft = draftFor(item);
+          return [
+            item.external_id,
+            formatCell(item.input),
+            formatCell(item.normalized_output),
+            item.solution_name ?? "",
+            draft.verdict,
+            draft.reviewer,
+            draft.notes,
+            JSON.stringify(draft.reviewOutput)
+          ];
+        }}
+        searchPlaceholder={t("搜索 Case、评审员或备注")}
+        filters={[
+          {
+            id: "verdict",
+            label: t("判定"),
+            options: ["pending", "pass", "fail", "uncertain"].map(verdict => ({
+              value: verdict,
+              label: reviewVerdictLabel(verdict)
+            })),
+            value: item => draftFor(item).verdict
+          },
+          {
+            id: "adjudication",
+            label: t("需要仲裁"),
+            options: [
+              { value: true, label: t("是") },
+              { value: false, label: t("否") }
+            ],
+            value: item =>
+              (item.decisions ?? []).length > 1 &&
+              item.final_verdict === undefined &&
+              session.status === "open"
+          }
+        ]}
+        initialSorting={{ columnId: "case", direction: "asc" }}
+        preserveRow={item => dirtyIDs.has(item.id)}
+        pageSize={10}
+        noResultsContent={t("没有匹配的评审项")}
+      />
     </div>
   );
 }
 
-function ReviewRow({
+type ReviewDraft = {
+  verdict: ReviewItem["verdict"];
+  score: number;
+  reviewer: string;
+  notes: string;
+  reviewOutput: Record<string, unknown>;
+  adjudicator: string;
+  finalVerdict: "pass" | "fail" | "uncertain";
+  dirty: boolean;
+};
+
+function reviewDraft(item: ReviewItem): ReviewDraft {
+  return {
+    verdict: item.verdict,
+    score: item.score ?? 0,
+    reviewer: item.reviewer,
+    notes: item.notes,
+    reviewOutput: item.final_review_output ?? item.review_output ?? {},
+    adjudicator: item.adjudicator ?? "",
+    finalVerdict: item.final_verdict ?? "uncertain",
+    dirty: false
+  };
+}
+
+function ReviewRowActions({
   runId,
   session,
   item,
-  onChanged
+  draft,
+  onDraftChange,
+  onSaved
 }: {
   runId: string;
   session: ReviewSession;
   item: ReviewItem;
-  onChanged: () => void;
+  draft: ReviewDraft;
+  onDraftChange: (patch: Partial<ReviewDraft>) => void;
+  onSaved: () => void;
 }) {
-  const [verdict, setVerdict] = useState<ReviewItem["verdict"]>(item.verdict);
-  const [score, setScore] = useState(item.score ?? 0);
-  const [reviewer, setReviewer] = useState(item.reviewer);
-  const [notes, setNotes] = useState(item.notes);
-  const [reviewOutput, setReviewOutput] = useState<Record<string, unknown>>(
-    item.final_review_output ?? item.review_output ?? {}
-  );
-  const [adjudicator, setAdjudicator] = useState(item.adjudicator ?? "");
-  const [finalVerdict, setFinalVerdict] = useState<"pass" | "fail" | "uncertain">(
-    item.final_verdict ?? "uncertain"
-  );
   const [error, setError] = useState("");
   const update = useMutation({
     mutationFn: () =>
       api.updateReviewItem(runId, session.id, item.id, {
-        verdict,
-        score: score > 0 ? score : undefined,
-        reviewer,
-        notes,
-        review_output: reviewOutput
+        verdict: draft.verdict,
+        score: draft.score > 0 ? draft.score : undefined,
+        reviewer: draft.reviewer,
+        notes: draft.notes,
+        review_output: draft.reviewOutput
       }),
-    onSuccess: onChanged,
+    onSuccess: onSaved,
     onError: (reason) => setError(formatError(reason))
   });
   const adjudicate = useMutation({
@@ -218,11 +488,11 @@ function ReviewRow({
         runId,
         session.id,
         item.id,
-        finalVerdict,
-        adjudicator,
-        reviewOutput
+        draft.finalVerdict,
+        draft.adjudicator,
+        draft.reviewOutput
       ),
-    onSuccess: onChanged,
+    onSuccess: onSaved,
     onError: (reason) => setError(formatError(reason))
   });
   const decisions = item.decisions ?? [];
@@ -230,188 +500,52 @@ function ReviewRow({
     decisions.length > 1 && item.final_verdict === undefined && session.status === "open";
 
   return (
-    <tr>
-      <td className="mono">{item.external_id}</td>
-      <td
-        className="review-cell-truncate"
-        title={formatCell(item.input)}
+    <div className="review-actions">
+      <small className="cell-note">
+        {decisions.length || (item.verdict === "pending" ? 0 : 1)} {t("条判定")}</small>
+      <Button
+        variant="quiet"
+        pending={update.isPending}
+        disabled={session.status === "completed" || update.isPending}
+        onClick={() => update.mutate()}
       >
-        {formatCell(item.input)}
-      </td>
-      <td
-        className="review-cell-truncate"
-        title={formatCell(item.normalized_output)}
-      >
-        {formatCell(item.normalized_output)}
-        {item.solution_name && <small className="cell-note">{item.solution_name}</small>}
-      </td>
-      <td>
-        <LibrarySelect
-          ariaLabel={t("判定")}
-          value={verdict}
-          onChange={(nextValue) => setVerdict(nextValue as ReviewItem["verdict"])}
-          options={[
-            { value: "pending", label: reviewVerdictLabel("pending") },
-            { value: "pass", label: reviewVerdictLabel("pass") },
-            { value: "fail", label: reviewVerdictLabel("fail") },
-            { value: "uncertain", label: reviewVerdictLabel("uncertain") }
-          ]}
-        />
-      </td>
-      <td>
-        <LibrarySelect
-          ariaLabel={t("评分")}
-          value={String(score)}
-          onChange={(nextValue) => setScore(Number(nextValue))}
-          options={[
-            { value: "0", label: t("未评分") },
-            ...[1, 2, 3, 4, 5].map((value) => ({
-              value: String(value),
-              label: String(value)
-            }))
-          ]}
-        />
-      </td>
-      <td>
-        <Input
-          aria-label={t("评审员")}
-          value={reviewer}
-          onChange={(event) => setReviewer(event.target.value)}
-        />
-      </td>
-      <td>
-        <div className="review-output-fields">
-          {reviewOutputProperties(session.review_config?.output_schema).map(([name, schema]) => {
-            const value = reviewOutput[name];
-            const options = Array.isArray(schema.enum)
-              ? schema.enum.filter((item): item is string => typeof item === "string")
-              : [];
-            const change = (next: unknown) => {
-              setReviewOutput((current) => ({ ...current, [name]: next }));
-              if (name === "verdict" && typeof next === "string") {
-                setVerdict(next as ReviewItem["verdict"]);
-              }
-              if (name === "score" && typeof next === "number") {
-                setScore(next);
-              }
-            };
-            if (options.length > 0) {
-              return (
-                <label key={name}>
-                  <span>{name}</span>
-                  <LibrarySelect
-                    ariaLabel={name}
-                    value={typeof value === "string" ? value : ""}
-                    onChange={change}
-                    placeholder={t("请选择")}
-                    options={[
-                      { value: "", label: t("请选择") },
-                      ...options.map((option) => ({
-                        value: option,
-                        label:
-                          name === "verdict"
-                            ? reviewVerdictLabel(option)
-                            : t(option)
-                      }))
-                    ]}
-                  />
-                </label>
-              );
+        {t("保存")}</Button>
+      {needsAdjudication && (
+        <>
+          <LibrarySelect
+            ariaLabel={t("最终裁决")}
+            value={draft.finalVerdict}
+            onChange={nextValue =>
+              onDraftChange({ finalVerdict: nextValue as "pass" | "fail" | "uncertain" })
             }
-            if (schema.type === "boolean") {
-              return (
-                <label key={name} className="checkbox-field">
-                  <Checkbox
-                    checked={value === true}
-                    onCheckedChange={(checked) => change(checked === true)}
-                  />
-                  {name}
-                </label>
-              );
-            }
-            if (schema.type === "number" || schema.type === "integer") {
-              return (
-                <label key={name}>
-                  <span>{name}</span>
-                  <Input
-                    aria-label={name}
-                    type="number"
-                    value={typeof value === "number" ? value : ""}
-                    onChange={(event) =>
-                      change(event.target.value === "" ? undefined : Number(event.target.value))
-                    }
-                  />
-                </label>
-              );
-            }
-            return (
-              <label key={name}>
-                <span>{name}</span>
-                <Input
-                  aria-label={name}
-                  value={typeof value === "string" ? value : value === undefined ? "" : String(value)}
-                  onChange={(event) => change(event.target.value)}
-                />
-              </label>
-            );
-          })}
-          <Input
-            aria-label={t("备注")}
-            placeholder={t("备注")}
-            value={notes}
-            onChange={(event) => setNotes(event.target.value)}
+            options={[
+              { value: "pass", label: reviewVerdictLabel("pass") },
+              { value: "fail", label: reviewVerdictLabel("fail") },
+              { value: "uncertain", label: reviewVerdictLabel("uncertain") }
+            ]}
           />
-        </div>
-        {error && <small className="cell-note error-copy">{error}</small>}
-      </td>
-      <td>
-        <div className="review-actions">
-          <small className="cell-note">
-            {decisions.length || (item.verdict === "pending" ? 0 : 1)} {t("条判定")}</small>
+          <Input
+            aria-label={t("仲裁人")}
+            placeholder={t("仲裁人")}
+            value={draft.adjudicator}
+            onChange={event => onDraftChange({ adjudicator: event.target.value })}
+          />
           <Button
             variant="quiet"
-            pending={update.isPending}
-            disabled={session.status === "completed" || update.isPending}
-            onClick={() => update.mutate()}
+            pending={adjudicate.isPending}
+            disabled={!draft.adjudicator.trim() || adjudicate.isPending}
+            onClick={() => adjudicate.mutate()}
           >
-            {t("保存")}</Button>
-          {needsAdjudication && (
-            <>
-              <LibrarySelect
-                ariaLabel={t("最终裁决")}
-                value={finalVerdict}
-                onChange={(nextValue) =>
-                  setFinalVerdict(nextValue as "pass" | "fail" | "uncertain")
-                }
-                options={[
-                  { value: "pass", label: reviewVerdictLabel("pass") },
-                  { value: "fail", label: reviewVerdictLabel("fail") },
-                  { value: "uncertain", label: reviewVerdictLabel("uncertain") }
-                ]}
-              />
-              <Input
-                aria-label={t("仲裁人")}
-                placeholder={t("仲裁人")}
-                value={adjudicator}
-                onChange={(event) => setAdjudicator(event.target.value)}
-              />
-              <Button
-                variant="quiet"
-                pending={adjudicate.isPending}
-                disabled={!adjudicator.trim() || adjudicate.isPending}
-                onClick={() => adjudicate.mutate()}
-              >
-                {t("仲裁")}</Button>
-            </>
-          )}
-          {item.final_verdict && (
-            <small className="cell-note">
-              {t("最终：")}{reviewVerdictLabel(item.final_verdict)} · {item.adjudicator}
-            </small>
-          )}
-        </div>
-      </td>
-    </tr>
+            {t("仲裁")}</Button>
+        </>
+      )}
+      {item.final_verdict && (
+        <small className="cell-note">
+          {t("最终：")}{reviewVerdictLabel(item.final_verdict)} · {item.adjudicator}
+        </small>
+      )}
+      {error && <small className="cell-note error-copy">{error}</small>}
+    </div>
   );
 }
 

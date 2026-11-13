@@ -29,7 +29,6 @@ import { useWorkspaceData } from "../WorkspaceContext";
 import { editorFieldHasError, validateEditorFields } from "../configurationEditing";
 import {
   FilePicker,
-  LibrarySearchField,
   LibrarySelect
 } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
@@ -70,31 +69,12 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
     queryKey: ["evaluation-templates"],
     queryFn: () => api.evaluationTemplates()
   });
-  const [query, setQuery] = useState("");
-  const [methodKind, setMethodKind] = useState("");
   const [adding, setAdding] = useState(false);
   const [importing, setImporting] = useState(false);
   const editor = useResourceEditing(selectedId);
   const [selectedTemplate, setSelectedTemplate] = useState<EvaluationTemplate>();
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
   const items = useMemo(() => templates.data?.items ?? [], [templates.data]);
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    return items.filter((template) => {
-      if (methodKind && template.method_kind !== methodKind) return false;
-      if (!normalized) return true;
-      return [
-        template.name,
-        template.id,
-        template.description,
-        template.method_kind,
-        ...template.metrics.map((metric) => metric.name)
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(normalized);
-    });
-  }, [items, methodKind, query]);
   const routedTemplate = useTemplateDetail("evaluation-template", selectedId, items, api.evaluationTemplate, templates.isLoading);
   const activeTemplate = selectedTemplate && templateKey(selectedTemplate) === selectedId ? selectedTemplate : routedTemplate.data;
   const closeTemplate = () => {
@@ -138,31 +118,7 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
         }
       />
 
-      <WorkbenchSection
-        title={t("评测方法")}
-        action={
-          <div className="filter-row">
-            <LibrarySearchField
-              ariaLabel={t("搜索评测模板")}
-              placeholder={t("搜索方法或指标")}
-              value={query}
-              onChange={setQuery}
-            />
-            <LibrarySelect
-              ariaLabel={t("按评测方法筛选")}
-              value={methodKind}
-              onChange={setMethodKind}
-              options={[
-                { value: "", label: t("全部方法") },
-                ...methodKinds.map((item) => ({
-                  value: item,
-                  label: methodLabel(item)
-                }))
-              ]}
-            />
-          </div>
-        }
-      >
+      <WorkbenchSection title={t("评测方法")}>
         <SelectionActionBar visible={selectedTemplates.length > 0}>
             <span>{t("已选择 {count} 项", { count: selectedTemplates.length })}</span>
             <div className="selection-bar-actions">
@@ -184,12 +140,12 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
           <InlineError>
             {t("模板加载失败：{message}", { message: formatError(templates.error) })}
           </InlineError>
-        ) : filtered.length === 0 ? (
+        ) : items.length === 0 ? (
           <EmptyState text={t("没有匹配的评测模板")} compact />
         ) : (
           <div className="resource-table-shell">
             <ResourceTable
-              items={filtered}
+              items={items}
               rowKey={templateKey}
               onOpen={openTemplate}
               selectedKeys={selectedKeys}
@@ -203,11 +159,31 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
                   name: localizedTemplateValue(template.name, template.source, "未提供说明")
                 })
               }
+              searchText={(template) => [
+                template.name,
+                template.id,
+                template.description,
+                template.method_kind,
+                methodLabel(template.method_kind),
+                ...template.metrics.map(metric => metric.name)
+              ]}
+              searchPlaceholder={t("搜索方法或指标")}
+              filters={[{
+                id: "method",
+                label: t("评测方法"),
+                options: methodKinds.map(method => ({
+                  value: method,
+                  label: methodLabel(method)
+                })),
+                value: template => template.method_kind
+              }]}
+              noResultsContent={t("没有匹配的评测模板")}
               columns={[
                 {
                   id: "name",
                   header: t("名称"),
                   primary: true,
+                  sortValue: template => template.name,
                   help: template => ({ label: localizedTemplateValue(template.name, template.source, "未提供说明"), text: localizedTemplateValue(template.description, template.source, "未提供说明") }),
                   cell: (template) => (
                     <span>
@@ -221,22 +197,26 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
                 {
                   id: "method",
                   header: t("方法类型"),
+                  sortValue: template => template.method_kind,
                   cell: (template) => methodLabel(template.method_kind)
                 },
                 {
                   id: "reference",
                   header: t("参考数据"),
+                  sortValue: template => template.reference_policy,
                   cell: (template) => referencePolicyLabel(template.reference_policy)
                 },
                 {
                   id: "metrics",
                   header: t("指标数量"),
                   align: "right",
+                  sortValue: template => template.metrics.length,
                   cell: (template) => template.metrics.length
                 },
                 {
                   id: "source",
                   header: t("版本来源"),
+                  sortValue: template => template.source,
                   cell: (template) => (
                     <Badge
                       className="template-source-badge"
@@ -250,6 +230,7 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
                   id: "revision",
                   header: t("版本"),
                   align: "right",
+                  sortValue: template => Number(template.version),
                   cell: (template) => `v${template.version}`
                 }
               ]}

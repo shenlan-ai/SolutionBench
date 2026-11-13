@@ -38,7 +38,7 @@ async function audit(page: Page) {
   for (const heading of headings) expect(heading.size).toBe(({ H3: 20, H4: 18, H5: 16, H6: 14 })[heading.level]);
   await expect(page.locator('.editor-intro:visible, .panel-title > div > span:visible, .pipeline-copy small:visible')).toHaveCount(0);
   expect(await page.locator('select:visible').evaluateAll(elements => elements.filter(element => !element.closest('[data-testid="hidden-select-container"]')).length)).toBe(0);
-  expect(await page.locator('input[type="search"]:visible').evaluateAll(elements => elements.filter(element => !element.closest('.library-search-field')).length)).toBe(0);
+  expect(await page.locator('input[type="search"]:visible').evaluateAll(elements => elements.filter(element => !element.closest('.library-search-field, [data-slot="table-search-form"]')).length)).toBe(0);
 }
 
 async function stage(dialog: Locator, index: number) {

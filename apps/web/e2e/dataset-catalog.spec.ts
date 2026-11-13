@@ -2,6 +2,13 @@ import { expect, test, type Page } from "@playwright/test";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { mockWorkspace } from "./fixtures";
+import {
+  clearTableConditions,
+  clearTableSearch,
+  openTableSearch,
+  searchTable,
+  tableLabels
+} from "./table-controls";
 
 const evidence = path.resolve("../../.codex-artifacts/uiux-review-20261023/06-dataset-catalog-r2");
 const created = "2026-10-23T00:00:00Z";
@@ -47,14 +54,14 @@ for (const language of ["zh-CN", "en"] as const) {
       if (width === 1280) await page.emulateMedia({ reducedMotion: "reduce" });
       const state = await setup(page, language);
       const en = language === "en";
+      const labels = tableLabels[language];
       await page.goto("/datasets");
       const heading = page.getByRole("heading", { name: en ? "Dataset catalog" : "数据集目录", exact: true });
-      const search = page.getByRole("searchbox", { name: en ? "Search datasets" : "搜索数据集" });
+      const dataTable = page.locator(".dataset-catalog .resource-data-table");
       await expect(heading).toBeVisible();
       await expect(rows(page)).toHaveCount(4);
       await expect(summaryRow(page, "分类回归集").locator(".dataset-catalog-count")).toHaveText("12");
-      await search.click();
-      await page.keyboard.type("  iNVOICE ");
+      const search = await searchTable(dataTable, labels, "  iNVOICE ");
       await expect(rows(page)).toHaveCount(1);
       await expect(rows(page).first()).toContainText("OCR Production");
       await expect(search).toBeFocused();
@@ -64,7 +71,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(search).toBeFocused();
       await fs.mkdir(evidence, { recursive: true });
       await page.screenshot({ path: `${evidence}/search-focus-${language}-${width}.png` });
-      await page.getByRole("button", { name: en ? "Clear search" : "清除搜索", exact: true }).click();
+      await clearTableSearch(dataTable, labels);
       await expect(rows(page)).toHaveCount(4);
       await page.locator(".dataset-catalog .resource-data-table").evaluate(async table => {
         await Promise.all(table.getAnimations({ subtree: true }).map(animation => animation.finished.catch(() => {})));
@@ -78,7 +85,7 @@ for (const language of ["zh-CN", "en"] as const) {
         section.setAttribute("data-row-replays", "0");
       });
       const help = page.getByRole("button", { name: en ? "Help: Latest version" : "帮助：最新版本", exact: true });
-      await search.click();
+      await openTableSearch(dataTable, labels);
       await help.focus();
       await expect(help).toBeFocused();
       const helpCard = page.getByRole("tooltip");
@@ -96,7 +103,7 @@ for (const language of ["zh-CN", "en"] as const) {
         const css = (el: Element) => ({ size: parseFloat(getComputedStyle(el).fontSize), align: getComputedStyle(el).textAlign });
         const icon = section.querySelector("th .help-tooltip-icon")!;
         return {
-          heading: css(heading), header: css(th), cell: css(td), searchWidth: input.closest(".library-search-field")!.getBoundingClientRect().width,
+          heading: css(heading), header: css(th), cell: css(td), searchWidth: input.closest('[data-slot="table-search-form"]')!.getBoundingClientRect().width,
           tableWidth: section.querySelector("table")!.getBoundingClientRect().width,
           question: { icon: icon.getBoundingClientRect().width, target: icon.closest("button")!.getBoundingClientRect().width },
           overflow: document.documentElement.scrollWidth > innerWidth,
@@ -183,13 +190,14 @@ test("version loading, failure and retry are independent and use the library but
 
 test("selection and export survive search, empty results and editor navigation", async ({ page }) => {
   const state = await setup(page);
+  const labels = tableLabels["zh-CN"];
+  const dataTable = page.locator(".dataset-catalog .resource-data-table");
   await page.goto("/datasets");
   const row = summaryRow(page, "分类回归集");
   await row.getByRole("checkbox").focus();
   await page.keyboard.press("Space");
   await expect(row.getByRole("checkbox")).toBeChecked();
-  const search = page.getByRole("searchbox", { name: "搜索数据集" });
-  await search.fill("invoice");
+  let search = await searchTable(dataTable, labels, "invoice");
   await expect(page.getByText("已选择 1 项", { exact: true })).toBeVisible();
   await summaryRow(page, "OCR Production").getByRole("checkbox").focus();
   await page.keyboard.press("Space");
@@ -201,9 +209,10 @@ test("selection and export survive search, empty results and editor navigation",
   await download.saveAs(saved);
   expect(JSON.parse(await fs.readFile(saved, "utf8")).map((item: { id: string }) => item.id)).toEqual(["data-1", "data-2"]);
   await search.fill("xxx-no-matches");
+  await search.press("Enter");
   await expect(page.getByText("没有匹配的数据集", { exact: true })).toBeVisible();
-  await page.locator(".empty-state").getByRole("button", { name: "清除搜索" }).click();
-  await search.fill("invoice");
+  await clearTableConditions(dataTable, labels);
+  search = await searchTable(dataTable, labels, "invoice");
   const open = summaryRow(page, "OCR Production").getByRole("button", { name: /编辑 OCR Production/ });
   await open.focus();
   await page.keyboard.press("Enter");
@@ -226,7 +235,7 @@ test("an empty catalog differs from filtered empty results", async ({ page }) =>
   state.datasets = [];
   await page.goto("/datasets");
   await expect(page.getByText("还没有数据集", { exact: true })).toBeVisible();
-  await page.getByRole("searchbox").fill("anything");
+  await expect(page.locator(".dataset-catalog .resource-data-table")).toHaveCount(0);
   await expect(page.getByText("还没有数据集", { exact: true })).toBeVisible();
   await expect(page.getByText("没有匹配的数据集", { exact: true })).toHaveCount(0);
   expect(state.writes).toEqual([]);
@@ -244,12 +253,14 @@ test("search typing reuses cached queries and a late response cannot change row 
   await expect(rows(page)).toHaveCount(4);
   await expect(summaryRow(page, "零用例版本").locator(".dataset-catalog-count")).toHaveText("0");
   const reads = state.reads.length;
-  const search = page.getByRole("searchbox");
-  await search.fill("invoice");
+  const dataTable = page.locator(".dataset-catalog .resource-data-table");
+  const search = await searchTable(dataTable, tableLabels["zh-CN"], "invoice");
   release();
   await expect(summaryRow(page, "OCR Production").locator(".dataset-catalog-count")).toHaveText("12");
   await search.fill("xxx");
+  await search.press("Enter");
   await search.fill("");
+  await search.press("Enter");
   await expect(summaryRow(page, "分类回归集").locator(".dataset-catalog-count")).toHaveText("900");
   expect(state.reads.length).toBe(reads);
   expect(state.writes).toEqual([]);
@@ -294,8 +305,13 @@ test("mock save updates the searchable dataset and preserves the version summary
   await dialog.getByRole("textbox", { name: "名称", exact: true }).fill("已保存检索名称");
   await dialog.getByRole("button", { name: "保存数据集", exact: true }).click();
   await expect(dialog.getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
-  await page.keyboard.press("Escape");
-  await page.getByRole("searchbox").fill("已保存");
+  await dialog.getByRole("button", { name: "关闭", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
+  await searchTable(
+    page.locator(".dataset-catalog .resource-data-table"),
+    tableLabels["zh-CN"],
+    "已保存"
+  );
   await expect(summaryRow(page, "已保存检索名称").locator(".dataset-catalog-version")).toHaveText("v1");
   expect(state.writes).toEqual(["PUT /api/v1/datasets/data-1"]);
   expect(state.errors).toEqual([]);

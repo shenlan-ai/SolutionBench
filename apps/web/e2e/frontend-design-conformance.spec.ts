@@ -3,6 +3,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { expectReadableText } from "./contrast";
 import { mockSchedulesAndRunCatalog, mockWorkspace, task } from "./fixtures";
+import { openTableSearch, tableLabels } from "./table-controls";
 
 const evidenceDirectory =
   "../../acceptance/evidence/frontend-design-conformance-v1";
@@ -196,9 +197,15 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   await expect(page.locator("main h1").first()).toBeVisible();
   await waitForVisualSettled(page);
 
-  const search = page.locator(".filter-row .library-search-field").first();
-  const searchInput = search.getByRole("searchbox");
-  const searchGroup = search.locator('[data-slot="input-surface"]');
+  const table = page.locator(".resource-data-table");
+  const searchTrigger = table.locator('[data-slot="table-search-trigger"]');
+  await searchTrigger.click();
+  const searchInput = table.getByRole("searchbox", {
+    name: tableLabels["zh-CN"].search,
+    exact: true
+  });
+  const searchGroup = table.locator('[data-slot="table-search-form"]');
+  await expect(searchInput).toBeVisible();
   const searchBox = await inspectFocusState(searchInput);
   await searchInput.click();
   await expectNoPointerFocusDecoration(searchInput);
@@ -208,13 +215,20 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   expect(Math.abs(pointerSearch.height - searchBox.height)).toBeLessThanOrEqual(1);
   await saveEvidence(page, "1440x900-pointer-focus-search.png");
 
-  const select = page.locator(".filter-row .library-select").first();
-  const selectTrigger = select.getByRole("button").first();
-  await selectTrigger.click();
+  const filterTrigger = table.locator('[data-slot="table-filter-trigger"]');
+  await filterTrigger.click();
+  const filterDialog = page.getByRole("dialog");
+  const filterField = filterDialog.locator(
+    '[data-slot="filter-field"] [data-slot="select-trigger"]'
+  );
+  await filterField.click();
   await expect(page.getByRole("listbox")).toBeVisible();
-  await expectNoPointerFocusDecoration(selectTrigger);
-  await expectNoPointerFocusDecoration(select);
-  const pointerSelect = await inspectFocusState(selectTrigger);
+  await expectNoPointerFocusDecoration(filterField);
+  await expectNoPointerFocusDecoration(
+    filterDialog.locator('[data-slot="filter-field"] [data-slot="select"]')
+  );
+  const pointerSelect = await inspectFocusState(filterField);
+  await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
 
   const activeNavigation = page.locator(".nav-link-active");
@@ -230,6 +244,7 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   await checkbox.click({ force: true });
   await expectNoPointerFocusDecoration(checkbox);
 
+  await openTableSearch(table, tableLabels["zh-CN"]);
   await page.keyboard.press("Shift");
   await searchInput.focus();
   await expectVisibleKeyboardFocus(searchGroup);
@@ -632,23 +647,27 @@ test("search, select, input and tabs expose stable content slots and readable st
   await mockSchedulesAndRunCatalog(page, "zh-CN");
   await page.goto("/solution-templates");
 
-  const search = page.locator(".filter-row .library-search-field").first();
-  const searchInput = search.getByRole("searchbox");
-  const filter = page.locator(".filter-row .library-select").first();
+  const table = page.locator(".resource-data-table");
+  const searchInput = await openTableSearch(table, tableLabels["zh-CN"]);
+  const search = table.locator('[data-slot="table-search-form"]');
   await expect(search).toBeVisible();
-  await expect(filter).toBeVisible();
   await searchInput.fill("OpenAI 模板 with a long query value");
   await searchInput.focus();
   await expectReadableText(search);
   await expectCompactInteractionGeometry(page, search);
-  await filter.getByRole("button").click();
+  await table.locator('[data-slot="table-filter-trigger"]').click();
+  const filterDialog = page.getByRole("dialog");
+  await filterDialog
+    .locator('[data-slot="filter-field"] [data-slot="select-trigger"]')
+    .click();
   const options = page.getByRole("option");
   await expect(options.first()).toBeVisible();
   await options.first().hover();
   await expectReadableText(options.first());
   await expectCompactInteractionGeometry(page, page.getByRole("listbox"));
+  const catalogSlots = await collectFieldContentSlots(filterDialog);
   await page.keyboard.press("Escape");
-  const catalogSlots = await collectFieldContentSlots(page.locator(".filter-row"));
+  await page.keyboard.press("Escape");
 
   await page.goto("/tasks/text-classification");
   const dialog = page.getByRole("dialog");
@@ -1337,6 +1356,8 @@ async function collectFieldContentSlots(scope: Locator) {
       [
         ".library-search-field:visible",
         ".library-select:visible",
+        '[data-slot="select"]:visible',
+        '[data-slot="table-search-form"]:visible',
         'input[data-slot="input"]:visible',
         'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="hidden"]):visible'
       ].join(",")
@@ -1382,12 +1403,16 @@ async function collectFieldContentSlots(scope: Locator) {
       return elements.flatMap((root) => {
         if (
           root instanceof HTMLInputElement &&
-          root.closest(".library-search-field, .library-select")
+          root.closest(
+            '.library-search-field, .library-select, [data-slot="select"], [data-slot="table-search-form"]'
+          )
         ) {
           return [];
         }
-        const searchField = root.matches(".library-search-field");
-        const select = root.matches(".library-select");
+        const searchField = root.matches(
+          '.library-search-field, [data-slot="table-search-form"]'
+        );
+        const select = root.matches('.library-select, [data-slot="select"]');
         const plainInput = root instanceof HTMLInputElement;
         const trigger = plainInput
           ? root
@@ -1416,7 +1441,7 @@ async function collectFieldContentSlots(scope: Locator) {
               );
         const trailing = searchField
           ? root.querySelector<HTMLElement>(
-              '.library-search-clear, [data-slot="search-field-clear-button"]'
+              '.library-search-clear, [data-slot="search-field-clear-button"], [data-slot="table-search-clear"], [data-slot="table-search-submit"]'
             )
           : select
             ? root.querySelector<HTMLElement>(

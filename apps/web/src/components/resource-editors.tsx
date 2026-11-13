@@ -41,7 +41,7 @@ function SaveForm<T>({ children, save, onSaved, onCancel, onSaving, label, hint,
   const queryClient = useQueryClient();
   const mounted = useRef(true);
   const saving = useRef(false);
-  const form = useRef<HTMLFormElement>(null);
+  const form = useRef<HTMLDivElement>(null);
   const lastStep = useRef(wizard?.currentStep);
   const currentIndex = Math.max(0, steps.findIndex(step => step.key === wizard?.currentStep));
   const finalStep = !wizard || currentIndex === steps.length - 1;
@@ -92,12 +92,25 @@ function SaveForm<T>({ children, save, onSaved, onCancel, onSaving, label, hint,
       if (mounted.current) { setPending(false); onSaving(false); }
     }
   }
-  return <EditorStageProvider steps={steps} currentStep={wizard?.currentStep ?? steps[0]?.key ?? "basics"} changeStep={changeStep} disabled={pending}><form ref={form} className={`sheet-form editor-form${wizard ? " plan-step-editor" : ""}`} noValidate onSubmit={(event) => {
-    event.preventDefault();
+  function submitForm() {
     if (pending || (finalStep && !dirty)) return;
-    if (!finalStep) { changeStep(steps[currentIndex + 1].key); return; }
-    try { validateEditorFields(event.currentTarget); void submit(); }
-    catch (reason) { const message = formatError(reason); setError(editorFieldHasError(form.current, message) ? "" : message); }
+    if (!finalStep) {
+      changeStep(steps[currentIndex + 1].key);
+      return;
+    }
+    try {
+      validateEditorFields(form.current);
+      void submit();
+    } catch (reason) {
+      const message = formatError(reason);
+      setError(editorFieldHasError(form.current, message) ? "" : message);
+    }
+  }
+  return <EditorStageProvider steps={steps} currentStep={wizard?.currentStep ?? steps[0]?.key ?? "basics"} changeStep={changeStep} disabled={pending}><div ref={form} className={`sheet-form editor-form${wizard ? " plan-step-editor" : ""}`} data-editor-submit-container onKeyDown={event => {
+    if (event.defaultPrevented || event.nativeEvent.isComposing || event.key !== "Enter") return;
+    if (!(event.target instanceof HTMLInputElement) || event.target.closest("form")) return;
+    event.preventDefault();
+    submitForm();
   }}>
     <EditorOutline steps={steps} currentStep={wizard?.currentStep} onStepChange={wizard ? changeStep : undefined} disabled={pending} />
     <fieldset disabled={pending} className="resource-edit-fields">{children}</fieldset>
@@ -107,10 +120,10 @@ function SaveForm<T>({ children, save, onSaved, onCancel, onSaving, label, hint,
       {wizard ? <div className="editor-step-status"><span aria-live="polite">{t("第 {current} 步，共 {total} 步", { current: currentIndex + 1, total: steps.length })}</span><EditorSaveStatus value={draft} pending={pending} dirty={dirty} /></div> : <EditorSaveStatus value={draft} pending={pending} dirty={dirty} />}
       {wizard ? <div className="editor-step-actions">
         <Button type="button" variant="quiet" disabled={pending || currentIndex === 0} onClick={() => changeStep(steps[currentIndex - 1].key)}>{t("上一步")}</Button>
-        <div className="help-heading"><Button type="submit" variant="primary" pending={finalStep && pending} disabled={pending || (finalStep && !dirty)}>{finalStep ? label : t("下一步")}</Button>{finalStep ? <HelpTooltip label={label}>{hint}</HelpTooltip> : null}</div>
-      </div> : <div className="help-heading"><Button type="submit" variant="primary" pending={pending} disabled={pending || !dirty}>{label}</Button><HelpTooltip label={label}>{hint}</HelpTooltip></div>}
+        <div className="help-heading"><Button type="button" variant="primary" pending={finalStep && pending} disabled={pending || (finalStep && !dirty)} onClick={submitForm}>{finalStep ? label : t("下一步")}</Button>{finalStep ? <HelpTooltip label={label}>{hint}</HelpTooltip> : null}</div>
+      </div> : <div className="help-heading"><Button type="button" variant="primary" pending={pending} disabled={pending || !dirty} onClick={submitForm}>{label}</Button><HelpTooltip label={label}>{hint}</HelpTooltip></div>}
     </div>
-  </form></EditorStageProvider>;
+  </div></EditorStageProvider>;
 }
 
 export function DatasetEditor({ dataset, ...props }: EditorProps<Dataset> & { dataset: Dataset }) {

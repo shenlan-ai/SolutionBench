@@ -6,7 +6,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { SlTabs } from "@shenlan/ui";
 import { Download, Plus } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { api } from "../api";
 import { DeleteResourceAction } from "../components/resource-deletion";
@@ -15,7 +15,7 @@ import { EditorSection, EditorForm, EditorStepActions, EditorFinalAction } from 
 import { SolutionInstanceNameField } from "../components/solution-instance-name";
 import { solutionTemplateParameters, validateInstanceName } from "../solutionInstanceName";
 import { useResourceEditing } from "../useResourceEditing";
-import { LibrarySearchField, LibrarySelect } from "../components/library-controls";
+import { LibrarySelect } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
 import {
   Sheet,
@@ -56,26 +56,9 @@ export function SolutionsPage({ selectedId }: { selectedId?: string }) {
     queryKey: ["solution-templates"],
     queryFn: () => api.solutionTemplates()
   });
-  const [query, setQuery] = useState("");
-  const [taskFilter, setTaskFilter] = useState("");
   const [createOpen, setCreateOpen] = useState(false);
   const editor = useResourceEditing(selectedId);
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    return solutions.filter((solution) => {
-      if (taskFilter && solution.task_id !== taskFilter) return false;
-      if (!normalized) return true;
-      return [
-        solution.name,
-        solution.solution_template_id,
-        taskName(tasks, solution.task_id)
-      ]
-        .join(" ")
-        .toLowerCase()
-        .includes(normalized);
-    });
-  }, [query, solutions, taskFilter, tasks]);
   const routedSolution = useResourceDetail("solution", selectedId, solutions, api.solution);
   const activeSolution = routedSolution.data;
   const closeSolution = () => {
@@ -113,32 +96,7 @@ export function SolutionsPage({ selectedId }: { selectedId?: string }) {
         }
       />
 
-      <WorkbenchSection
-        title={t("实例目录")}
-        action={
-          <div className="filter-row">
-            <LibrarySearchField
-              ariaLabel={t("搜索 Solution")}
-              placeholder={t("搜索名称或模板")}
-              value={query}
-              onChange={setQuery}
-            />
-            <LibrarySelect
-              ariaLabel={t("按 Task 筛选")}
-              value={taskFilter}
-              onChange={setTaskFilter}
-              options={[
-                { value: "", label: t("全部 Task") },
-                ...tasks.map((task) => ({
-                  value: task.id,
-                  label: task.name,
-                  textValue: task.name
-                }))
-              ]}
-            />
-          </div>
-        }
-      >
+      <WorkbenchSection title={t("实例目录")}>
         <SelectionActionBar visible={selectedSolutions.length > 0}>
             <span>{t("已选择 {count} 项", { count: selectedSolutions.length })}</span>
             <div className="selection-bar-actions">
@@ -158,12 +116,10 @@ export function SolutionsPage({ selectedId }: { selectedId?: string }) {
           <LoadingState text={t("正在加载 Solution")} />
         ) : solutions.length === 0 ? (
           <EmptyState text={t("还没有 Solution")} compact />
-        ) : filtered.length === 0 ? (
-          <EmptyState text={t("没有匹配的 Solution")} compact />
         ) : (
           <div className="resource-table-shell">
             <ResourceTable
-              items={filtered}
+              items={solutions}
               rowKey={(solution) => solution.id}
               onOpen={openSolution}
               selectedKeys={selectedKeys}
@@ -175,11 +131,25 @@ export function SolutionsPage({ selectedId }: { selectedId?: string }) {
               openRowLabel={(solution) =>
                 t("编辑 {name}", { name: solution.name })
               }
+              searchText={(solution) => [
+                solution.name,
+                solution.solution_template_id ?? "",
+                taskName(tasks, solution.task_id) ?? ""
+              ]}
+              searchPlaceholder={t("搜索名称或模板")}
+              filters={[{
+                id: "task",
+                label: t("Task"),
+                options: tasks.map(task => ({ value: task.id, label: task.name })),
+                value: solution => solution.task_id
+              }]}
+              noResultsContent={t("没有匹配的 Solution")}
               columns={[
                 {
                   id: "name",
                   header: t("方案"),
                   primary: true,
+                  sortValue: solution => solution.name,
                   cell: (solution) => (
                     <span>
                       <span className="resource-cell-primary">{solution.name}</span>
@@ -192,11 +162,13 @@ export function SolutionsPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "task",
                   header: t("目标任务"),
+                  sortValue: solution => taskName(tasks, solution.task_id),
                   cell: (solution) => taskName(tasks, solution.task_id)
                 },
                 {
                   id: "template",
                   header: t("来源模板"),
+                  sortValue: solution => templateName(templates.data?.items ?? [], solution),
                   cell: (solution) => (
                     <span>
                       <span className="resource-cell-primary">
@@ -212,6 +184,7 @@ export function SolutionsPage({ selectedId }: { selectedId?: string }) {
                   id: "created",
                   header: t("固化时间"),
                   align: "right",
+                  sortValue: solution => solution.created_at,
                   cell: (solution) => formatDate(solution.created_at)
                 }
               ]}

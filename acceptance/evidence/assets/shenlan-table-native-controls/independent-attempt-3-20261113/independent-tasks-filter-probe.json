@@ -1,0 +1,128 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "filteredRows": [
+      {
+        "key": null,
+        "text": "Filter task 01OCR · v1输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 05OCR · v2输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 09OCR · v3输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 13OCR · v1输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 17OCR · v2输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 21OCR · v3输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 25OCR · v1输入字段 1输出字段 111100"
+      }
+    ],
+    "filterText": "1\n选择当前页全部任务\n\t\n名称\n\t\n输入字段\n\t\n输出字段\n\t\n参考字段\n\t\n方案\n\t\n评测计划\n\n\n\t\nFilter task 01\nOCR · v1\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 05\nOCR · v2\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 09\nOCR · v3\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 13\nOCR · v1\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 17\nOCR · v2\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 21\nOCR · v3\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 25\nOCR · v1\n\t1\t1\t1\t0\t0",
+    "rowsAfterClear": 10,
+    "sorts": [
+      "descending",
+      "ascending"
+    ]
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "filteredRows": [
+      {
+        "key": null,
+        "text": "Filter task 01OCR · v1输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 05OCR · v2输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 09OCR · v3输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 13OCR · v1输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 17OCR · v2输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 21OCR · v3输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 25OCR · v1输入字段 1输出字段 111100"
+      }
+    ],
+    "filterText": "1\n选择当前页全部任务\n\t\n名称\n\t\n输入字段\n\t\n输出字段\n\t\n参考字段\n\t\n方案\n\t\n评测计划\n\n\n\t\nFilter task 01\nOCR · v1\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 05\nOCR · v2\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 09\nOCR · v3\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 13\nOCR · v1\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 17\nOCR · v2\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 21\nOCR · v3\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 25\nOCR · v1\n\t1\t1\t1\t0\t0",
+    "rowsAfterClear": 10,
+    "sorts": [
+      "descending",
+      "ascending"
+    ]
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "filteredRows": [
+      {
+        "key": null,
+        "text": "Filter task 01OCR · v1输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 05OCR · v2输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 09OCR · v3输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 13OCR · v1输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 17OCR · v2输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 21OCR · v3输入字段 1输出字段 111100"
+      },
+      {
+        "key": null,
+        "text": "Filter task 25OCR · v1输入字段 1输出字段 111100"
+      }
+    ],
+    "filterText": "1\n选择当前页全部任务\n\t\n名称\n\t\n输入字段\n\t\n输出字段\n\t\n参考字段\n\t\n方案\n\t\n评测计划\n\n\n\t\nFilter task 01\nOCR · v1\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 05\nOCR · v2\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 09\nOCR · v3\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 13\nOCR · v1\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 17\nOCR · v2\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 21\nOCR · v3\n\t1\t1\t1\t0\t0\n\n\t\nFilter task 25\nOCR · v1\n\t1\t1\t1\t0\t0",
+    "rowsAfterClear": 10,
+    "sorts": [
+      "descending",
+      "ascending"
+    ]
+  }
+]

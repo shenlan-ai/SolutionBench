@@ -22,7 +22,7 @@ import {
   SheetHeader,
   SheetTitle
 } from "../components/shenlan-controls";
-import { LibrarySearchField, LibrarySelect } from "../components/library-controls";
+import { LibrarySelect } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
 import { t, useI18n } from "../i18n";
 import {
@@ -39,7 +39,6 @@ import type {
 } from "../types";
 import {
   Button,
-  EmptyState,
   Field,
   InlineError,
   LoadingState,
@@ -64,7 +63,6 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { plans, plansLoading } = useWorkspaceData();
-  const [query, setQuery] = useState("");
   const [createOpen, setCreateOpen] = useState(false);
   const [editorPending, setEditorPending] = useState(false);
   const [notice, setNotice] = useState<ScheduleActionNotice>();
@@ -87,23 +85,6 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
     enabled: Boolean(scheduleID)
   });
   const items = useMemo(() => schedules.data?.items ?? [], [schedules.data?.items]);
-  const filtered = useMemo(() => {
-    const normalized = query.trim().toLocaleLowerCase();
-    if (!normalized) return items;
-    return items.filter((schedule) =>
-      [
-        schedule.name,
-        schedule.plan_id,
-        plans.find((plan) => plan.id === schedule.plan_id)?.name ?? "",
-        schedule.timezone,
-        cadenceLabel(schedule.cadence),
-        notificationPolicyLabel(schedule.notification_policy)
-      ]
-        .join(" ")
-        .toLocaleLowerCase()
-        .includes(normalized)
-    );
-  }, [items, plans, query]);
   const disable = useMutation({
     mutationFn: (schedule: RegressionSchedule) =>
       api.updateRegressionSchedule(schedule.id, scheduleInput(schedule, { enabled: false })),
@@ -153,18 +134,7 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
         }
       />
 
-      <WorkbenchSection
-        title={t("调度目录")}
-        action={
-          <LibrarySearchField
-            className="search-field-compact"
-            ariaLabel={t("搜索定时任务")}
-            placeholder={t("搜索名称、计划或时区")}
-            value={query}
-            onChange={setQuery}
-          />
-        }
-      >
+      <WorkbenchSection title={t("调度目录")}>
         {notice ? <ScheduleNotice notice={notice} /> : null}
         {actionError ? <InlineError>{formatError(actionError)}</InlineError> : null}
         {(schedules.isLoading && !schedulesLoadError) || plansLoading ? (
@@ -198,22 +168,58 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
               {t("新建定时任务")}
             </Button>
           </div>
-        ) : filtered.length === 0 ? (
-          <EmptyState text={t("没有匹配的定时任务")} compact />
         ) : (
           <div className="resource-table-shell schedule-records-table">
             <ResourceTable
-              items={filtered}
+              items={items}
               rowKey={(schedule) => schedule.id}
               onOpen={openSchedule}
               selectAllLabel={t("定时任务")}
               selectRowLabel={(schedule) => schedule.name}
               openRowLabel={(schedule) => t("编辑 {name}", { name: schedule.name })}
+              searchText={(schedule) => [
+                schedule.name,
+                schedule.plan_id,
+                planLabel(plans, schedule.plan_id),
+                schedule.timezone,
+                cadenceLabel(schedule.cadence),
+                notificationPolicyLabel(schedule.notification_policy)
+              ]}
+              searchPlaceholder={t("搜索名称、计划或时区")}
+              filters={[
+                {
+                  id: "cadence",
+                  label: t("周期"),
+                  options: CADENCES.map(value => ({ value, label: cadenceLabel(value) })),
+                  value: schedule => schedule.cadence
+                },
+                {
+                  id: "enabled",
+                  label: t("状态"),
+                  options: [
+                    { value: true, label: t("已启用") },
+                    { value: false, label: t("已停用") }
+                  ],
+                  value: schedule => schedule.enabled
+                },
+                {
+                  id: "notification",
+                  label: t("通知策略"),
+                  options: NOTIFICATION_POLICIES.map(value => ({
+                    value,
+                    label: notificationPolicyLabel(value)
+                  })),
+                  value: schedule => schedule.notification_policy
+                }
+              ]}
+              noResultsContent={t("没有匹配的定时任务")}
+              pageSize={10}
               columns={[
                 {
                   id: "name",
                   header: t("定时任务"),
                   primary: true,
+                  sortValue: schedule => schedule.name,
                   cell: (schedule) => (
                     <span>
                       <span className="resource-cell-primary">{schedule.name}</span>
@@ -226,16 +232,19 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "plan",
                   header: t("BenchmarkPlan"),
+                  sortValue: schedule => planLabel(plans, schedule.plan_id),
                   cell: (schedule) => planLabel(plans, schedule.plan_id)
                 },
                 {
                   id: "cadence",
                   header: t("周期"),
+                  sortValue: schedule => schedule.cadence,
                   cell: (schedule) => cadenceLabel(schedule.cadence)
                 },
                 {
                   id: "next-run",
                   header: t("下次运行"),
+                  sortValue: schedule => schedule.next_run_at,
                   cell: (schedule) => (
                     <span>
                       <span>{formatInTimeZone(schedule.next_run_at, schedule.timezone, language)}</span>
@@ -246,6 +255,7 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "enabled",
                   header: t("状态"),
+                  sortValue: schedule => schedule.enabled,
                   cell: (schedule) => (
                     <Badge variant={schedule.enabled ? "secondary" : "outline"}>
                       {schedule.enabled ? t("已启用") : t("已停用")}
@@ -255,12 +265,14 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "notification",
                   header: t("通知策略"),
+                  sortValue: schedule => schedule.notification_policy,
                   cell: (schedule) => notificationPolicyLabel(schedule.notification_policy)
                 },
                 {
                   id: "actions",
                   header: t("操作"),
                   align: "right",
+                  sortable: false,
                   cell: (schedule) => (
                     <div className="schedule-row-actions" onClick={(event) => event.stopPropagation()}>
                       {schedule.enabled ? (

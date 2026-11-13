@@ -14,14 +14,17 @@ import { ResourceDetailState } from "../components/resource-detail-state";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { Download, FileUp, Plus, RefreshCw, Rows3 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { api } from "../api";
 import { DeleteResourceAction } from "../components/resource-deletion";
 import { DatasetEditor } from "../components/resource-editors";
 import { useResourceEditing } from "../useResourceEditing";
-import { FilePicker, LibrarySearchField, LibrarySelect } from "../components/library-controls";
-import { ResourceTable } from "../components/resource-table";
+import { FilePicker, LibrarySelect } from "../components/library-controls";
+import {
+  ResourceTable,
+  type ResourceTableColumn
+} from "../components/resource-table";
 import { t, useI18n } from "../i18n";
 import { datasetVersionStatusLabel } from "../labels";
 import type { CaseRecord, Dataset, DatasetVersion, ImportSession } from "../types";
@@ -38,7 +41,7 @@ import {
 } from "../ui";
 import { HeaderCount, PageHeader, SelectionActionBar, WorkbenchSection } from "../workbench";
 import { useWorkspaceData } from "../WorkspaceContext";
-import { matchesDataset, useDatasetCatalogSummaries, type DatasetCatalogSummary } from "../dataset-catalog";
+import { useDatasetCatalogSummaries, type DatasetCatalogSummary } from "../dataset-catalog";
 
 const supportedFormats = ["csv", "json", "jsonl", "parquet"];
 
@@ -51,14 +54,12 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
   const [selectedDataset, setSelectedDataset] = useState<Dataset>();
   const [editorRevision, setEditorRevision] = useState(0);
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
-  const [query, setQuery] = useState("");
   const [creating, setCreating] = useState(false);
   const [datasetName, setDatasetName] = useState("");
   const [description, setDescription] = useState("");
   const [error, setError] = useState("");
   const detailID = selectedId ?? params.datasetId;
   const catalogSummaries = useDatasetCatalogSummaries(datasets);
-  const filteredDatasets = useMemo(() => datasets.filter(dataset => matchesDataset(dataset, query)), [datasets, query]);
   const editor = useResourceEditing(detailID);
   const routedDataset = useResourceDetail("dataset", selectedId ?? params.datasetId, datasets, api.dataset);
   const activeDataset = selectedDataset?.id === detailID ? selectedDataset : routedDataset.data;
@@ -111,17 +112,7 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
         }
       />
 
-      <WorkbenchSection
-        title={t("数据集目录")}
-        className="dataset-catalog"
-        action={<LibrarySearchField
-          className="search-field-compact"
-          ariaLabel={t("搜索数据集")}
-          value={query}
-          placeholder={t("搜索名称或说明")}
-          onChange={setQuery}
-        />}
-      >
+      <WorkbenchSection title={t("数据集目录")} className="dataset-catalog">
         <SelectionActionBar visible={selectedDatasets.length > 0}>
             <span>{t("已选择 {count} 项", { count: selectedDatasets.length })}</span>
             <div className="selection-bar-actions">
@@ -138,12 +129,10 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
           <LoadingState text={t("正在加载数据集")} />
         ) : datasets.length === 0 ? (
           <EmptyState text={t("还没有数据集")} compact />
-        ) : filteredDatasets.length === 0 ? (
-          <EmptyState text={t("没有匹配的数据集")} compact action={<Button onClick={() => setQuery("")}>{t("清除搜索")}</Button>} />
         ) : (
           <div className="resource-table-shell">
             <ResourceTable
-              items={filteredDatasets}
+              items={datasets}
               rowKey={(dataset) => dataset.id}
               onOpen={openDataset}
               selectedKeys={selectedKeys}
@@ -155,12 +144,16 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
               openRowLabel={(dataset) =>
                 t("编辑 {name}", { name: dataset.name })
               }
+              searchText={(dataset) => [dataset.name, dataset.description]}
+              searchPlaceholder={t("搜索名称或说明")}
+              noResultsContent={t("没有匹配的数据集")}
               columns={[
                 {
                   id: "name",
                   header: t("名称"),
                   className: "dataset-catalog-name",
                   primary: true,
+                  sortValue: dataset => dataset.name,
                   help: dataset => ({ label: dataset.name, text: dataset.description || t("未提供说明") }),
                   cell: (dataset) => (
                     <span>
@@ -173,6 +166,7 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
                   header: t("最新版本"),
                   headerHelp: t("显示版本号最大的已发布版本；没有版本时显示暂无版本。"),
                   className: "dataset-catalog-version",
+                  sortValue: dataset => catalogSummaries.get(dataset.id)?.version?.version ?? -1,
                   mobileCell: dataset => {
                     const summary = catalogSummaries.get(dataset.id);
                     return summary?.status === "ready" ? summary.version ? `v${summary.version.version}` : t("暂无版本") : t(summary?.status === "error" ? "加载失败" : "加载中");
@@ -184,6 +178,7 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
                   header: t("用例数"),
                   className: "dataset-catalog-count",
                   headerHelp: t("仅统计最新版本的 Case，不累加历史版本。"),
+                  sortValue: dataset => catalogSummaries.get(dataset.id)?.version?.case_count ?? -1,
                   cell: (dataset) => {
                     const summary = catalogSummaries.get(dataset.id);
                     if (summary?.status === "loading") return <span aria-label={t("正在加载")}>—</span>;
@@ -195,6 +190,7 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
                   id: "created",
                   header: t("创建时间"),
                   className: "dataset-catalog-created",
+                  sortValue: dataset => dataset.created_at,
                   cell: dataset => formatDate(dataset.created_at)
                 }
               ]}
@@ -578,65 +574,96 @@ function VersionLedger({ version }: { version: DatasetVersion }) {
 function CaseTable({ cases, loading }: { cases: CaseRecord[]; loading: boolean }) {
   if (loading) return <LoadingState text={t("正在加载 Cases")} />;
   if (cases.length === 0) return <EmptyState text={t("该版本没有 Case")} compact />;
-  const columns = Array.from(new Set(cases.flatMap((item) => Object.keys(item.input)))).slice(
+  const inputColumns = Array.from(new Set(cases.flatMap((item) => Object.keys(item.input)))).slice(
     0,
     5
   );
-  return (
-    <div className="data-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>{t("Case")}</th>
-            {columns.map((column) => (
-              <th key={column}>{column}</th>
-            ))}
-            <th>{t("参考数据")}</th>
-            <th>{t("切片")}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {cases.map((item) => (
-            <tr key={item.id}>
-              <td className="mono">{item.external_id}</td>
-              {columns.map((column) => (
-                <td key={column}>{formatCell(item.input[column])}</td>
-              ))}
-              <td>{formatReferenceOutput(item.reference_output)}</td>
-              <td>{formatCell(item.slices)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
+  const columns: ResourceTableColumn<CaseRecord>[] = [
+    {
+      id: "case",
+      header: t("Case"),
+      primary: true,
+      sortValue: item => item.external_id,
+      cell: item => <span className="mono">{item.external_id}</span>
+    },
+    ...inputColumns.map<ResourceTableColumn<CaseRecord>>(column => ({
+      id: `input:${column}`,
+      header: column,
+      sortValue: item => serializedSortValue(item.input[column]),
+      cell: item => formatCell(item.input[column])
+    })),
+    {
+      id: "reference",
+      header: t("参考数据"),
+      sortValue: item => serializedSortValue(item.reference_output),
+      cell: item => formatReferenceOutput(item.reference_output)
+    },
+    {
+      id: "slices",
+      header: t("切片"),
+      sortValue: item => serializedSortValue(item.slices),
+      cell: item => formatCell(item.slices)
+    }
+  ];
+  return <div className="data-table-wrap dataset-cases-table">
+    <ResourceTable
+      items={cases}
+      columns={columns}
+      rowKey={item => item.id}
+      selectAllLabel={t("数据版本 Cases")}
+      selectRowLabel={item => `${t("Case")} ${item.external_id}`}
+      searchText={item => [
+        item.external_id,
+        serializedSearchValue(item.input),
+        serializedSearchValue(item.reference_output),
+        serializedSearchValue(item.slices)
+      ]}
+      searchPlaceholder={t("搜索 Case、输入或参考数据")}
+      pageSize={10}
+      noResultsContent={t("没有匹配的 Case")}
+    />
+  </div>;
 }
 
 function DataPreview({ rows }: { rows: Array<Record<string, unknown>> }) {
   if (rows.length === 0) return <EmptyState text={t("没有预览行")} compact />;
-  const columns = Array.from(new Set(rows.flatMap((row) => Object.keys(row)))).slice(0, 8);
-  return (
-    <div className="data-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            {columns.map((column) => (
-              <th key={column}>{column}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.slice(0, 8).map((row, index) => (
-            <tr key={index}>
-              {columns.map((column) => (
-                <td key={column}>{formatCell(row[column])}</td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+  const previewRows = rows.slice(0, 8).map((values, index) => ({
+    id: `preview-${index + 1}`,
+    values
+  }));
+  const previewColumns = Array.from(
+    new Set(previewRows.flatMap((row) => Object.keys(row.values)))
+  ).slice(0, 8);
+  const columns: ResourceTableColumn<(typeof previewRows)[number]>[] = previewColumns.map(
+    column => ({
+      id: `preview:${column}`,
+      header: column,
+      sortValue: row => serializedSortValue(row.values[column]),
+      cell: row => formatCell(row.values[column])
+    })
   );
+  return <div className="data-table-wrap dataset-preview-table">
+    <ResourceTable
+      items={previewRows}
+      columns={columns}
+      rowKey={row => row.id}
+      selectAllLabel={t("导入预览")}
+      selectRowLabel={row => t("预览第 {row} 行", { row: row.id.slice(8) })}
+      searchText={row => serializedSearchValue(row.values)}
+      searchPlaceholder={t("搜索预览数据")}
+      pageSize={8}
+      noResultsContent={t("没有匹配的预览行")}
+    />
+  </div>;
+}
+
+function serializedSortValue(value: unknown) {
+  return serializedSearchValue(value);
+}
+
+function serializedSearchValue(value: unknown) {
+  if (value === undefined || value === null) return "";
+  return typeof value === "object" ? JSON.stringify(value) : String(value);
 }
 
 function downloadDatasets(datasets: Dataset[]) {
