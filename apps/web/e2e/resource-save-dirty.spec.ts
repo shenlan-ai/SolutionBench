@@ -30,21 +30,28 @@ for (const language of ["zh-CN", "en"] as const) {
         const steps = editor.locator('[data-editor-target] button');
         const save = editor.getByRole("button", { name: resource.save[english ? 1 : 0], exact: true });
         const next = editor.getByRole("button", { name: english ? "Next" : "下一步", exact: true });
+        const selectStep = async (position: "first" | "last") => {
+          if (!(await steps.count())) return;
+          const step = position === "first" ? steps.first() : steps.last();
+          await step.click();
+          await expect(step).toHaveAttribute("aria-current", "step");
+        };
+
         if (await next.count()) { await expect(next).toBeEnabled(); await next.click(); }
-        if (await steps.count()) await steps.last().click();
+        await selectStep("last");
         await expect(save).toBeVisible();
         await expect(save).toBeDisabled();
-        if (await steps.count()) await steps.first().click();
-        await name.click();
-        await page.keyboard.press("End");
-        await page.keyboard.type(" edited");
+        await selectStep("first");
+        await name.fill(`${original} edited`);
         await name.blur();
         // Keyboard focus cycling is covered by the design-conformance suite.
-        if (await steps.count()) await steps.last().click();
+        await selectStep("last");
         await expect(save).toBeEnabled();
-        if (await steps.count()) await steps.first().click();
+        await selectStep("first");
         await name.fill(original);
-        if (await steps.count()) await steps.last().click();
+        await name.blur();
+        await selectStep("last");
+        await expect(save).toBeVisible();
         await expect(save).toBeDisabled();
         await expect(editor.locator(".editor-save-status")).toBeEmpty();
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -64,7 +71,7 @@ test("JSON formatting and key order alone do not enable dataset or plan saves", 
     const original = await json.inputValue();
     const reversed = Object.fromEntries(Object.entries(JSON.parse(original)).reverse());
     await json.fill(JSON.stringify(reversed));
-        const steps = editor.locator('[data-editor-target] button');
+    const steps = editor.locator('[data-editor-target] button');
     if (await steps.count()) await steps.last().click();
     await expect(editor.getByRole("button", { name: path.startsWith("/datasets") ? "保存数据集" : "另存计划修订", exact: true })).toBeDisabled();
     await expect(editor.locator(".editor-save-status")).toBeEmpty();
