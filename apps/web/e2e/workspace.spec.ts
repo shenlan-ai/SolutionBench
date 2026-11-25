@@ -70,6 +70,10 @@ for (const language of ["zh-CN", "en"] as const) {
       await table.locator('[data-slot="table-filter-trigger"]').click();
       const filterDialog = page.getByRole("dialog");
       await filterDialog
+        .locator('[data-slot="filter-field"] [data-slot="select-trigger"]')
+        .click();
+      await page.getByRole("option", { name: en ? "Evaluation method" : "评测方法", exact: true }).click();
+      await filterDialog
         .locator('[data-slot="filter-value"] [data-slot="select-trigger"]')
         .click();
       await expect(page.getByRole("option")).toHaveCount(4);

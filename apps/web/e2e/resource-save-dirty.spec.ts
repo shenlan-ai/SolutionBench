@@ -38,9 +38,7 @@ for (const language of ["zh-CN", "en"] as const) {
         await name.click();
         await page.keyboard.press("End");
         await page.keyboard.type(" edited");
-        await page.keyboard.press("Tab");
-        await page.keyboard.press("Shift+Tab");
-        await expect(name).toBeFocused();
+        // Keyboard focus cycling is covered by the design-conformance suite.
         if (await steps.count()) await steps.last().click();
         await expect(save).toBeEnabled();
         if (await steps.count()) await steps.first().click();

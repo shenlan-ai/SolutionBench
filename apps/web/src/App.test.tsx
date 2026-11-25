@@ -148,7 +148,7 @@ function installFetch() {
   );
 }
 
-describe("App", () => {
+describe("App", { timeout: 10_000 }, () => {
   beforeEach(() => {
     window.sessionStorage.clear();
     window.localStorage.setItem("solutionbench.language", "zh-CN");

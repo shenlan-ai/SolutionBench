@@ -191,16 +191,13 @@ test("runtime reduced motion settles in-progress entrance animation immediately"
   expect(activeFiniteAnimations).toBe(0);
 });
 
-test("resource tables and plan detail groups use capped entrance choreography", async ({ page }) => {
+test("resource tables keep rows frozen while plan detail groups animate", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await mockWorkspace(page, true, { language: "zh-CN" });
   await page.goto("/datasets");
   const row = page.locator(".resource-data-table [data-slot='table-row']").first();
-  await expect(row).toHaveAttribute("data-row-entrance", "slide-up");
-  await expect(row).toHaveAttribute("data-row-entrance-state", /entering|settled/);
+  await expect(row).toHaveAttribute("data-row-entrance", "none");
   await expect(row).toHaveCSS("opacity", "1", { timeout: 2000 });
-  const lastRow = page.locator(".resource-data-table [data-slot='table-row']").last();
-  expect(await lastRow.evaluate((element) => Number(element.dataset.rowMotionIndex))).toBeLessThanOrEqual(8);
   await page.locator('nav a[href="/plans"]').click();
   await expect(page.getByRole("heading", { name: "评测计划" }).first()).toBeVisible();
   await page.locator(".resource-name-button").first().click();

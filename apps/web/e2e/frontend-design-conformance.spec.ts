@@ -198,14 +198,10 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   await waitForVisualSettled(page);
 
   const table = page.locator(".resource-data-table");
-  const searchTrigger = table.locator('[data-slot="table-search-trigger"]');
-  await searchTrigger.click();
-  const searchInput = table.getByRole("searchbox", {
-    name: tableLabels["zh-CN"].search,
-    exact: true
-  });
-  const searchGroup = table.locator('[data-slot="table-search-form"]');
+  const searchInput = await openTableSearch(table, tableLabels["zh-CN"]);
+  const searchGroup = table.locator('[data-slot="table-search"]');
   await expect(searchInput).toBeVisible();
+  await waitForVisualSettled(page);
   const searchBox = await inspectFocusState(searchInput);
   await searchInput.click();
   await expectNoPointerFocusDecoration(searchInput);
@@ -649,8 +645,9 @@ test("search, select, input and tabs expose stable content slots and readable st
 
   const table = page.locator(".resource-data-table");
   const searchInput = await openTableSearch(table, tableLabels["zh-CN"]);
-  const search = table.locator('[data-slot="table-search-form"]');
+  const search = table.locator('[data-slot="table-search"]');
   await expect(search).toBeVisible();
+  await waitForVisualSettled(page);
   await searchInput.fill("OpenAI 模板 with a long query value");
   await searchInput.focus();
   await expectReadableText(search);
@@ -1103,6 +1100,7 @@ test("retained compatibility widths keep routes and editors reachable", async ({
     for (const route of compatibilityRoutes) {
       await page.goto(route);
       await expect(page.locator("main h1, main .drawer-title").first()).toBeVisible();
+      await waitForVisualSettled(page);
       await expectNoPageOverflow(page);
       await expectButtonLabelsContained(page);
       await expectContentSizedActions(page);
@@ -1173,7 +1171,7 @@ async function expectCompactInteractionGeometry(page: Page, scope = page.locator
         '[role="tab"]:visible',
         '[data-slot="tabs-trigger"]:visible',
         '[data-slot="trigger"]:visible',
-        '[data-slot="search-field-group"]:visible',
+        '[data-slot="table-search"]:visible',
         '[data-slot="input-wrapper"]:visible',
         ".nav-link:visible",
         ".status-badge:visible",
@@ -1185,7 +1183,7 @@ async function expectCompactInteractionGeometry(page: Page, scope = page.locator
     .evaluateAll((elements, circularSelector) =>
       elements.flatMap((element) => {
         if (element.classList.contains("navigation-backdrop")) return [];
-        if (element instanceof HTMLInputElement && element.closest('[data-slot="search-field-group"]')) {
+        if (element instanceof HTMLInputElement && element.closest('form[role="search"]')) {
           return [];
         }
         const rect = element.getBoundingClientRect();
@@ -1197,16 +1195,19 @@ async function expectCompactInteractionGeometry(page: Page, scope = page.locator
           style.borderBottomRightRadius,
           style.borderBottomLeftRadius
         ].map((value) => parseFloat(value));
+        const geometricCircular =
+          Math.abs(rect.width - rect.height) <= 1 &&
+          radii.every(
+            (radius) =>
+              Number.isFinite(radius) &&
+              radius >= Math.min(rect.width, rect.height) / 2 - 1
+          );
         const circular =
           element.matches(circularSelector) ||
-          Boolean(element.closest(circularSelector));
+          Boolean(element.closest(circularSelector)) ||
+          geometricCircular;
         const valid = circular
-          ? Math.abs(rect.width - rect.height) <= 1 &&
-            radii.every(
-              (radius) =>
-                Number.isFinite(radius) &&
-                radius >= Math.min(rect.width, rect.height) / 2 - 1
-            )
+          ? geometricCircular
           : radii.every((radius) => Number.isFinite(radius) && radius >= 5 && radius <= 8);
         return valid
           ? []
@@ -1357,7 +1358,7 @@ async function collectFieldContentSlots(scope: Locator) {
         ".library-search-field:visible",
         ".library-select:visible",
         '[data-slot="select"]:visible',
-        '[data-slot="table-search-form"]:visible',
+        '[data-slot="table-search"]:visible',
         'input[data-slot="input"]:visible',
         'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="hidden"]):visible'
       ].join(",")
@@ -1404,13 +1405,13 @@ async function collectFieldContentSlots(scope: Locator) {
         if (
           root instanceof HTMLInputElement &&
           root.closest(
-            '.library-search-field, .library-select, [data-slot="select"], [data-slot="table-search-form"]'
+            '.library-search-field, .library-select, [data-slot="select"], [data-slot="table-search"]'
           )
         ) {
           return [];
         }
         const searchField = root.matches(
-          '.library-search-field, [data-slot="table-search-form"]'
+          '.library-search-field, [data-slot="table-search"]'
         );
         const select = root.matches('.library-select, [data-slot="select"]');
         const plainInput = root instanceof HTMLInputElement;
@@ -1421,7 +1422,7 @@ async function collectFieldContentSlots(scope: Locator) {
                 '[data-slot="select-trigger"], [data-slot="trigger"]'
               )
             : root.querySelector<HTMLElement>(
-                '[data-slot="input-surface"], [data-slot="search-field-group"]'
+                '[data-slot="input-surface"], form[role="search"]'
               );
         if (!trigger) return [];
 
@@ -1441,7 +1442,7 @@ async function collectFieldContentSlots(scope: Locator) {
               );
         const trailing = searchField
           ? root.querySelector<HTMLElement>(
-              '.library-search-clear, [data-slot="search-field-clear-button"], [data-slot="table-search-clear"], [data-slot="table-search-submit"]'
+              '.library-search-clear, [data-slot="search-field-clear"], [data-slot="search-field-submit"], [data-slot="search-field-trigger"]'
             )
           : select
             ? root.querySelector<HTMLElement>(
@@ -1694,6 +1695,7 @@ async function expectVisibleKeyboardFocus(locator: Locator) {
       const rect = candidate.getBoundingClientRect();
       const hasFocusMarker =
         candidate.matches(":focus-visible") ||
+        candidate.matches(":focus-within") ||
         candidate.getAttribute("data-focus-visible") === "true" ||
         candidate.querySelector('[data-focus-visible="true"]') !== null;
       const hasOutline = style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;

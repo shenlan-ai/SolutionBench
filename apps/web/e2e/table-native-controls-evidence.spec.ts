@@ -59,7 +59,6 @@ test("capture native SlTable data controls across desktop viewports", async ({ p
     const table = page.locator(".resource-data-table");
     const rows = table.locator("tbody tr");
     const tableRoot = table;
-    const searchTrigger = table.getByRole("button", { name: labels.search, exact: true });
     await expect(rows).toHaveCount(10);
     const initialRows = await rows.count();
     await expect(tableRoot).toHaveAttribute("data-page", "1");
@@ -100,6 +99,7 @@ test("capture native SlTable data controls across desktop viewports", async ({ p
     await expect(rows).toHaveCount(10);
 
     await applyTableFilter(table, labels, {
+      field: "任务类型",
       value: "OCR",
       beforeApply: () => capture(page, `tasks-filter-open-${viewport.width}x${viewport.height}.png`)
     });
@@ -147,11 +147,10 @@ test("capture native SlTable data controls across desktop viewports", async ({ p
     await capture(page, `tasks-selection-no-results-${viewport.width}x${viewport.height}.png`);
 
     await clearTableConditions(table, labels);
-    await searchTrigger.click();
     const pointerInput = await openTableSearch(table, labels);
     await pointerInput.click();
-    const searchForm = table.locator('[data-slot="table-search-form"]');
-    const pointerFocus = await searchForm.evaluate(element => {
+    const searchField = table.locator('[data-slot="table-search"]');
+    const pointerFocus = await searchField.evaluate(element => {
       const style = getComputedStyle(element);
       return {
         boxShadow: style.boxShadow,
@@ -172,7 +171,7 @@ test("capture native SlTable data controls across desktop viewports", async ({ p
     await expect(keyboardInput).toBeFocused();
     const keyboardFocus = await page
       .locator(".resource-data-table")
-      .locator('[data-slot="table-search-form"]')
+      .locator('[data-slot="table-search"]')
       .evaluate(element => {
         const style = getComputedStyle(element);
         return {

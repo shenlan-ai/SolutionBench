@@ -5,37 +5,37 @@
       "text": "字段字段 执行方式",
       "inputValue": null,
       "trigger": {
-        "left": 928,
-        "top": 272,
-        "right": 1044,
-        "bottom": 302,
-        "width": 116,
-        "height": 30
+        "left": 920,
+        "top": 321,
+        "right": 1136,
+        "bottom": 349,
+        "width": 216,
+        "height": 28
       },
       "leading": null,
       "value": {
-        "left": 928,
-        "top": 278.21875,
-        "right": 954,
-        "bottom": 295.765625,
+        "left": 920,
+        "top": 326.21875,
+        "right": 946,
+        "bottom": 343.765625,
         "width": 26,
         "height": 17.546875
       },
       "trailing": {
-        "left": 1021,
-        "top": 279.5,
-        "right": 1036,
-        "bottom": 294.5,
+        "left": 1121,
+        "top": 327.5,
+        "right": 1136,
+        "bottom": 342.5,
         "width": 15,
         "height": 15
       },
       "gaps": [
         null,
-        67
+        175
       ],
       "overlap": false,
       "outsideTrigger": false,
-      "triggerRadius": "6px",
+      "triggerRadius": "7px",
       "valueMinWidth": "0px",
       "valueFlex": "0 1 auto",
       "valueOverflow": "hidden",
@@ -46,178 +46,33 @@
       "text": "操作符等于",
       "inputValue": null,
       "trigger": {
-        "left": 1068,
-        "top": 272,
-        "right": 1160,
-        "bottom": 302,
-        "width": 92,
-        "height": 30
+        "left": 1156,
+        "top": 321,
+        "right": 1236,
+        "bottom": 349,
+        "width": 80,
+        "height": 28
       },
       "leading": null,
       "value": {
-        "left": 1068,
-        "top": 278.21875,
-        "right": 1094,
-        "bottom": 295.765625,
+        "left": 1156,
+        "top": 326.21875,
+        "right": 1182,
+        "bottom": 343.765625,
         "width": 26,
         "height": 17.546875
       },
       "trailing": {
-        "left": 1137,
-        "top": 279.5,
-        "right": 1152,
-        "bottom": 294.5,
+        "left": 1221,
+        "top": 327.5,
+        "right": 1236,
+        "bottom": 342.5,
         "width": 15,
         "height": 15
       },
       "gaps": [
         null,
-        43
-      ],
-      "overlap": false,
-      "outsideTrigger": false,
-      "triggerRadius": "6px",
-      "valueMinWidth": "0px",
-      "valueFlex": "0 1 auto",
-      "valueOverflow": "hidden",
-      "valueTextOverflow": "ellipsis"
-    },
-    {
-      "kind": "input",
-      "text": "",
-      "inputValue": "",
-      "trigger": {
-        "left": 1184,
-        "top": 276.921875,
-        "right": 1350,
-        "bottom": 297.0625,
-        "width": 166,
-        "height": 20.140625
-      },
-      "leading": null,
-      "value": {
-        "left": 1184,
-        "top": 276.921875,
-        "right": 1350,
-        "bottom": 297.0625,
-        "width": 166,
-        "height": 20.140625
-      },
-      "trailing": null,
-      "gaps": [
-        null,
-        null
-      ],
-      "overlap": false,
-      "outsideTrigger": false,
-      "triggerRadius": "0px",
-      "valueMinWidth": "0px",
-      "valueFlex": "0 1 auto",
-      "valueOverflow": "clip",
-      "valueTextOverflow": "clip"
-    }
-  ],
-  "input": [
-    {
-      "kind": "input",
-      "text": "",
-      "inputValue": "文本分类 — 中文/English 混排",
-      "trigger": {
-        "left": 288.59375,
-        "top": 407.84375,
-        "right": 831.796875,
-        "bottom": 430.234375,
-        "width": 543.203125,
-        "height": 22.390625
-      },
-      "leading": null,
-      "value": {
-        "left": 288.59375,
-        "top": 407.84375,
-        "right": 831.796875,
-        "bottom": 430.234375,
-        "width": 543.203125,
-        "height": 22.390625
-      },
-      "trailing": null,
-      "gaps": [
-        null,
-        null
-      ],
-      "overlap": false,
-      "outsideTrigger": false,
-      "triggerRadius": "0px",
-      "valueMinWidth": "0px",
-      "valueFlex": "0 1 auto",
-      "valueOverflow": "clip",
-      "valueTextOverflow": "clip"
-    },
-    {
-      "kind": "input",
-      "text": "",
-      "inputValue": "1",
-      "trigger": {
-        "left": 867.796875,
-        "top": 407.84375,
-        "right": 1007.796875,
-        "bottom": 430.234375,
-        "width": 140,
-        "height": 22.390625
-      },
-      "leading": null,
-      "value": {
-        "left": 867.796875,
-        "top": 407.84375,
-        "right": 1007.796875,
-        "bottom": 430.234375,
-        "width": 140,
-        "height": 22.390625
-      },
-      "trailing": null,
-      "gaps": [
-        null,
-        null
-      ],
-      "overlap": false,
-      "outsideTrigger": false,
-      "triggerRadius": "0px",
-      "valueMinWidth": "0px",
-      "valueFlex": "0 1 auto",
-      "valueOverflow": "clip",
-      "valueTextOverflow": "clip"
-    },
-    {
-      "kind": "select",
-      "text": "文本分类 OCRTTSASR文本分类",
-      "inputValue": null,
-      "trigger": {
-        "left": 1043.796875,
-        "top": 402.046875,
-        "right": 1373.40625,
-        "bottom": 436.046875,
-        "width": 329.609375,
-        "height": 34
-      },
-      "leading": null,
-      "value": {
-        "left": 1043.796875,
-        "top": 409.296875,
-        "right": 1095.796875,
-        "bottom": 428.796875,
-        "width": 52,
-        "height": 19.5
-      },
-      "trailing": {
-        "left": 1350.40625,
-        "top": 411.546875,
-        "right": 1365.40625,
-        "bottom": 426.546875,
-        "width": 15,
-        "height": 15
-      },
-      "gaps": [
-        null,
-        254.609375
+        39
       ],
       "overlap": false,
       "outsideTrigger": false,
@@ -230,23 +85,23 @@
     {
       "kind": "input",
       "text": "",
-      "inputValue": "production",
+      "inputValue": "",
       "trigger": {
-        "left": 288.59375,
-        "top": 487.390625,
-        "right": 1369.40625,
-        "bottom": 509.78125,
-        "width": 1080.8125,
-        "height": 22.390625
+        "left": 920,
+        "top": 355,
+        "right": 1232,
+        "bottom": 397,
+        "width": 312,
+        "height": 42
       },
       "leading": null,
       "value": {
-        "left": 288.59375,
-        "top": 487.390625,
-        "right": 1369.40625,
-        "bottom": 509.78125,
-        "width": 1080.8125,
-        "height": 22.390625
+        "left": 920,
+        "top": 355,
+        "right": 1232,
+        "bottom": 397,
+        "width": 312,
+        "height": 42
       },
       "trailing": null,
       "gaps": [
@@ -255,9 +110,154 @@
       ],
       "overlap": false,
       "outsideTrigger": false,
-      "triggerRadius": "0px",
+      "triggerRadius": "7px",
       "valueMinWidth": "0px",
-      "valueFlex": "0 1 auto",
+      "valueFlex": "1 1 auto",
+      "valueOverflow": "clip",
+      "valueTextOverflow": "clip"
+    }
+  ],
+  "input": [
+    {
+      "kind": "input",
+      "text": "",
+      "inputValue": "文本分类 — 中文/English 混排",
+      "trigger": {
+        "left": 720,
+        "top": 373.75,
+        "right": 1020,
+        "bottom": 409.75,
+        "width": 300,
+        "height": 36
+      },
+      "leading": null,
+      "value": {
+        "left": 720,
+        "top": 373.75,
+        "right": 1020,
+        "bottom": 409.75,
+        "width": 300,
+        "height": 36
+      },
+      "trailing": null,
+      "gaps": [
+        null,
+        null
+      ],
+      "overlap": false,
+      "outsideTrigger": false,
+      "triggerRadius": "7px",
+      "valueMinWidth": "0px",
+      "valueFlex": "1 1 auto",
+      "valueOverflow": "clip",
+      "valueTextOverflow": "clip"
+    },
+    {
+      "kind": "input",
+      "text": "",
+      "inputValue": "1",
+      "trigger": {
+        "left": 1245,
+        "top": 373.75,
+        "right": 1385,
+        "bottom": 409.75,
+        "width": 140,
+        "height": 36
+      },
+      "leading": null,
+      "value": {
+        "left": 1245,
+        "top": 373.75,
+        "right": 1385,
+        "bottom": 409.75,
+        "width": 140,
+        "height": 36
+      },
+      "trailing": null,
+      "gaps": [
+        null,
+        null
+      ],
+      "overlap": false,
+      "outsideTrigger": false,
+      "triggerRadius": "7px",
+      "valueMinWidth": "0px",
+      "valueFlex": "1 1 auto",
+      "valueOverflow": "clip",
+      "valueTextOverflow": "clip"
+    },
+    {
+      "kind": "select",
+      "text": "文本分类 OCRTTSASR文本分类",
+      "inputValue": null,
+      "trigger": {
+        "left": 725,
+        "top": 458.75,
+        "right": 1085,
+        "bottom": 494.75,
+        "width": 360,
+        "height": 36
+      },
+      "leading": null,
+      "value": {
+        "left": 725,
+        "top": 466.59375,
+        "right": 1063,
+        "bottom": 486.890625,
+        "width": 338,
+        "height": 20.296875
+      },
+      "trailing": {
+        "left": 1070,
+        "top": 469.25,
+        "right": 1085,
+        "bottom": 484.25,
+        "width": 15,
+        "height": 15
+      },
+      "gaps": [
+        null,
+        7
+      ],
+      "overlap": false,
+      "outsideTrigger": false,
+      "triggerRadius": "7px",
+      "valueMinWidth": "0px",
+      "valueFlex": "1 1 auto",
+      "valueOverflow": "hidden",
+      "valueTextOverflow": "ellipsis"
+    },
+    {
+      "kind": "input",
+      "text": "",
+      "inputValue": "production",
+      "trigger": {
+        "left": 720,
+        "top": 543.75,
+        "right": 1020,
+        "bottom": 579.75,
+        "width": 300,
+        "height": 36
+      },
+      "leading": null,
+      "value": {
+        "left": 720,
+        "top": 543.75,
+        "right": 1020,
+        "bottom": 579.75,
+        "width": 300,
+        "height": 36
+      },
+      "trailing": null,
+      "gaps": [
+        null,
+        null
+      ],
+      "overlap": false,
+      "outsideTrigger": false,
+      "triggerRadius": "7px",
+      "valueMinWidth": "0px",
+      "valueFlex": "1 1 auto",
       "valueOverflow": "clip",
       "valueTextOverflow": "clip"
     }
@@ -265,19 +265,19 @@
   "selectedTab": {
     "tag": "DIV",
     "role": "tab",
-    "className": "_tab_bos1a_1",
+    "className": "_tab_2d6a0_1",
     "text": "配置",
     "color": "rgb(255, 255, 255)",
     "backgroundColor": "rgb(23, 23, 23)",
     "borderColor": "rgb(23, 23, 23)",
-    "borderRadius": "7px",
+    "borderRadius": "6px",
     "outline": "rgb(255, 255, 255) none 0px",
     "boxShadow": "none",
     "opacity": "1",
-    "width": 56,
-    "height": 34,
-    "top": 173.625,
-    "left": 293.46875,
+    "width": 62,
+    "height": 38,
+    "top": 141.875,
+    "left": 724.875,
     "ariaBusy": null,
     "pending": null,
     "disabled": null
@@ -285,7 +285,7 @@
   "disabledSave": {
     "tag": "BUTTON",
     "role": null,
-    "className": "_button_12sjo_139",
+    "className": "_button_17ol1_79",
     "text": "另存 Task 修订",
     "color": "rgb(99, 99, 99)",
     "backgroundColor": "rgb(243, 243, 243)",
@@ -296,8 +296,8 @@
     "opacity": "1",
     "width": 129.515625,
     "height": 36,
-    "top": 780.796875,
-    "left": 1251.890625,
+    "top": 845,
+    "left": 1267.484375,
     "ariaBusy": "false",
     "pending": null,
     "disabled": true

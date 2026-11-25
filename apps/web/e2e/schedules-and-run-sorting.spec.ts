@@ -202,26 +202,27 @@ for (const language of ["zh-CN", "en"] as const) {
         labels.plan2
       ]);
 
-      await applyTableFilter(table, nativeLabels, { value: labels.plan2 });
+      await applyTableFilter(table, nativeLabels, { field: language === "en" ? "Benchmark plan" : "评测计划", value: labels.plan2 });
       await expect(rows).toHaveCount(1);
       await expect(rows.first()).toContainText(labels.plan2);
 
       await searchTable(table, nativeLabels, "run-plan-2-old");
       await expect(rows).toHaveCount(1);
       await clearTableConditions(table, nativeLabels);
-      await applyTableFilter(table, nativeLabels, { value: labels.plan1 });
+      await applyTableFilter(table, nativeLabels, { field: language === "en" ? "Benchmark plan" : "评测计划", value: labels.plan1 });
       await expect(page.getByText(labels.noMatch)).toBeVisible();
       await clearTableConditions(table, nativeLabels);
-      await applyTableFilter(table, nativeLabels, { value: labels.plan2 });
+      await applyTableFilter(table, nativeLabels, { field: language === "en" ? "Benchmark plan" : "评测计划", value: labels.plan2 });
       await expect(rows).toHaveCount(1);
       await clearTableConditions(table, nativeLabels);
 
-      const expectCreatedPlanOrder = async () => {
-        const direction = await table
-          .getByRole("columnheader", {
-            name: language === "en" ? "Created" : "创建时间"
-          })
-          .getAttribute("aria-sort");
+      const createdHeader = table.getByRole("columnheader", {
+        name: language === "en" ? "Created" : "创建时间"
+      });
+      const expectCreatedPlanOrder = async (
+        direction: "ascending" | "descending" | "none"
+      ) => {
+        await expect(createdHeader).toHaveAttribute("aria-sort", direction);
         await expectPlanOrder(
           page,
           direction === "ascending"
@@ -233,11 +234,11 @@ for (const language of ["zh-CN", "en"] as const) {
       };
 
       await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
-      await expectCreatedPlanOrder();
+      await expectCreatedPlanOrder("ascending");
       await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
-      await expectCreatedPlanOrder();
+      await expectCreatedPlanOrder("none");
       await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
-      await expectCreatedPlanOrder();
+      await expectCreatedPlanOrder("descending");
 
       const durationHeader = table.getByRole("columnheader", {
         name: language === "en" ? "Run duration" : "运行耗时"
