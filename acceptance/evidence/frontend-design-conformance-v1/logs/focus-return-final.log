@@ -1,0 +1,39 @@
+
+> @solutionbench/web@0.1.0 test:e2e D:\MyProject\shenlan-ai\SolutionBench\apps\web
+> playwright test "--project=chromium" "--workers=1" "--repeat-each=3" "--reporter=line" "--grep" "(classification evidence preserves configured usage metrics and business tabs|resource deletion cancellation restores focus when parent dialog refocuses during exit|successful resource deletion moves focus from the removed drawer to the catalog heading)"
+
+
+[WebServer] (node:27376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:58544) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 12 tests using 1 worker
+
+
+(node:49252) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/12] [chromium] › e2e\workspace.spec.ts:1187:1 › resource deletion cancellation restores focus when parent dialog refocuses during exit
+[2/12] [chromium] › e2e\workspace.spec.ts:1217:1 › successful resource deletion moves focus from the removed drawer to the catalog heading
+[3/12] [chromium] › e2e\workspace.spec.ts:2033:3 › classification evidence preserves configured usage metrics and business tabs zh-CN
+[4/12] [chromium] › e2e\workspace.spec.ts:2033:3 › classification evidence preserves configured usage metrics and business tabs en
+
+(node:13636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[5/12] [chromium] › e2e\workspace.spec.ts:1187:1 › resource deletion cancellation restores focus when parent dialog refocuses during exit
+[6/12] [chromium] › e2e\workspace.spec.ts:1217:1 › successful resource deletion moves focus from the removed drawer to the catalog heading
+[7/12] [chromium] › e2e\workspace.spec.ts:2033:3 › classification evidence preserves configured usage metrics and business tabs zh-CN
+[8/12] [chromium] › e2e\workspace.spec.ts:2033:3 › classification evidence preserves configured usage metrics and business tabs en
+(node:4132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[9/12] [chromium] › e2e\workspace.spec.ts:1187:1 › resource deletion cancellation restores focus when parent dialog refocuses during exit
+[10/12] [chromium] › e2e\workspace.spec.ts:1217:1 › successful resource deletion moves focus from the removed drawer to the catalog heading
+[11/12] [chromium] › e2e\workspace.spec.ts:2033:3 › classification evidence preserves configured usage metrics and business tabs zh-CN
+[12/12] [chromium] › e2e\workspace.spec.ts:2033:3 › classification evidence preserves configured usage metrics and business tabs en
+  12 passed (1.1m)
+EXIT_CODE=0

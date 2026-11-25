@@ -1852,7 +1852,7 @@ links:
       - apps/web/src/ui.tsx
       - apps/web/src/styles.css
       - apps/web/src/lib/utils.ts
-      - apps/web/src/components/animate-ui
+      - apps/web/src/components/shenlan-controls.tsx
       - apps/web/src/hooks/use-is-in-view.tsx
     tests:
       - apps/web/src/App.test.tsx
@@ -2350,10 +2350,9 @@ links:
     tests:
       - apps/web/e2e/workspace.spec.ts
     evidence:
-      - .codex-artifacts/uiux-review-20261023/17-typography-tokens/manifest.json
-      - .codex-artifacts/uiux-review-20261023/17-typography-tokens/font-evidence.json
-      - .codex-artifacts/uiux-review-20261023/17-typography-tokens/before-overview-1440.png
-      - .codex-artifacts/uiux-review-20261023/17-typography-tokens/after-overview-1440.png
+      - openspec/changes/archive/2026-11-11-frontend-design-conformance-v1/verification.md
+      - acceptance/evidence/frontend-design-conformance-v1/1440x900-overview.png
+      - acceptance/evidence/frontend-design-conformance-v1/1920x1080-overview.png
 
   - criterion: ACC-WEB-VISUAL-SYSTEM-001@1
     change: saas-workbench-visual-system-v1
