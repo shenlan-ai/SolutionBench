@@ -40,6 +40,12 @@ async function appendField(list: import("@playwright/test").Locator, name: strin
   await input.press("Enter");
 }
 
+async function openSelect(trigger: import("@playwright/test").Locator) {
+  await trigger.scrollIntoViewIfNeeded();
+  await trigger.focus();
+  await trigger.press("Enter");
+}
+
 function directTable(list: import("@playwright/test").Locator) {
   return list.locator('[data-slot="table"].resource-data-table').first();
 }
@@ -86,7 +92,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(drawer.getByRole("heading", { name: en ? "Basic information" : "基本信息", exact: true })).toBeVisible();
       await drawer.getByRole("textbox", { name: en ? "Unique ID" : "唯一 ID", exact: true }).fill("plugin-test");
       await drawer.getByRole("textbox", { name: en ? "Name" : "名称", exact: true }).fill("Plugin test");
-      await drawer.getByRole("button", { name: en ? /Evaluation method$/ : /评测方法$/ }).click();
+      await openSelect(drawer.getByRole("button", { name: en ? /Evaluation method$/ : /评测方法$/ }));
       await expect(page.getByRole("option")).toHaveCount(4);
       await expect(page.getByRole("option", { name: /Python|Performance and cost|性能与成本/ })).toHaveCount(0);
       await page.getByRole("option", { name: en ? "Metric plugin" : "指标插件", exact: true }).click();
@@ -106,7 +112,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await drawer.getByRole("textbox", { name: en ? "Name" : "名称", exact: true }).fill("Token usage updated");
       const method = drawer.getByRole("button", { name: en ? /Evaluation method$/ : /评测方法$/ });
       await expect(method).toContainText(en ? "Performance and cost" : "性能与成本");
-      await method.click();
+      await openSelect(method);
       await expect(page.getByRole("option", { name: en ? "Performance and cost" : "性能与成本", exact: true })).toBeDisabled();
       await page.keyboard.press("Escape");
       await editorStage(drawer, "advanced");
@@ -116,9 +122,9 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(drawer.getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true })).toBeVisible();
       await editorStage(drawer, "metrics");
       await editorStage(drawer, "basics");
-      await method.click();
+      await openSelect(method);
       await page.getByRole("option", { name: en ? "Deterministic metrics" : "确定性指标", exact: true }).click();
-      await method.click();
+      await openSelect(method);
       await expect(page.getByRole("option")).toHaveCount(4);
       await expect(page.getByRole("option", { name: en ? "Performance and cost" : "性能与成本", exact: true })).toHaveCount(0);
       await page.getByRole("option", { name: en ? "Deterministic metrics" : "确定性指标", exact: true }).click();
