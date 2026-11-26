@@ -164,19 +164,26 @@ for (const language of ["zh-CN", "en"] as const) for (const width of [1440, 390,
     await expect(variableTooltip).toContainText("Predicted label");
     await variableHelp.press("Escape");
     await expect(variableTooltip).toBeHidden();
+    async function chooseSelectOption(select: Locator, name: string, option: string) {
+      await select.scrollIntoViewIfNeeded();
+      await select.focus();
+      await select.press("Enter");
+      const popup = page.getByRole("listbox", { name, exact: true });
+      await expect(popup).toBeVisible();
+      await popup.getByRole("option", { name: option, exact: true }).click();
+      await expect(popup).toBeHidden();
+    }
     async function mapVariables() {
       for (const [variable, option] of [["prediction", label("输出字段 · output", "output fields · output")], ["expected", label("答案字段 · output", "Answer fields · output")]]) {
         const runtimeLabel = label(`变量 ${variable} 的运行字段`, `Runtime field for ${variable}`);
         const select = drawer.getByRole("button", { name: new RegExp(runtimeLabel + "$") });
-        await select.click();
-        const popup = page.getByRole("dialog", { name: runtimeLabel, exact: true });
-        await popup.getByRole("option", { name: option, exact: true }).click();
-        await expect(popup).toBeHidden();
+        await chooseSelectOption(select, runtimeLabel, option);
       }
     }
     await mapVariables();
-    const select = drawer.getByRole("button", { name: new RegExp(label("评测模板 1", "Evaluation template 1") + "$") });
-    await select.click(); await page.getByRole("option", { name: "Other classification · v1", exact: true }).click();
+    const templateLabel = label("评测模板 1", "Evaluation template 1");
+    const select = drawer.getByRole("button", { name: new RegExp(templateLabel + "$") });
+    await chooseSelectOption(select, templateLabel, "Other classification · v1");
     await expect(drawer.getByRole("button", { name: new RegExp(label("变量 prediction 的运行字段", "Runtime field for prediction") + "$") })).toContainText(label("请选择运行字段", "Choose a runtime field"));
     await mapVariables();
     await drawer.getByRole("button", { name: label("试算公式", "Try formula"), exact: true }).click();
