@@ -1,6 +1,6 @@
 import { SlIconButton, SlTooltip } from "@shenlan/ui";
 import { CircleHelp } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 
 import { t } from "../i18n";
 
@@ -55,11 +55,12 @@ export function HelpTooltip({ label, children }: { label: string; children: Reac
     };
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
+      event.stopImmediatePropagation();
       event.stopPropagation();
       suppressHoverRef.current = true;
       pinnedRef.current = false;

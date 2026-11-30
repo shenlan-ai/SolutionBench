@@ -252,7 +252,7 @@ for (const language of ["zh-CN", "en"] as const) {
       const metricsList = drawer.locator(".template-metric-list");
       const metricsTable = directTable(metricsList);
       await expect(metricsTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Metric name" : "指标名称");
-      await expect(metricsTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
+      await expect(metricsTable.locator('[data-slot="search-field-trigger"]').first()).toBeVisible();
       await expect(metricsTable.locator('[data-slot="table-filter-trigger"]').first()).toBeVisible();
       await expect(drawer.locator(".template-metric-properties")).toHaveCount(0);
       const editMetric = drawer.getByRole("button", { name: en ? "Edit metric total_tokens" : "编辑指标 total_tokens", exact: true });
@@ -271,7 +271,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(modal.locator('.field-list-expand[aria-expanded="false"]')).toHaveCount(0);
       const fieldTable = directTable(list);
       await expect(fieldTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Field name" : "字段名称");
-      await expect(fieldTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
+      await expect(fieldTable.locator('[data-slot="search-field-trigger"]').first()).toBeVisible();
       for (const name of en ? ["Metric scope", "Error handling"] : ["指标范围", "异常处理方式"]) {
         const row = list.locator("[data-field-list-main-row]").filter({ has: page.getByText(name, { exact: true }) });
         await expect(row.locator(".field-list-lock")).toHaveCount(1);
@@ -376,7 +376,7 @@ for (const language of ["zh-CN", "en"] as const) {
       const mapping = dialog.locator(".parameter-output-mapping");
       const mappingTable = directTable(mapping);
       await expect(mappingTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Task output field" : "任务输出字段");
-      await expect(mappingTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
+      await expect(mappingTable.locator('[data-slot="search-field-trigger"]').first()).toBeVisible();
       await mapping.getByRole("button", { name: en ? "Add output mapping" : "添加输出映射", exact: true }).click();
       await expect(mapping.getByRole("button", { name: en ? "Add output mapping" : "添加输出映射", exact: true })).toHaveCount(0);
       await mapping.getByRole("textbox", { name: en ? "Provider response path or mapping expression" : "服务响应路径或映射表达式", exact: true }).last().fill("$.response.tokens");
@@ -808,13 +808,16 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(editor.locator(".metric-formula-label")).toHaveText(label("计算公式", "Calculation formula"));
       await expect(editor).not.toContainText(label("字段绑定", "Field bindings"));
       const help = editor.getByRole("button", { name: label("帮助：计算公式", "Help: Calculation formula"), exact: true });
-      await help.hover();
+      await help.click();
       const tooltip = page.locator(".help-tooltip-content");
+      await expect(tooltip).toBeVisible();
       await expect(tooltip).toContainText("mean()");
       const tip = await tooltip.boundingBox();
       expect(tip).not.toBeNull();
       expect(tip!.x).toBeGreaterThanOrEqual(0);
       expect(tip!.x + tip!.width).toBeLessThanOrEqual(width + 1);
+      await page.keyboard.press("Escape");
+      await expect(tooltip).toBeHidden();
       await expression.fill("mean([output_total");
       await expect(editor.locator(".formula-completions")).toBeVisible();
       const suggestion = await editor.locator(".formula-completions").boundingBox();
@@ -872,9 +875,11 @@ for (const language of ["zh-CN", "en"] as const) {
       await dialog.getByRole("button", { name: en ? `Help: ${reference}` : "帮助：参考输出结构", exact: true }).click();
       await expect(page.locator(".help-tooltip-content")).toContainText(en ? /Actual reference outputs belong/ : /实际参考输出保存在数据集中/);
       await page.keyboard.press("Escape");
+      await expect(page.locator(".help-tooltip-content")).toBeHidden();
       await dialog.getByRole("button", { name: en ? `Help: ${attachment}` : "帮助：资源附件结构", exact: true }).click();
       await expect(page.locator(".help-tooltip-content").filter({ hasText: en ? /Files are linked through/ : /此处不上传文件/ })).toContainText(en ? /Files are linked through/ : /此处不上传文件/);
       await page.keyboard.press("Escape");
+      await expect(page.locator(".help-tooltip-content")).toBeHidden();
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       if (process.env.SOLUTIONBENCH_CAPTURE_TASK_LABELS === "true") {
         await dialog.evaluate(async element => {
@@ -938,7 +943,7 @@ for (const language of ["zh-CN", "en"] as const) {
       const parameterList = dialog.locator(".parameter-editor-list");
       const parameterTable = directTable(parameterList);
       await expect(parameterTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Parameter name" : "参数名称");
-      await expect(parameterTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
+      await expect(parameterTable.locator('[data-slot="search-field-trigger"]').first()).toBeVisible();
       const row = (name: string) => dialog.locator(`[data-parameter-editor="${name}"]`);
       const label = (zh: string, english: string) => en ? english : zh;
       const header = (name: string) => row(name).locator("xpath=ancestor::*[@data-field-list-main-row][1]");
@@ -956,12 +961,12 @@ for (const language of ["zh-CN", "en"] as const) {
       await row("endpoint").getByRole("textbox", { name: label("默认值", "Default value"), exact: false }).fill("https://new.example/v1");
       await row("endpoint").locator(".parameter-constraints .content-disclosure-trigger button").click();
       await row("endpoint").getByRole("textbox", { name: label("枚举选项", "Enum options"), exact: false }).fill("https://new.example/v1\nhttps://other.example/v1");
-      await row("temperature").locator('.library-select [data-slot="select-trigger"]').first().click();
+      await openSelect(row("temperature").locator('.library-select [data-slot="select-trigger"]').first());
       await page.getByRole("option", { name: "integer", exact: true }).click();
       await row("temperature").getByRole("textbox", { name: label("默认值", "Default value"), exact: false }).fill("2");
       await row("temperature").locator(".parameter-constraints .content-disclosure-trigger button").click();
       await row("temperature").getByRole("textbox", { name: label("最大值", "Maximum"), exact: false }).fill("10");
-      await row("enabled").locator('.library-select [data-slot="select-trigger"]').last().click();
+      await openSelect(row("enabled").locator('.library-select [data-slot="select-trigger"]').last());
       await page.getByRole("option", { name: "true", exact: true }).click();
       await row("labels").getByRole("tab", { name: label("JSON 编辑", "JSON editor"), exact: true }).click();
       await row("labels").getByRole("textbox", { name: label("默认值", "Default value"), exact: false }).fill('["prod"]');
@@ -2035,7 +2040,7 @@ test("renders the metric authoring list through one native SlTable surface", asy
   const table = directTable(list);
   await expect(table.locator('[data-slot="table-head"] th').first()).toHaveText("指标名称");
   await expect(list.locator("table")).toHaveCount(1);
-  await expect(table.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
+  await expect(table.locator('[data-slot="search-field-trigger"]').first()).toBeVisible();
   await expect(table.locator('[data-slot="table-filter-trigger"]').first()).toBeVisible();
 });
 
@@ -2257,6 +2262,7 @@ async function expectSelectValuesCentered(
   root: import("@playwright/test").Page | import("@playwright/test").Locator
 ) {
   const triggers = root.locator('[data-slot="select-trigger"]:visible');
+  await expect(triggers.first()).toBeVisible();
   const count = await triggers.count();
   expect(count).toBeGreaterThan(0);
 
@@ -3584,7 +3590,7 @@ test("uses Shenlan UI controls for every visible search and select field", async
   ]) {
     await page.goto(path);
     await expect(
-      page.locator('.resource-data-table [data-slot="table-search-trigger"]').first()
+      page.locator('.resource-data-table [data-slot="search-field-trigger"]').first()
     ).toBeVisible();
     const visibleNativeSelects = await page.locator("select:visible").evaluateAll((elements) =>
       elements.filter(
@@ -3753,7 +3759,7 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
   await page.keyboard.press("Tab");
   await search.focus();
   const searchFocus = await search.evaluate((input) => {
-    const group = input.closest('[data-slot="table-search-form"]')!;
+    const group = input.closest('[data-slot="table-search"]')!;
     const inputStyle = getComputedStyle(input);
     const groupStyle = getComputedStyle(group);
     return {
@@ -3786,7 +3792,7 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
   await clear.evaluate((button) => button.focus());
   const clearFocus = await clear.evaluate((button) => {
     const style = getComputedStyle(button);
-    const group = button.closest('[data-slot="table-search-form"]')!;
+    const group = button.closest('[data-slot="table-search"]')!;
     return {
       outlineWidth: style.outlineWidth,
       outlineStyle: style.outlineStyle,
@@ -4224,7 +4230,7 @@ test("matches the inspected SaaS drawer composition across languages and widths"
     await expect(page).toHaveURL(/\/solution-templates$/);
     const table = page.locator(".resource-data-table");
     await openTableSearch(table, tableLabels["zh-CN"]);
-    const search = table.locator('[data-slot="table-search-form"]');
+    const search = table.locator('[data-slot="table-search"]');
     const filter = table.locator('[data-slot="table-filter-trigger"]');
     const searchBox = await search.boundingBox();
     const filterBox = await filter.boundingBox();

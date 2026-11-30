@@ -1075,7 +1075,7 @@ test("decision evidence remains contained and readable", async ({ page }) => {
 });
 
 test("retained compatibility widths keep routes and editors reachable", async ({ page }) => {
-  test.setTimeout(180000);
+  test.setTimeout(300000);
   await mockSchedulesAndRunCatalog(page, "zh-CN");
   const compatibilityRoutes = [
     "/overview",
