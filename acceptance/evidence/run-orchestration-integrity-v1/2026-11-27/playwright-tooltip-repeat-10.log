@@ -1,0 +1,79 @@
+# Focused Playwright tooltip repeat under default parallel workers
+Command: pnpm exec playwright test e2e/run-progress-outcome.spec.ts --grep 'completion is not execution success en 1280' --repeat-each=10
+Started: 2026-11-27T20:47:48.6132862+08:00
+[WebServer] (node:38752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:38476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 4 workers
+
+(node:34396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (4.2s)
+  ok  2 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (4.2s)
+  ok  1 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (4.3s)
+  ok  4 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (4.3s)
+(node:21000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35676) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.3s)
+  ok  7 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.3s)
+  ok  8 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.4s)
+(node:34376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (2.8s)
+  ok 10 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (2.8s)
+  x   5 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (16.3s)
+
+
+  1) [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-slot="tooltip-overlay"]:not([data-exiting]) .help-tooltip-content').filter({ hasText: 'Completed does not mean every call succeeded' })
+    Expected substring: "Completed does not mean every call succeeded"
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" locator('[data-slot="tooltip-overlay"]:not([data-exiting]) .help-tooltip-content').filter({ hasText: 'Completed does not mean every call succeeded' }) with timeout 15000ms
+      - waiting for locator('[data-slot="tooltip-overlay"]:not([data-exiting]) .help-tooltip-content').filter({ hasText: 'Completed does not mean every call succeeded' })
+
+
+      45 |       const statusTooltip = page.locator('[data-slot="tooltip-overlay"]:not([data-exiting]) .help-tooltip-content').filter({ hasText: statusHelpText });
+      46 |       await statusHelp.hover();
+    > 47 |       await expect(statusTooltip).toContainText(statusHelpText);
+         |                                   ^
+      48 |       await page.mouse.move(0, 0);
+      49 |       await statusHelp.focus();
+      50 |       await page.keyboard.press("Escape");
+        at D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\e2e\run-progress-outcome.spec.ts:47:35
+
+    Error Context: test-results\run-progress-outcome-compl-d869b-t-execution-success-en-1280-chromium-repeat4\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\run-progress-outcome-compl-d869b-t-execution-success-en-1280-chromium-repeat4\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\run-progress-outcome-compl-d869b-t-execution-success-en-1280-chromium-repeat4\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 
+  9 passed (25.4s)
+VERIFY_EXIT_CODE=1

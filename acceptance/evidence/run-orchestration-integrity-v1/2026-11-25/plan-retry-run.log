@@ -1,0 +1,24 @@
+WORKER_LOG_SINCE=2026-11-25T07:56:50Z
+solutionbench-run-integrity-worker-1
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|starting
+WORKER_STATE=running|healthy
+PLAN_STATE=queued||succeeded:2:0 TS=2026-11-25T07:57:01.0280748Z
+PLAN_STATE=succeeded|2026-11-25 07:57:37.016562+00|succeeded:2:0 TS=2026-11-25T07:57:37.3901569Z
+PLAN_FINAL=succeeded|2026-11-25 07:57:37.016562+00|succeeded:2:0

@@ -1,0 +1,14 @@
+date=2026-11-25T16:22:07.0477126+08:00
+isolated_compose:
+solutionbench-run-integrity-api-1|solutionbench-ri-20261125/api:fun-c16b9e7-r2|Up 31 minutes (healthy)|127.0.0.1:18080->8080/tcp
+solutionbench-run-integrity-worker-1|solutionbench-ri-20261125/worker:fun-c16b9e7|Up 5 minutes (healthy)|
+solutionbench-run-integrity-postgres-1|postgres:16-alpine|Up 48 minutes (healthy)|127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1|redis:7-alpine|Up 13 minutes (healthy)|127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-minio-1|quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z|Up 48 minutes (healthy)|127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+solutionbench-run-integrity-mock-provider-1|solutionbench-ri-20261125/mock-provider:fun-c16b9e7|Up 48 minutes (healthy)|8000/tcp
+solutionbench-run-integrity-runner-code-1|solutionbench-ri-20261125/runner-code:fun-c16b9e7|Up 48 minutes (healthy)|
+shared_redis:
+solutionbench-redis-1|redis:7-alpine|Up 23 hours (healthy)
+api_health:
+{"checks":{"artifacts":"ok","database":"ok"},"status":"ok","version":"0.1.0"}
+exit_code=0

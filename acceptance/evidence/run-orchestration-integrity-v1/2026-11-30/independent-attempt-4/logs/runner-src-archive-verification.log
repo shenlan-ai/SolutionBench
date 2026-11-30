@@ -1,0 +1,35 @@
+Runner-src preservation for Attempt 4 third verify
+Created: 2026-11-30T20:15:41.4380874+08:00
+Source: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\runner-src
+Archive: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\runner-src.zip
+SourceFiles: 21
+SourceBytes: 87580
+ArchiveEntries: 21
+ArchiveUncompressedBytes: 87580
+ArchiveBytes: 36164
+SHA256: F08863AFD5E727394C0C67E3433CA09222162A3819F7D8E54C55D26094BD906E
+ArchiveContents:
+  runner-src/solutionbench_runner/__init__.py
+  runner-src/solutionbench_runner/__main__.py
+  runner-src/solutionbench_runner/__pycache__/__init__.cpython-314.pyc
+  runner-src/solutionbench_runner/__pycache__/__main__.cpython-314.pyc
+  runner-src/solutionbench_runner/__pycache__/protocol.cpython-314.pyc
+  runner-src/solutionbench_runner/__pycache__/service.cpython-314.pyc
+  runner-src/solutionbench_runner/adapter.py
+  runner-src/solutionbench_runner/generated/__init__.py
+  runner-src/solutionbench_runner/generated/__pycache__/__init__.cpython-314.pyc
+  runner-src/solutionbench_runner/generated/runner/__init__.py
+  runner-src/solutionbench_runner/generated/runner/__pycache__/__init__.cpython-314.pyc
+  runner-src/solutionbench_runner/generated/runner/v1/__init__.py
+  runner-src/solutionbench_runner/generated/runner/v1/__pycache__/__init__.cpython-314.pyc
+  runner-src/solutionbench_runner/generated/runner/v1/__pycache__/runner_pb2_grpc.cpython-314.pyc
+  runner-src/solutionbench_runner/generated/runner/v1/__pycache__/runner_pb2.cpython-314.pyc
+  runner-src/solutionbench_runner/generated/runner/v1/runner_pb2_grpc.py
+  runner-src/solutionbench_runner/generated/runner/v1/runner_pb2.py
+  runner-src/solutionbench_runner/healthcheck.py
+  runner-src/solutionbench_runner/protocol.py
+  runner-src/solutionbench_runner/service_main.py
+  runner-src/solutionbench_runner/service.py
+OriginalMovedOutsideEvidence: C:\Users\yaolan\.codex\solutionbench-acceptance-tmp\attempt3-runner-src
+OriginalRemovedFromEvidence: True
+ArchiveStillExists: True

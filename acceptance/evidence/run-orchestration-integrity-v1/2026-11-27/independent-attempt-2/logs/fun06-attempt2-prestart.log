@@ -1,0 +1,10 @@
+START=2026-11-27T23:29:25.4982461+08:00
+                    id                     | status | item_count | completed_at 
+-------------------------------------------+--------+------------+--------------
+ planexec_f3ae040d196977afb5838a2b88bfd8e4 | queued |          1 | 
+(1 row)
+
+ERROR:  relation "plan_execution_items" does not exist
+LINE 1: SELECT * FROM plan_execution_items WHERE plan_execution_id='...
+                      ^
+EXIT_CODE=3

@@ -1,0 +1,49 @@
+Command: go run ./packages/dev/cmd/solutionbench-dev verify
+Workspace: D:\MyProject\shenlan-ai\SolutionBench-run-integrity
+Revision: c16b9e7588d6918e2ed2b24de68567e8cf201923
+Started: 2026-11-25T15:14:19.8792906+08:00
+
+==> doctor
+[OK] path:AGENTS.md: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\AGENTS.md
+[OK] path:VERSION: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\VERSION
+[OK] path:acceptance/registry.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\registry.yaml
+[OK] path:acceptance/traceability.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\traceability.yaml
+[OK] path:apps/api: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\api
+[OK] path:apps/mcp: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\mcp
+[OK] path:apps/web/package.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\package.json
+[OK] path:docs/decisions/technical-decision-register.md: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\docs\decisions\technical-decision-register.md
+[OK] path:infra/compose.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\infra\compose.yaml
+[OK] path:openspec/config.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\openspec\config.yaml
+[OK] path:packages/cli: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\cli
+[OK] path:packages/contracts/schemas/task.schema.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\contracts\schemas\task.schema.json
+[OK] path:packages/contracts/schemas/solution.schema.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\contracts\schemas\solution.schema.json
+[OK] path:packages/core/version: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\version
+[OK] path:packages/core/templates/builtins/ocr: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\ocr
+[OK] path:packages/core/templates/builtins/asr: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\asr
+[OK] path:packages/core/templates/builtins/tts: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\tts
+[OK] path:packages/core/templates/builtins/text-classification: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\text-classification
+[OK] path:packages/sdk-go: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-go
+[OK] path:packages/sdk-go/generated/client.gen.go: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-go\generated\client.gen.go
+[OK] path:packages/sdk-python/pyproject.toml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-python\pyproject.toml
+[OK] path:packages/sdk-python/src/solutionbench/_generated/__init__.py: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-python\src\solutionbench\_generated\__init__.py
+[OK] path:runners/code/pyproject.toml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\runners\code\pyproject.toml
+[OK] path:runners/local: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\runners\local
+[OK] path:versions.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\versions.json
+[OK] tool:go: D:\Devtools\go\bin\go.exe (go version go1.26.10 windows/amd64)
+[OK] tool:gofmt: D:\Devtools\go\bin\gofmt.exe
+[OK] tool:gcc: D:\Devtools\mingw\mingw64\bin\gcc.exe (gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r4) 16.1.0)
+[OK] tool:golangci-lint: D:\Devtools\golangci-lint\golangci-lint.exe (golangci-lint has version 2.4.0 built with go1.26.8 from (unknown, modified: ?, mod sum: "h1:qz6O6vr7kVzXJqyvHjHSz5fA3D+PM8v96QU5gxZCNWM=") on (unknown))
+[OK] tool:govulncheck: D:\Devtools\govulncheck\govulncheck.exe (Go: go1.26.10)
+[OK] tool:node: D:\Devtools\node\node.exe (v24.21.0)
+[OK] tool:pnpm: D:\Devtools\pnpm\pnpm.cmd (10.10.0)
+[OK] tool:python: D:\Devtools\python\python.exe (Python 3.14.7)
+[OK] tool:uv: D:\Devtools\uv\uv.exe (uv 0.12.18 (01cb90c1a 2026-09-22 x86_64-pc-windows-msvc))
+[OK] tool:openspec: D:\Devtools\openspec\openspec.cmd (1.13.1)
+[OK] tool:git: D:\Devtools\git\cmd\git.exe (git version 2.55.0.windows.5)
+[OK] tool:docker: D:\DevTools\DockerCLI\docker.exe (Docker version 29.8.0, build 88096ef)
+
+==> validate
+verification stopped at validate: acceptance criterion ACC-WEB-ANIMATE-001@1: traceability path apps/web/src/components/animate-ui does not exist
+exit status 1
+ExitCode: 1
+Finished: 2026-11-25T15:14:27.0980897+08:00

@@ -1,0 +1,63 @@
++ go.exe test -run ^$ ./...
+?   	github.com/shenlan-ai/SolutionBench/apps/api	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/api/server	0.705s [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/apps/mcp/cmd/solutionbench-mcp	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/mcp/internal/mcp	0.367s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	0.387s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/agent	1.661s [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/cli/cmd/solutionbench	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/cli/internal/cli	0.356s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/contracts	1.916s [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/contracts/gen/runner/v1	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/artifact	0.390s [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cancellation	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/candidate	2.255s [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cmd/solutionbench-migrate	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/common	1.458s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/dataset	0.339s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/decision	2.342s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/evaluators	2.334s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/execution	2.352s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/formula	2.283s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/judge	2.163s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/mapping	1.658s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/media	1.736s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/metrics	2.511s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/migrations	1.867s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/model	2.465s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/netpolicy	2.033s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/outbox	0.559s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/plans	0.339s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/process	0.303s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/regression	0.381s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/report	0.297s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/resource	0.318s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/schema	1.636s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/secrets	1.503s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/stagekits	2.103s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/statistics	0.916s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	0.193s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/telemetry	0.268s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/templates	2.055s [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/core/version	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	0.315s [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/dev/cmd/solutionbench-dev	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/dev/internal/devcli	1.651s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/sdk-go	0.181s [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/sdk-go/generated	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/runners/code	0.335s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/runners/http	0.251s [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/runners/local	1.161s [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/runners/local/cmd/solutionbench-runner	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	0.221s [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/tests/mock-provider	[no test files]
++ uv.exe sync --all-packages --dev --frozen
+Checked 23 packages in 40ms
++ uv.exe run pyright
+d:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-python\tests\test_client.py
+  d:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-python\tests\test_client.py:101:10 - error: Import "solutionbench._generated.api.runs" could not be resolved (reportMissingImports)
+1 error, 0 warnings, 0 informations
+uv.exe failed: exit status 1
+exit status 1
+
+EXIT_CODE=1

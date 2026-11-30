@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 )
@@ -90,6 +91,10 @@ const (
 	PlanExecutionFailed    PlanExecutionStatus = "failed"
 	PlanExecutionCancelled PlanExecutionStatus = "cancelled"
 )
+
+func IsTerminalPlanExecutionStatus(status PlanExecutionStatus) bool {
+	return status == PlanExecutionSucceeded || status == PlanExecutionFailed || status == PlanExecutionCancelled
+}
 
 type PlanExecution struct {
 	ID             string              `json:"id" gorm:"column:id;primaryKey"`
@@ -363,6 +368,7 @@ func (rubric Rubric) Validate() error {
 }
 
 func (policy JudgePolicy) Validate() error {
+	policy = policy.Normalized()
 	if policy.Version != "" && policy.Version != JudgePolicyVersion {
 		return fmt.Errorf("unsupported judge policy version %q", policy.Version)
 	}
@@ -389,12 +395,40 @@ func (policy JudgePolicy) Validate() error {
 	return nil
 }
 
+func (policy JudgePolicy) Normalized() JudgePolicy {
+	if policy.Version == "" {
+		policy.Version = JudgePolicyVersion
+	}
+	judgeSolutionIDs := append([]string(nil), policy.JudgeSolutionIDs...)
+	if policy.JudgeSolutionID != "" {
+		judgeSolutionIDs = append(judgeSolutionIDs, policy.JudgeSolutionID)
+	}
+	policy.JudgeSolutionIDs = sortedUniqueStrings(judgeSolutionIDs)
+	policy.JudgeSolutionID = ""
+	policy.CandidateRunIDs = sortedUniqueStrings(policy.CandidateRunIDs)
+	return policy
+}
+
+func sortedUniqueStrings(values []string) []string {
+	if len(values) == 0 {
+		return values
+	}
+	sorted := append([]string(nil), values...)
+	sort.Strings(sorted)
+	unique := sorted[:0]
+	for _, value := range sorted {
+		if value != "" && (len(unique) == 0 || unique[len(unique)-1] != value) {
+			unique = append(unique, value)
+		}
+	}
+	return unique
+}
 func (policy JudgePolicy) EffectiveJudgeSolutionIDs() []string {
 	result := append([]string(nil), policy.JudgeSolutionIDs...)
 	if policy.JudgeSolutionID != "" {
 		result = append(result, policy.JudgeSolutionID)
 	}
-	return result
+	return sortedUniqueStrings(result)
 }
 
 func (policy ExecutionPolicy) Normalized() ExecutionPolicy {

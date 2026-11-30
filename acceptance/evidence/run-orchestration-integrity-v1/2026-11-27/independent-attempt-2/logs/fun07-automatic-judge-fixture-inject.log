@@ -1,0 +1,47 @@
+START=2026-11-27T23:42:48.2395716+08:00
+RUN_ID=run_5a8e7c30-e111-4c21-8d37-ccf5f154801e
+psql: warning: extra command-line argument "version\:\llm-judge/v1\,\rubric_id\:\missing-rubric-attempt2\,\mode\:\pointwise\,\judge_solution_ids\:[\missing-judge-solution-attempt2\]}'::jsonb WHERE id='run_5a8e7c30-e111-4c21-8d37-ccf5f154801e' AND status='queued' RETURNING id,status,judge_policy;" ignored
+ERROR:  unterminated quoted string at or near "'{\"
+LINE 1: UPDATE runs SET judge_policy='{\
+                                     ^
+EXIT_CODE=1
+                    id                    | status | completed_at | judge_policy 
+------------------------------------------+--------+--------------+--------------
+ run_5a8e7c30-e111-4c21-8d37-ccf5f154801e | queued |              | null
+(1 row)
+
+ events 
+--------
+      1
+(1 row)
+
+ judge_results 
+---------------
+             0
+(1 row)
+
+END=2026-11-27T23:42:48.4361352+08:00
+RETRY_START=2026-11-27T23:43:04.9317206+08:00
+                    id                    | status |                                                                    judge_policy                                                                     
+------------------------------------------+--------+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ run_5a8e7c30-e111-4c21-8d37-ccf5f154801e | queued | {"mode": "pointwise", "version": "llm-judge/v1", "rubric_id": "missing-rubric-attempt2", "judge_solution_ids": ["missing-judge-solution-attempt2"]}
+(1 row)
+
+UPDATE 1
+EXIT_CODE=0
+                    id                    | status | completed_at |                                                                    judge_policy                                                                     
+------------------------------------------+--------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ run_5a8e7c30-e111-4c21-8d37-ccf5f154801e | queued |              | {"mode": "pointwise", "version": "llm-judge/v1", "rubric_id": "missing-rubric-attempt2", "judge_solution_ids": ["missing-judge-solution-attempt2"]}
+(1 row)
+
+ events 
+--------
+      1
+(1 row)
+
+ judge_results 
+---------------
+             0
+(1 row)
+
+END=2026-11-27T23:43:05.0937557+08:00

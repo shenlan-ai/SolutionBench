@@ -1,0 +1,18 @@
+START=2026-11-27T23:35:36.7154291+08:00
+RUN_ID=run_e993e918-3ef2-406e-a033-1b67960d08f2
+--- BEFORE ---
+  status   | judge_results | judge_outbox 
+-----------+---------------+--------------
+ cancelled |             0 |            0
+(1 row)
+
+--- POST /api/v1/runs/run_e993e918-3ef2-406e-a033-1b67960d08f2/judge ---
+HTTP_STATUS=409
+RESPONSE_BODY={"error":{"code":"run_not_succeeded","correlation_id":"corr_7d080210-1083-40be-ab17-44e1a3573841","message":"judge requires a succeeded run"}}
+--- AFTER ---
+  status   | judge_results | judge_outbox 
+-----------+---------------+--------------
+ cancelled |             0 |            0
+(1 row)
+
+EXIT_CODE=0

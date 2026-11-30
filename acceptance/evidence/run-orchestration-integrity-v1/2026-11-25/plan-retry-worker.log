@@ -1,0 +1,4 @@
+
+2026/11/25 07:56:54 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:389 [35;1mERROR: FUN injected transient plan refresh failure (SQLSTATE P0001)
+[0m[33m[3.530ms] [34;1m[rows:0][0m UPDATE plan_executions SET status = 'succeeded', completed_at = '2026-11-25 07:56:54.909' WHERE id = 'planexec_b1f8c89846a479bcec5a62972dea822e'
+asynq: pid=1 2026/11/25 07:56:50.769264 INFO: Starting processing

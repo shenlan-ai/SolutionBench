@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"sort"
-	"strconv"
 	"strings"
 	"time"
 
@@ -56,22 +55,19 @@ type ResourcePager interface {
 	PageDatasetVersions(context.Context, PageQuery) (Page[model.DatasetVersion], error)
 }
 
-func parsePage(query PageQuery, resource string) (pagePosition, int, error) {
+func parsePage(query PageQuery, resource string) (pagePosition, error) {
 	var position pagePosition
 	if query.Cursor == "" {
-		return position, 0, nil
-	}
-	if offset, err := strconv.Atoi(query.Cursor); err == nil && offset >= 0 {
-		return position, offset, nil
+		return position, nil
 	}
 	data, err := base64.RawURLEncoding.DecodeString(query.Cursor)
 	if err != nil {
-		return position, 0, ErrInvalidPage
+		return position, ErrInvalidPage
 	}
 	if err := json.Unmarshal(data, &position); err != nil || position.Resource != resource || position.Parent != query.ParentID || position.Filter != pageFilter(query) || position.ID == "" {
-		return position, 0, ErrInvalidPage
+		return position, ErrInvalidPage
 	}
-	return position, 0, nil
+	return position, nil
 }
 func pageLimit(query PageQuery) int {
 	if query.Limit <= 0 {
@@ -85,7 +81,7 @@ func encodePage(position pagePosition) string {
 }
 func sqlPage[T any](ctx context.Context, database *gorm.DB, query PageQuery, table, searchColumn string, descending bool, key func(T) pagePosition) (Page[T], error) {
 	result := Page[T]{Items: []T{}}
-	position, offset, err := parsePage(query, table)
+	position, err := parsePage(query, table)
 	if err != nil {
 		return result, err
 	}
@@ -143,9 +139,6 @@ func sqlPage[T any](ctx context.Context, database *gorm.DB, query PageQuery, tab
 		}
 		page = page.Where(fmt.Sprintf("(%s, id) %s (?, ?)", column, operator), value, position.ID)
 	}
-	if offset > 0 {
-		page = page.Offset(offset)
-	}
 	limit := pageLimit(query)
 	if err := page.Order(column + " " + direction).Order("id " + direction).Limit(limit + 1).Find(&result.Items).Error; err != nil {
 		return result, translateError(err)
@@ -158,19 +151,31 @@ func sqlPage[T any](ctx context.Context, database *gorm.DB, query PageQuery, tab
 	}
 	return result, nil
 }
-func memoryPage[T any](items []T, query PageQuery, resource string, descending bool, key func(T) pagePosition, search func(T) string) (Page[T], error) {
+func memoryPage[T any](items []T, query PageQuery, resource string, descending bool, key func(T) pagePosition, search func(T) string, predicates ...func(T) bool) (Page[T], error) {
 	result := Page[T]{Items: []T{}}
-	position, offset, err := parsePage(query, resource)
+	position, err := parsePage(query, resource)
 	if err != nil {
 		return result, err
 	}
 	filtered := make([]T, 0, len(items))
 	for _, item := range items {
-		if query.Search == "" || strings.Contains(strings.ToLower(search(item)), strings.ToLower(query.Search)) {
+		if query.Search != "" && !strings.Contains(strings.ToLower(search(item)), strings.ToLower(query.Search)) {
+			continue
+		}
+		matches := true
+		for _, predicate := range predicates {
+			if !predicate(item) {
+				matches = false
+				break
+			}
+		}
+		if matches {
 			filtered = append(filtered, item)
 		}
 	}
-	result.Total = int64(len(filtered))
+	if !query.SkipTotal {
+		result.Total = int64(len(filtered))
+	}
 	compare := func(left, right pagePosition) int {
 		if resource == "cases" {
 			if left.Ordinal < right.Ordinal {
@@ -202,10 +207,6 @@ func memoryPage[T any](items []T, query PageQuery, resource string, descending b
 			if (!descending && order <= 0) || (descending && order >= 0) {
 				continue
 			}
-		}
-		if offset > 0 {
-			offset--
-			continue
 		}
 		result.Items = append(result.Items, item)
 		if len(result.Items) > pageLimit(query) {
@@ -262,7 +263,7 @@ func (repository *MemoryRepository) PageRuns(ctx context.Context, query PageQuer
 	if err != nil {
 		return Page[model.Run]{}, err
 	}
-	return memoryPage(items, query, "runs", true, func(item model.Run) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.Run) string { return item.ID })
+	return memoryPage(items, query, "runs", true, func(item model.Run) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.Run) string { return item.ID }, func(item model.Run) bool { return query.Status == "" || string(item.Status) == query.Status })
 }
 
 func (repository *PostgresRepository) PageArtifacts(ctx context.Context, query PageQuery) (Page[model.Artifact], error) {
@@ -287,10 +288,39 @@ func (repository *MemoryRepository) PageCases(ctx context.Context, query PageQue
 	return memoryPage(items, query, "cases", false, func(item model.Case) pagePosition { return pagePosition{Ordinal: item.Ordinal, ID: item.ID} }, func(item model.Case) string { return item.ExternalID })
 }
 
-func pageFilter(query PageQuery) string {
-	if query.Status == "" && query.Scope == "" && query.Search == "" {
-		return ""
+func matchesPageCaseIDs(caseID string, caseIDs []string) bool {
+	if len(caseIDs) == 0 {
+		return true
 	}
-	data, _ := json.Marshal([]string{query.Status, query.Scope, query.Search})
+	for _, candidate := range caseIDs {
+		if candidate == caseID {
+			return true
+		}
+	}
+	return false
+}
+
+func pageFilter(query PageQuery) string {
+	if len(query.CaseIDs) == 0 {
+		if query.Status == "" && query.Scope == "" && query.Search == "" {
+			return ""
+		}
+		data, _ := json.Marshal([]string{query.Status, query.Scope, query.Search})
+		return string(data)
+	}
+	caseIDs := append([]string(nil), query.CaseIDs...)
+	sort.Strings(caseIDs)
+	unique := caseIDs[:0]
+	for _, caseID := range caseIDs {
+		if len(unique) == 0 || unique[len(unique)-1] != caseID {
+			unique = append(unique, caseID)
+		}
+	}
+	data, _ := json.Marshal(struct {
+		Status  string   `json:"status"`
+		Scope   string   `json:"scope"`
+		Search  string   `json:"search"`
+		CaseIDs []string `json:"case_ids"`
+	}{query.Status, query.Scope, query.Search, unique})
 	return string(data)
 }

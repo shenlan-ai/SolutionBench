@@ -1,0 +1,184 @@
+
+Running 3 tests using 1 worker
+
+
+
+(node:38420) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[1/3] [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1280x720
+  1) [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1280x720 › /solution-templates 
+
+    Error: [
+      {
+        "tag": "BUTTON",
+        "className": "_button_17ol1_79",
+        "circular": true,
+        "radius": "50%",
+        "width": 28,
+        "height": 36,
+        "text": ""
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "circular": true,
+    +     "className": "_button_17ol1_79",
+    +     "height": 36,
+    +     "radius": "50%",
+    +     "tag": "BUTTON",
+    +     "text": "",
+    +     "width": 28,
+    +   },
+    + ]
+
+      1226 |       circularControlSelector
+      1227 |     );
+    > 1228 |   expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
+           |                                                           ^
+      1229 | }
+      1230 |
+      1231 | async function expectCompactContentGeometry(page: Page, scope = page.locator("body")) {
+        at expectCompactInteractionGeometry (D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\e2e\frontend-design-conformance.spec.ts:1228:59)
+        at D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\e2e\frontend-design-conformance.spec.ts:79:9
+        at D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\e2e\frontend-design-conformance.spec.ts:71:7
+
+    Error Context: test-results\frontend-design-conformanc-75622-ign-conformance-at-1280x720-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\frontend-design-conformanc-75622-ign-conformance-at-1280x720-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\frontend-design-conformanc-75622-ign-conformance-at-1280x720-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:36788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/3] [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1440x900
+  2) [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1440x900 › /solution-templates 
+
+    Error: [
+      {
+        "tag": "BUTTON",
+        "className": "_button_17ol1_79",
+        "circular": true,
+        "radius": "50%",
+        "width": 28,
+        "height": 36,
+        "text": ""
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "circular": true,
+    +     "className": "_button_17ol1_79",
+    +     "height": 36,
+    +     "radius": "50%",
+    +     "tag": "BUTTON",
+    +     "text": "",
+    +     "width": 28,
+    +   },
+    + ]
+
+      1226 |       circularControlSelector
+      1227 |     );
+    > 1228 |   expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
+           |                                                           ^
+      1229 | }
+      1230 |
+      1231 | async function expectCompactContentGeometry(page: Page, scope = page.locator("body")) {
+        at expectCompactInteractionGeometry (D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\e2e\frontend-design-conformance.spec.ts:1228:59)
+        at D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\e2e\frontend-design-conformance.spec.ts:79:9
+        at D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\e2e\frontend-design-conformance.spec.ts:71:7
+
+    Error Context: test-results\frontend-design-conformanc-bdea9-ign-conformance-at-1440x900-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\frontend-design-conformanc-bdea9-ign-conformance-at-1440x900-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\frontend-design-conformanc-bdea9-ign-conformance-at-1440x900-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:40204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[3/3] [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1920x1080
+  3) [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1920x1080 › /solution-templates 
+
+    Error: [
+      {
+        "tag": "BUTTON",
+        "className": "_button_17ol1_79",
+        "circular": true,
+        "radius": "50%",
+        "width": 28,
+        "height": 36,
+        "text": ""
+      }
+    ]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "circular": true,
+    +     "className": "_button_17ol1_79",
+    +     "height": 36,
+    +     "radius": "50%",
+    +     "tag": "BUTTON",
+    +     "text": "",
+    +     "width": 28,
+    +   },
+    + ]
+
+      1226 |       circularControlSelector
+      1227 |     );
+    > 1228 |   expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
+           |                                                           ^
+      1229 | }
+      1230 |
+      1231 | async function expectCompactContentGeometry(page: Page, scope = page.locator("body")) {
+        at expectCompactInteractionGeometry (D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\e2e\frontend-design-conformance.spec.ts:1228:59)
+        at D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\e2e\frontend-design-conformance.spec.ts:79:9
+        at D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\e2e\frontend-design-conformance.spec.ts:71:7
+
+    Error Context: test-results\frontend-design-conformanc-02677-gn-conformance-at-1920x1080-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\frontend-design-conformanc-02677-gn-conformance-at-1920x1080-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\frontend-design-conformanc-02677-gn-conformance-at-1920x1080-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  3 failed
+    [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1280x720 
+    [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1440x900 
+    [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1920x1080 

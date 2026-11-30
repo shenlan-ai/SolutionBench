@@ -1,0 +1,10 @@
+timestamp=2026-12-01T00:17:51.5785448+08:00
+gate_source=acceptance/evidence/run-orchestration-integrity-v1/2026-11-30/independent-attempt-4/logs/repository-verify.log
+sha256=a5710b1ff5122ef80ee2671c60df478dbec0e9ff961191c99072395ae1de3f8f
+gate_result=exit 0
+gate_scope=go run ./packages/dev/cmd/solutionbench-dev verify (Attempt 4 full gate; not rerun by Attempt 5)
+line=987   472 passed (57.0m)
+line=1027 ==> govulncheck
+line=1031 No vulnerabilities found.
+line=1039 [acceptance-harness] run_end=2026-11-30T21:22:09.7418498+08:00 exit_code=0 govulncheck_marker_count=1 no_vulnerabilities_count=1
+attempt11_used_as_independent_acceptance=false

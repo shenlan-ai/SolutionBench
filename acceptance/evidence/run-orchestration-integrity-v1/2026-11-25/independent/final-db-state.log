@@ -1,0 +1,11 @@
+date=2026-11-25T16:22:10.6219856+08:00
+migration_and_pool:
+100|15
+pg_stat_activity:
+active|1
+idle|11
+fixture_artifacts:
+trigger=0
+function=0
+sequence=0
+exit_code=0

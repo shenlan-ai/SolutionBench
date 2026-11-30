@@ -216,41 +216,47 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(rows).toHaveCount(1);
       await clearTableConditions(table, nativeLabels);
 
-      const expectCreatedPlanOrder = async () => {
-        const direction = await table
-          .getByRole("columnheader", {
-            name: language === "en" ? "Created" : "创建时间"
-          })
-          .getAttribute("aria-sort");
-        await expectPlanOrder(
-          page,
-          direction === "ascending"
-            ? [labels.plan2, labels.unavailable, labels.plan1, labels.noPlan]
-            : direction === "descending"
-              ? [labels.noPlan, labels.plan1, labels.unavailable, labels.plan2]
-              : [labels.plan1, labels.plan2, labels.unavailable, labels.noPlan]
-        );
+      const createdHeader = table.getByRole("columnheader", {
+        name: language === "en" ? "Created" : "创建时间"
+      });
+      const createdPlans = {
+        ascending: [labels.plan2, labels.unavailable, labels.plan1, labels.noPlan],
+        descending: [labels.noPlan, labels.plan1, labels.unavailable, labels.plan2],
+        none: [labels.plan1, labels.plan2, labels.unavailable, labels.noPlan]
+      } as const;
+      const expectCreatedPlanOrder = async (
+        direction: keyof typeof createdPlans
+      ) => {
+        const planCells = table.locator("tbody tr td:nth-child(8)");
+        await expect.poll(async () => ({
+          direction: await createdHeader.getAttribute("aria-sort"),
+          plans: await planCells.allTextContents()
+        })).toEqual({
+          direction,
+          plans: [...createdPlans[direction]]
+        });
       };
 
       await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
-      await expectCreatedPlanOrder();
+      await expectCreatedPlanOrder("ascending");
       await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
-      await expectCreatedPlanOrder();
+      await expectCreatedPlanOrder("none");
       await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
-      await expectCreatedPlanOrder();
+      await expectCreatedPlanOrder("descending");
 
       const durationHeader = table.getByRole("columnheader", {
         name: language === "en" ? "Run duration" : "运行耗时"
       });
       const durationSort = durationHeader.locator('[data-slot="table-sort"]');
       await durationSort.click();
-      const durationDirection = await durationHeader.getAttribute("aria-sort");
-      await expectPlanOrder(
-        page,
-        durationDirection === "ascending"
-          ? [labels.plan1, labels.plan2, labels.unavailable, labels.noPlan]
-          : [labels.unavailable, labels.plan2, labels.plan1, labels.noPlan]
-      );
+      const planCells = table.locator("tbody tr td:nth-child(8)");
+      await expect.poll(async () => ({
+        direction: await durationHeader.getAttribute("aria-sort"),
+        plans: await planCells.allTextContents()
+      })).toEqual({
+        direction: "descending",
+        plans: [labels.unavailable, labels.plan2, labels.plan1, labels.noPlan]
+      });
 
       await expect(page.locator(".resource-data-table thead")).toContainText(
         language === "en" ? /Benchmark plan/i : "评测计划"

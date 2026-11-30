@@ -1,0 +1,27 @@
+START=2026-11-27T23:33:24.4805889+08:00
+TASK_ID=run-execute:run_c22e74d7ec431f34ce379e381e7f7c22
+{
+  "queue": {
+    "active": 0,
+    "archived": 0,
+    "completed": 12,
+    "failed": 28,
+    "name": "runs",
+    "paused": false,
+    "pending": 0,
+    "retry": 13,
+    "scheduled": 0,
+    "size": 25
+  },
+  "task": {
+    "completed_at": "2026-11-27T23:32:44+08:00",
+    "id": "run-execute:run_c22e74d7ec431f34ce379e381e7f7c22",
+    "last_error": "ERROR: FUN-06 Attempt 2 independent injected transient plan refresh failure (SQLSTATE P0001)",
+    "last_failed_at": "2026-11-27T23:32:17+08:00",
+    "max_retry": 25,
+    "retried": 1,
+    "state": "completed",
+    "type": "run:execute"
+  }
+}
+EXIT_CODE=0

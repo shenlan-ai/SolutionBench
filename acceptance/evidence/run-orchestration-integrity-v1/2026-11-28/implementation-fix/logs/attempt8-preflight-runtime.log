@@ -1,0 +1,21 @@
+date=2026-11-28T15:23:45.1915773+08:00
+NAME                                          IMAGE                                              COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+solutionbench-run-integrity-api-1             solutionbench/api:local                            "/usr/local/bin/solu…"   api             32 seconds ago   Up 19 seconds (healthy)   127.0.0.1:18080->8080/tcp
+solutionbench-run-integrity-minio-1           quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z   "/usr/bin/docker-ent…"   minio           15 hours ago     Up 2 minutes (healthy)    127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+solutionbench-run-integrity-mock-provider-1   solutionbench/mock-provider:local                  "/usr/local/bin/mock…"   mock-provider   33 seconds ago   Up 25 seconds (healthy)   8000/tcp
+solutionbench-run-integrity-postgres-1        postgres:16-alpine                                 "docker-entrypoint.s…"   postgres        15 hours ago     Up 2 minutes (healthy)    127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1           redis:7-alpine                                     "docker-entrypoint.s…"   redis           15 hours ago     Up 2 minutes (healthy)    127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-runner-code-1     solutionbench/runner-code:local                    "python -s -m soluti…"   runner-code     33 seconds ago   Up 25 seconds (healthy)   
+solutionbench-run-integrity-worker-1          solutionbench/worker:local                         "/usr/local/bin/solu…"   worker          29 seconds ago   Up 14 seconds (healthy)   
+-- image ids --
+api sha256:2427a3de358fd57b4beef8895beb0e4f3584f6350cb01c8c26b806ab6036485c running healthy
+worker sha256:fc8a6d6b482eb51226e171a0043d55fcee9c511918d844e083376e5bae233243 running healthy
+runner-code sha256:feb6b2f7202585924187006c1692f8229783211eb4bd1660d8cd7cba2d1eccff running healthy
+mock-provider sha256:fb3f5e1a26c23f03973fcfc8401f4a8039ca55a24a1d690d08ea1758f1a658f9 running healthy
+postgres sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea running healthy
+redis sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf running healthy
+minio sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e running healthy
+-- healthz --
+{"checks":{"artifacts":"ok","database":"ok"},"status":"ok","version":"0.1.0"}
+-- shared redis --
+/solutionbench-redis-1 running healthy

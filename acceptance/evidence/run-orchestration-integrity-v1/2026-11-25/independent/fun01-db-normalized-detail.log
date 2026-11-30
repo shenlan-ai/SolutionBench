@@ -1,0 +1,6 @@
+ type  | normalized_output_text | sql_null_state | json_type 
+-------+------------------------+----------------+-----------
+ jsonb | null                   | not_sql_null   | null
+(1 row)
+
+EXIT_CODE=0

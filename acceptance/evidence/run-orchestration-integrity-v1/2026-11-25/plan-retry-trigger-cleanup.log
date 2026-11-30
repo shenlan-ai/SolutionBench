@@ -1,0 +1,18 @@
+DROP TRIGGER
+DROP FUNCTION
+DROP SEQUENCE
+ ?column?  
+-----------
+ trigger=0
+(1 row)
+
+  ?column?  
+------------
+ function=0
+(1 row)
+
+  ?column?  
+------------
+ sequence=0
+(1 row)
+

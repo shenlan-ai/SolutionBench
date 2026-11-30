@@ -1,0 +1,40 @@
+Pager usage is off.
+                    id                    |  status   | completed_cases | failed_cases | total_cases |         completed_at          |                                                                                                        judge_policy                                                                                                         
+------------------------------------------+-----------+-----------------+--------------+-------------+-------------------------------+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ run_2860986c-7eb9-4980-9fdb-4a02b7397a20 | succeeded |               2 |            0 |           2 | 2026-11-27 16:29:53.612258+00 | {"mode": "pointwise", "version": "llm-judge/v1", "rubric_id": "missing-rubric-fix-run_2860986c-7eb9-4980-9fdb-4a02b7397a20", "judge_solution_ids": ["missing-judge-solution-fix-run_2860986c-7eb9-4980-9fdb-4a02b7397a20"]}
+(1 row)
+
+     type      |  status   |             message              |                   data                    |          created_at           
+---------------+-----------+----------------------------------+-------------------------------------------+-------------------------------
+ run.queued    | queued    | Run queued for execution         | {}                                        | 2026-11-27 16:28:55.899912+00
+ run.started   | running   | Run execution started            | {}                                        | 2026-11-27 16:29:51.547237+00
+ run.progress  | running   |                                  | {"failed_cases": 0, "completed_cases": 1} | 2026-11-27 16:29:53.609097+00
+ run.progress  | running   |                                  | {"failed_cases": 0, "completed_cases": 2} | 2026-11-27 16:29:53.611526+00
+ run.succeeded | succeeded | Run completed in state succeeded | {}                                        | 2026-11-27 16:29:53.615761+00
+ judge.failed  | succeeded | record not found                 | {"error": "record not found"}             | 2026-11-27 16:29:53.618316+00
+(6 rows)
+
+     type      | count 
+---------------+-------
+ judge.failed  |     1
+ run.progress  |     2
+ run.queued    |     1
+ run.started   |     1
+ run.succeeded |     1
+(5 rows)
+
+ judge_results 
+---------------
+             0
+(1 row)
+
+ judge_outbox 
+--------------
+            0
+(1 row)
+
+ case_results 
+--------------
+            2
+(1 row)
+

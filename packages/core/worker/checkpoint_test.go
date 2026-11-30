@@ -31,7 +31,7 @@ func TestCheckpointRestartSkipsSuccessfulCases(t *testing.T) {
 	}
 	solution := model.Solution{ID: "solution", TaskID: task.ID, Provider: model.ProviderHTTP}
 	_, _ = repository.CreateSolution(ctx, solution)
-	run := model.Run{ID: "run", TaskID: task.ID, SolutionID: solution.ID, DatasetVersionID: version.ID, Status: model.RunRunning, IdempotencyKey: "restart", TotalCases: 2}
+	run := model.Run{ID: "run", TaskID: task.ID, SolutionID: solution.ID, DatasetVersionID: version.ID, Status: model.RunRunning, IdempotencyKey: "restart", ConfigurationHash: "sha256:restart", TotalCases: 2}
 	_, err := repository.CreateRun(ctx, run, model.RunEvent{Type: "run.started", Status: model.RunRunning}, model.OutboxMessage{Topic: "run:execute", IdempotencyKey: "restart"})
 	if err != nil {
 		t.Fatal(err)
@@ -79,15 +79,22 @@ func TestUnavailableEvaluationNeverCallsProvider(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	run := model.Run{ID: "run", TaskID: "task", SolutionID: "solution", DatasetVersionID: "dsv", PlanID: "plan", Status: model.RunQueued, IdempotencyKey: "unavailable"}
+	run := model.Run{ID: "run", TaskID: "task", SolutionID: "solution", DatasetVersionID: "dsv", PlanID: "plan", Status: model.RunQueued, IdempotencyKey: "unavailable", ConfigurationHash: "sha256:unavailable"}
 	_, err = repository.CreateRun(ctx, run, model.RunEvent{Type: "run.queued", Status: model.RunQueued}, model.OutboxMessage{IdempotencyKey: "unavailable"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	provider := &checkpointProvider{}
 	service := Service{Repository: repository, Providers: fakeFactory{provider: provider}, MediaRoot: t.TempDir()}
-	if err := service.ProcessRun(ctx, run.ID); err == nil {
-		t.Fatal("unavailable method accepted")
+	if err := service.ProcessRun(ctx, run.ID); err != nil {
+		t.Fatalf("ProcessRun() error = %v", err)
+	}
+	failed, err := repository.GetRun(ctx, run.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if failed.Status != model.RunFailed {
+		t.Fatalf("run status = %s, want failed", failed.Status)
 	}
 	if provider.calls.Load() != 0 {
 		t.Fatal("provider was called")

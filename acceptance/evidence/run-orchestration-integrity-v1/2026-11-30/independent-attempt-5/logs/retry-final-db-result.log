@@ -1,0 +1,6 @@
+command=docker exec -i ... psql -f retry-final-query.sql
+execution_id=planexec_c0a3b737f00d99be4fd2644b24827048
+run_id=run_a9dd2325ee5869a9cac60a61295874e5
+output:
+Pager usage is off.                     id                     |  status   | item_count | started_at |         completed_at          | rows_with_completed_at | distinct_completed_at |                run_id                | run_status |       run_completed_at         -------------------------------------------+-----------+------------+------------+-------------------------------+------------------------+-----------------------+--------------------------------------+------------+-------------------------------  planexec_c0a3b737f00d99be4fd2644b24827048 | succeeded |          1 |            | 2026-11-30 15:52:22.198724+00 |                      1 |                     1 | run_a9dd2325ee5869a9cac60a61295874e5 | succeeded  | 2026-11-30 15:51:34.046256+00 (1 row)   trigger_attempts | is_called  ------------------+-----------                 2 | t (1 row)     entity   | count  ------------+-------  run_events |     5 (1 row)   entity | count  --------+-------  outbox |     1 (1 row) 
+exit_code=0

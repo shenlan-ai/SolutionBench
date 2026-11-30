@@ -70,6 +70,12 @@ for (const language of ["zh-CN", "en"] as const) {
       await table.locator('[data-slot="table-filter-trigger"]').click();
       const filterDialog = page.getByRole("dialog");
       await filterDialog
+        .locator('[data-slot="filter-field"] [data-slot="select-trigger"]')
+        .click();
+      await page
+        .getByRole("option", { name: en ? "Evaluation method" : "评测方法", exact: true })
+        .click();
+      await filterDialog
         .locator('[data-slot="filter-value"] [data-slot="select-trigger"]')
         .click();
       await expect(page.getByRole("option")).toHaveCount(4);
@@ -82,7 +88,8 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(drawer.getByRole("heading", { name: en ? "Basic information" : "基本信息", exact: true })).toBeVisible();
       await drawer.getByRole("textbox", { name: en ? "Unique ID" : "唯一 ID", exact: true }).fill("plugin-test");
       await drawer.getByRole("textbox", { name: en ? "Name" : "名称", exact: true }).fill("Plugin test");
-      await drawer.getByRole("button", { name: en ? /Evaluation method$/ : /评测方法$/ }).click();
+      const diagnosticMethod = drawer.getByRole("button", { name: en ? /Evaluation method$/ : /评测方法$/ });
+      await diagnosticMethod.click();
       await expect(page.getByRole("option")).toHaveCount(4);
       await expect(page.getByRole("option", { name: /Python|Performance and cost|性能与成本/ })).toHaveCount(0);
       await page.getByRole("option", { name: en ? "Metric plugin" : "指标插件", exact: true }).click();
@@ -242,7 +249,7 @@ for (const language of ["zh-CN", "en"] as const) {
       const metricsList = drawer.locator(".template-metric-list");
       const metricsTable = directTable(metricsList);
       await expect(metricsTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Metric name" : "指标名称");
-      await expect(metricsTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
+      await expect(metricsTable.locator('[data-slot="search-field-trigger"]').first()).toBeVisible();
       await expect(metricsTable.locator('[data-slot="table-filter-trigger"]').first()).toBeVisible();
       await expect(drawer.locator(".template-metric-properties")).toHaveCount(0);
       const editMetric = drawer.getByRole("button", { name: en ? "Edit metric total_tokens" : "编辑指标 total_tokens", exact: true });
@@ -261,7 +268,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(modal.locator('.field-list-expand[aria-expanded="false"]')).toHaveCount(0);
       const fieldTable = directTable(list);
       await expect(fieldTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Field name" : "字段名称");
-      await expect(fieldTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
+      await expect(fieldTable.locator('[data-slot="search-field-trigger"]').first()).toBeVisible();
       for (const name of en ? ["Metric scope", "Error handling"] : ["指标范围", "异常处理方式"]) {
         const row = list.locator("[data-field-list-main-row]").filter({ has: page.getByText(name, { exact: true }) });
         await expect(row.locator(".field-list-lock")).toHaveCount(1);
@@ -366,7 +373,7 @@ for (const language of ["zh-CN", "en"] as const) {
       const mapping = dialog.locator(".parameter-output-mapping");
       const mappingTable = directTable(mapping);
       await expect(mappingTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Task output field" : "任务输出字段");
-      await expect(mappingTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
+      await expect(mappingTable.locator('[data-slot="search-field-trigger"]').first()).toBeVisible();
       await mapping.getByRole("button", { name: en ? "Add output mapping" : "添加输出映射", exact: true }).click();
       await expect(mapping.getByRole("button", { name: en ? "Add output mapping" : "添加输出映射", exact: true })).toHaveCount(0);
       await mapping.getByRole("textbox", { name: en ? "Provider response path or mapping expression" : "服务响应路径或映射表达式", exact: true }).last().fill("$.response.tokens");
@@ -928,7 +935,7 @@ for (const language of ["zh-CN", "en"] as const) {
       const parameterList = dialog.locator(".parameter-editor-list");
       const parameterTable = directTable(parameterList);
       await expect(parameterTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Parameter name" : "参数名称");
-      await expect(parameterTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
+      await expect(parameterTable.locator('[data-slot="search-field-trigger"]').first()).toBeVisible();
       const row = (name: string) => dialog.locator(`[data-parameter-editor="${name}"]`);
       const label = (zh: string, english: string) => en ? english : zh;
       const header = (name: string) => row(name).locator("xpath=ancestor::*[@data-field-list-main-row][1]");
@@ -1209,6 +1216,7 @@ for (const language of ["zh-CN", "en"] as const) {
         await page.goto(`/${kind}/${resource.id}${resource.version ? `?version=${resource.version}` : ""}`);
         const drawer = page.getByRole("dialog");
         const trigger = drawer.getByRole("button", { name: en ? "Delete" : "删除", exact: true });
+        await expect(trigger).toBeVisible({ timeout: 30000 });
         await trigger.click();
         const popup = page.getByRole("alertdialog");
         await expect(popup).toBeVisible();
@@ -2025,7 +2033,7 @@ test("renders the metric authoring list through one native SlTable surface", asy
   const table = directTable(list);
   await expect(table.locator('[data-slot="table-head"] th').first()).toHaveText("指标名称");
   await expect(list.locator("table")).toHaveCount(1);
-  await expect(table.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
+  await expect(table.locator('[data-slot="search-field-trigger"]').first()).toBeVisible();
   await expect(table.locator('[data-slot="table-filter-trigger"]').first()).toBeVisible();
 });
 
@@ -2247,6 +2255,7 @@ async function expectSelectValuesCentered(
   root: import("@playwright/test").Page | import("@playwright/test").Locator
 ) {
   const triggers = root.locator('[data-slot="select-trigger"]:visible');
+  await expect(triggers.first()).toBeVisible();
   const count = await triggers.count();
   expect(count).toBeGreaterThan(0);
 
@@ -3574,7 +3583,7 @@ test("uses Shenlan UI controls for every visible search and select field", async
   ]) {
     await page.goto(path);
     await expect(
-      page.locator('.resource-data-table [data-slot="table-search-trigger"]').first()
+      page.locator('.resource-data-table [data-slot="search-field-trigger"]').first()
     ).toBeVisible();
     const visibleNativeSelects = await page.locator("select:visible").evaluateAll((elements) =>
       elements.filter(
@@ -3743,7 +3752,7 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
   await page.keyboard.press("Tab");
   await search.focus();
   const searchFocus = await search.evaluate((input) => {
-    const group = input.closest('[data-slot="table-search-form"]')!;
+    const group = input.closest('[data-slot="table-search"]')!;
     const inputStyle = getComputedStyle(input);
     const groupStyle = getComputedStyle(group);
     return {
@@ -3776,7 +3785,7 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
   await clear.evaluate((button) => button.focus());
   const clearFocus = await clear.evaluate((button) => {
     const style = getComputedStyle(button);
-    const group = button.closest('[data-slot="table-search-form"]')!;
+    const group = button.closest('[data-slot="table-search"]')!;
     return {
       outlineWidth: style.outlineWidth,
       outlineStyle: style.outlineStyle,
@@ -4214,7 +4223,7 @@ test("matches the inspected SaaS drawer composition across languages and widths"
     await expect(page).toHaveURL(/\/solution-templates$/);
     const table = page.locator(".resource-data-table");
     await openTableSearch(table, tableLabels["zh-CN"]);
-    const search = table.locator('[data-slot="table-search-form"]');
+    const search = table.locator('[data-slot="table-search"]');
     const filter = table.locator('[data-slot="table-filter-trigger"]');
     const searchBox = await search.boundingBox();
     const filterBox = await filter.boundingBox();

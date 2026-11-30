@@ -175,7 +175,7 @@ func TestVerticalSliceResourcesAndSSERecovery(t *testing.T) {
 	started.CompletedCases = len(cases)
 	started.CompletedAt = &completedAt
 	started.Summary = summary
-	if err := api.repository.CompleteRun(
+	if _, err := api.repository.CompleteRun(
 		context.Background(),
 		started,
 		results,
@@ -542,7 +542,7 @@ func TestDatasetFormatAdaptersAndGovernance(t *testing.T) {
 	)
 }
 
-func postJSON(t *testing.T, url string, body any, wantStatus int) map[string]any {
+func postJSON(t *testing.T, url string, body any, wantStatus int, headers ...http.Header) map[string]any {
 	t.Helper()
 	var payload []byte
 	if body != nil {
@@ -557,6 +557,13 @@ func postJSON(t *testing.T, url string, body any, wantStatus int) map[string]any
 		t.Fatal(err)
 	}
 	request.Header.Set("Content-Type", "application/json")
+	for _, header := range headers {
+		for key, values := range header {
+			for _, value := range values {
+				request.Header.Add(key, value)
+			}
+		}
+	}
 	response, err := http.DefaultClient.Do(request)
 	if err != nil {
 		t.Fatal(err)

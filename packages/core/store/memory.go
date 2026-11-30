@@ -338,10 +338,55 @@ func (repository *MemoryRepository) CreateRun(
 	event model.RunEvent,
 	outbox model.OutboxMessage,
 ) (model.Run, error) {
+	if err := validateRunIdempotencyInput(run); err != nil {
+		return model.Run{}, err
+	}
+	repository.mu.Lock()
+	defer repository.mu.Unlock()
+	return repository.createRunLocked(run, event, outbox)
+}
+
+func (repository *MemoryRepository) CreateRunWithCandidateSnapshot(
+	_ context.Context,
+	snapshot model.CandidateSnapshot,
+	run model.Run,
+	event model.RunEvent,
+	outbox model.OutboxMessage,
+) (model.Run, error) {
+	if err := validateRunIdempotencyInput(run); err != nil {
+		return model.Run{}, err
+	}
 	repository.mu.Lock()
 	defer repository.mu.Unlock()
 	if existingID, ok := repository.runByKey[run.IdempotencyKey]; ok {
-		return repository.runs[existingID], nil
+		existing := repository.runs[existingID]
+		if run.ConfigurationHash == "" || existing.ConfigurationHash == "" || run.ConfigurationHash != existing.ConfigurationHash {
+			return model.Run{}, fmt.Errorf("%w: idempotency key has a different configuration", ErrConflict)
+		}
+		return existing, nil
+	}
+	if _, exists := repository.runs[run.ID]; exists {
+		return model.Run{}, ErrConflict
+	}
+	storedSnapshot, err := repository.createCandidateSnapshotLocked(snapshot)
+	if err != nil {
+		return model.Run{}, err
+	}
+	run.CandidateSnapshotID = storedSnapshot.ID
+	return repository.createRunLocked(run, event, outbox)
+}
+
+func (repository *MemoryRepository) createRunLocked(
+	run model.Run,
+	event model.RunEvent,
+	outbox model.OutboxMessage,
+) (model.Run, error) {
+	if existingID, ok := repository.runByKey[run.IdempotencyKey]; ok {
+		existing := repository.runs[existingID]
+		if existing.ConfigurationHash == "" || run.ConfigurationHash != existing.ConfigurationHash {
+			return model.Run{}, fmt.Errorf("%w: idempotency key has a different configuration", ErrConflict)
+		}
+		return existing, nil
 	}
 	if _, exists := repository.runs[run.ID]; exists {
 		return model.Run{}, ErrConflict
@@ -442,15 +487,46 @@ func (repository *MemoryRepository) UpdateRunProgress(
 	if !ok {
 		return ErrNotFound
 	}
+	if run.Status != model.RunRunning {
+		return fmt.Errorf("%w: current status is %s", ErrInvalidState, run.Status)
+	}
 	run.CompletedCases = completed
 	run.FailedCases = failed
 	repository.runs[runID] = run
-	event.RunID = runID
+	event = prepareRunProgressEvent(event, runID)
 	event.ID = repository.nextEventID + 1
 	repository.nextEventID = event.ID
-	event.CreatedAt = time.Now().UTC()
 	repository.events[runID] = append(repository.events[runID], event)
 	return nil
+}
+
+func (repository *MemoryRepository) CancelRun(
+	_ context.Context,
+	runID string,
+	event model.RunEvent,
+) (model.Run, error) {
+	repository.mu.Lock()
+	defer repository.mu.Unlock()
+	run, ok := repository.runs[runID]
+	if !ok {
+		return model.Run{}, ErrNotFound
+	}
+	if run.Status != model.RunQueued && run.Status != model.RunRunning {
+		return model.Run{}, fmt.Errorf("%w: current status is %s", ErrInvalidState, run.Status)
+	}
+	now := time.Now().UTC()
+	run.Status = model.RunCancelled
+	run.CompletedAt = &now
+	repository.runs[runID] = run
+	event.RunID = runID
+	event.Status = model.RunCancelled
+	event.ID = repository.nextEventID + 1
+	repository.nextEventID = event.ID
+	if event.CreatedAt.IsZero() {
+		event.CreatedAt = now
+	}
+	repository.events[runID] = append(repository.events[runID], event)
+	return run, nil
 }
 
 func (repository *MemoryRepository) CompleteRun(
@@ -459,30 +535,44 @@ func (repository *MemoryRepository) CompleteRun(
 	results []model.CaseResult,
 	metrics []model.MetricResult,
 	event model.RunEvent,
-) error {
+) (bool, error) {
 	repository.mu.Lock()
 	defer repository.mu.Unlock()
 	existing, ok := repository.runs[run.ID]
 	if !ok {
-		return ErrNotFound
-	}
-	if !model.CanTransitionRun(existing.Status, run.Status) {
-		return fmt.Errorf("%w: %s -> %s", ErrInvalidState, existing.Status, run.Status)
+		return false, ErrNotFound
 	}
 	if model.IsTerminalRunStatus(existing.Status) {
-		return nil
+		return false, nil
+	}
+	if run.Status != model.RunSucceeded && run.Status != model.RunFailed && run.Status != model.RunCancelled {
+		return false, fmt.Errorf("%w: completion status %s is not terminal", ErrInvalidState, run.Status)
+	}
+	if !model.CanTransitionRun(existing.Status, run.Status) {
+		return false, fmt.Errorf("%w: %s -> %s", ErrInvalidState, existing.Status, run.Status)
+	}
+	preparedResults := make([]model.CaseResult, len(results))
+	for index, result := range results {
+		prepared, err := prepareCaseResult(result)
+		if err != nil {
+			return false, err
+		}
+		preparedResults[index] = prepared
 	}
 	now := time.Now().UTC()
-	run.CompletedAt = &now
+	if run.CompletedAt == nil {
+		run.CompletedAt = &now
+	}
 	repository.runs[run.ID] = run
-	repository.caseResults[run.ID] = append([]model.CaseResult(nil), results...)
+	repository.caseResults[run.ID] = preparedResults
 	repository.metrics[run.ID] = append([]model.MetricResult(nil), metrics...)
 	event.RunID = run.ID
+	event.Status = run.Status
 	event.ID = repository.nextEventID + 1
 	repository.nextEventID = event.ID
 	event.CreatedAt = now
 	repository.events[run.ID] = append(repository.events[run.ID], event)
-	return nil
+	return true, nil
 }
 
 func (repository *MemoryRepository) ListCaseResults(
@@ -703,6 +793,9 @@ func (repository *MemoryRepository) AppendEvent(
 	_ context.Context,
 	event model.RunEvent,
 ) (model.RunEvent, error) {
+	if event.Data == nil {
+		event.Data = map[string]any{}
+	}
 	repository.mu.Lock()
 	defer repository.mu.Unlock()
 	if _, ok := repository.runs[event.RunID]; !ok {

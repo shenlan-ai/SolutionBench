@@ -1,0 +1,22 @@
+timestamp=2026-11-30T23:46:14.5934935+08:00
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+api_image_id=sha256:988d406621fd49568c5e42b220dd537860801559d20bcbdb551c75014965b653
+api_created=2026-11-30T09:33:37.212399958Z
+api_version=attempt3-c16b9e7-worktree
+worker_image_id=sha256:dc1febfeac19fd0822dfbdfa181eec121ffd47502202ca15b14536eade293435
+worker_created=11/30/2026 09:33:41
+worker_version=attempt3-c16b9e7-worktree
+relevant_source_mtimes:
+
+FullName                                                                            LastWriteTime
+--------                                                                            -------------
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\api\server\runs.go         2026/11/25 15:43:15
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\api\server\app.go          2026/11/24 16:53:37
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\worker\service.go 2026/11/28 0:17:41
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\worker\judge.go   2026/11/25 6:09:51
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\store\postgres.go 2026/11/28 0:18:03
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\Dockerfile.api                  2026/11/27 18:45:40
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\Dockerfile.worker               2026/11/27 18:45:40
+
+
+decision=Reused existing API/Worker images: both build timestamps postdate all directly relevant source mtimes; no rebuild performed.

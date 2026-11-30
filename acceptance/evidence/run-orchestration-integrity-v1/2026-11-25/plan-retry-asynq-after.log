@@ -1,0 +1,24 @@
+{
+  "queue": {
+    "active": 0,
+    "archived": 0,
+    "completed": 14,
+    "failed": 12,
+    "name": "runs",
+    "paused": false,
+    "pending": 0,
+    "retry": 2,
+    "scheduled": 0,
+    "size": 16
+  },
+  "task": {
+    "completed_at": "2026-11-25T15:57:37+08:00",
+    "id": "run-execute:run_69b4c2774221f621be0a36ab6596845e",
+    "last_error": "ERROR: FUN injected transient plan refresh failure (SQLSTATE P0001)",
+    "last_failed_at": "2026-11-25T15:56:54+08:00",
+    "max_retry": 25,
+    "retried": 1,
+    "state": "completed",
+    "type": "run:execute"
+  }
+}

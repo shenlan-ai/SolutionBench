@@ -14,7 +14,7 @@ func TestDispatcherPublishesAndRetries(t *testing.T) {
 	t.Parallel()
 
 	repository := store.NewMemoryRepository()
-	run := model.Run{ID: "run_1", IdempotencyKey: "idem"}
+	run := model.Run{ID: "run_1", IdempotencyKey: "idem", ConfigurationHash: "sha256:outbox"}
 	if _, err := repository.CreateRun(
 		context.Background(),
 		run,

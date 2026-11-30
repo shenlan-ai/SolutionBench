@@ -37,6 +37,9 @@ for (const language of ["zh-CN", "en"] as const) {
       const errors: string[] = [];
       page.on("pageerror", error => errors.push(error.message));
       await page.goto("/runs");
+      const runsTable = page.locator(".run-records-table [data-slot='table']");
+      await expect(runsTable).toHaveAttribute("data-state", "ready");
+      await expect(page.locator(".resource-data-table tbody tr").first()).toBeVisible();
       const statusHelp = page.getByRole("button", {
         name: en ? "Help: Run status" : "帮助：运行状态",
         exact: true

@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"fmt"
 	"sort"
 	"time"
 
@@ -14,6 +15,15 @@ func (repository *MemoryRepository) CreateCandidateSnapshot(
 ) (model.CandidateSnapshot, error) {
 	repository.mu.Lock()
 	defer repository.mu.Unlock()
+	return repository.createCandidateSnapshotLocked(snapshot)
+}
+
+func (repository *MemoryRepository) createCandidateSnapshotLocked(
+	snapshot model.CandidateSnapshot,
+) (model.CandidateSnapshot, error) {
+	if snapshot.ID == "" || snapshot.SolutionID == "" || snapshot.ContentHash == "" {
+		return model.CandidateSnapshot{}, fmt.Errorf("%w: candidate snapshot id, solution id, and content hash are required", ErrConflict)
+	}
 	for _, existing := range repository.snapshots {
 		if existing.SolutionID == snapshot.SolutionID && existing.ContentHash == snapshot.ContentHash {
 			return existing, nil
@@ -129,6 +139,9 @@ func (repository *MemoryRepository) CreatePlanExecution(
 	if _, exists := repository.runGroups[group.ID]; exists {
 		return model.PlanExecution{}, ErrConflict
 	}
+	if err := validatePlanExecutionPayload(execution, group, items, runs, events, outbox); err != nil {
+		return model.PlanExecution{}, err
+	}
 	for index := range runs {
 		if _, exists := repository.runs[runs[index].ID]; exists {
 			return model.PlanExecution{}, ErrConflict
@@ -197,8 +210,18 @@ func (repository *MemoryRepository) UpdatePlanExecutionStatus(
 	if !ok {
 		return ErrNotFound
 	}
+	if execution.Status == status {
+		if model.IsTerminalPlanExecutionStatus(status) && execution.CompletedAt == nil && completedAt != nil {
+			execution.CompletedAt = completedAt
+			repository.executions[id] = execution
+		}
+		return nil
+	}
+	if model.IsTerminalPlanExecutionStatus(execution.Status) {
+		return fmt.Errorf("%w: terminal plan execution %s cannot transition to %s", ErrInvalidState, execution.Status, status)
+	}
 	execution.Status = status
-	if completedAt != nil {
+	if completedAt != nil && model.IsTerminalPlanExecutionStatus(status) && execution.CompletedAt == nil {
 		execution.CompletedAt = completedAt
 	}
 	repository.executions[id] = execution
@@ -247,6 +270,8 @@ func (repository *MemoryRepository) ListPlanMatrixItems(
 	for index := range items {
 		if run, ok := repository.runs[items[index].RunID]; ok {
 			items[index].Status = run.Status
+		} else {
+			items[index].Status = ""
 		}
 	}
 	return items, nil
@@ -552,6 +577,13 @@ func (repository *MemoryRepository) AppendOutbox(
 ) (model.OutboxMessage, error) {
 	repository.mu.Lock()
 	defer repository.mu.Unlock()
+	if message.IdempotencyKey != "" {
+		for _, existing := range repository.outbox {
+			if existing.IdempotencyKey == message.IdempotencyKey {
+				return existing, nil
+			}
+		}
+	}
 	message.ID = repository.nextOutboxID + 1
 	repository.nextOutboxID = message.ID
 	if message.CreatedAt.IsZero() {

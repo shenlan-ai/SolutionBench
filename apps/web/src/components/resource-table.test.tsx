@@ -260,8 +260,12 @@ describe("ResourceTable native query adapter", () => {
     await within(dialog).findByRole("button", { name: "应用筛选" });
     expect(dialog).toHaveTextContent("等于");
     expect(dialog).not.toHaveTextContent("equals");
+
+    await user.click(within(dialog).getByRole("button", { name: /^字段/ }));
+    await user.click(await screen.findByRole("option", { name: "状态" }));
+    await user.click(await within(dialog).findByRole("button", { name: /^值/ }));
+    await user.click(await screen.findByRole("option", { name: "已保存" }));
     await user.click(within(dialog).getByRole("button", { name: "应用筛选" }));
-    await user.click(within(dialog).getByRole("button", { name: "应用筛选条件" }));
 
     await waitFor(() => expect(rowText(container)).toEqual(["Alpha", "Gamma", "Delta"]));
     expect(container.querySelector('[data-page-count="1"]')).not.toBeNull();

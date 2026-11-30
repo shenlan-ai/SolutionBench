@@ -1,0 +1,16 @@
+start=2026-12-01T00:02:17.3629672+08:00
+command=docker exec -i solutionbench-run-integrity-postgres-1 psql -U solutionbench -d solutionbench_ri -f retry-trigger-cleanup.sql
+output:
+Pager usage is off.
+DROP TRIGGER
+DROP FUNCTION
+DROP SEQUENCE
+         check          | count 
+------------------------+-------
+ trigger_after_cleanup  |     0
+ function_after_cleanup |     0
+ sequence_after_cleanup |     0
+(3 rows)
+
+exit_code=0
+end=2026-12-01T00:02:17.5041546+08:00

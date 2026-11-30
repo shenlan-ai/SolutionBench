@@ -157,7 +157,7 @@ func TestPlanExecutionSnapshotAndDecisionReport(t *testing.T) {
 			{ID: fmt.Sprintf("result-%d-a", index), RunID: runID, CaseID: cases[0].ID, Status: "succeeded", LatencyMS: 100},
 			{ID: fmt.Sprintf("result-%d-b", index), RunID: runID, CaseID: cases[1].ID, Status: "succeeded", LatencyMS: 200},
 		}
-		if err := api.repository.CompleteRun(ctx, run, results, nil, model.RunEvent{}); err != nil {
+		if _, err := api.repository.CompleteRun(ctx, run, results, nil, model.RunEvent{}); err != nil {
 			t.Fatal(err)
 		}
 	}

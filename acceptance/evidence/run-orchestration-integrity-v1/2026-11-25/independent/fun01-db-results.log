@@ -1,0 +1,6 @@
+ status | error_class |      error_code      | error_retryable | normalized_output_is_null |     raw_output     
+--------+-------------+----------------------+-----------------+---------------------------+--------------------
+ failed | invalid     | output_schema_failed | false           | f                         | {"label": "other"}
+(1 row)
+
+EXIT_CODE=0

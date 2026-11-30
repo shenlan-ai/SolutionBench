@@ -1,0 +1,8 @@
+FROM solutionbench/api:local
+ARG VERSION=attempt3-c16b9e7-worktree
+LABEL org.opencontainers.image.version=$VERSION
+USER root
+COPY --chmod=0755 bin/solutionbench-api-linux-amd64 /usr/local/bin/solutionbench-api
+USER solutionbench
+EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/solutionbench-api"]

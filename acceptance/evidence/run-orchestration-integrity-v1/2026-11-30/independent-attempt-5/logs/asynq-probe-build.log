@@ -1,0 +1,5 @@
+start=2026-11-30T23:51:26.1004476+08:00
+command=go build -o acceptance/evidence/run-orchestration-integrity-v1/2026-11-30/independent-attempt-5/bin/asynq-probe.exe acceptance/evidence/run-orchestration-integrity-v1/2026-11-30/independent-attempt-5/probes/asynq/main.go
+output=
+exit_code=0
+end=2026-11-30T23:51:31.5753739+08:00

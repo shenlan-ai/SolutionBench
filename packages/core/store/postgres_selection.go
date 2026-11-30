@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"time"
 
 	"gorm.io/gorm"
@@ -11,22 +12,113 @@ import (
 	"github.com/shenlan-ai/SolutionBench/packages/core/model"
 )
 
+var errRunIdempotentReplay = errors.New("run idempotency replay")
+
 func (repository *PostgresRepository) CreateCandidateSnapshot(
 	ctx context.Context,
 	snapshot model.CandidateSnapshot,
 ) (model.CandidateSnapshot, error) {
+	stored, err := insertCandidateSnapshot(repository.db.WithContext(ctx), snapshot)
+	return stored, translateError(err)
+}
+
+func insertCandidateSnapshot(
+	tx *gorm.DB,
+	snapshot model.CandidateSnapshot,
+) (model.CandidateSnapshot, error) {
+	if snapshot.ID == "" || snapshot.SolutionID == "" || snapshot.ContentHash == "" {
+		return model.CandidateSnapshot{}, fmt.Errorf("%w: candidate snapshot id, solution id, and content hash are required", ErrConflict)
+	}
+	if snapshot.CostModel == nil {
+		snapshot.CostModel = map[string]any{}
+	}
+	if snapshot.Dependencies == nil {
+		snapshot.Dependencies = []string{}
+	}
 	var existing model.CandidateSnapshot
-	err := repository.db.WithContext(ctx).
-		Where("solution_id = ? AND content_hash = ?", snapshot.SolutionID, snapshot.ContentHash).
-		First(&existing).Error
-	if err == nil {
+	result := tx.Raw(`
+		INSERT INTO candidate_snapshots (
+			id, solution_id, task_id, name, version, provider, model, endpoint, endpoint_version,
+			deployment_hash, manifest_hash, prompt_hash, postprocess_hash, environment_hash,
+			cost_model, region, dependencies, manifest, content_hash, created_at
+		) VALUES (
+			?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb, ?, ?::jsonb, ?::jsonb, ?, ?
+		)
+		ON CONFLICT (solution_id, content_hash) DO NOTHING
+		RETURNING *
+	`,
+		snapshot.ID,
+		snapshot.SolutionID,
+		snapshot.TaskID,
+		snapshot.Name,
+		snapshot.Version,
+		snapshot.Provider,
+		snapshot.Model,
+		snapshot.Endpoint,
+		snapshot.EndpointVersion,
+		snapshot.DeploymentHash,
+		snapshot.ManifestHash,
+		snapshot.PromptHash,
+		snapshot.PostprocessHash,
+		snapshot.EnvironmentHash,
+		marshalValue(snapshot.CostModel),
+		snapshot.Region,
+		marshalValue(snapshot.Dependencies),
+		marshalValue(snapshot.Manifest),
+		snapshot.ContentHash,
+		snapshot.CreatedAt,
+	).Scan(&existing)
+	if result.Error != nil {
+		return model.CandidateSnapshot{}, result.Error
+	}
+	if result.RowsAffected == 1 {
 		return existing, nil
 	}
-	if err != nil && !errors.Is(err, gorm.ErrRecordNotFound) {
-		return model.CandidateSnapshot{}, translateError(err)
+	if err := tx.
+		Where("solution_id = ? AND content_hash = ?", snapshot.SolutionID, snapshot.ContentHash).
+		First(&existing).Error; err != nil {
+		return model.CandidateSnapshot{}, err
 	}
-	err = repository.db.WithContext(ctx).Create(&snapshot).Error
-	return snapshot, translateError(err)
+	return existing, nil
+}
+
+func (repository *PostgresRepository) CreateRunWithCandidateSnapshot(
+	ctx context.Context,
+	snapshot model.CandidateSnapshot,
+	run model.Run,
+	event model.RunEvent,
+	outbox model.OutboxMessage,
+) (model.Run, error) {
+	if err := validateRunIdempotencyInput(run); err != nil {
+		return model.Run{}, err
+	}
+	if snapshot.ID == "" || snapshot.SolutionID == "" || snapshot.ContentHash == "" {
+		return model.Run{}, fmt.Errorf("%w: candidate snapshot id, solution id, and content hash are required", ErrConflict)
+	}
+	var created model.Run
+	err := repository.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		storedSnapshot, err := insertCandidateSnapshot(tx, snapshot)
+		if err != nil {
+			return err
+		}
+		run.CandidateSnapshotID = storedSnapshot.ID
+		var inserted bool
+		created, inserted, err = insertRun(tx, run, event, outbox)
+		if err != nil {
+			return err
+		}
+		if !inserted {
+			return errRunIdempotentReplay
+		}
+		return nil
+	})
+	if errors.Is(err, errRunIdempotentReplay) {
+		return created, nil
+	}
+	if err != nil {
+		return model.Run{}, translateError(err)
+	}
+	return created, nil
 }
 
 func (repository *PostgresRepository) GetCandidateSnapshot(
@@ -128,6 +220,9 @@ func (repository *PostgresRepository) CreatePlanExecution(
 			execution = existing
 			return nil
 		}
+		if err := validatePlanExecutionPayload(execution, group, items, runs, events, outbox); err != nil {
+			return err
+		}
 		if err := tx.Exec(`
 			INSERT INTO run_groups (id, name, task_id, tags, baseline_run_id, created_at, updated_at)
 			VALUES (?, ?, ?, ?::jsonb, NULL, ?, ?)
@@ -191,10 +286,8 @@ func (repository *PostgresRepository) CreatePlanExecution(
 			if err := insertRunEvent(tx, event, run.ID); err != nil {
 				return err
 			}
-			if index < len(outbox) {
-				if err := insertOutbox(tx, outbox[index]); err != nil {
-					return err
-				}
+			if err := insertOutbox(tx, outbox[index]); err != nil {
+				return err
 			}
 		}
 		if group.BaselineRunID != "" {
@@ -272,17 +365,34 @@ func (repository *PostgresRepository) UpdatePlanExecutionStatus(
 	status model.PlanExecutionStatus,
 	completedAt *time.Time,
 ) error {
-	result := repository.db.WithContext(ctx).
-		Model(&model.PlanExecution{}).
-		Where("id = ?", id).
-		Updates(map[string]any{"status": status, "completed_at": completedAt})
-	if result.Error != nil {
-		return translateError(result.Error)
-	}
-	if result.RowsAffected == 0 {
-		return ErrNotFound
-	}
-	return nil
+	return translateError(repository.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var execution model.PlanExecution
+		if err := tx.Raw("SELECT * FROM plan_executions WHERE id = ? FOR UPDATE", id).Scan(&execution).Error; err != nil {
+			return err
+		}
+		if execution.ID == "" {
+			return ErrNotFound
+		}
+		if execution.Status == status {
+			if model.IsTerminalPlanExecutionStatus(status) && execution.CompletedAt == nil && completedAt != nil {
+				return tx.Exec("UPDATE plan_executions SET completed_at = ? WHERE id = ?", completedAt, id).Error
+			}
+			return nil
+		}
+		if model.IsTerminalPlanExecutionStatus(execution.Status) {
+			return fmt.Errorf("%w: terminal plan execution %s cannot transition to %s", ErrInvalidState, execution.Status, status)
+		}
+		effectiveCompletedAt := execution.CompletedAt
+		if model.IsTerminalPlanExecutionStatus(status) && effectiveCompletedAt == nil {
+			effectiveCompletedAt = completedAt
+		}
+		return tx.Exec(
+			"UPDATE plan_executions SET status = ?, completed_at = ? WHERE id = ?",
+			status,
+			effectiveCompletedAt,
+			id,
+		).Error
+	}))
 }
 
 func (repository *PostgresRepository) FindPlanExecutionByIdempotencyKey(
@@ -316,7 +426,7 @@ func (repository *PostgresRepository) ListPlanMatrixItems(
 		Raw(`SELECT m.id, m.execution_id, m.plan_id, m.solution_id,
             m.candidate_snapshot_id, m.run_id, m.repetition, m.random_seed,
             m.slice, m.cold_start, r.status, m.created_at
-            FROM plan_matrix_items m JOIN runs r ON r.id = m.run_id
+            FROM plan_matrix_items m LEFT JOIN runs r ON r.id = m.run_id
             WHERE m.execution_id = ? ORDER BY m.solution_id ASC, m.repetition ASC`, executionID).
 		Scan(&items).Error
 	return items, translateError(err)

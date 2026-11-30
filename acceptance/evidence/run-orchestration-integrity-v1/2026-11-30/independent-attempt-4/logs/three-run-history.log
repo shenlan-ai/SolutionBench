@@ -1,0 +1,36 @@
+Independent Acceptance Attempt 4 - mandatory verify three-run history
+Generated: 2026-11-30T23:12:35.9143635+08:00
+Tested revision: c16b9e7588d6918e2ed2b24de68567e8cf201923 plus dirty worktree
+Command in every complete run: go run ./packages/dev/cmd/solutionbench-dev verify
+Command-level budget: 2 hours; external execution timeout at least 2 hours; E2E was not proactively stopped
+
+Run 1 (diagnostic failure, preserved):
+- Start: 2026-11-30T19:39:26.6131033+08:00
+- End: 2026-11-30T19:40:08.7163293+08:00
+- Exit code: 1
+- Cause: independent-attempt-3/probes/migrate/main.go was not gofmt-clean
+- Log: logs/repository-verify-preformat.log
+- Correction evidence: logs/preformat-probe-gofmt.log
+
+Run 2 (diagnostic failure, preserved):
+- Start: 2026-11-30T19:57:29.9161466+08:00
+- End: 2026-11-30T19:58:29.6867130+08:00
+- Exit code: 1
+- Cause: Ruff scanned generated Python files in independent-attempt-3/runner-src
+- Log: logs/repository-verify-second-runner-src-lint.log
+- Preserved archive: acceptance/evidence/run-orchestration-integrity-v1/2026-11-30/independent-attempt-3/runner-src.zip
+- Archive verification: logs/runner-src-archive-verification.log
+
+Run 3 (authoritative):
+- Start: 2026-11-30T20:20:36.9576878+08:00
+- End: 2026-11-30T21:22:09.7418498+08:00
+- Elapsed: 01:01:32.7841620
+- Exit code: 0
+- OpenSpec validation: 35 passed, 0 failed
+- Playwright final summary: 472 passed, 6 skipped (57.0m)
+- Reached govulncheck: yes
+- Vulnerability result: No vulnerabilities found.
+- Log: logs/repository-verify.log
+- Log SHA256: A5710B1FF5122EF80EE2671C60DF478DBEC0E9FF961191C99072395AE1DE3F8F
+
+Interpretation: the mandatory repository gate requirement is satisfied by Run 3. Runs 1 and 2 remain failed diagnostic runs and are not misreported as the final gate result.

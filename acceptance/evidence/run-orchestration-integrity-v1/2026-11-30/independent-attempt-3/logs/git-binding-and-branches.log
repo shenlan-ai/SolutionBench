@@ -1,0 +1,57 @@
+timestamp=2026-11-30T16:26:49.9550927+08:00
+worktree=D:\MyProject\shenlan-ai\SolutionBench-run-integrity
+branch=feature/run-orchestration-integrity-v1
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+source_branch=feature/shenlan-ui-migration-v1
+source_branch_sha=c16b9e7588d6918e2ed2b24de68567e8cf201923
+source_branch_is_ancestor=True
+dev=8e0f99e93381b02e85eea6b918f1b3f536bdb383
+test=8e0f99e93381b02e85eea6b918f1b3f536bdb383
+main=224436ec4874504b106375bca6d8833624bd9c00
+merge_base_dev=8e0f99e93381b02e85eea6b918f1b3f536bdb383
+active_worktree_count=1
+active_worktree=run-orchestration-integrity-v1
+branch_reflog:
+c16b9e7588d6918e2ed2b24de68567e8cf201923 branch: Created from c16b9e7
+protected_dev_active_count=0
+protected_dev_active=
+protected_test_active_count=0
+protected_test_active=
+protected_main_active_count=0
+protected_main_active=
+archived_change_diff_dev_to_head_count=26
+M	openspec/changes/archive/2026-11-10-bootstrap-project-guidance/audit.md
+A	openspec/changes/archive/2026-11-11-frontend-design-conformance-v1/.openspec.yaml
+A	openspec/changes/archive/2026-11-11-frontend-design-conformance-v1/design.md
+A	openspec/changes/archive/2026-11-11-frontend-design-conformance-v1/proposal.md
+A	openspec/changes/archive/2026-11-11-frontend-design-conformance-v1/specs/frontend-regression-guardrails/spec.md
+A	openspec/changes/archive/2026-11-11-frontend-design-conformance-v1/specs/frontend-visual-system/spec.md
+A	openspec/changes/archive/2026-11-11-frontend-design-conformance-v1/tasks.md
+A	openspec/changes/archive/2026-11-11-frontend-design-conformance-v1/verification-plan.md
+A	openspec/changes/archive/2026-11-11-frontend-design-conformance-v1/verification.md
+A	openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/.openspec.yaml
+A	openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/design.md
+A	openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/proposal.md
+A	openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/specs/frontend-regression-guardrails/spec.md
+A	openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/specs/frontend-visual-system/spec.md
+A	openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/specs/web-evaluation-workbench/spec.md
+A	openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/tasks.md
+A	openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/verification-plan.md
+A	openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/verification.md
+A	openspec/changes/archive/2026-11-13-shenlan-table-native-controls/.openspec.yaml
+A	openspec/changes/archive/2026-11-13-shenlan-table-native-controls/design.md
+A	openspec/changes/archive/2026-11-13-shenlan-table-native-controls/proposal.md
+A	openspec/changes/archive/2026-11-13-shenlan-table-native-controls/specs/frontend-regression-guardrails/spec.md
+A	openspec/changes/archive/2026-11-13-shenlan-table-native-controls/specs/web-evaluation-workbench/spec.md
+A	openspec/changes/archive/2026-11-13-shenlan-table-native-controls/tasks.md
+A	openspec/changes/archive/2026-11-13-shenlan-table-native-controls/verification-plan.md
+A	openspec/changes/archive/2026-11-13-shenlan-table-native-controls/verification.md
+delivery_commits_dev_to_head:
+c7a438e423013e56fdcb916c2eabb565b44bfa2b	feat(web): enforce circular-first design [frontend-design-conformance-v1]
+beba4e5255a0dfa8b84e1f7d22de5061f3e5e3d0	feat(web): migrate workbench to shenlan ui [shenlan-ui-migration-v1]
+c16b9e7588d6918e2ed2b24de68567e8cf201923	feat(web): use native SlTable data controls [shenlan-table-native-controls]
+exact_change_trailer_count=0
+all_openspec_change_trailer_count=3
+c16b9e7588d6918e2ed2b24de68567e8cf201923	OpenSpec-Change: shenlan-table-native-controls
+beba4e5255a0dfa8b84e1f7d22de5061f3e5e3d0	OpenSpec-Change: shenlan-ui-migration-v1
+c7a438e423013e56fdcb916c2eabb565b44bfa2b	OpenSpec-Change: frontend-design-conformance-v1

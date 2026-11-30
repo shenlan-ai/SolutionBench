@@ -1,0 +1,19 @@
+Independent Acceptance Attempt 4 - final status
+Timestamp: 2026-11-30T23:16:09.6175749+08:00
+Change: run-orchestration-integrity-v1
+Branch: feature/run-orchestration-integrity-v1
+HEAD: c16b9e7588d6918e2ed2b24de68567e8cf201923
+Tested tree: HEAD plus dirty worktree
+Final result: blocked
+Mandatory verify run 3: exit_code=0
+Verify runs: 1 failed preformat probe; 2 failed runner-src Ruff scan; 3 passed full gate
+Playwright: 472 passed, 6 skipped (57.0m)
+Govulncheck reached: true
+Govulncheck result: No vulnerabilities found.
+Connection lifecycle: success/failure/timeout/cancellation all settled to in_use=0, idle=1, pg active=0, idle_in_transaction=0
+Reason: current Attempt 4 lacks real-path automatic Judge failure persistence, real asynq Plan refresh retry, and real HTTP concurrent idempotency evidence against this dirty tree
+Merge authorized: false
+Archive authorized: false
+Delivery commit authorized: false
+Product code/config/specs/tasks/registry/traceability modified by Attempt 4: false
+Archive/commit/push performed by Attempt 4: false

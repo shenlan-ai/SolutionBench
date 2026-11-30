@@ -1,0 +1,165 @@
+date=2026-11-25T16:04:17.6546500+08:00
+workdir=D:\MyProject\shenlan-ai\SolutionBench-run-integrity
+branch=feature/run-orchestration-integrity-v1
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+status:
+ M acceptance/registry.yaml
+ M acceptance/traceability.yaml
+ M apps/api/server/app_test.go
+ M apps/api/server/operations_test.go
+ M apps/api/server/resource_deletions_test.go
+ M apps/api/server/run_statistics_test.go
+ M apps/api/server/runs.go
+ M apps/api/server/selection.go
+ M apps/api/server/selection_test.go
+ M apps/worker/config_test.go
+ M apps/worker/main.go
+ M go.mod
+ M packages/core/model/selection.go
+ M packages/core/outbox/dispatcher_test.go
+ M packages/core/plans/service.go
+ M packages/core/process/review_publication_test.go
+ M packages/core/resource/repository.go
+ M packages/core/resource/service_test.go
+ M packages/core/store/checkpoint.go
+ M packages/core/store/memory.go
+ M packages/core/store/memory_selection.go
+ M packages/core/store/memory_test.go
+ M packages/core/store/pagination.go
+ M packages/core/store/postgres.go
+ M packages/core/store/postgres_integration_test.go
+ M packages/core/store/postgres_selection.go
+ M packages/core/store/result_pages.go
+ M packages/core/store/store.go
+ M packages/core/worker/checkpoint_test.go
+ M packages/core/worker/judge.go
+ M packages/core/worker/service.go
+ M packages/core/worker/service_test.go
+?? acceptance/evidence/run-orchestration-integrity-v1/
+?? apps/api/server/run_integrity_test.go
+?? openspec/changes/run-orchestration-integrity-v1/
+?? packages/core/store/run_integrity_memory_test.go
+?? packages/core/store/run_integrity_pagination_test.go
+?? packages/core/store/run_integrity_postgres_test.go
+?? packages/core/worker/run_integrity_test.go
+worktrees:
+worktree D:/MyProject/shenlan-ai/SolutionBench
+HEAD c16b9e7588d6918e2ed2b24de68567e8cf201923
+branch refs/heads/feature/shenlan-ui-migration-v1
+
+worktree D:/MyProject/shenlan-ai/SolutionBench-legacy-ui
+HEAD c7a438e423013e56fdcb916c2eabb565b44bfa2b
+detached
+
+worktree D:/MyProject/shenlan-ai/SolutionBench-run-integrity
+HEAD c16b9e7588d6918e2ed2b24de68567e8cf201923
+branch refs/heads/feature/run-orchestration-integrity-v1
+
+tracked diff stat:
+ acceptance/registry.yaml                         |  90 +++++-
+ acceptance/traceability.yaml                     | 116 +++++++-
+ apps/api/server/app_test.go                      |  11 +-
+ apps/api/server/operations_test.go               |  13 +-
+ apps/api/server/resource_deletions_test.go       |   2 +-
+ apps/api/server/run_statistics_test.go           |   4 +-
+ apps/api/server/runs.go                          | 119 ++++----
+ apps/api/server/selection.go                     |  18 +-
+ apps/api/server/selection_test.go                |   2 +-
+ apps/worker/config_test.go                       |  27 ++
+ apps/worker/main.go                              |  98 +++++--
+ go.mod                                           |   2 +-
+ packages/core/model/selection.go                 |  36 ++-
+ packages/core/outbox/dispatcher_test.go          |   2 +-
+ packages/core/plans/service.go                   |   9 -
+ packages/core/process/review_publication_test.go |  17 +-
+ packages/core/resource/repository.go             |  22 ++
+ packages/core/resource/service_test.go           |   2 +-
+ packages/core/store/checkpoint.go                | 311 +++++++++++++++++---
+ packages/core/store/memory.go                    | 112 +++++++-
+ packages/core/store/memory_selection.go          |  34 ++-
+ packages/core/store/memory_test.go               |  25 +-
+ packages/core/store/pagination.go                |  80 ++++--
+ packages/core/store/postgres.go                  | 325 ++++++++++++++-------
+ packages/core/store/postgres_integration_test.go |  29 +-
+ packages/core/store/postgres_selection.go        | 158 ++++++++--
+ packages/core/store/result_pages.go              |  39 +--
+ packages/core/store/store.go                     |  17 +-
+ packages/core/worker/checkpoint_test.go          |  15 +-
+ packages/core/worker/judge.go                    |  11 +-
+ packages/core/worker/service.go                  | 350 +++++++++++++++--------
+ packages/core/worker/service_test.go             | 195 ++++++++++---
+ 32 files changed, 1765 insertions(+), 526 deletions(-)
+untracked:
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/Dockerfile.api-verification-r2
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/Dockerfile.mock-provider-verification
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/api-host-build-r2.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/api-rebuild-r2.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/api-recreate-r2.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/asynq-probe/main.go
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/asynq-redeliver/main.go
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/build.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/concurrent-create-after-fun.json
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/concurrent-create-after-fun.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/db-pool-lifecycle.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/focused-go-tests.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/go-test-all-final.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/go-vet-final.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/gofmt-final.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/govulncheck.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/lint.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/openspec-all-strict-final.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/openspec-change-strict-final.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/openspec-strict-validation.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-asynq-after.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-before-start.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-create.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-fixture.json
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-replay-after.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-replay-asynq.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-replay-before.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-replay.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-run-ids.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-run.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-setup.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-trigger-cleanup.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-trigger-install.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-worker-stop.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/plan-retry-worker.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/redis-message-not-authoritative-after-subscriber.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/redis-message-not-authoritative.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/redis-unavailable-cancel-fixed-create.json
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/redis-unavailable-cancel-fixed.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/redis-unavailable-cancel.json
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/redis-unavailable-cancel.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/redis-unavailable-create.json
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/redis-unavailable-run-id.txt
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/repository-verify-final.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/repository-verify.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/runtime-fixture.json
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/runtime_probe.go
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/test.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/typecheck.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/worker-restart-cancel.json
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/worker-restart-cancelled.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/worker-restart-create.json
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/worker-restart-run-id.txt
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/worker-shutdown-create.json
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/worker-shutdown-not-cancel.log
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/worker-shutdown-run-id.txt
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/worker-shutdown-running.json
+acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/worker-shutdown-terminal.json
+apps/api/server/run_integrity_test.go
+openspec/changes/run-orchestration-integrity-v1/.openspec.yaml
+openspec/changes/run-orchestration-integrity-v1/design.md
+openspec/changes/run-orchestration-integrity-v1/proposal.md
+openspec/changes/run-orchestration-integrity-v1/specs/evaluation-plans/spec.md
+openspec/changes/run-orchestration-integrity-v1/specs/platform-api/spec.md
+openspec/changes/run-orchestration-integrity-v1/specs/run-orchestration/spec.md
+openspec/changes/run-orchestration-integrity-v1/specs/solution-execution/spec.md
+openspec/changes/run-orchestration-integrity-v1/tasks.md
+openspec/changes/run-orchestration-integrity-v1/verification-plan.md
+openspec/changes/run-orchestration-integrity-v1/verification.md
+packages/core/store/run_integrity_memory_test.go
+packages/core/store/run_integrity_pagination_test.go
+packages/core/store/run_integrity_postgres_test.go
+packages/core/worker/run_integrity_test.go

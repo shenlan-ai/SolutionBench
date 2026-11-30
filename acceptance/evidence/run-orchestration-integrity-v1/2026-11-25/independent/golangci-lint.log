@@ -1,0 +1,26 @@
+packages\core\store\run_integrity_postgres_test.go:675:65: non-wrapping format verb for fmt.Errorf. Use `%w` to format errors (errorlint)
+					return fmt.Errorf("expected timeout, error=%v context=%v", err, operationContext.Err())
+					                                                           ^
+packages\core\store\run_integrity_postgres_test.go:689:70: non-wrapping format verb for fmt.Errorf. Use `%w` to format errors (errorlint)
+					return fmt.Errorf("expected cancellation, error=%v context=%v", err, operationContext.Err())
+					                                                                ^
+acceptance\evidence\run-orchestration-integrity-v1\2026-11-25\asynq-probe\main.go:27:3: exitAfterDefer: os.Exit will exit, and `defer inspector.Close()` will not run (gocritic)
+		os.Exit(1)
+		^
+acceptance\evidence\run-orchestration-integrity-v1\2026-11-25\asynq-redeliver\main.go:38:3: exitAfterDefer: os.Exit will exit, and `defer cancel()` will not run (gocritic)
+		os.Exit(1)
+		^
+acceptance\evidence\run-orchestration-integrity-v1\2026-11-25\independent\asynq-probe\main.go:27:3: exitAfterDefer: os.Exit will exit, and `defer inspector.Close()` will not run (gocritic)
+		os.Exit(1)
+		^
+acceptance\evidence\run-orchestration-integrity-v1\2026-11-25\independent\asynq-redeliver\main.go:38:3: exitAfterDefer: os.Exit will exit, and `defer cancel()` will not run (gocritic)
+		os.Exit(1)
+		^
+acceptance\evidence\run-orchestration-integrity-v1\2026-11-25\independent\fun01_runtime_probe.go:21:6: type runEvidence is unused (unused)
+type runEvidence struct {
+     ^
+7 issues:
+* errorlint: 2
+* gocritic: 4
+* unused: 1
+EXIT_CODE=1

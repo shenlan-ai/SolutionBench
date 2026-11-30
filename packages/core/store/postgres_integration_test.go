@@ -189,15 +189,16 @@ func TestPostgresRepositoryVerticalSlice(t *testing.T) {
 		t.Fatal(err)
 	}
 	run := model.Run{
-		ID:               "run_" + suffix,
-		TaskID:           task.ID,
-		DatasetVersionID: version.ID,
-		SolutionID:       solution.ID,
-		Status:           model.RunQueued,
-		IdempotencyKey:   "idempotency-" + suffix,
-		CorrelationID:    "corr-" + suffix,
-		TotalCases:       1,
-		CreatedAt:        now,
+		ID:                "run_" + suffix,
+		TaskID:            task.ID,
+		DatasetVersionID:  version.ID,
+		SolutionID:        solution.ID,
+		Status:            model.RunQueued,
+		IdempotencyKey:    "idempotency-" + suffix,
+		ConfigurationHash: "sha256:" + suffix,
+		CorrelationID:     "corr-" + suffix,
+		TotalCases:        1,
+		CreatedAt:         now,
 	}
 	created, err := repository.CreateRun(
 		ctx,
@@ -247,7 +248,7 @@ func TestPostgresRepositoryVerticalSlice(t *testing.T) {
 	running.Status = model.RunSucceeded
 	running.CompletedCases = 1
 	running.CompletedAt = &completedAt
-	if err := repository.CompleteRun(
+	completed, err := repository.CompleteRun(
 		ctx,
 		running,
 		[]model.CaseResult{{
@@ -274,8 +275,12 @@ func TestPostgresRepositoryVerticalSlice(t *testing.T) {
 			CreatedAt:          completedAt,
 		}},
 		model.RunEvent{RunID: run.ID, Type: "run.succeeded", Status: model.RunSucceeded, CorrelationID: run.CorrelationID},
-	); err != nil {
+	)
+	if err != nil {
 		t.Fatal(err)
+	}
+	if !completed {
+		t.Fatal("CompleteRun() reported a replay for a running run")
 	}
 	events, err := repository.ListEventsAfter(ctx, run.ID, 0)
 	if err != nil {
@@ -432,7 +437,7 @@ func verifyPostgresClaims(t *testing.T, repository *PostgresRepository, task mod
 		t.Fatal(err)
 	}
 	execution := model.PlanExecution{ID: "execution-" + suffix, PlanID: plan.ID, PlanVersion: "1", RunGroupID: "group-" + suffix, IdempotencyKey: "execution-" + suffix, Status: model.PlanExecutionQueued, CreatedAt: time.Now()}
-	group := model.RunGroup{ID: execution.RunGroupID, TaskID: task.ID, Name: "group", CreatedAt: time.Now(), UpdatedAt: time.Now()}
+	group := model.RunGroup{ID: execution.RunGroupID, TaskID: task.ID, Name: "group-" + suffix, CreatedAt: time.Now(), UpdatedAt: time.Now()}
 	for index := 0; index < 4; index++ {
 		wait.Go(func() {
 			got, err := repository.CreatePlanExecution(ctx, execution, group, nil, nil, nil, nil)

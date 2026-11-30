@@ -1,0 +1,44 @@
+Command: openspec validate run-orchestration-integrity-v1 --strict --no-interactive
+Started: 2026-11-25T15:14:13.8740608+08:00
+Change 'run-orchestration-integrity-v1' is valid
+ExitCode(change): 0
+Command: openspec validate --all --strict --no-interactive
+✓ spec/agent-access
+✓ spec/built-in-templates
+✓ spec/candidate-snapshots
+✓ spec/continuous-regression
+✓ spec/dataset-import
+✓ spec/engineering-workflow
+✓ spec/evaluation-plans
+✓ spec/evaluation-results
+✓ spec/evaluation-templates
+✓ spec/frontend-regression-guardrails
+✓ spec/frontend-visual-system
+✓ spec/generic-task-contract
+✓ spec/human-review
+✓ spec/llm-judge
+✓ spec/local-operations
+✓ spec/media-metrics-v2
+✓ spec/media-transport-security
+✓ spec/multimodal-evaluation
+✓ spec/platform-api
+✓ spec/platform-observability
+✓ spec/production-realism
+✓ spec/project-authoring
+✓ spec/provider-pipeline
+✓ spec/provider-protocols
+✓ spec/run-orchestration
+✓ change/run-orchestration-integrity-v1
+✓ spec/run-reports
+✓ spec/selection-decisions
+✓ spec/solution-execution
+✓ spec/solution-mapping
+✓ spec/streaming-upload
+✓ spec/task-centric-workspace
+✓ spec/user-facing-process
+✓ spec/user-template-library
+✓ spec/web-evaluation-workbench
+  ℹ [INFO] requirements[2]: Requirement text is very long (>500 characters). Consider breaking it down.
+Totals: 35 passed, 0 failed (35 items)
+ExitCode(all): 0
+Finished: 2026-11-25T15:14:16.7029782+08:00

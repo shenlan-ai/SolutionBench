@@ -3,10 +3,12 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"log/slog"
 	"os"
 	"os/signal"
+	"strings"
 	"syscall"
 	"time"
 
@@ -64,22 +66,27 @@ func main() {
 		os.Exit(1)
 	}
 	cancelRegistry := worker.NewCancelFuncRegistry()
-	go func() {
-		bus := cancellation.NewRedisBus(redisPinger)
-		if err := bus.Subscribe(ctx, func(runID string) {
-			_ = cancelRegistry.Cancel(runID)
-		}); err != nil {
-			logger.Error("cancellation subscriber stopped", "error", err)
-		}
-	}()
-
+	pollValue := os.Getenv("SOLUTIONBENCH_RUN_CANCELLATION_POLL_INTERVAL")
+	pollInterval, err := cancellationPollInterval(pollValue)
+	if err != nil {
+		logger.Warn(
+			"invalid run cancellation poll interval",
+			"value", pollValue,
+			"fallback", defaultCancellationPollInterval,
+			"error", err,
+		)
+	}
 	service := &worker.Service{
-		Repository:    repository,
-		Secrets:       secrets.Resolver{AllowedFileRoot: os.Getenv("SOLUTIONBENCH_SECRET_ROOT")},
-		Resources:     resource.Resolver{Repository: repository, Artifacts: artifactStore},
-		Workers:       4,
-		MediaRoot:     os.Getenv("SOLUTIONBENCH_MEDIA_TEMP_DIR"),
-		Cancellations: cancelRegistry,
+		Repository:               repository,
+		Secrets:                  secrets.Resolver{AllowedFileRoot: os.Getenv("SOLUTIONBENCH_SECRET_ROOT")},
+		Resources:                resource.Resolver{Repository: repository, Artifacts: artifactStore},
+		Workers:                  4,
+		MediaRoot:                os.Getenv("SOLUTIONBENCH_MEDIA_TEMP_DIR"),
+		Cancellations:            cancelRegistry,
+		CancellationPollInterval: pollInterval,
+		OnCancellationError: func(runID string, err error) {
+			logger.Warn("poll run cancellation", "run_id", runID, "error", err)
+		},
 		Providers: ProviderRegistry{
 			OpenAI: httprunner.NewOpenAIProvider(nil),
 			HTTP:   httprunner.NewHTTPProvider(),
@@ -94,7 +101,21 @@ func main() {
 			}),
 		},
 	}
-
+	subscriberDone := make(chan struct{})
+	go func() {
+		defer close(subscriberDone)
+		bus := cancellation.NewRedisBus(redisPinger)
+		if err := bus.Subscribe(ctx, func(runID string) {
+			if ctx.Err() != nil {
+				return
+			}
+			if _, confirmErr := service.ConfirmCancellation(ctx, runID); confirmErr != nil && !errors.Is(confirmErr, context.Canceled) {
+				logger.Warn("confirm run cancellation", "run_id", runID, "error", confirmErr)
+			}
+		}); err != nil && !errors.Is(err, context.Canceled) {
+			logger.Error("cancellation subscriber stopped", "error", err)
+		}
+	}()
 	server := asynq.NewServer(
 		asynq.RedisClientOpt{Addr: redisAddress},
 		asynq.Config{
@@ -115,7 +136,9 @@ func main() {
 		if payload.RunID == "" {
 			return fmt.Errorf("run:execute run_id is empty")
 		}
-		return service.ProcessRun(telemetry.ExtractPayload(taskCtx, map[string]any{"traceparent": payload.Traceparent, "tracestate": payload.Tracestate}), payload.RunID)
+		taskContext, cancelTask := contextWithProcessCancellation(taskCtx, ctx)
+		defer cancelTask()
+		return service.ProcessRun(telemetry.ExtractPayload(taskContext, map[string]any{"traceparent": payload.Traceparent, "tracestate": payload.Tracestate}), payload.RunID)
 	})
 	mux.HandleFunc("run:judge", func(taskCtx context.Context, task *asynq.Task) error {
 		var payload struct {
@@ -128,12 +151,47 @@ func main() {
 		if payload.RunID == "" {
 			return fmt.Errorf("run:judge run_id is empty")
 		}
-		return service.ExecuteJudge(taskCtx, payload.RunID, payload.Policy)
+		taskContext, cancelTask := contextWithProcessCancellation(taskCtx, ctx)
+		defer cancelTask()
+		return service.ExecuteJudge(taskContext, payload.RunID, payload.Policy)
 	})
-	if err := server.Run(mux); err != nil {
-		logger.Error("run worker", "error", err)
+	if err := server.Start(mux); err != nil {
+		logger.Error("start worker", "error", err)
 		os.Exit(1)
 	}
+	<-ctx.Done()
+	server.Shutdown()
+	select {
+	case <-subscriberDone:
+	case <-time.After(5 * time.Second):
+		logger.Warn("cancellation subscriber did not stop after shutdown")
+	}
+}
+
+func contextWithProcessCancellation(taskContext, processContext context.Context) (context.Context, context.CancelFunc) {
+	combined, cancel := context.WithCancel(taskContext)
+	stop := context.AfterFunc(processContext, cancel)
+	return combined, func() {
+		stop()
+		cancel()
+	}
+}
+
+const defaultCancellationPollInterval = 500 * time.Millisecond
+
+func cancellationPollInterval(value string) (time.Duration, error) {
+	value = strings.TrimSpace(value)
+	if value == "" {
+		return defaultCancellationPollInterval, nil
+	}
+	interval, err := time.ParseDuration(value)
+	if err != nil {
+		return defaultCancellationPollInterval, fmt.Errorf("parse cancellation poll interval: %w", err)
+	}
+	if interval <= 0 {
+		return defaultCancellationPollInterval, fmt.Errorf("cancellation poll interval must be positive")
+	}
+	return interval, nil
 }
 
 func createArtifactStore(ctx context.Context) (artifact.Store, error) {

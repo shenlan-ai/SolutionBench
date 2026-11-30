@@ -1,0 +1,2 @@
+FROM solutionbench-ri-20261125/api:fun-c16b9e7
+COPY solutionbench-api /usr/local/bin/solutionbench-api

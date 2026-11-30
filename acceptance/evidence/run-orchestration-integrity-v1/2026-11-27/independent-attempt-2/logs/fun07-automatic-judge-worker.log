@@ -1,0 +1,7 @@
+
+2026/11/27 15:48:03 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:490 [35;1mrecord not found
+[0m[33m[1.489ms] [34;1m[rows:0][0m SELECT * FROM "rubrics" WHERE id = 'missing-rubric-attempt2' ORDER BY "rubrics"."id" LIMIT 1
+
+2026/11/27 15:48:03 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres.go:982 [35;1mERROR: null value in column "data" of relation "run_events" violates not-null constraint (SQLSTATE 23502)
+[0m[33m[0.795ms] [34;1m[rows:0][0m INSERT INTO "run_events" ("run_id","type","status","message","data","correlation_id","created_at") VALUES ('run_5a8e7c30-e111-4c21-8d37-ccf5f154801e','judge.failed','succeeded','record not found',NULL,'corr_f1a28294-033b-4bb5-b2b3-6f4635f67b7a','2026-11-27 15:48:03.186') RETURNING "id"
+asynq: pid=1 2026/11/27 15:47:03.120636 INFO: Starting processing

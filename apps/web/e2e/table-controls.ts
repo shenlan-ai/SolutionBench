@@ -10,6 +10,7 @@ type TableLabels = {
   applyFilter: string;
   applyFilters: string;
   clearFilters: string;
+  clearFilter: string;
   clearConditions: string;
 };
 
@@ -22,8 +23,9 @@ export const tableLabels = {
     operator: "操作符",
     value: "值",
     applyFilter: "应用筛选",
-    applyFilters: "应用筛选条件",
+    applyFilters: "应用筛选",
     clearFilters: "清除筛选条件",
+    clearFilter: "清除筛选",
     clearConditions: "清除全部条件"
   },
   en: {
@@ -36,6 +38,7 @@ export const tableLabels = {
     applyFilter: "Apply filter",
     applyFilters: "Apply filters",
     clearFilters: "Clear filters",
+    clearFilter: "Clear filters",
     clearConditions: "Clear all conditions"
   }
 } as const satisfies Record<"zh-CN" | "en", TableLabels>;
@@ -82,9 +85,12 @@ export async function applyTableFilter(
   const dialog = table.page().locator('[role="dialog"]:has([data-slot="table-filter-draft"])');
   await expect(dialog).toBeVisible();
 
+  const fieldTrigger = dialog.locator('[data-slot="filter-field"] [data-slot="select-trigger"]');
+  await fieldTrigger.click();
   if (options.field) {
-    await dialog.locator('[data-slot="filter-field"] [data-slot="select-trigger"]').click();
     await table.page().getByRole("option", { name: options.field, exact: true }).click();
+  } else {
+    await table.page().getByRole("option").first().click();
   }
   if (options.value) {
     const selectTrigger = dialog.locator(
@@ -99,8 +105,10 @@ export async function applyTableFilter(
   }
 
   await options.beforeApply?.();
-  await dialog.locator('[data-slot="filter-add"]').click();
-  await dialog.locator('[data-slot="table-filter-apply"]').click();
+  if ((await dialog.locator('[data-slot="filter-condition-row"]').count()) === 0) {
+    await dialog.locator('[data-slot="filter-add"]').click();
+  }
+  await dialog.getByRole('button', { name: labels.applyFilters, exact: true }).click();
   await expect(dialog).toBeHidden();
 }
 
@@ -114,7 +122,8 @@ export async function clearTableConditions(table: Locator, labels: TableLabels) 
     .getByRole("button", { name: new RegExp(`^${escapeRegExp(labels.filters)}`) })
     .click();
   const dialog = table.page().locator('[role="dialog"]:has([data-slot="table-filter-draft"])');
-  await dialog.locator('[data-slot="table-filter-clear"]').click();
+  await dialog.getByRole('button', { name: labels.clearFilter, exact: true }).click();
+  await dialog.getByRole('button', { name: labels.applyFilters, exact: true }).click();
   await expect(dialog).toBeHidden();
 }
 

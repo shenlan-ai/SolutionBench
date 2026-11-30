@@ -1,0 +1,5 @@
+date=2026-11-25T16:19:56.8303157+08:00
+command=go.exe test -count=1 ./apps/worker/...
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	0.230s
+exit_code=0
+finished=2026-11-25T16:19:58.2277350+08:00

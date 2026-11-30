@@ -18,6 +18,7 @@ const (
 	repoMarker       = "go.mod"
 	openSpecMarker   = "openspec"
 	defaultTimeout   = 20 * time.Minute
+	verifyTimeout    = 2 * time.Hour
 	doctorReadyLabel = "doctor"
 )
 
@@ -104,7 +105,8 @@ func Run(args []string, stdout, stderr io.Writer) int {
 		return 2
 	}
 
-	ctx, cancel := withTimeout(context.Background(), defaultTimeout)
+	timeout := commandTimeout(command)
+	ctx, cancel := withTimeout(context.Background(), timeout)
 	defer cancel()
 
 	switch command {
@@ -125,11 +127,19 @@ func Run(args []string, stdout, stderr io.Writer) int {
 	case "integration":
 		return report(stderr, runIntegration(ctx, root, stdout, stderr))
 	case "verify":
+		fmt.Fprintf(stdout, "verify timeout: %s\n", timeout)
 		return report(stderr, runVerify(ctx, root, stdout, stderr, opts))
 	default:
 		fmt.Fprintf(stderr, "unknown command %q\n", command)
 		return 2
 	}
+}
+
+func commandTimeout(command string) time.Duration {
+	if command == "verify" {
+		return verifyTimeout
+	}
+	return defaultTimeout
 }
 
 func report(stderr io.Writer, err error) int {

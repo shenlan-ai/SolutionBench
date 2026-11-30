@@ -26,7 +26,7 @@ func TestComposeRuntimeSmoke(t *testing.T) {
 	client := sdk.New(base)
 	client.APIToken = os.Getenv("SOLUTIONBENCH_TEST_API_TOKEN")
 	suffix := fmt.Sprint(time.Now().UnixNano())
-	task, err := client.CreateTask(ctx, map[string]any{"id": "smoke-task-" + suffix, "name": "smoke classification", "version": "1", "task_kind": "text-classification", "labels": []string{"positive", "negative"}, "input_schema": map[string]any{"type": "object"}, "output_schema": map[string]any{"type": "object"}})
+	task, err := client.CreateTask(ctx, map[string]any{"id": "smoke-task-" + suffix, "name": "smoke classification " + suffix, "version": "1", "task_kind": "text-classification", "labels": []string{"positive", "negative"}, "input_schema": map[string]any{"type": "object"}, "output_schema": map[string]any{"type": "object"}})
 	if err != nil {
 		t.Fatal(err)
 	}

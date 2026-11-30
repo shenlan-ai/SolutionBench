@@ -1,0 +1,239 @@
+verify timeout: 2h0m0s
+
+==> doctor
+[OK] path:AGENTS.md: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\AGENTS.md
+[OK] path:VERSION: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\VERSION
+[OK] path:acceptance/registry.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\registry.yaml
+[OK] path:acceptance/traceability.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\traceability.yaml
+[OK] path:apps/api: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\api
+[OK] path:apps/mcp: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\mcp
+[OK] path:apps/web/package.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\package.json
+[OK] path:docs/decisions/technical-decision-register.md: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\docs\decisions\technical-decision-register.md
+[OK] path:infra/compose.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\infra\compose.yaml
+[OK] path:openspec/config.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\openspec\config.yaml
+[OK] path:packages/cli: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\cli
+[OK] path:packages/contracts/schemas/task.schema.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\contracts\schemas\task.schema.json
+[OK] path:packages/contracts/schemas/solution.schema.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\contracts\schemas\solution.schema.json
+[OK] path:packages/core/version: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\version
+[OK] path:packages/core/templates/builtins/ocr: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\ocr
+[OK] path:packages/core/templates/builtins/asr: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\asr
+[OK] path:packages/core/templates/builtins/tts: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\tts
+[OK] path:packages/core/templates/builtins/text-classification: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\text-classification
+[OK] path:packages/sdk-go: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-go
+[OK] path:packages/sdk-go/generated/client.gen.go: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-go\generated\client.gen.go
+[OK] path:packages/sdk-python/pyproject.toml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-python\pyproject.toml
+[OK] path:packages/sdk-python/src/solutionbench/_generated/__init__.py: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-python\src\solutionbench\_generated\__init__.py
+[OK] path:runners/code/pyproject.toml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\runners\code\pyproject.toml
+[OK] path:runners/local: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\runners\local
+[OK] path:versions.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\versions.json
+[OK] tool:go: D:\Devtools\go\bin\go.exe (go version go1.26.11 windows/amd64)
+[OK] tool:gofmt: D:\Devtools\go\bin\gofmt.exe
+[OK] tool:gcc: D:\Devtools\mingw\mingw64\bin\gcc.exe (gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r4) 16.1.0)
+[OK] tool:golangci-lint: D:\Devtools\golangci-lint\golangci-lint.exe (golangci-lint has version 2.4.0 built with go1.26.8 from (unknown, modified: ?, mod sum: "h1:qz6O6vr7kVzXJqyvHjHSz5fA3D+PM8v96QU5gxZCNWM=") on (unknown))
+[OK] tool:govulncheck: D:\Devtools\govulncheck\govulncheck.exe (Go: go1.26.11)
+[OK] tool:node: D:\Devtools\node\node.exe (v24.21.0)
+[OK] tool:pnpm: D:\Devtools\pnpm\pnpm.cmd (10.10.0)
+[OK] tool:python: D:\Devtools\python\python.exe (Python 3.14.7)
+[OK] tool:uv: D:\Devtools\uv\uv.exe (uv 0.12.18 (01cb90c1a 2026-09-22 x86_64-pc-windows-msvc))
+[OK] tool:openspec: D:\Devtools\openspec\openspec.cmd (1.13.1)
+[OK] tool:git: D:\Devtools\git\cmd\git.exe (git version 2.55.0.windows.5)
+[OK] tool:docker: D:\DevTools\DockerCLI\docker.exe (Docker version 29.8.0, build 88096ef)
+
+==> validate
++ node.exe scripts\check-web-i18n.mjs
+All 849 Web translation keys are mapped.
++ node.exe scripts\check-web-design-system.mjs
+Web design-system checks passed.
++ openspec.cmd validate --all --strict
+- Validating...
+✓ spec/agent-access
+✓ spec/built-in-templates
+✓ spec/candidate-snapshots
+✓ spec/continuous-regression
+✓ spec/dataset-import
+✓ spec/engineering-workflow
+✓ spec/evaluation-plans
+✓ spec/evaluation-results
+✓ spec/evaluation-templates
+✓ spec/frontend-regression-guardrails
+✓ spec/frontend-visual-system
+✓ spec/generic-task-contract
+✓ spec/human-review
+✓ spec/llm-judge
+✓ spec/local-operations
+✓ spec/media-metrics-v2
+✓ spec/media-transport-security
+✓ spec/multimodal-evaluation
+✓ spec/platform-api
+✓ spec/platform-observability
+✓ spec/production-realism
+✓ spec/project-authoring
+✓ spec/provider-pipeline
+✓ spec/provider-protocols
+✓ spec/run-orchestration
+✓ change/run-orchestration-integrity-v1
+✓ spec/run-reports
+✓ spec/selection-decisions
+✓ spec/solution-execution
+✓ spec/solution-mapping
+✓ spec/streaming-upload
+✓ spec/task-centric-workspace
+✓ spec/user-facing-process
+✓ spec/user-template-library
+✓ spec/web-evaluation-workbench
+Totals: 35 passed, 0 failed (35 items)
+  ℹ [INFO] requirements[2]: Requirement text is very long (>500 characters). Consider breaking it down.
+
+==> lint
++ go.exe vet ./...
++ golangci-lint.exe run ./...
+0 issues.
++ uv.exe sync --all-packages --dev --frozen
+Checked 23 packages in 132ms
++ uv.exe run ruff check .
+UP009 [*] UTF-8 encoding declaration is unnecessary
+ --> acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\runner-src\solutionbench_runner\generated\runner\v1\runner_pb2.py:1:1
+  |
+1 | # -*- coding: utf-8 -*-
+  | ^^^^^^^^^^^^^^^^^^^^^^^
+2 | # Generated by the protocol buffer compiler.  DO NOT EDIT!
+3 | # NO CHECKED-IN PROTOBUF GENCODE
+  |
+help: Remove unnecessary coding comment
+  |
+  - # -*- coding: utf-8 -*-
+1 | # Generated by the protocol buffer compiler.  DO NOT EDIT!
+  |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\runner-src\solutionbench_runner\generated\runner\v1\runner_pb2.py:7:1
+   |
+ 5 |   # Protobuf Python Version: 6.31.1
+ 6 |   """Generated protocol buffer code."""
+ 7 | / from google.protobuf import descriptor as _descriptor
+ 8 | | from google.protobuf import descriptor_pool as _descriptor_pool
+ 9 | | from google.protobuf import runtime_version as _runtime_version
+10 | | from google.protobuf import symbol_database as _symbol_database
+11 | | from google.protobuf.internal import builder as _builder
+   | |________________________________________________________^
+12 |   _runtime_version.ValidateProtobufRuntimeVersion(
+13 |       _runtime_version.Domain.PUBLIC,
+   |
+help: Organize imports
+   |
+11 | from google.protobuf.internal import builder as _builder
+12 +
+13 | _runtime_version.ValidateProtobufRuntimeVersion(
+   |
+
+E501 Line too long (4548 > 100)
+  --> acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\runner-src\solutionbench_runner\generated\runner\v1\runner_pb2.py:27:101
+   |
+27 | …unner.v1\"r\n\x12RunnerCapabilities\x12\x11\n\tpro…contracts/gen/runner/v1;runnerv1b\x06proto3')
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^…^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+28 | …
+29 | …
+   |
+
+E501 Line too long (129 > 100)
+  --> acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\runner-src\solutionbench_runner\generated\runner\v1\runner_pb2.py:34:101
+   |
+32 | if not _descriptor._USE_C_DESCRIPTORS:
+33 |   _globals['DESCRIPTOR']._loaded_options = None
+34 |   _globals['DESCRIPTOR']._serialized_options = b'ZMgithub.com/shenlan-ai/SolutionBench/packages/contracts/gen/runner/v1;runnerv1'
+   |                                                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+35 |   _globals['_RUNNERCAPABILITIES']._serialized_start=37
+36 |   _globals['_RUNNERCAPABILITIES']._serialized_end=151
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+ --> acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\runner-src\solutionbench_runner\generated\runner\v1\runner_pb2_grpc.py:3:1
+  |
+1 |   # Generated by the gRPC Python protocol compiler plugin. DO NOT EDIT!
+2 |   """Client and server classes corresponding to protobuf-defined services."""
+3 | / import grpc
+4 | | import warnings
+5 | |
+6 | | from solutionbench_runner.generated.runner.v1 import runner_pb2 as runner_dot_v1_dot_runner__pb2
+  | |________________________________________________________________________________________________^
+7 |
+8 |   GRPC_GENERATED_VERSION = '1.76.0'
+  |
+help: Organize imports
+  |
+2 | """Client and server classes corresponding to protobuf-defined services."""
+  - import grpc
+3 | import warnings
+4 |
+5 + import grpc
+6 +
+7 | from solutionbench_runner.generated.runner.v1 import runner_pb2 as runner_dot_v1_dot_runner__pb2
+  |
+
+F401 [*] `warnings` imported but unused
+ --> acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\runner-src\solutionbench_runner\generated\runner\v1\runner_pb2_grpc.py:4:8
+  |
+2 | """Client and server classes corresponding to protobuf-defined services."""
+3 | import grpc
+4 | import warnings
+  |        ^^^^^^^^
+5 |
+6 | from solutionbench_runner.generated.runner.v1 import runner_pb2 as runner_dot_v1_dot_runner__pb2
+  |
+help: Remove unused import: `warnings`
+  |
+3 | import grpc
+  - import warnings
+4 |
+  |
+
+UP004 [*] Class `RunnerServiceStub` inherits from `object`
+  --> acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\runner-src\solutionbench_runner\generated\runner\v1\runner_pb2_grpc.py:28:25
+   |
+28 | class RunnerServiceStub(object):
+   |                         ^^^^^^
+29 |     """Missing associated documentation comment in .proto file."""
+   |
+help: Remove `object` inheritance
+   |
+27 |
+   - class RunnerServiceStub(object):
+28 + class RunnerServiceStub:
+29 |     """Missing associated documentation comment in .proto file."""
+   |
+
+UP004 [*] Class `RunnerServiceServicer` inherits from `object`
+  --> acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\runner-src\solutionbench_runner\generated\runner\v1\runner_pb2_grpc.py:59:29
+   |
+59 | class RunnerServiceServicer(object):
+   |                             ^^^^^^
+60 |     """Missing associated documentation comment in .proto file."""
+   |
+help: Remove `object` inheritance
+   |
+58 |
+   - class RunnerServiceServicer(object):
+59 + class RunnerServiceServicer:
+60 |     """Missing associated documentation comment in .proto file."""
+   |
+
+UP004 [*] Class `RunnerService` inherits from `object`
+   --> acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\runner-src\solutionbench_runner\generated\runner\v1\runner_pb2_grpc.py:117:21
+    |
+116 |  # This class is part of an EXPERIMENTAL API.
+117 | class RunnerService(object):
+    |                     ^^^^^^
+118 |     """Missing associated documentation comment in .proto file."""
+    |
+help: Remove `object` inheritance
+    |
+116 |  # This class is part of an EXPERIMENTAL API.
+    - class RunnerService(object):
+117 + class RunnerService:
+118 |     """Missing associated documentation comment in .proto file."""
+    |
+
+Found 9 errors.
+[*] 7 fixable with the `--fix` option.
+verification stopped at lint: uv.exe failed: exit status 1
+exit status 1

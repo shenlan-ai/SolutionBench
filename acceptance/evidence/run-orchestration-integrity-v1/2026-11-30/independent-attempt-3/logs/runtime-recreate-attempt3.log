@@ -1,0 +1,57 @@
+timestamp=2026-11-30T17:34:09.9230467+08:00
+ Container solutionbench-run-integrity-api-1 Recreate 
+ Container solutionbench-run-integrity-api-1 Recreated 
+ Container solutionbench-run-integrity-worker-1 Recreate 
+ Container solutionbench-run-integrity-worker-1 Recreated 
+ Container solutionbench-run-integrity-api-1 Starting 
+ Container solutionbench-run-integrity-api-1 Started 
+ Container solutionbench-run-integrity-api-1 Waiting 
+ Container solutionbench-run-integrity-api-1 Error dependency api failed to start
+dependency failed to start: container solutionbench-run-integrity-api-1 is unhealthy
+recreate_exit_code=1
+NAME                                          IMAGE                                                        COMMAND                  SERVICE         CREATED          STATUS                          PORTS
+solutionbench-run-integrity-api-1             solutionbench-ri-20261130/api:attempt3-c16b9e7-worktree      "/usr/local/bin/solu…"   api             43 seconds ago   Restarting (1) 12 seconds ago   
+solutionbench-run-integrity-minio-1           quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z             "/usr/bin/docker-ent…"   minio           2 days ago       Up 3 hours (healthy)            127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+solutionbench-run-integrity-mock-provider-1   solutionbench/mock-provider:local                            "/usr/local/bin/mock…"   mock-provider   2 days ago       Up 3 hours (healthy)            8000/tcp
+solutionbench-run-integrity-postgres-1        postgres:16-alpine                                           "docker-entrypoint.s…"   postgres        2 days ago       Up 3 hours (healthy)            127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1           redis:7-alpine                                               "docker-entrypoint.s…"   redis           2 days ago       Up 3 hours (healthy)            127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-runner-code-1     solutionbench/runner-code:local                              "python -s -m soluti…"   runner-code     2 days ago       Up 3 hours (healthy)            
+solutionbench-run-integrity-worker-1          solutionbench-ri-20261130/worker:attempt3-c16b9e7-worktree   "/usr/local/bin/solu…"   worker          43 seconds ago   Created                         
+/solutionbench-run-integrity-api-1|solutionbench-ri-20261130/api:attempt3-c16b9e7-worktree|sha256:988d406621fd49568c5e42b220dd537860801559d20bcbdb551c75014965b653|restarting|unhealthy|1||2026-11-30T09:34:10.303562299Z
+template parsing error: template: :1:65: executing "" at <.State.Health.Status>: map has no entry for key "Health"
+recreate_retry_timestamp=2026-11-30T17:36:52.9538901+08:00
+compose_env=POSTGRES_DB=solutionbench_ri POSTGRES_USER=solutionbench POSTGRES_PASSWORD=<isolated-local>
+ Container solutionbench-run-integrity-api-1 Recreate 
+ Container solutionbench-run-integrity-api-1 Recreated 
+ Container solutionbench-run-integrity-worker-1 Recreate 
+ Container solutionbench-run-integrity-worker-1 Recreated 
+ Container solutionbench-run-integrity-api-1 Starting 
+ Container solutionbench-run-integrity-api-1 Started 
+ Container solutionbench-run-integrity-api-1 Waiting 
+ Container solutionbench-run-integrity-api-1 Healthy 
+ Container solutionbench-run-integrity-worker-1 Starting 
+ Container solutionbench-run-integrity-worker-1 Started 
+recreate_retry_exit_code=0
+NAME                                          IMAGE                                                        COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+solutionbench-run-integrity-api-1             solutionbench-ri-20261130/api:attempt3-c16b9e7-worktree      "/usr/local/bin/solu…"   api             42 seconds ago   Up 41 seconds (healthy)   127.0.0.1:8080->8080/tcp
+solutionbench-run-integrity-minio-1           quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z             "/usr/bin/docker-ent…"   minio           2 days ago       Up 3 hours (healthy)      127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+solutionbench-run-integrity-mock-provider-1   solutionbench/mock-provider:local                            "/usr/local/bin/mock…"   mock-provider   2 days ago       Up 3 hours (healthy)      8000/tcp
+solutionbench-run-integrity-postgres-1        postgres:16-alpine                                           "docker-entrypoint.s…"   postgres        2 days ago       Up 3 hours (healthy)      127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1           redis:7-alpine                                               "docker-entrypoint.s…"   redis           2 days ago       Up 3 hours (healthy)      127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-runner-code-1     solutionbench/runner-code:local                              "python -s -m soluti…"   runner-code     2 days ago       Up 3 hours (healthy)      
+solutionbench-run-integrity-worker-1          solutionbench-ri-20261130/worker:attempt3-c16b9e7-worktree   "/usr/local/bin/solu…"   worker          42 seconds ago   Up 35 seconds (healthy)   
+/solutionbench-run-integrity-api-1|image=solutionbench-ri-20261130/api:attempt3-c16b9e7-worktree|image_id=sha256:988d406621fd49568c5e42b220dd537860801559d20bcbdb551c75014965b653|status=running|health=healthy|created=2026-11-30T09:36:53.370483429Z
+/solutionbench-run-integrity-worker-1|image=solutionbench-ri-20261130/worker:attempt3-c16b9e7-worktree|image_id=sha256:dc1febfeac19fd0822dfbdfa181eec121ffd47502202ca15b14536eade293435|status=running|health=healthy|created=2026-11-30T09:36:53.528956787Z
+isolated_port_retry_timestamp=2026-11-30T17:39:15.6877483+08:00
+compose_env=POSTGRES_DB=solutionbench_ri SOLUTIONBENCH_API_PORT=18080 SOLUTIONBENCH_POSTGRES_PORT=15432 SOLUTIONBENCH_REDIS_PORT=16379 SOLUTIONBENCH_MINIO_PORT=19000
+ Container solutionbench-run-integrity-api-1 Recreate 
+ Container solutionbench-run-integrity-api-1 Recreated 
+ Container solutionbench-run-integrity-worker-1 Recreate 
+ Container solutionbench-run-integrity-worker-1 Recreated 
+ Container solutionbench-run-integrity-api-1 Starting 
+ Container solutionbench-run-integrity-api-1 Started 
+ Container solutionbench-run-integrity-api-1 Waiting 
+ Container solutionbench-run-integrity-api-1 Healthy 
+ Container solutionbench-run-integrity-worker-1 Starting 
+ Container solutionbench-run-integrity-worker-1 Started 
+isolated_port_retry_exit_code=0

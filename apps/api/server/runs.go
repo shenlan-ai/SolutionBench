@@ -1,10 +1,12 @@
 package server
 
 import (
+	stdcontext "context"
 	"errors"
 	"fmt"
 	"net"
 	"net/http"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -21,6 +23,8 @@ import (
 	"github.com/shenlan-ai/SolutionBench/packages/core/telemetry"
 	httprunner "github.com/shenlan-ai/SolutionBench/runners/http"
 )
+
+const cancellationWakeTimeout = 500 * time.Millisecond
 
 type runCreateRequest struct {
 	TaskID              string            `json:"task_id"`
@@ -48,11 +52,6 @@ func (app *App) createRun(context *gin.Context) {
 	if idempotencyKey == "" {
 		idempotencyKey = common.NewID("idem")
 	}
-	if existing, err := app.Repository.FindRunByIdempotencyKey(context, idempotencyKey); err == nil {
-		context.JSON(http.StatusCreated, existing)
-		return
-	}
-
 	task, err := app.Repository.GetTask(context, request.TaskID)
 	if err != nil {
 		mapStoreError(context, app, err, "task")
@@ -87,6 +86,7 @@ func (app *App) createRun(context *gin.Context) {
 		}
 	}
 	var candidateSnapshot model.CandidateSnapshot
+	implicitSnapshot := request.CandidateSnapshotID == ""
 	if request.CandidateSnapshotID != "" {
 		candidateSnapshot, err = app.Repository.GetCandidateSnapshot(context, request.CandidateSnapshotID)
 		if err != nil {
@@ -101,11 +101,6 @@ func (app *App) createRun(context *gin.Context) {
 		candidateSnapshot, err = candidate.Build(solution, time.Now().UTC())
 		if err != nil {
 			app.writeError(context, http.StatusBadRequest, "invalid_candidate_snapshot", err.Error(), nil)
-			return
-		}
-		candidateSnapshot, err = app.Repository.CreateCandidateSnapshot(context, candidateSnapshot)
-		if err != nil {
-			mapStoreError(context, app, err, "candidate snapshot")
 			return
 		}
 	}
@@ -129,16 +124,47 @@ func (app *App) createRun(context *gin.Context) {
 		return
 	}
 
+	priority := strings.ToLower(strings.TrimSpace(request.Priority))
+	if priority != "interactive" {
+		priority = "batch"
+	}
+	maxDurationSeconds := max(request.MaxDurationSeconds, 0)
+	maxCostUSD := max(request.MaxCostUSD, 0)
+	maxTokens := max(request.MaxTokens, 0)
+	tags := make([]struct {
+		Key   string `json:"key"`
+		Value string `json:"value"`
+	}, 0, len(request.Tags))
+	for key, value := range request.Tags {
+		tags = append(tags, struct {
+			Key   string `json:"key"`
+			Value string `json:"value"`
+		}{Key: key, Value: value})
+	}
+	sort.Slice(tags, func(i, j int) bool {
+		if tags[i].Key == tags[j].Key {
+			return tags[i].Value < tags[j].Value
+		}
+		return tags[i].Key < tags[j].Key
+	})
 	configurationHash, err := common.HashJSON(map[string]any{
-		"task_id":            task.ID,
-		"task_version":       task.Version,
-		"solution_id":        solution.ID,
-		"solution_version":   solution.Version,
-		"provider":           solution.Provider,
-		"manifest":           solution.Manifest,
-		"dataset_version":    version.ID,
-		"dataset_hash":       version.ContentHash,
-		"candidate_snapshot": candidateSnapshot.ContentHash,
+		"version":              "run-configuration-v2",
+		"task_id":              task.ID,
+		"task_version":         task.Version,
+		"task_kind":            task.Kind,
+		"solution_id":          solution.ID,
+		"solution_version":     solution.Version,
+		"provider":             solution.Provider,
+		"manifest":             solution.Manifest,
+		"dataset_version":      version.ID,
+		"dataset_hash":         version.ContentHash,
+		"candidate_snapshot":   candidateSnapshot.ContentHash,
+		"tags":                 tags,
+		"baseline":             request.Baseline,
+		"priority":             priority,
+		"max_duration_seconds": maxDurationSeconds,
+		"max_cost_usd":         maxCostUSD,
+		"max_tokens":           maxTokens,
 	})
 	if err != nil {
 		app.writeError(context, http.StatusInternalServerError, "configuration_hash_failed", err.Error(), nil)
@@ -150,10 +176,6 @@ func (app *App) createRun(context *gin.Context) {
 		"dependency_count": len(solution.Manifest.Dependencies),
 	})
 	now := time.Now().UTC()
-	priority := strings.ToLower(strings.TrimSpace(request.Priority))
-	if priority != "interactive" {
-		priority = "batch"
-	}
 	queueName := "runs"
 	if priority == "interactive" {
 		queueName = "interactive"
@@ -174,9 +196,9 @@ func (app *App) createRun(context *gin.Context) {
 		EnvironmentHash:     environmentHash,
 		Priority:            priority,
 		QueueName:           queueName,
-		MaxDurationSeconds:  max(request.MaxDurationSeconds, 0),
-		MaxCostUSD:          max(request.MaxCostUSD, 0),
-		MaxTokens:           max(request.MaxTokens, 0),
+		MaxDurationSeconds:  maxDurationSeconds,
+		MaxCostUSD:          maxCostUSD,
+		MaxTokens:           maxTokens,
 		Budget:              model.RunBudget{},
 		CandidateSnapshotID: candidateSnapshot.ID,
 	}
@@ -195,7 +217,12 @@ func (app *App) createRun(context *gin.Context) {
 		Payload:        map[string]any{"run_id": run.ID, "queue": run.QueueName, "priority": run.Priority},
 	}
 	telemetry.InjectPayload(context.Request.Context(), outboxMessage.Payload)
-	created, err := app.Repository.CreateRun(context, run, event, outboxMessage)
+	var created model.Run
+	if implicitSnapshot {
+		created, err = app.Repository.CreateRunWithCandidateSnapshot(context, candidateSnapshot, run, event, outboxMessage)
+	} else {
+		created, err = app.Repository.CreateRun(context, run, event, outboxMessage)
+	}
 	if err != nil {
 		mapStoreError(context, app, err, "run")
 		return
@@ -264,37 +291,25 @@ func (app *App) getRunResult(context *gin.Context) {
 
 func (app *App) cancelRun(context *gin.Context) {
 	runID := context.Param("runId")
-	run, err := app.Repository.GetRun(context, runID)
+	cancelled, err := app.Repository.CancelRun(context, runID, model.RunEvent{
+		RunID:         runID,
+		Type:          "run.cancelled",
+		Status:        model.RunCancelled,
+		Message:       "Run cancelled by user",
+		CorrelationID: context.GetString("correlation_id"),
+	})
 	if err != nil {
 		mapStoreError(context, app, err, "run")
-		return
-	}
-	if model.IsTerminalRunStatus(run.Status) {
-		app.writeError(context, http.StatusConflict, "run_terminal", "run is already in a terminal state", nil)
 		return
 	}
 	if app.Cancellation != nil {
-		if err := app.Cancellation.RequestCancel(context, runID); err != nil {
-			app.writeError(context, http.StatusBadGateway, "cancel_dispatch_failed", err.Error(), nil)
-			return
+		wakeContext, cancelWake := stdcontext.WithTimeout(stdcontext.WithoutCancel(context), cancellationWakeTimeout)
+		defer cancelWake()
+		if err := app.Cancellation.RequestCancel(wakeContext, runID); err != nil {
+			if app.Logger != nil {
+				app.Logger.Warn("publish run cancellation", "run_id", runID, "error", err)
+			}
 		}
-	}
-	cancelled, err := app.Repository.TransitionRun(
-		context,
-		runID,
-		run.Status,
-		model.RunCancelled,
-		model.RunEvent{
-			RunID:         runID,
-			Type:          "run.cancelled",
-			Status:        model.RunCancelled,
-			Message:       "Run cancelled by user",
-			CorrelationID: context.GetString("correlation_id"),
-		},
-	)
-	if err != nil {
-		mapStoreError(context, app, err, "run")
-		return
 	}
 	context.JSON(http.StatusOK, cancelled)
 }

@@ -1,0 +1,6 @@
+start=2026-11-30T23:47:21.8374203+08:00
+command=Get-Content acceptance/evidence/run-orchestration-integrity-v1/2026-11-30/independent-attempt-5/fixtures/concurrent-db-query.sql | docker exec -i ... psql -f -
+output:
+Pager usage is off.  entity | count | distinct_ids  --------+-------+--------------  runs   |     1 |            1 (1 row)     entity   | count  ------------+-------  run_events |     1 (1 row)   entity | count  --------+-------  outbox |     1 (1 row)                      id                    | status |          idempotency_key          |                           configuration_hash                            |          created_at           | event_type | outbox_topic |                      outbox_key                       ------------------------------------------+--------+-----------------------------------+-------------------------------------------------------------------------+-------------------------------+------------+--------------+------------------------------------------------------  run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22 | queued | attempt5-concurrent-1796053598877 | sha256:7b7635a6f77b8fe757e344dfc2f11cc9b2f7ee4f51eccba7bfc5bd3185c4dba6 | 2026-11-30 15:46:39.610775+00 | run.queued | run:execute  | run-execute:run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22 (1 row) 
+exit_code=0
+end=2026-11-30T23:47:21.9424232+08:00

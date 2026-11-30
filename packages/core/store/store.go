@@ -26,6 +26,13 @@ type Repository interface {
 	SaveMetricResults(context.Context, []model.MetricResult) error
 	ConfirmImportStream(context.Context, string, model.DatasetVersion, CaseSource) (model.DatasetVersion, error)
 	SaveCaseResults(context.Context, []model.CaseResult) error
+	CheckpointRunCaseResult(
+		ctx context.Context,
+		result model.CaseResult,
+		completed int,
+		failed int,
+		event model.RunEvent,
+	) error
 	ClaimRegressionSchedule(context.Context, string, string, time.Time, time.Duration, bool) (model.RegressionSchedule, bool, error)
 	FinishRegressionClaim(context.Context, string, string, time.Time) error
 	CreateTask(ctx context.Context, task model.Task) (model.Task, error)
@@ -66,6 +73,13 @@ type Repository interface {
 	ListArtifacts(ctx context.Context) ([]model.Artifact, error)
 
 	CreateRun(ctx context.Context, run model.Run, event model.RunEvent, outbox model.OutboxMessage) (model.Run, error)
+	CreateRunWithCandidateSnapshot(
+		ctx context.Context,
+		snapshot model.CandidateSnapshot,
+		run model.Run,
+		event model.RunEvent,
+		outbox model.OutboxMessage,
+	) (model.Run, error)
 	GetRun(ctx context.Context, id string) (model.Run, error)
 	ListRuns(ctx context.Context) ([]model.Run, error)
 	FindRunByIdempotencyKey(ctx context.Context, key string) (model.Run, error)
@@ -76,6 +90,7 @@ type Repository interface {
 		to model.RunStatus,
 		event model.RunEvent,
 	) (model.Run, error)
+	CancelRun(ctx context.Context, runID string, event model.RunEvent) (model.Run, error)
 	UpdateRunProgress(
 		ctx context.Context,
 		runID string,
@@ -89,7 +104,7 @@ type Repository interface {
 		results []model.CaseResult,
 		metrics []model.MetricResult,
 		event model.RunEvent,
-	) error
+	) (bool, error)
 	ListExpiredArtifacts(ctx context.Context, now time.Time, limit int) ([]model.Artifact, error)
 	MarkArtifactDeleted(ctx context.Context, artifactID string, deletedAt time.Time) error
 	ListCaseResults(ctx context.Context, runID string) ([]model.CaseResult, error)

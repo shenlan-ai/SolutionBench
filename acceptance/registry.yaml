@@ -1,5 +1,5 @@
-version: 87
-updated_at: "2026-11-13"
+version: 88
+updated_at: "2026-11-25"
 
 criteria:
   - id: ACC-TABLE-NATIVE-CONTROLS-001
@@ -2268,3 +2268,89 @@ criteria:
       - command: D:\Devtools\openspec\openspec.cmd validate --all --strict --no-interactive
       - command: go run ./packages/dev/cmd/solutionbench-dev verify
     introduced_by: openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1
+
+  - id: ACC-FUN-01-OUTPUT-SCHEMA-001
+    version: 1
+    title: Run 输出 Schema 完整性
+    status: active
+    statement: >
+      有 Mapping 的 Solution SHALL 校验 `MapOutput`，无 Mapping 的 Solution SHALL 校验 `RawOutput`；
+      只有校验成功才可设置 `NormalizedOutput`。失败 SHALL 固定为 non-retryable `invalid` / `output_schema_failed`，
+      并保留 RawOutput。
+    verification:
+      - command: go test ./packages/core/worker/...
+    introduced_by: openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1
+
+  - id: ACC-FUN-02-CANCELLATION-AUTHORITY-001
+    version: 1
+    title: 数据库 Run 状态是取消事实源
+    status: active
+    statement: >
+      API SHALL 先原子持久化 `queued|running -> cancelled`，Redis/进程内注册表 SHALL 仅作 best-effort 唤醒；
+      Worker SHALL 轮询数据库并在 Redis 消息后重新读取数据库，进程关闭 SHALL NOT 写入 cancelled。
+    verification:
+      - command: go test ./apps/api/server/...
+      - command: go test ./packages/core/worker/...
+      - command: go test ./apps/worker/...
+    introduced_by: openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1
+
+  - id: ACC-FUN-03-PROGRESS-STATE-001
+    version: 1
+    title: Run 进度仅更新 running 状态
+    status: active
+    statement: >
+      PostgreSQL 与 Memory Store SHALL 仅在 Run 状态为 `running` 时更新 counters 和插入 progress event；
+      终态更新 SHALL 返回 `ErrInvalidState` 且不产生附属写入。
+    verification:
+      - command: go test ./packages/core/store/...
+      - command: go test ./packages/core/worker/...
+    introduced_by: openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1
+
+  - id: ACC-FUN-04-PAGINATION-FINGERPRINT-001
+    version: 1
+    title: 分页指纹覆盖规范化 CaseIDs
+    status: active
+    statement: >
+      Memory 与 PostgreSQL 分页 SHALL 将排序去重后的 CaseIDs 纳入游标指纹；
+      CaseIDs 集合变化 SHALL 使旧游标返回 `ErrInvalidPage`，顺序和重复值变化 SHALL NOT 改变指纹。
+    verification:
+      - command: go test ./packages/core/store/...
+    introduced_by: openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1
+
+  - id: ACC-FUN-05-IDEMPOTENT-RUN-CREATE-001
+    version: 1
+    title: 并发安全且配置一致的 Run 幂等创建
+    status: active
+    statement: >
+      Run 创建 SHALL 依赖数据库唯一键完成原子幂等，不得先查后写；同 key 同 ConfigurationHash SHALL 返回同一 Run，
+      同 key 不同或空 Hash SHALL 返回 conflict，且仅真正插入时写 event/outbox。
+      ConfigurationHash SHALL 覆盖全部冻结执行输入并规范化 tags、priority。
+    verification:
+      - command: go test ./packages/core/store/...
+      - command: go test ./apps/api/server/...
+    introduced_by: openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1
+
+  - id: ACC-FUN-06-PLAN-REFRESH-001
+    version: 1
+    title: PlanExecution 单查询聚合与可重试刷新
+    status: active
+    statement: >
+      Plan refresh SHALL 使用 JOIN 后的 matrix Run status，不得逐项查询 Run；缺失 status、item 数量不一致或持久化失败 SHALL 返回错误。
+      PlanExecution 相同终态回放 SHALL 保留首个 CompletedAt，终态回退 SHALL 返回 `ErrInvalidState`。
+    verification:
+      - command: go test ./packages/core/worker/...
+      - command: go test ./packages/core/store/...
+    introduced_by: openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1
+
+  - id: ACC-FUN-07-COMPLETE-RUN-JUDGE-001
+    version: 1
+    title: Run 完成幂等与 Judge 新成功门禁
+    status: active
+    statement: >
+      `CompleteRun` SHALL 返回是否新完成；终态回放 SHALL 为 side-effect-free `false,nil`，不得覆盖 completion evidence。
+      自动 Judge SHALL 仅对新完成且 succeeded 的 Run、且存在 JudgePolicy 时执行；手动和自动 Judge SHALL 拒绝非 succeeded Run。
+    verification:
+      - command: go test ./packages/core/store/...
+      - command: go test ./packages/core/worker/...
+      - command: go test ./apps/api/server/...
+    introduced_by: openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1

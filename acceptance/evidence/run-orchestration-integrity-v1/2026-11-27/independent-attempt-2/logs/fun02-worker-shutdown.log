@@ -1,0 +1,169 @@
+timestamp=2026-11-27T23:12:25.0455633+08:00
+run_key=independent-attempt2-fun02-shutdown-1795792345042
+{
+  "id": "run_52976ba0-d73c-4f49-9dd4-f7a49f220186",
+  "task_id": "fun-task-1795792054430849900",
+  "dataset_version_id": "dsv_0febba07-8b2a-44f9-9e77-61f83bc28d3b",
+  "solution_id": "solution_1ae6a623-eae8-49ef-8c67-66c5166fbbad",
+  "status": "queued",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "independent-attempt2-fun02-shutdown-1795792345042",
+  "correlation_id": "corr_bbb84b01-1d2d-4afa-8e9b-d1ebd3458b86",
+  "total_cases": 2,
+  "completed_cases": 0,
+  "failed_cases": 0,
+  "created_at": "2026-11-27T15:12:25.392183Z",
+  "configuration_hash": "sha256:78a6bab88c87aafb3303426256387294e41cbccd289d921b9eeb9288f6e7c8b0",
+  "environment_hash": "sha256:0db1c0880b5f8481ec9c1d03c090bbb05018eca45b6698d1ffa30fb104508852",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "metrics": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 0
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_d5d1af313789536ce201b934b9f99abd",
+  "execution_policy": {}
+}
+run_id=run_52976ba0-d73c-4f49-9dd4-f7a49f220186
+{
+  "id": "run_52976ba0-d73c-4f49-9dd4-f7a49f220186",
+  "task_id": "fun-task-1795792054430849900",
+  "dataset_version_id": "dsv_0febba07-8b2a-44f9-9e77-61f83bc28d3b",
+  "solution_id": "solution_1ae6a623-eae8-49ef-8c67-66c5166fbbad",
+  "status": "running",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "independent-attempt2-fun02-shutdown-1795792345042",
+  "correlation_id": "corr_bbb84b01-1d2d-4afa-8e9b-d1ebd3458b86",
+  "total_cases": 2,
+  "completed_cases": 0,
+  "failed_cases": 0,
+  "created_at": "2026-11-27T15:12:25.392183Z",
+  "started_at": "2026-11-27T15:12:26.046146Z",
+  "configuration_hash": "sha256:78a6bab88c87aafb3303426256387294e41cbccd289d921b9eeb9288f6e7c8b0",
+  "environment_hash": "sha256:0db1c0880b5f8481ec9c1d03c090bbb05018eca45b6698d1ffa30fb104508852",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "execution": {
+      "completed_cases": 0,
+      "succeeded_cases": 0,
+      "failed_cases": 0,
+      "success_rate": null,
+      "latency_mean_ms": null
+    },
+    "metrics": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 0
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_d5d1af313789536ce201b934b9f99abd",
+  "execution_policy": {}
+}
+wait_running_exit=0
+shutdown_begin_at=2026-11-27T23:13:01.0907811+08:00
+                    id                    | status  | completed_cases | failed_cases | completed_at 
+------------------------------------------+---------+-----------------+--------------+--------------
+ run_52976ba0-d73c-4f49-9dd4-f7a49f220186 | running |               0 |            0 | 
+(1 row)
+
+    type     | status  | count 
+-------------+---------+-------
+ run.queued  | queued  |     1
+ run.started | running |     1
+(2 rows)
+
+ case_results 
+--------------
+            0
+(1 row)
+
+ Container solutionbench-run-integrity-worker-1 Stopping 
+ Container solutionbench-run-integrity-worker-1 Stopped 
+worker_stopped_at=2026-11-27T23:13:04.4542382+08:00
+                    id                    | status  | completed_cases | failed_cases | completed_at 
+------------------------------------------+---------+-----------------+--------------+--------------
+ run_52976ba0-d73c-4f49-9dd4-f7a49f220186 | running |               0 |            0 | 
+(1 row)
+
+    type     | status  | count 
+-------------+---------+-------
+ run.queued  | queued  |     1
+ run.started | running |     1
+(2 rows)
+
+ case_results 
+--------------
+            0
+(1 row)
+
+worker_restarted_at=2026-11-27T23:13:38.2607844+08:00
+                    id                    | status  | completed_cases | failed_cases | completed_at 
+------------------------------------------+---------+-----------------+--------------+--------------
+ run_52976ba0-d73c-4f49-9dd4-f7a49f220186 | running |               0 |            0 | 
+(1 row)
+
+    type     | status  | count 
+-------------+---------+-------
+ run.queued  | queued  |     1
+ run.started | running |     1
+(2 rows)
+
+cleanup_cancel_http=200
+                    id                    |  status   | completed_cases | failed_cases |         completed_at          
+------------------------------------------+-----------+-----------------+--------------+-------------------------------
+ run_52976ba0-d73c-4f49-9dd4-f7a49f220186 | cancelled |               0 |            0 | 2026-11-27 15:13:38.423449+00
+(1 row)
+
+     type      |  status   | count 
+---------------+-----------+-------
+ run.cancelled | cancelled |     1
+ run.queued    | queued    |     1
+ run.started   | running   |     1
+(3 rows)
+
+ case_results 
+--------------
+            0
+(1 row)
+
+exit_code=0

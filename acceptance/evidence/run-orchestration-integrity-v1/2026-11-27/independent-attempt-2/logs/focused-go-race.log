@@ -1,0 +1,5 @@
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	1.114s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	1.157s
+ok  	github.com/shenlan-ai/SolutionBench/apps/api/server	1.808s
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	1.100s
+exit_code=0 duration_ms=5819

@@ -38,14 +38,16 @@ type EvaluationMethodExecutor interface {
 }
 
 type Service struct {
-	Repository    store.Repository
-	Providers     ProviderFactory
-	Evaluations   EvaluationMethodExecutor
-	Secrets       execution.SecretResolver
-	Resources     execution.ResourceResolver
-	Workers       int
-	Cancellations *CancelFuncRegistry
-	MediaRoot     string
+	Repository               store.Repository
+	Providers                ProviderFactory
+	Evaluations              EvaluationMethodExecutor
+	Secrets                  execution.SecretResolver
+	Resources                execution.ResourceResolver
+	Workers                  int
+	Cancellations            *CancelFuncRegistry
+	CancellationPollInterval time.Duration
+	OnCancellationError      func(runID string, err error)
+	MediaRoot                string
 }
 
 type CancelFuncRegistry struct {
@@ -88,14 +90,6 @@ func (service *Service) ProcessRun(ctx context.Context, runID string) error {
 	runSpanContext, span := telemetry.StartRunSpan(ctx, runID, "")
 	defer span.End()
 	ctx = runSpanContext
-	processContext := ctx
-	if service.Cancellations != nil {
-		var cancel context.CancelFunc
-		processContext, cancel = context.WithCancel(ctx)
-		service.Cancellations.Register(runID, cancel)
-		defer service.Cancellations.Unregister(runID)
-		defer cancel()
-	}
 	run, err := service.Repository.GetRun(ctx, runID)
 	if err != nil {
 		return err
@@ -108,8 +102,15 @@ func (service *Service) ProcessRun(ctx context.Context, runID string) error {
 		}
 	}()
 	if model.IsTerminalRunStatus(run.Status) {
-		return nil
+		return service.refreshPlanExecutionIfNeeded(ctx, run.PlanExecutionID)
 	}
+	processContext, cancelProcess := context.WithCancel(ctx)
+	defer cancelProcess()
+	if service.Cancellations != nil {
+		service.Cancellations.Register(runID, cancelProcess)
+		defer service.Cancellations.Unregister(runID)
+	}
+	go service.pollCancellation(processContext, runID, cancelProcess)
 	if run.Status == model.RunQueued {
 		run, err = service.Repository.TransitionRun(
 			ctx,
@@ -125,6 +126,10 @@ func (service *Service) ProcessRun(ctx context.Context, runID string) error {
 			},
 		)
 		if err != nil {
+			current, loadErr := service.Repository.GetRun(ctx, runID)
+			if loadErr == nil && current.Status == model.RunCancelled {
+				return service.refreshPlanExecutionIfNeeded(ctx, current.PlanExecutionID)
+			}
 			return err
 		}
 	}
@@ -156,6 +161,7 @@ func (service *Service) ProcessRun(ctx context.Context, runID string) error {
 	if len(cases) == 0 {
 		return service.failRun(ctx, run, "empty_dataset", errors.New("dataset version has no cases"))
 	}
+	var planSnapshot *model.PlanSnapshot
 	if run.PlanID != "" {
 		plan, loadErr := service.Repository.GetBenchmarkPlan(ctx, run.PlanID)
 		if loadErr != nil {
@@ -163,6 +169,13 @@ func (service *Service) ProcessRun(ctx context.Context, runID string) error {
 		}
 		if err := plans.ValidateEvaluationAvailability(plan.PlanSnapshot, service.Evaluations != nil); err != nil {
 			return service.failRun(ctx, run, "evaluation_method_unavailable", err)
+		}
+		if plan.PlanSnapshot.Version != "" {
+			if snapshotErr := plan.PlanSnapshot.Validate(); snapshotErr != nil {
+				return service.failRun(ctx, run, "plan_snapshot_invalid", snapshotErr)
+			}
+			snapshot := plan.PlanSnapshot
+			planSnapshot = &snapshot
 		}
 	}
 	provider, err := service.Providers.For(task)
@@ -182,19 +195,10 @@ func (service *Service) ProcessRun(ctx context.Context, runID string) error {
 	}
 	var resolvedEvaluations []model.ResolvedEvaluationBinding
 	metricConfig := task.MetricConfig
-	if run.PlanID != "" {
-		plan, planErr := service.Repository.GetBenchmarkPlan(ctx, run.PlanID)
-		if planErr != nil {
-			return service.failRun(ctx, run, "plan_load_failed", planErr)
-		}
-		if plan.PlanSnapshot.Version != "" {
-			if snapshotErr := plan.PlanSnapshot.Validate(); snapshotErr != nil {
-				return service.failRun(ctx, run, "plan_snapshot_invalid", snapshotErr)
-			}
-			resolvedEvaluations = plan.PlanSnapshot.Evaluations
-			resolved := plan.PlanSnapshot.MetricConfig()
-			metricConfig = &resolved
-		}
+	if planSnapshot != nil {
+		resolvedEvaluations = planSnapshot.Evaluations
+		resolved := planSnapshot.MetricConfig()
+		metricConfig = &resolved
 	}
 
 	workerCount := service.Workers
@@ -275,29 +279,19 @@ func (service *Service) ProcessRun(ctx context.Context, runID string) error {
 					index,
 				)
 				results[index] = result
-				if saveErr := service.Repository.SaveCaseResults(ctx, []model.CaseResult{result}); saveErr != nil {
-					progressMu.Lock()
-					if checkpointErr == nil {
-						checkpointErr = saveErr
-					}
-					progressMu.Unlock()
+				progressMu.Lock()
+				if ctx.Err() != nil {
 					cancel()
+					progressMu.Unlock()
 					continue
 				}
-				telemetry.RecordCase(ctx, result.Status, result.LatencyMS, result.CostUSD, int64(result.Usage.TotalTokens))
-				errorClass := ""
-				if result.Error != nil {
-					errorClass = result.Error.Class
-				}
-				telemetry.RecordAttempt(ctx, result.RetryCount, errorClass)
-				progressMu.Lock()
 				completed++
 				if result.Status != "succeeded" {
 					failed++
 				}
-				_ = service.Repository.UpdateRunProgress(
+				progressErr := service.Repository.CheckpointRunCaseResult(
 					ctx,
-					run.ID,
+					result,
 					completed,
 					failed,
 					model.RunEvent{
@@ -311,6 +305,34 @@ func (service *Service) ProcessRun(ctx context.Context, runID string) error {
 						},
 					},
 				)
+				if progressErr != nil {
+					if errors.Is(progressErr, store.ErrInvalidState) {
+						current, getErr := service.Repository.GetRun(context.WithoutCancel(ctx), run.ID)
+						if getErr == nil && current.Status == model.RunCancelled {
+							cancel()
+							progressMu.Unlock()
+							continue
+						}
+						if getErr != nil {
+							if checkpointErr == nil {
+								checkpointErr = getErr
+							}
+						} else if checkpointErr == nil {
+							checkpointErr = progressErr
+						}
+					} else if checkpointErr == nil {
+						checkpointErr = progressErr
+					}
+					cancel()
+					progressMu.Unlock()
+					continue
+				}
+				telemetry.RecordCase(ctx, result.Status, result.LatencyMS, result.CostUSD, int64(result.Usage.TotalTokens))
+				errorClass := ""
+				if result.Error != nil {
+					errorClass = result.Error.Class
+				}
+				telemetry.RecordAttempt(ctx, result.RetryCount, errorClass)
 				budgetCost += result.CostUSD
 				budgetTokens += int64(result.Usage.TotalTokens)
 				if !budgetExceeded &&
@@ -337,11 +359,11 @@ feedCases:
 	}
 	close(indexChannel)
 	waitGroup.Wait()
-	if checkpointErr != nil {
-		return checkpointErr
-	}
 	if ctx.Err() != nil {
 		return ctx.Err()
+	}
+	if checkpointErr != nil {
+		return checkpointErr
 	}
 	durationExceeded = errors.Is(caseContext.Err(), context.DeadlineExceeded)
 	cancel()
@@ -372,25 +394,18 @@ feedCases:
 	run.Budget.TotalTokens = budgetTokens
 	run.Budget.ElapsedMS = time.Since(started).Milliseconds()
 
-	if errors.Is(processContext.Err(), context.Canceled) {
-		current, getErr := service.Repository.GetRun(ctx, run.ID)
-		if getErr == nil && current.Status == model.RunCancelled {
-			return nil
+	if processContext.Err() != nil {
+		if ctx.Err() != nil {
+			return ctx.Err()
 		}
-		_, transitionErr := service.Repository.TransitionRun(
-			ctx,
-			run.ID,
-			model.RunRunning,
-			model.RunCancelled,
-			model.RunEvent{
-				RunID:         run.ID,
-				Type:          "run.cancelled",
-				Status:        model.RunCancelled,
-				CorrelationID: run.CorrelationID,
-				Message:       "Run cancelled by user",
-			},
-		)
-		return transitionErr
+		current, getErr := service.Repository.GetRun(ctx, run.ID)
+		if getErr != nil {
+			return getErr
+		}
+		if current.Status == model.RunCancelled {
+			return service.refreshPlanExecutionIfNeeded(ctx, current.PlanExecutionID)
+		}
+		return processContext.Err()
 	}
 
 	computedMetrics, summary, err := metrics.Compute(metrics.Evaluation{
@@ -416,7 +431,7 @@ feedCases:
 			Hash:    mappingHash,
 		}
 	}
-	extraMetrics, err := service.executePlanEvaluationMethods(ctx, run, cases, results)
+	extraMetrics, err := service.executePlanEvaluationMethods(ctx, planSnapshot, run, cases, results)
 	if err != nil {
 		return service.failRun(ctx, run, "evaluation_method_failed", err)
 	}
@@ -424,7 +439,9 @@ feedCases:
 	finalStatus := model.RunSucceeded
 	if !run.GracefulFailure {
 		for _, result := range results {
-			if result.Error != nil && result.Error.Class != string(execution.ErrorInvalid) {
+			if result.Error != nil &&
+				result.Error.Class != string(execution.ErrorInvalid) &&
+				result.Error.Class != "invalid" {
 				finalStatus = model.RunFailed
 				break
 			}
@@ -440,29 +457,46 @@ feedCases:
 	if finalStatus == model.RunFailed {
 		eventType = "run.failed"
 	}
-	completeErr := service.Repository.CompleteRun(ctx, run, results, computedMetrics, model.RunEvent{
+	newlyCompleted, completeErr := service.Repository.CompleteRun(ctx, run, results, computedMetrics, model.RunEvent{
 		RunID:         run.ID,
 		Type:          eventType,
 		Status:        finalStatus,
 		CorrelationID: run.CorrelationID,
 		Message:       fmt.Sprintf("Run completed in state %s", finalStatus),
 	})
-	if completeErr == nil && run.PlanExecutionID != "" {
-		_ = service.refreshPlanExecution(ctx, run.PlanExecutionID)
+	if completeErr != nil {
+		if errors.Is(completeErr, store.ErrInvalidState) {
+			current, getErr := service.Repository.GetRun(ctx, run.ID)
+			if getErr == nil && current.Status == model.RunCancelled {
+				return service.refreshPlanExecutionIfNeeded(ctx, current.PlanExecutionID)
+			}
+		}
+		return completeErr
 	}
-	if completeErr == nil && run.JudgePolicy != nil {
+	var automaticJudgeErr error
+	if newlyCompleted && finalStatus == model.RunSucceeded && run.JudgePolicy != nil {
 		judgeContext := context.WithoutCancel(ctx)
 		if judgeErr := service.ExecuteJudge(judgeContext, run.ID, *run.JudgePolicy); judgeErr != nil {
-			_, _ = service.Repository.AppendEvent(judgeContext, model.RunEvent{
+			_, appendErr := service.Repository.AppendEvent(judgeContext, model.RunEvent{
 				RunID:         run.ID,
 				Type:          "judge.failed",
 				Status:        finalStatus,
 				CorrelationID: run.CorrelationID,
 				Message:       judgeErr.Error(),
+				Data:          map[string]any{"error": judgeErr.Error()},
 			})
+			if appendErr != nil {
+				automaticJudgeErr = errors.Join(
+					fmt.Errorf("automatic judge failed: %w", judgeErr),
+					fmt.Errorf("record judge failure event: %w", appendErr),
+				)
+			}
 		}
 	}
-	return completeErr
+	if err := service.refreshPlanExecutionIfNeeded(ctx, run.PlanExecutionID); err != nil {
+		return errors.Join(automaticJudgeErr, err)
+	}
+	return automaticJudgeErr
 }
 
 // loadCasesPaged bounds each database read and keeps cursor semantics identical
@@ -502,22 +536,16 @@ func loadCaseResultsPaged(ctx context.Context, repository store.Repository, runI
 
 func (service *Service) executePlanEvaluationMethods(
 	ctx context.Context,
+	planSnapshot *model.PlanSnapshot,
 	run model.Run,
 	cases []model.Case,
 	results []model.CaseResult,
 ) ([]model.MetricResult, error) {
-	if run.PlanID == "" {
-		return nil, nil
-	}
-	plan, err := service.Repository.GetBenchmarkPlan(ctx, run.PlanID)
-	if err != nil {
-		return nil, err
-	}
-	if plan.PlanSnapshot.Version == "" {
+	if planSnapshot == nil || planSnapshot.Version == "" {
 		return nil, nil
 	}
 	var metrics []model.MetricResult
-	for _, binding := range plan.PlanSnapshot.Evaluations {
+	for _, binding := range planSnapshot.Evaluations {
 		switch binding.MethodKind {
 		case model.EvaluationMethodDeterministic, model.EvaluationMethodPerformanceCost:
 			continue
@@ -664,25 +692,35 @@ func (service *Service) refreshPlanExecution(ctx context.Context, executionID st
 	if err != nil {
 		return err
 	}
+	if len(items) != execution.ItemCount {
+		return fmt.Errorf("plan execution %s matrix item count %d does not match expected %d", execution.ID, len(items), execution.ItemCount)
+	}
+	if len(items) == 0 {
+		return fmt.Errorf("plan execution %s has no matrix items", execution.ID)
+	}
 	status := model.PlanExecutionRunning
 	terminal := 0
 	failed := 0
 	cancelled := 0
 	for _, item := range items {
-		run, getErr := service.Repository.GetRun(ctx, item.RunID)
-		if getErr != nil {
-			continue
+		if item.RunID == "" {
+			return fmt.Errorf("plan execution %s matrix item %s has no run id", execution.ID, item.ID)
 		}
-		if !model.IsTerminalRunStatus(run.Status) {
+		if item.Status == "" {
+			return fmt.Errorf("plan execution %s matrix item %s has no run status", execution.ID, item.ID)
+		}
+		if !model.IsTerminalRunStatus(item.Status) {
 			continue
 		}
 		terminal++
-		switch run.Status {
-		case model.RunQueued, model.RunRunning, model.RunSucceeded:
+		switch item.Status {
+		case model.RunSucceeded:
 		case model.RunFailed:
 			failed++
 		case model.RunCancelled:
 			cancelled++
+		case model.RunQueued, model.RunRunning:
+			continue
 		}
 	}
 	var completedAt *time.Time
@@ -699,6 +737,57 @@ func (service *Service) refreshPlanExecution(ctx context.Context, executionID st
 		}
 	}
 	return service.Repository.UpdatePlanExecutionStatus(ctx, execution.ID, status, completedAt)
+}
+
+func (service *Service) refreshPlanExecutionIfNeeded(ctx context.Context, executionID string) error {
+	if executionID == "" {
+		return nil
+	}
+	return service.refreshPlanExecution(ctx, executionID)
+}
+
+func (service *Service) cancellationPollInterval() time.Duration {
+	if service.CancellationPollInterval > 0 {
+		return service.CancellationPollInterval
+	}
+	return 500 * time.Millisecond
+}
+
+func (service *Service) pollCancellation(
+	ctx context.Context,
+	runID string,
+	cancelProcess context.CancelFunc,
+) {
+	ticker := time.NewTicker(service.cancellationPollInterval())
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			confirmed, err := service.ConfirmCancellation(ctx, runID)
+			if confirmed {
+				cancelProcess()
+			}
+			if err != nil && ctx.Err() == nil && service.OnCancellationError != nil {
+				service.OnCancellationError(runID, err)
+			}
+		}
+	}
+}
+
+func (service *Service) ConfirmCancellation(ctx context.Context, runID string) (bool, error) {
+	run, err := service.Repository.GetRun(ctx, runID)
+	if err != nil {
+		return false, err
+	}
+	if run.Status != model.RunCancelled {
+		return false, nil
+	}
+	if service.Cancellations != nil {
+		service.Cancellations.Cancel(runID)
+	}
+	return true, nil
 }
 
 func (service *Service) executeCaseWithRetry(
@@ -813,28 +902,38 @@ func (service *Service) executeCase(
 	providerContext, providerSpan := otel.Tracer("solutionbench").Start(ctx, "provider.execute")
 	result := provider.Execute(providerContext, executionRequest)
 	providerSpan.End()
-	if result.Error == nil && mappingProgram != nil {
-		mappingOutput := result.RawOutput
-		if result.MappingOutput != nil {
-			mappingOutput = result.MappingOutput
+	result.NormalizedOutput = nil
+	if result.Error == nil {
+		normalizedOutput := result.RawOutput
+		if mappingProgram != nil {
+			mappingOutput := result.RawOutput
+			if result.MappingOutput != nil {
+				mappingOutput = result.MappingOutput
+			}
+			mappedOutput, err := mappingProgram.MapOutput(item, mappingOutput)
+			if err != nil {
+				result.Error = &model.ExecutionError{
+					Class:     "invalid",
+					Code:      "output_mapping_failed",
+					Message:   err.Error(),
+					Retryable: false,
+				}
+				normalizedOutput = nil
+			} else {
+				normalizedOutput = mappedOutput
+			}
 		}
-		mappedOutput, err := mappingProgram.MapOutput(item, mappingOutput)
-		if err != nil {
-			result.Error = &model.ExecutionError{
-				Class:     string(execution.ErrorInvalid),
-				Code:      "output_mapping_failed",
-				Message:   err.Error(),
-				Retryable: false,
+		if result.Error == nil {
+			if err := outputValidator.Validate(normalizedOutput); err != nil {
+				result.Error = &model.ExecutionError{
+					Class:     "invalid",
+					Code:      "output_schema_failed",
+					Message:   err.Error(),
+					Retryable: false,
+				}
+			} else {
+				result.NormalizedOutput = normalizedOutput
 			}
-		} else if err := outputValidator.Validate(mappedOutput); err != nil {
-			result.Error = &model.ExecutionError{
-				Class:     string(execution.ErrorInvalid),
-				Code:      "output_schema_failed",
-				Message:   err.Error(),
-				Retryable: false,
-			}
-		} else {
-			result.NormalizedOutput = mappedOutput
 		}
 	}
 	if result.CostUSD == 0 {
@@ -915,10 +1014,23 @@ func floatConfig(config map[string]any, key string) float64 {
 }
 
 func (service *Service) failRun(ctx context.Context, run model.Run, code string, cause error) error {
-	_, err := service.Repository.TransitionRun(
+	if ctx.Err() != nil {
+		return ctx.Err()
+	}
+	current, err := service.Repository.GetRun(ctx, run.ID)
+	if err != nil {
+		return errors.Join(cause, err)
+	}
+	if model.IsTerminalRunStatus(current.Status) {
+		if refreshErr := service.refreshPlanExecutionIfNeeded(ctx, current.PlanExecutionID); refreshErr != nil {
+			return errors.Join(cause, refreshErr)
+		}
+		return nil
+	}
+	if _, err := service.Repository.TransitionRun(
 		ctx,
 		run.ID,
-		run.Status,
+		current.Status,
 		model.RunFailed,
 		model.RunEvent{
 			RunID:         run.ID,
@@ -928,9 +1040,20 @@ func (service *Service) failRun(ctx context.Context, run model.Run, code string,
 			Message:       cause.Error(),
 			Data:          map[string]any{"error_code": code},
 		},
-	)
-	if err != nil {
-		return errors.Join(cause, err)
+	); err != nil {
+		if !errors.Is(err, store.ErrInvalidState) {
+			return errors.Join(cause, err)
+		}
+		current, loadErr := service.Repository.GetRun(ctx, run.ID)
+		if loadErr != nil {
+			return errors.Join(cause, err, loadErr)
+		}
+		if !model.IsTerminalRunStatus(current.Status) {
+			return errors.Join(cause, err)
+		}
 	}
-	return cause
+	if refreshErr := service.refreshPlanExecutionIfNeeded(ctx, current.PlanExecutionID); refreshErr != nil {
+		return errors.Join(cause, refreshErr)
+	}
+	return nil
 }

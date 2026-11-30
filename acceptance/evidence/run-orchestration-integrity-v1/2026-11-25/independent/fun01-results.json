@@ -1,0 +1,35 @@
+[
+  {
+    "id": "result_b2cf70b2e8394e4ee53152557221013c",
+    "run_id": "run_2e5e934a-6f0e-440c-a628-1733c66c13f8",
+    "case_id": "case_fae0c702599c35abc687c3c6bd38e299",
+    "status": "failed",
+    "raw_output": {
+      "label": "other"
+    },
+    "error": {
+      "class": "invalid",
+      "code": "output_schema_failed",
+      "message": "validate output schema: jsonschema: '/label' does not validate with inline://task-output.json#/properties/label/enum: value must be one of \"positive\", \"negative\"",
+      "retryable": false
+    },
+    "latency_ms": 35,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "cost_usd": 0,
+    "environment_hash": "sha256:a80d507729deb59828fa68acaa62a069aa7c6ee478c14b801de5693806e768d5",
+    "attempt": 1,
+    "attempts": 1,
+    "retry_count": 0,
+    "error_phase": "provider",
+    "queue_latency_ms": 1104,
+    "total_latency_ms": 1140,
+    "timeout": false,
+    "rate_limited": false,
+    "cold_start": false,
+    "created_at": "2026-11-25T08:15:06.687496Z"
+  }
+]

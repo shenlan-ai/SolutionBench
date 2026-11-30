@@ -1,0 +1,10 @@
+CheckedAt: 2026-11-30T20:19:16.4632152+08:00
+Probe: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\probes\migrate\main.go
+gofmt-l output empty: True
+gofmt exit code: 0
+runner-src exists in evidence: False
+runner-src.zip exists: True
+GOTOOLCHAIN=
+PLAYWRIGHT_WORKERS=
+PLAYWRIGHT_PORT=
+SOLUTIONBENCH_TEST_API_URL=

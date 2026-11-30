@@ -1,0 +1,18 @@
+timestamp=2026-11-30T17:47:49.8137633+08:00
+--- ./tests/integration ---
+TestComposeRuntimeSmoke
+TestComposeRecoveryArtifacts
+TestRunLifecycleEventsAndMetrics
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	0.267s
+exit_code=0
+--- ./packages/core/plans ---
+TestEvaluationPreflight
+TestExpandIsDeterministic
+TestSelectCasesUsesDeterministicStratification
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/plans	0.209s
+exit_code=0
+--- ./packages/core/execution ---
+TestNormalizeClassification
+TestRetryOnlyRepeatsTransientErrors
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/execution	0.915s
+exit_code=0

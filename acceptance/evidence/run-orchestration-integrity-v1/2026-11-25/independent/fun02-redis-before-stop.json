@@ -1,0 +1,53 @@
+{
+  "id": "run_2fced462-aafc-4845-9bc0-c3f513dbd66e",
+  "task_id": "fun-task-1795594049052560600",
+  "dataset_version_id": "dsv_85503b61-615c-4cf8-b52c-acc1dec63686",
+  "solution_id": "solution_7ee45cb5-a3cb-41d9-a500-6ba85a809d74",
+  "status": "running",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "independent-fun02-redis-1795594105761",
+  "correlation_id": "corr_42dcea04-6ad0-41c0-82c6-43bcac01349a",
+  "total_cases": 2,
+  "completed_cases": 0,
+  "failed_cases": 0,
+  "created_at": "2026-11-25T08:08:26.046517Z",
+  "started_at": "2026-11-25T08:08:26.828962Z",
+  "configuration_hash": "sha256:be2d046d610f0f02052371ff33af50a6a955a20d7556f1822891370090b63761",
+  "environment_hash": "sha256:0db1c0880b5f8481ec9c1d03c090bbb05018eca45b6698d1ffa30fb104508852",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "execution": {
+      "completed_cases": 0,
+      "succeeded_cases": 0,
+      "failed_cases": 0,
+      "success_rate": null,
+      "latency_mean_ms": null
+    },
+    "metrics": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 0
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_e5d2358efb86b31cf298c6fe9316f8b2",
+  "execution_policy": {}
+}

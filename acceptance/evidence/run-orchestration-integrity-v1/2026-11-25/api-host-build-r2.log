@@ -1,0 +1,38 @@
+STARTED_UTC=2026-11-25T07:49:42.6231788Z
+GO_BUILD_EXIT_CODE=0
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 139B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/solutionbench-ri-20261125/api:fun-c16b9e7
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/2] FROM docker.io/solutionbench-ri-20261125/api:fun-c16b9e7@sha256:e974f237e1f8f18f4dab637dbead135620db87f2d7ed7d6c0b26ebd683d44407
+#4 resolve docker.io/solutionbench-ri-20261125/api:fun-c16b9e7@sha256:e974f237e1f8f18f4dab637dbead135620db87f2d7ed7d6c0b26ebd683d44407 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 48.71MB 3.2s done
+#5 DONE 3.3s
+
+#6 [2/2] COPY solutionbench-api /usr/local/bin/solutionbench-api
+#6 DONE 0.1s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 1.3s done
+#7 exporting manifest sha256:79de4ac5292fcbea99b960c63d58cc9e063fb216ffc3b6612412792875010a8e 0.0s done
+#7 exporting config sha256:8be23004fc8480be660cee7d665744443e6cdaad0287cd3ba7c30869087edcac done
+#7 exporting attestation manifest sha256:e9ca95f93a6cbdddfe2aee27fd0a395e977ad11dd9b09cff47c0de383cbfc45f done
+#7 exporting manifest list sha256:bf7ae069623447db289ce69e98972d8045182571c1e4d3cc89734b58924f9c0d done
+#7 naming to docker.io/solutionbench-ri-20261125/api:fun-c16b9e7-r2 done
+#7 unpacking to docker.io/solutionbench-ri-20261125/api:fun-c16b9e7-r2
+#7 unpacking to docker.io/solutionbench-ri-20261125/api:fun-c16b9e7-r2 0.2s done
+#7 DONE 1.6s
+DOCKER_BUILD_EXIT_CODE=0

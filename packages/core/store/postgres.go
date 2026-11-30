@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"time"
 
+	"github.com/jackc/pgx/v5/pgconn"
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
@@ -34,6 +35,7 @@ func OpenPostgres(ctx context.Context, dsn string) (*PostgresRepository, error) 
 	sqlDatabase.SetMaxIdleConns(10)
 	sqlDatabase.SetConnMaxLifetime(30 * time.Minute)
 	if err := sqlDatabase.PingContext(ctx); err != nil {
+		_ = sqlDatabase.Close()
 		return nil, fmt.Errorf("ping PostgreSQL: %w", err)
 	}
 	return &PostgresRepository{db: database}, nil
@@ -307,92 +309,124 @@ func (repository *PostgresRepository) CreateRun(
 	event model.RunEvent,
 	outbox model.OutboxMessage,
 ) (model.Run, error) {
-	if run.Tags == nil {
-		run.Tags = map[string]string{}
+	if err := validateRunIdempotencyInput(run); err != nil {
+		return model.Run{}, err
 	}
+	var created model.Run
 	err := repository.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-		var existing model.Run
-		result := tx.Raw("SELECT * FROM runs WHERE idempotency_key = ? LIMIT 1", run.IdempotencyKey).Scan(&existing)
-		if result.Error != nil {
-			return result.Error
-		}
-		if result.RowsAffected > 0 {
-			run = existing
-			return nil
-		}
-
-		configurationHash := run.ConfigurationHash
-		environmentHash := run.EnvironmentHash
-		summaryJSON, err := json.Marshal(run.Summary)
-		if err != nil {
-			return err
-		}
-		if err := tx.Exec(`
-			INSERT INTO runs (
-				id, task_id, dataset_version_id, solution_id, status, tags, baseline,
-				idempotency_key, correlation_id, total_cases, completed_cases, failed_cases,
-				created_at, started_at, completed_at, configuration_hash, environment_hash,
-				priority, queue_name, max_duration_seconds, max_cost_usd, max_tokens, waiting_reason,
-				budget, summary, plan_id, plan_execution_id, matrix_item_id, candidate_snapshot_id,
-				repetition, random_seed, slice, max_concurrency, retry_limit, cold_start, warmup_count,
-				case_limit, graceful_failure, execution_policy, judge_policy
-			) VALUES (
-				?, ?, ?, ?, ?, ?::jsonb, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb,
-				?::jsonb, ?, ?, ?, ?, ?, ?, ?::jsonb, ?, ?, ?, ?, ?, ?, ?::jsonb, ?::jsonb
-			)
-		`,
-			run.ID,
-			run.TaskID,
-			run.DatasetVersionID,
-			run.SolutionID,
-			run.Status,
-			marshalValue(run.Tags),
-			run.Baseline,
-			run.IdempotencyKey,
-			run.CorrelationID,
-			run.TotalCases,
-			run.CompletedCases,
-			run.FailedCases,
-			run.CreatedAt,
-			run.StartedAt,
-			run.CompletedAt,
-			configurationHash,
-			environmentHash,
-			run.Priority,
-			run.QueueName,
-			run.MaxDurationSeconds,
-			run.MaxCostUSD,
-			run.MaxTokens,
-			run.WaitingReason,
-			marshalValue(run.Budget),
-			string(summaryJSON),
-			run.PlanID,
-			run.PlanExecutionID,
-			run.MatrixItemID,
-			run.CandidateSnapshotID,
-			run.Repetition,
-			run.RandomSeed,
-			marshalValue(run.Slice),
-			run.MaxConcurrency,
-			run.RetryLimit,
-			run.ColdStart,
-			run.WarmupCount,
-			run.CaseLimit,
-			run.GracefulFailure,
-			marshalValue(run.ExecutionPolicy),
-			marshalValue(run.JudgePolicy),
-		).Error; err != nil {
-			return err
-		}
-		if err := insertRunEvent(tx, event, run.ID); err != nil {
-			return err
-		}
-		return insertOutbox(tx, outbox)
+		var err error
+		created, _, err = insertRun(tx, run, event, outbox)
+		return err
 	})
 	if err != nil {
 		return model.Run{}, translateError(err)
 	}
-	return run, nil
+	return created, nil
+}
+
+func validateRunIdempotencyReplay(requested, existing model.Run) error {
+	if requested.ConfigurationHash == "" || existing.ConfigurationHash == "" || requested.ConfigurationHash != existing.ConfigurationHash {
+		return fmt.Errorf("%w: idempotency key has a different configuration", ErrConflict)
+	}
+	return nil
+}
+
+func insertRun(
+	tx *gorm.DB,
+	run model.Run,
+	event model.RunEvent,
+	outbox model.OutboxMessage,
+) (model.Run, bool, error) {
+	if run.Tags == nil {
+		run.Tags = map[string]string{}
+	}
+	summaryJSON, err := json.Marshal(run.Summary)
+	if err != nil {
+		return model.Run{}, false, err
+	}
+	createdRun := run
+	result := tx.Raw(`
+		INSERT INTO runs (
+			id, task_id, dataset_version_id, solution_id, status, tags, baseline,
+			idempotency_key, correlation_id, total_cases, completed_cases, failed_cases,
+			created_at, started_at, completed_at, configuration_hash, environment_hash,
+			priority, queue_name, max_duration_seconds, max_cost_usd, max_tokens, waiting_reason,
+			budget, summary, plan_id, plan_execution_id, matrix_item_id, candidate_snapshot_id,
+			repetition, random_seed, slice, max_concurrency, retry_limit, cold_start, warmup_count,
+			case_limit, graceful_failure, execution_policy, judge_policy
+		) VALUES (
+			?, ?, ?, ?, ?, ?::jsonb, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb,
+			?::jsonb, ?, ?, ?, ?, ?, ?, ?::jsonb, ?, ?, ?, ?, ?, ?, ?::jsonb, ?::jsonb
+		)
+		ON CONFLICT (idempotency_key) DO NOTHING
+		RETURNING *
+	`,
+		run.ID,
+		run.TaskID,
+		run.DatasetVersionID,
+		run.SolutionID,
+		run.Status,
+		marshalValue(run.Tags),
+		run.Baseline,
+		run.IdempotencyKey,
+		run.CorrelationID,
+		run.TotalCases,
+		run.CompletedCases,
+		run.FailedCases,
+		run.CreatedAt,
+		run.StartedAt,
+		run.CompletedAt,
+		run.ConfigurationHash,
+		run.EnvironmentHash,
+		run.Priority,
+		run.QueueName,
+		run.MaxDurationSeconds,
+		run.MaxCostUSD,
+		run.MaxTokens,
+		run.WaitingReason,
+		marshalValue(run.Budget),
+		string(summaryJSON),
+		run.PlanID,
+		run.PlanExecutionID,
+		run.MatrixItemID,
+		run.CandidateSnapshotID,
+		run.Repetition,
+		run.RandomSeed,
+		marshalValue(run.Slice),
+		run.MaxConcurrency,
+		run.RetryLimit,
+		run.ColdStart,
+		run.WarmupCount,
+		run.CaseLimit,
+		run.GracefulFailure,
+		marshalValue(run.ExecutionPolicy),
+		marshalValue(run.JudgePolicy),
+	).Scan(&createdRun)
+	if result.Error != nil {
+		return model.Run{}, false, result.Error
+	}
+	if result.RowsAffected == 1 {
+		run = createdRun
+		if err := insertRunEvent(tx, event, run.ID); err != nil {
+			return model.Run{}, false, err
+		}
+		if err := insertOutbox(tx, outbox); err != nil {
+			return model.Run{}, false, err
+		}
+		return run, true, nil
+	}
+
+	var existing model.Run
+	if err := tx.Raw("SELECT * FROM runs WHERE idempotency_key = ? LIMIT 1", run.IdempotencyKey).Scan(&existing).Error; err != nil {
+		return model.Run{}, false, err
+	}
+	if existing.ID == "" {
+		return model.Run{}, false, ErrNotFound
+	}
+	if err := validateRunIdempotencyReplay(run, existing); err != nil {
+		return model.Run{}, false, err
+	}
+	return existing, false, nil
 }
 
 func (repository *PostgresRepository) GetRun(ctx context.Context, id string) (model.Run, error) {
@@ -453,6 +487,54 @@ func (repository *PostgresRepository) TransitionRun(
 	return run, nil
 }
 
+func (repository *PostgresRepository) CancelRun(
+	ctx context.Context,
+	runID string,
+	event model.RunEvent,
+) (model.Run, error) {
+	var run model.Run
+	err := repository.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		now := time.Now().UTC()
+		result := tx.Exec(`
+			UPDATE runs
+			SET status = ?, completed_at = ?
+			WHERE id = ? AND status IN ('queued', 'running')
+		`, model.RunCancelled, now, runID)
+		if result.Error != nil {
+			return result.Error
+		}
+		if result.RowsAffected != 1 {
+			var existing model.Run
+			if err := tx.Raw("SELECT * FROM runs WHERE id = ? FOR UPDATE", runID).Scan(&existing).Error; err != nil {
+				return err
+			}
+			if existing.ID == "" {
+				return ErrNotFound
+			}
+			return fmt.Errorf("%w: run %s is already %s", ErrInvalidState, runID, existing.Status)
+		}
+		event.RunID = runID
+		event.Status = model.RunCancelled
+		if event.CreatedAt.IsZero() {
+			event.CreatedAt = now
+		}
+		if err := insertRunEvent(tx, event, runID); err != nil {
+			return err
+		}
+		if err := tx.Raw("SELECT * FROM runs WHERE id = ?", runID).Scan(&run).Error; err != nil {
+			return err
+		}
+		if run.ID == "" {
+			return ErrNotFound
+		}
+		return nil
+	})
+	if err != nil {
+		return model.Run{}, translateError(err)
+	}
+	return run, nil
+}
+
 func (repository *PostgresRepository) UpdateRunProgress(
 	ctx context.Context,
 	runID string,
@@ -461,14 +543,26 @@ func (repository *PostgresRepository) UpdateRunProgress(
 	event model.RunEvent,
 ) error {
 	return translateError(repository.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-		if err := tx.Exec(
-			"UPDATE runs SET completed_cases = ?, failed_cases = ? WHERE id = ?",
+		result := tx.Exec(
+			"UPDATE runs SET completed_cases = ?, failed_cases = ? WHERE id = ? AND status = 'running'",
 			completed,
 			failed,
 			runID,
-		).Error; err != nil {
-			return err
+		)
+		if result.Error != nil {
+			return result.Error
 		}
+		if result.RowsAffected != 1 {
+			var run model.Run
+			if err := tx.Raw("SELECT * FROM runs WHERE id = ? FOR UPDATE", runID).Scan(&run).Error; err != nil {
+				return err
+			}
+			if run.ID == "" {
+				return ErrNotFound
+			}
+			return fmt.Errorf("%w: progress cannot update run %s in status %s", ErrInvalidState, runID, run.Status)
+		}
+		event = prepareRunProgressEvent(event, runID)
 		return insertRunEvent(tx, event, runID)
 	}))
 }
@@ -479,8 +573,29 @@ func (repository *PostgresRepository) CompleteRun(
 	results []model.CaseResult,
 	metrics []model.MetricResult,
 	event model.RunEvent,
-) error {
-	return translateError(repository.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+) (bool, error) {
+	completed := false
+	err := repository.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
+		var existing model.Run
+		if err := tx.Raw("SELECT * FROM runs WHERE id = ? FOR UPDATE", run.ID).Scan(&existing).Error; err != nil {
+			return err
+		}
+		if existing.ID == "" {
+			return ErrNotFound
+		}
+		if model.IsTerminalRunStatus(existing.Status) {
+			return nil
+		}
+		if !model.IsTerminalRunStatus(run.Status) {
+			return fmt.Errorf("%w: completion status %s is not terminal", ErrInvalidState, run.Status)
+		}
+		if !model.CanTransitionRun(existing.Status, run.Status) {
+			return fmt.Errorf("%w: %s -> %s", ErrInvalidState, existing.Status, run.Status)
+		}
+		if run.CompletedAt == nil {
+			now := time.Now().UTC()
+			run.CompletedAt = &now
+		}
 		summaryJSON, err := json.Marshal(run.Summary)
 		if err != nil {
 			return err
@@ -488,20 +603,13 @@ func (repository *PostgresRepository) CompleteRun(
 		result := tx.Exec(`
 			UPDATE runs
 			SET status = ?, completed_cases = ?, failed_cases = ?, completed_at = ?, summary = ?::jsonb
-			WHERE id = ? AND status NOT IN ('succeeded', 'failed', 'cancelled')
-		`,
-			run.Status,
-			run.CompletedCases,
-			run.FailedCases,
-			run.CompletedAt,
-			string(summaryJSON),
-			run.ID,
-		)
+			WHERE id = ? AND status = ?
+		`, run.Status, run.CompletedCases, run.FailedCases, run.CompletedAt, string(summaryJSON), run.ID, existing.Status)
 		if result.Error != nil {
 			return result.Error
 		}
-		if result.RowsAffected == 0 {
-			return nil
+		if result.RowsAffected != 1 {
+			return fmt.Errorf("%w: completion lost the state lock for run %s", ErrInvalidState, run.ID)
 		}
 		if err := saveCaseResultsSQL(tx, results); err != nil {
 			return err
@@ -516,8 +624,16 @@ func (repository *PostgresRepository) CompleteRun(
 				return err
 			}
 		}
-		return insertRunEvent(tx, event, run.ID)
-	}))
+		if err := insertRunEvent(tx, event, run.ID); err != nil {
+			return err
+		}
+		completed = true
+		return nil
+	})
+	if err != nil {
+		return false, translateError(err)
+	}
+	return completed, nil
 }
 
 func (repository *PostgresRepository) ListCaseResults(
@@ -863,6 +979,9 @@ func (repository *PostgresRepository) AppendEvent(
 	ctx context.Context,
 	event model.RunEvent,
 ) (model.RunEvent, error) {
+	if event.Data == nil {
+		event.Data = map[string]any{}
+	}
 	err := repository.db.WithContext(ctx).Create(&event).Error
 	return event, translateError(err)
 }
@@ -1007,12 +1126,15 @@ func marshalValue(value any) string {
 }
 
 func translateError(err error) error {
-	switch {
-	case err == nil:
+	if err == nil {
 		return nil
-	case errors.Is(err, gorm.ErrRecordNotFound):
-		return ErrNotFound
-	default:
-		return err
 	}
+	if errors.Is(err, gorm.ErrRecordNotFound) {
+		return ErrNotFound
+	}
+	var postgresError *pgconn.PgError
+	if errors.As(err, &postgresError) && postgresError.Code == "23505" {
+		return fmt.Errorf("%w: %s", ErrConflict, postgresError.Message)
+	}
+	return err
 }

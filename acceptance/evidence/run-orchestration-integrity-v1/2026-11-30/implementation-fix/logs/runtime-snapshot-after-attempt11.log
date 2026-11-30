@@ -1,0 +1,47 @@
+CAPTURED_AT=2026-11-30T14:59:25.5066066+08:00
+ROOT=D:\MyProject\shenlan-ai\SolutionBench-run-integrity
+--- docker version ---
+Client:
+ Version:           29.8.0
+ API version:       1.55 (downgraded from 1.56)
+ Go version:        go1.26.8
+ Git commit:        88096ef
+ Built:             Thu Sep  3 21:53:38 2026
+ OS/Arch:           windows/amd64
+ Context:           desktop-linux
+
+Server: Docker Desktop 4.90.0 (238679)
+ Engine:
+  Version:          29.7.2
+  API version:      1.55 (minimum version 1.40)
+  Go version:       go1.26.5
+  Git commit:       6a43e3d
+  Built:            Wed Aug  5 18:28:36 2026
+  OS/Arch:          linux/amd64
+  Experimental:     false
+ containerd:
+  Version:          v2.3.3
+  GitCommit:        aad11006b869517fcd3009450b6f82da282e1a9b
+ runc:
+  Version:          1.4.3
+  GitCommit:        v1.4.3-0-gbb14dabe
+ docker-init:
+  Version:          0.19.0
+  GitCommit:        de40ad0
+--- isolated compose ps ---
+NAME                                          IMAGE                                              COMMAND                  SERVICE         CREATED      STATUS                   PORTS
+solutionbench-run-integrity-api-1             solutionbench/api:local                            "/usr/local/bin/solu…"   api             2 days ago   Up 5 minutes (healthy)   127.0.0.1:18080->8080/tcp
+solutionbench-run-integrity-minio-1           quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z   "/usr/bin/docker-ent…"   minio           2 days ago   Up 5 minutes (healthy)   127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+solutionbench-run-integrity-mock-provider-1   solutionbench/mock-provider:local                  "/usr/local/bin/mock…"   mock-provider   2 days ago   Up 5 minutes (healthy)   8000/tcp
+solutionbench-run-integrity-postgres-1        postgres:16-alpine                                 "docker-entrypoint.s…"   postgres        2 days ago   Up 5 minutes (healthy)   127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1           redis:7-alpine                                     "docker-entrypoint.s…"   redis           2 days ago   Up 5 minutes (healthy)   127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-runner-code-1     solutionbench/runner-code:local                    "python -s -m soluti…"   runner-code     2 days ago   Up 5 minutes (healthy)   
+solutionbench-run-integrity-worker-1          solutionbench/worker:local                         "/usr/local/bin/solu…"   worker          2 days ago   Up 5 minutes (healthy)   
+--- shared redis ---
+solutionbench-redis-1 Up 5 minutes (healthy) redis:7-alpine
+--- isolated API health ---
+
+StatusCode : 200
+Content    : {"checks":{"artifacts":"ok","database":"ok"},"status":"ok","version":"0.1.0"}
+
+

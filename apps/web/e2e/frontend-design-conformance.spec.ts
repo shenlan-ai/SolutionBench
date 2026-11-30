@@ -198,13 +198,13 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   await waitForVisualSettled(page);
 
   const table = page.locator(".resource-data-table");
-  const searchTrigger = table.locator('[data-slot="table-search-trigger"]');
+  const searchTrigger = table.locator('[data-slot="search-field-trigger"]');
   await searchTrigger.click();
   const searchInput = table.getByRole("searchbox", {
     name: tableLabels["zh-CN"].search,
     exact: true
   });
-  const searchGroup = table.locator('[data-slot="table-search-form"]');
+  const searchGroup = table.locator('[data-slot="table-search"]');
   await expect(searchInput).toBeVisible();
   const searchBox = await inspectFocusState(searchInput);
   await searchInput.click();
@@ -649,7 +649,7 @@ test("search, select, input and tabs expose stable content slots and readable st
 
   const table = page.locator(".resource-data-table");
   const searchInput = await openTableSearch(table, tableLabels["zh-CN"]);
-  const search = table.locator('[data-slot="table-search-form"]');
+  const search = table.locator('[data-slot="table-search"]');
   await expect(search).toBeVisible();
   await searchInput.fill("OpenAI 模板 with a long query value");
   await searchInput.focus();
@@ -1103,6 +1103,7 @@ test("retained compatibility widths keep routes and editors reachable", async ({
     for (const route of compatibilityRoutes) {
       await page.goto(route);
       await expect(page.locator("main h1, main .drawer-title").first()).toBeVisible();
+      await waitForVisualSettled(page);
       await expectNoPageOverflow(page);
       await expectButtonLabelsContained(page);
       await expectContentSizedActions(page);
@@ -1357,7 +1358,7 @@ async function collectFieldContentSlots(scope: Locator) {
         ".library-search-field:visible",
         ".library-select:visible",
         '[data-slot="select"]:visible',
-        '[data-slot="table-search-form"]:visible',
+        '[data-slot="table-search"]:visible',
         'input[data-slot="input"]:visible',
         'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="hidden"]):visible'
       ].join(",")
@@ -1404,13 +1405,13 @@ async function collectFieldContentSlots(scope: Locator) {
         if (
           root instanceof HTMLInputElement &&
           root.closest(
-            '.library-search-field, .library-select, [data-slot="select"], [data-slot="table-search-form"]'
+            '.library-search-field, .library-select, [data-slot="select"], [data-slot="table-search"]'
           )
         ) {
           return [];
         }
         const searchField = root.matches(
-          '.library-search-field, [data-slot="table-search-form"]'
+          '.library-search-field, [data-slot="table-search"]'
         );
         const select = root.matches('.library-select, [data-slot="select"]');
         const plainInput = root instanceof HTMLInputElement;
@@ -1441,7 +1442,7 @@ async function collectFieldContentSlots(scope: Locator) {
               );
         const trailing = searchField
           ? root.querySelector<HTMLElement>(
-              '.library-search-clear, [data-slot="search-field-clear-button"], [data-slot="table-search-clear"], [data-slot="table-search-submit"]'
+              '.library-search-clear, [data-slot="search-field-clear-button"], [data-slot="search-field-clear"], [data-slot="search-field-submit"]'
             )
           : select
             ? root.querySelector<HTMLElement>(

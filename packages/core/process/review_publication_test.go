@@ -71,14 +71,15 @@ func TestPublishReviewDatasetVersionCreatesImmutableDerivedVersion(t *testing.T)
 		t.Fatal(err)
 	}
 	run := model.Run{
-		ID:               "run-review",
-		TaskID:           task.ID,
-		DatasetVersionID: sourceVersion.ID,
-		SolutionID:       "solution-review",
-		Status:           model.RunSucceeded,
-		TotalCases:       1,
-		IdempotencyKey:   "run-review-key",
-		CreatedAt:        now,
+		ID:                "run-review",
+		TaskID:            task.ID,
+		DatasetVersionID:  sourceVersion.ID,
+		SolutionID:        "solution-review",
+		Status:            model.RunSucceeded,
+		TotalCases:        1,
+		IdempotencyKey:    "run-review-key",
+		ConfigurationHash: "sha256:review-publication",
+		CreatedAt:         now,
 	}
 	if _, err := repository.CreateRun(
 		ctx,

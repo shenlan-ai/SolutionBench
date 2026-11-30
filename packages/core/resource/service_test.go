@@ -47,7 +47,7 @@ func fixture(t *testing.T) (*store.MemoryRepository, resource.Service, model.Ben
 	other.EvaluationBindings = []model.EvaluationBinding{{TemplateID: "classification-evaluation", TemplateVersion: "2"}}
 	_, err = repository.CreateBenchmarkPlan(ctx, other)
 	must(err)
-	run := model.Run{ID: "run", TaskID: "task", DatasetVersionID: "v1", SolutionID: "sol1", PlanID: "plan1", Status: model.RunSucceeded, IdempotencyKey: "run-key", CreatedAt: now}
+	run := model.Run{ID: "run", TaskID: "task", DatasetVersionID: "v1", SolutionID: "sol1", PlanID: "plan1", Status: model.RunSucceeded, IdempotencyKey: "run-key", ConfigurationHash: "sha256:resource", CreatedAt: now}
 	_, err = repository.CreateRun(ctx, run, model.RunEvent{}, model.OutboxMessage{})
 	must(err)
 	return repository, resource.Service{Repository: repository, BuiltinSolutions: process.BuiltinSolutionTemplates(), BuiltinEvaluations: process.BuiltinEvaluationTemplates()}, plan, run

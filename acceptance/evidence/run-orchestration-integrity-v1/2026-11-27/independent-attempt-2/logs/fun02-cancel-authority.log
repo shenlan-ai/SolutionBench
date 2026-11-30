@@ -1,0 +1,172 @@
+timestamp=2026-11-27T23:09:07.7421546+08:00
+run_key=independent-attempt2-fun02-redis-1795792147739
+{
+  "id": "run_e993e918-3ef2-406e-a033-1b67960d08f2",
+  "task_id": "fun-task-1795792054430849900",
+  "dataset_version_id": "dsv_0febba07-8b2a-44f9-9e77-61f83bc28d3b",
+  "solution_id": "solution_1ae6a623-eae8-49ef-8c67-66c5166fbbad",
+  "status": "queued",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "independent-attempt2-fun02-redis-1795792147739",
+  "correlation_id": "corr_f34d2490-d170-4698-b753-eee149e8c7e2",
+  "total_cases": 2,
+  "completed_cases": 0,
+  "failed_cases": 0,
+  "created_at": "2026-11-27T15:09:08.134989Z",
+  "configuration_hash": "sha256:78a6bab88c87aafb3303426256387294e41cbccd289d921b9eeb9288f6e7c8b0",
+  "environment_hash": "sha256:0db1c0880b5f8481ec9c1d03c090bbb05018eca45b6698d1ffa30fb104508852",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "metrics": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 0
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_d5d1af313789536ce201b934b9f99abd",
+  "execution_policy": {}
+}
+run_id=run_e993e918-3ef2-406e-a033-1b67960d08f2
+{
+  "id": "run_e993e918-3ef2-406e-a033-1b67960d08f2",
+  "task_id": "fun-task-1795792054430849900",
+  "dataset_version_id": "dsv_0febba07-8b2a-44f9-9e77-61f83bc28d3b",
+  "solution_id": "solution_1ae6a623-eae8-49ef-8c67-66c5166fbbad",
+  "status": "running",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "independent-attempt2-fun02-redis-1795792147739",
+  "correlation_id": "corr_f34d2490-d170-4698-b753-eee149e8c7e2",
+  "total_cases": 2,
+  "completed_cases": 0,
+  "failed_cases": 0,
+  "created_at": "2026-11-27T15:09:08.134989Z",
+  "started_at": "2026-11-27T15:09:08.88039Z",
+  "configuration_hash": "sha256:78a6bab88c87aafb3303426256387294e41cbccd289d921b9eeb9288f6e7c8b0",
+  "environment_hash": "sha256:0db1c0880b5f8481ec9c1d03c090bbb05018eca45b6698d1ffa30fb104508852",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "execution": {
+      "completed_cases": 0,
+      "succeeded_cases": 0,
+      "failed_cases": 0,
+      "success_rate": null,
+      "latency_mean_ms": null
+    },
+    "metrics": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 0
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_d5d1af313789536ce201b934b9f99abd",
+  "execution_policy": {}
+}
+wait_running_exit=0
+running_observed_at=2026-11-27T23:09:29.9399607+08:00
+                    id                    | status  | completed_cases | failed_cases | completed_at 
+------------------------------------------+---------+-----------------+--------------+--------------
+ run_e993e918-3ef2-406e-a033-1b67960d08f2 | running |               0 |            0 | 
+(1 row)
+
+    type     | status  | count 
+-------------+---------+-------
+ run.queued  | queued  |     1
+ run.started | running |     1
+(2 rows)
+
+ case_results 
+--------------
+            0
+(1 row)
+
+shared_redis_before=89d8a96e2b7e35322a05b793bda272d7db9f960052d609e3c7108ac7103e2c57 running redis:7-alpine
+isolated_stop_at=2026-11-27T23:09:30.0841521+08:00
+ Container solutionbench-run-integrity-redis-1 Stopping 
+ Container solutionbench-run-integrity-redis-1 Stopped 
+isolated_stopped_at=2026-11-27T23:09:30.4998528+08:00
+cancel_http=200 elapsed_ms=562
+{"id":"run_e993e918-3ef2-406e-a033-1b67960d08f2","task_id":"fun-task-1795792054430849900","dataset_version_id":"dsv_0febba07-8b2a-44f9-9e77-61f83bc28d3b","solution_id":"solution_1ae6a623-eae8-49ef-8c67-66c5166fbbad","status":"cancelled","tags":{},"baseline":false,"idempotency_key":"independent-attempt2-fun02-redis-1795792147739","correlation_id":"corr_f34d2490-d170-4698-b753-eee149e8c7e2","total_cases":2,"completed_cases":0,"failed_cases":0,"created_at":"2026-11-27T15:09:08.134989Z","started_at":"2026-11-27T15:09:08.88039Z","completed_at":"2026-11-27T15:09:53.658521Z","configuration_hash":"sha256:78a6bab88c87aafb3303426256387294e41cbccd289d921b9eeb9288f6e7c8b0","environment_hash":"sha256:0db1c0880b5f8481ec9c1d03c090bbb05018eca45b6698d1ffa30fb104508852","priority":"batch","queue_name":"runs","max_duration_seconds":0,"max_cost_usd":0,"max_tokens":0,"budget":{"elapsed_ms":0,"cost_usd":0,"total_tokens":0,"budget_exceeded":false},"summary":{"metrics":null,"usage":{"input_tokens":0,"output_tokens":0,"total_tokens":0,"cases_with_usage":0,"cases_missing_usage":0},"cost":{"total_usd":0,"average_usd":0,"cases_with_cost":0}},"candidate_snapshot_id":"snapshot_d5d1af313789536ce201b934b9f99abd","execution_policy":{}}
+                    id                    |  status   | completed_cases | failed_cases |         completed_at          
+------------------------------------------+-----------+-----------------+--------------+-------------------------------
+ run_e993e918-3ef2-406e-a033-1b67960d08f2 | cancelled |               0 |            0 | 2026-11-27 15:09:53.658521+00
+(1 row)
+
+     type      |  status   | count 
+---------------+-----------+-------
+ run.cancelled | cancelled |     1
+ run.queued    | queued    |     1
+ run.started   | running   |     1
+(3 rows)
+
+ case_results 
+--------------
+            0
+(1 row)
+
+cancelled|0|0|2026-11-27 15:09:53.658521+00
+{"time":"2026-11-27T15:09:54.161755427Z","level":"WARN","msg":"publish run cancellation","run_id":"run_e993e918-3ef2-406e-a033-1b67960d08f2","error":"context deadline exceeded"}
+restart_verification_at=2026-11-27T23:11:48.9227379+08:00
+                    id                    |  status   | completed_cases | failed_cases |         completed_at          
+------------------------------------------+-----------+-----------------+--------------+-------------------------------
+ run_e993e918-3ef2-406e-a033-1b67960d08f2 | cancelled |               0 |            0 | 2026-11-27 15:09:53.658521+00
+(1 row)
+
+     type      |  status   | count 
+---------------+-----------+-------
+ run.cancelled | cancelled |     1
+ run.queued    | queued    |     1
+ run.started   | running   |     1
+(3 rows)
+
+ case_results 
+--------------
+            0
+(1 row)
+
+terminal_cancel_http=409
+{"error":{"code":"invalid_state","correlation_id":"corr_65a00860-83ed-4ff4-b107-ba1cb877448f","message":"invalid state transition: run run_e993e918-3ef2-406e-a033-1b67960d08f2 is already cancelled"}}
+terminal_before=cancelled|2026-11-27 15:09:53.658521+00|0|0 events=3 results=0
+terminal_after=cancelled|2026-11-27 15:09:53.658521+00|0|0 events=3 results=0
+terminal_unchanged=True
+shared_redis_after=89d8a96e2b7e35322a05b793bda272d7db9f960052d609e3c7108ac7103e2c57 running redis:7-alpine
+isolated_redis_after=8e7db15f4f6a7863d04c47a86d25edff96a8a4c82679e57ad1aac7370b17fc01 running redis:7-alpine
+PONG
+exit_code=0

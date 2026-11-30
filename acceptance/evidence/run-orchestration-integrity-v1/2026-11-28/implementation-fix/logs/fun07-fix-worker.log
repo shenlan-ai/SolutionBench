@@ -1,0 +1,9 @@
+
+asynq: pid=1 2026/11/27 16:26:33.358916 INFO: Starting processing
+2026/11/27 16:29:53 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:490 [35;1mrecord not found
+[0m[33m[0.821ms] [34;1m[rows:0][0m SELECT * FROM "rubrics" WHERE id = 'missing-rubric-fix-run_2860986c-7eb9-4980-9fdb-4a02b7397a20' ORDER BY "rubrics"."id" LIMIT 1
+asynq: pid=1 2026/11/27 16:28:04.684704 INFO: Starting graceful shutdown
+asynq: pid=1 2026/11/27 16:28:05.064269 INFO: Waiting for all workers to finish...
+asynq: pid=1 2026/11/27 16:28:05.064296 INFO: All workers have finished
+asynq: pid=1 2026/11/27 16:28:05.065406 INFO: Exiting
+asynq: pid=1 2026/11/27 16:29:51.540650 INFO: Starting processing

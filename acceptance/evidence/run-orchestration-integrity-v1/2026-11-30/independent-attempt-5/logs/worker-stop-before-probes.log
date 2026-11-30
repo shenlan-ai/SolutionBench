@@ -1,0 +1,5 @@
+start=2026-11-30T23:46:35.3581333+08:00
+command=docker stop solutionbench-run-integrity-worker-1
+output=solutionbench-run-integrity-worker-1
+exit_code=0
+end=2026-11-30T23:46:38.7997022+08:00

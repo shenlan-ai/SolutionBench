@@ -77,6 +77,28 @@ func (repository *Repository) CreateRun(ctx context.Context, item model.Run, eve
 		func(current store.Repository) (model.Run, error) { return current.CreateRun(ctx, item, event, outbox) })
 }
 
+func (repository *Repository) CreateRunWithCandidateSnapshot(
+	ctx context.Context,
+	snapshot model.CandidateSnapshot,
+	item model.Run,
+	event model.RunEvent,
+	outbox model.OutboxMessage,
+) (model.Run, error) {
+	return guardedWrite(ctx, repository.Repository, func(current store.Repository) ([]model.ResourceRef, error) {
+		solution, err := current.GetSolution(ctx, snapshot.SolutionID)
+		if err != nil {
+			return nil, err
+		}
+		runReferences, err := RunReferences(ctx, current, item)
+		if err != nil {
+			return nil, err
+		}
+		return append(SolutionReferences(solution), runReferences...), nil
+	}, func(current store.Repository) (model.Run, error) {
+		return current.CreateRunWithCandidateSnapshot(ctx, snapshot, item, event, outbox)
+	})
+}
+
 func (repository *Repository) CreatePlanExecution(ctx context.Context, execution model.PlanExecution, group model.RunGroup, items []model.PlanMatrixItem, runs []model.Run, events []model.RunEvent, outbox []model.OutboxMessage) (model.PlanExecution, error) {
 	return guardedWrite(ctx, repository.Repository, func(current store.Repository) ([]model.ResourceRef, error) {
 		plan, err := current.GetBenchmarkPlan(ctx, execution.PlanID)

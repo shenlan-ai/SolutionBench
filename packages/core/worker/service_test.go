@@ -83,6 +83,7 @@ func TestPlanEvaluationMethodDispatch(t *testing.T) {
 	service := Service{Repository: repository, Evaluations: executor}
 	metrics, err := service.executePlanEvaluationMethods(
 		context.Background(),
+		&plan.PlanSnapshot,
 		model.Run{ID: "run", PlanID: plan.ID},
 		[]model.Case{{ID: "case", Ordinal: 0}},
 		[]model.CaseResult{{ID: "result", RunID: "run", CaseID: "case", Status: "succeeded"}},
@@ -96,6 +97,7 @@ func TestPlanEvaluationMethodDispatch(t *testing.T) {
 	service.Evaluations = nil
 	_, err = service.executePlanEvaluationMethods(
 		context.Background(),
+		&plan.PlanSnapshot,
 		model.Run{ID: "run", PlanID: plan.ID},
 		nil,
 		nil,
@@ -204,13 +206,14 @@ func TestWorkerCompletesRunAndComputesMetrics(t *testing.T) {
 		t.Fatal(err)
 	}
 	run := model.Run{
-		ID:               "run_1",
-		TaskID:           task.ID,
-		DatasetVersionID: version.ID,
-		SolutionID:       solution.ID,
-		Status:           model.RunQueued,
-		IdempotencyKey:   "idem",
-		TotalCases:       len(cases),
+		ID:                "run_1",
+		TaskID:            task.ID,
+		DatasetVersionID:  version.ID,
+		SolutionID:        solution.ID,
+		Status:            model.RunQueued,
+		IdempotencyKey:    "idem",
+		ConfigurationHash: "sha256:worker-success",
+		TotalCases:        len(cases),
 	}
 	if _, err := repository.CreateRun(
 		ctx,
@@ -267,13 +270,14 @@ func TestCreateReviewForBindingUsesResolvedConfiguration(t *testing.T) {
 		t.Fatal(err)
 	}
 	run := model.Run{
-		ID:               "run_review",
-		TaskID:           "task_review",
-		DatasetVersionID: version.ID,
-		SolutionID:       "solution_review",
-		Status:           model.RunSucceeded,
-		TotalCases:       len(cases),
-		IdempotencyKey:   "run-review",
+		ID:                "run_review",
+		TaskID:            "task_review",
+		DatasetVersionID:  version.ID,
+		SolutionID:        "solution_review",
+		Status:            model.RunSucceeded,
+		TotalCases:        len(cases),
+		IdempotencyKey:    "run-review",
+		ConfigurationHash: "sha256:worker-review",
 	}
 	if _, err := repository.CreateRun(
 		ctx,
@@ -367,13 +371,14 @@ func TestWorkerCancelsAnActiveRun(t *testing.T) {
 		t.Fatal(err)
 	}
 	run := model.Run{
-		ID:               "run_cancel",
-		TaskID:           task.ID,
-		DatasetVersionID: version.ID,
-		SolutionID:       solution.ID,
-		Status:           model.RunQueued,
-		IdempotencyKey:   "cancel-idempotency",
-		TotalCases:       1,
+		ID:                "run_cancel",
+		TaskID:            task.ID,
+		DatasetVersionID:  version.ID,
+		SolutionID:        solution.ID,
+		Status:            model.RunQueued,
+		IdempotencyKey:    "cancel-idempotency",
+		ConfigurationHash: "sha256:worker-cancel",
+		TotalCases:        1,
 	}
 	if _, err := repository.CreateRun(
 		ctx,
@@ -387,22 +392,33 @@ func TestWorkerCancelsAnActiveRun(t *testing.T) {
 	registry := NewCancelFuncRegistry()
 	provider := blockingProvider{started: make(chan struct{})}
 	service := Service{
-		Repository:    repository,
-		Providers:     fakeFactory{provider: provider},
-		Workers:       1,
-		Cancellations: registry,
-		MediaRoot:     t.TempDir(),
+		Repository:               repository,
+		Providers:                fakeFactory{provider: provider},
+		Workers:                  1,
+		Cancellations:            registry,
+		CancellationPollInterval: 10 * time.Millisecond,
+		MediaRoot:                t.TempDir(),
 	}
 	result := make(chan error, 1)
 	go func() {
 		result <- service.ProcessRun(ctx, run.ID)
 	}()
 	<-provider.started
-	if !registry.Cancel(run.ID) {
-		t.Fatal("active run was not registered for cancellation")
+	if _, err := repository.CancelRun(ctx, run.ID, model.RunEvent{
+		RunID:   run.ID,
+		Type:    "run.cancelled",
+		Status:  model.RunCancelled,
+		Message: "cancelled by test",
+	}); err != nil {
+		t.Fatal(err)
 	}
-	if err := <-result; err != nil {
-		t.Fatalf("ProcessRun() error = %v", err)
+	select {
+	case err := <-result:
+		if err != nil {
+			t.Fatalf("ProcessRun() error = %v", err)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("ProcessRun() did not observe database cancellation")
 	}
 	cancelled, err := repository.GetRun(ctx, run.ID)
 	if err != nil {
@@ -414,18 +430,109 @@ func TestWorkerCancelsAnActiveRun(t *testing.T) {
 	assertDirectoryEmpty(t, service.MediaRoot)
 }
 
+func TestWorkerCancelsAnActiveRunWithoutRegistry(t *testing.T) {
+	t.Parallel()
+
+	ctx := context.Background()
+	repository := store.NewMemoryRepository()
+	task := model.Task{
+		ID:           "task_cancel_nil_registry",
+		Name:         "classification",
+		Version:      "1",
+		Kind:         model.TaskKindTextClassification,
+		Labels:       []string{"positive", "negative"},
+		OutputSchema: []byte(`{"type":"object","required":["label"],"properties":{"label":{"type":"string"}}}`),
+	}
+	if _, err := repository.CreateTask(ctx, task); err != nil {
+		t.Fatal(err)
+	}
+	session := model.ImportSession{ID: "import_cancel_nil_registry", DatasetID: "dataset_cancel_nil_registry", Status: "preview"}
+	if _, err := repository.CreateImportSession(ctx, session); err != nil {
+		t.Fatal(err)
+	}
+	version := model.DatasetVersion{ID: "dsv_cancel_nil_registry", DatasetID: session.DatasetID, Version: 1, Status: model.DatasetVersionActive}
+	if _, err := repository.ConfirmImport(ctx, session.ID, version, []model.Case{{
+		ID:               "case_cancel_nil_registry",
+		DatasetVersionID: version.ID,
+		Input:            map[string]any{"text": "good"},
+		ReferenceOutput:  map[string]any{"label": "positive"},
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	solution := model.Solution{ID: "solution_cancel_nil_registry", TaskID: task.ID, Provider: model.ProviderPythonCode}
+	if _, err := repository.CreateSolution(ctx, solution); err != nil {
+		t.Fatal(err)
+	}
+	run := model.Run{
+		ID:                "run_cancel_nil_registry",
+		TaskID:            task.ID,
+		DatasetVersionID:  version.ID,
+		SolutionID:        solution.ID,
+		Status:            model.RunQueued,
+		IdempotencyKey:    "cancel-nil-registry-idempotency",
+		ConfigurationHash: "sha256:worker-cancel-nil-registry",
+		TotalCases:        1,
+	}
+	if _, err := repository.CreateRun(
+		ctx,
+		run,
+		model.RunEvent{Type: "run.queued", Status: model.RunQueued},
+		model.OutboxMessage{Topic: "run:execute", AggregateID: run.ID, IdempotencyKey: "cancel-nil-registry-outbox"},
+	); err != nil {
+		t.Fatal(err)
+	}
+
+	provider := blockingProvider{started: make(chan struct{})}
+	service := Service{
+		Repository:               repository,
+		Providers:                fakeFactory{provider: provider},
+		Workers:                  1,
+		CancellationPollInterval: 10 * time.Millisecond,
+		MediaRoot:                t.TempDir(),
+	}
+	result := make(chan error, 1)
+	go func() {
+		result <- service.ProcessRun(ctx, run.ID)
+	}()
+	<-provider.started
+	if _, err := repository.CancelRun(ctx, run.ID, model.RunEvent{
+		RunID:   run.ID,
+		Type:    "run.cancelled",
+		Status:  model.RunCancelled,
+		Message: "cancelled by test",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case err := <-result:
+		if err != nil {
+			t.Fatalf("ProcessRun() error = %v", err)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("ProcessRun() did not observe database cancellation without a registry")
+	}
+	cancelled, err := repository.GetRun(ctx, run.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if cancelled.Status != model.RunCancelled {
+		t.Fatalf("run status = %s", cancelled.Status)
+	}
+	assertDirectoryEmpty(t, service.MediaRoot)
+}
 func TestWorkerCleansMediaAfterFailure(t *testing.T) {
 	t.Parallel()
 
 	ctx := context.Background()
 	repository := store.NewMemoryRepository()
 	run := model.Run{
-		ID:             "run_missing_task",
-		TaskID:         "missing",
-		SolutionID:     "missing",
-		Status:         model.RunQueued,
-		IdempotencyKey: "missing-task",
-		TotalCases:     1,
+		ID:                "run_missing_task",
+		TaskID:            "missing",
+		SolutionID:        "missing",
+		Status:            model.RunQueued,
+		IdempotencyKey:    "missing-task",
+		ConfigurationHash: "sha256:worker-missing-task",
+		TotalCases:        1,
 	}
 	if _, err := repository.CreateRun(
 		ctx,
@@ -441,8 +548,15 @@ func TestWorkerCleansMediaAfterFailure(t *testing.T) {
 		Workers:    1,
 		MediaRoot:  t.TempDir(),
 	}
-	if err := service.ProcessRun(ctx, run.ID); err == nil {
-		t.Fatal("ProcessRun() accepted a missing task")
+	if err := service.ProcessRun(ctx, run.ID); err != nil {
+		t.Fatalf("ProcessRun() error = %v", err)
+	}
+	failed, err := repository.GetRun(ctx, run.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if failed.Status != model.RunFailed {
+		t.Fatalf("run status = %s, want failed", failed.Status)
 	}
 	assertDirectoryEmpty(t, service.MediaRoot)
 }
@@ -487,7 +601,8 @@ func TestExecuteCaseRejectsMappedOutputViolatingTaskSchema(t *testing.T) {
 		program,
 		validator,
 	)
-	if result.Status != "failed" || result.Error == nil || result.Error.Code != "output_schema_failed" {
-		t.Fatalf("executeCase() = %#v", result)
+	assertOutputSchemaFailure(t, result)
+	if result.RawOutput["label"] != "other" {
+		t.Fatalf("raw output was not preserved: %#v", result.RawOutput)
 	}
 }

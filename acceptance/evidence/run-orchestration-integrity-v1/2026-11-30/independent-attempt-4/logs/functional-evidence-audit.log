@@ -1,0 +1,40 @@
+Independent Acceptance Attempt 4 - functional evidence audit
+Generated: 2026-11-30T23:16:09.6175749+08:00
+Revision: c16b9e7588d6918e2ed2b24de68567e8cf201923 plus dirty worktree
+Change: run-orchestration-integrity-v1
+Branch: feature/run-orchestration-integrity-v1
+
+Current Attempt 4 evidence reviewed:
+- logs/repository-verify.log: final verify exit 0; OpenSpec 35 passed/0 failed; Playwright 472 passed, 6 skipped; govulncheck reached; "No vulnerabilities found."
+- logs/focused-store-postgres.log: exit 0. Current PostgreSQL tests passed for CreateRun concurrency/idempotency, CompleteRun terminal replay, progress state guard, CaseIDs cursor fingerprint, PlanExecution monotonicity, nil-data normalization, and connection lifecycle.
+- logs/focused-worker.log: exit 0. Current worker tests passed for unmapped/mapped OutputSchema failures, process-shutdown distinguishable from cancellation, checkpoint error propagation, joined Plan matrix refresh, refresh error propagation, terminal replay without Judge, non-succeeded Judge rejection, and Judge failure + event behavior.
+- logs/focused-api.log: exit 0. Current API tests passed for database-authoritative cancellation response behavior, idempotent create/conflict, and manual Judge succeeded-only gating.
+- logs/focused-app-worker.log: exit 0. Cancellation poll interval configuration passed.
+- logs/focused-tests-summary.log: all four focused package commands exit 0.
+- logs/binding-runtime-baseline.log: branch/active-change/protected-branch checks recorded; API health okay.
+- logs/runner-src-archive-verification.log: Attempt 3 generated runner source preserved as runner-src.zip and removed from evidence scan path.
+
+Current connection lifecycle observation:
+- max_open=20
+- after success: in_use=0 idle=1; pg active=0 idle=1 idle_in_transaction=0
+- after failure: in_use=0 idle=1; pg active=0 idle=1 idle_in_transaction=0
+- after timeout: in_use=0 idle=1; pg active=0 idle=1 idle_in_transaction=0
+- after cancellation: in_use=0 idle=1; pg active=0 idle=1 idle_in_transaction=0
+
+Retained historical evidence reviewed but not substituted for Attempt 4:
+- acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/independent/concurrent-create.log and concurrent-create.json
+- .../concurrent-different-config.log
+- .../fun01-db-results.log and fun01-db-normalized-detail.log
+- .../fun02-normal-cancel.log and fun02-worker-shutdown.log
+- .../fun06-worker-retry.log, fun06-asynq-after-retry.log, fun06-after-replay.log, fun06-trigger-cleanup.log
+
+Critical limitations:
+- No Attempt 4 run against the current dirty tree proves automatic Judge failure persisted as an actual judge.failed row in PostgreSQL and replay does not rerun Judge.
+- No Attempt 4 run against the current dirty tree uses a real asynq worker with an injected transient PostgreSQL plan_executions update failure and observes retry success.
+- No Attempt 4 run fires concurrent real HTTP create requests against the current API/PostgreSQL and queries one Run/event/outbox row.
+- Current Attempt 4 API integrity tests use the Memory repository; PostgreSQL store tests call the store directly.
+- Historical Attempt 1 real-runtime evidence predates later dirty-worktree fixes and cannot alone establish current implementation acceptance.
+- Attempt 3 is blocked and its runtime artifacts are supporting environment evidence only.
+- Implementation Attempt 11 gate evidence is not an independent acceptance pass.
+
+Decision: blocked. The mandatory full verify passed, current focused tests and connection lifecycle passed, and no current defect was reproduced; however, required current-revision real HTTP/PostgreSQL/Redis/asynq evidence is incomplete. passed is not justified; failed is not selected because no current product defect was reproduced.

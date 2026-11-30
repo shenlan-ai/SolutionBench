@@ -1,0 +1,152 @@
+Independent Acceptance Attempt 4 environment
+Started: 2026-11-30T19:39:26.6131033+08:00
+Worktree: D:\MyProject\shenlan-ai\SolutionBench-run-integrity
+Branch: feature/run-orchestration-integrity-v1
+HEAD: c16b9e7588d6918e2ed2b24de68567e8cf201923
+Dirty entries: 115
+Active changes: run-orchestration-integrity-v1
+GOTOOLCHAIN=go1.26.11
+PLAYWRIGHT_WORKERS=1
+PLAYWRIGHT_PORT=4192
+SOLUTIONBENCH_TEST_API_URL=http://127.0.0.1:18080
+PowerShell=7.6.5
+OS=Microsoft Windows NT 10.0.26200.0
+Go=go version go1.26.11 windows/amd64
+Docker=29.7.2
+Node=v24.21.0
+PNPM=10.10.0
+
+--- Docker PS ---
+NAMES                                         STATUS                 PORTS
+solutionbench-run-integrity-worker-1          Up 2 hours (healthy)   
+solutionbench-run-integrity-api-1             Up 2 hours (healthy)   127.0.0.1:18080->8080/tcp
+solutionbench-run-integrity-runner-code-1     Up 5 hours (healthy)   
+solutionbench-run-integrity-mock-provider-1   Up 5 hours (healthy)   8000/tcp
+solutionbench-run-integrity-postgres-1        Up 5 hours (healthy)   127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1           Up 5 hours (healthy)   127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-minio-1           Up 5 hours (healthy)   127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+plasmic-plasmic-db-1                          Up 5 hours (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+solutionbench-worker-1                        Up 5 hours (healthy)   
+solutionbench-runner-code-1                   Up 5 hours (healthy)   
+solutionbench-postgres-1                      Up 5 hours (healthy)   127.0.0.1:5432->5432/tcp
+solutionbench-redis-1                         Up 5 hours (healthy)   127.0.0.1:6379->6379/tcp
+solutionbench-minio-1                         Up 5 hours (healthy)   127.0.0.1:9000-9001->9000-9001/tcp
+solutionbench-mock-provider-1                 Up 5 hours (healthy)   8000/tcp
+
+--- Git Status ---
+## feature/run-orchestration-integrity-v1
+ M .github/workflows/ci.yml
+ M .github/workflows/release.yml
+ M .gitignore
+ M Dockerfile.api
+ M Dockerfile.worker
+ M acceptance/evidence/assets/run-system-statistics/detail-en-1440.png
+ M acceptance/evidence/assets/run-system-statistics/detail-en-320.png
+ M acceptance/evidence/assets/run-system-statistics/detail-en-960.png
+ M acceptance/evidence/assets/run-system-statistics/detail-zh-CN-1440.png
+ M acceptance/evidence/assets/run-system-statistics/detail-zh-CN-320.png
+ M acceptance/evidence/assets/run-system-statistics/detail-zh-CN-960.png
+ M acceptance/evidence/assets/run-system-statistics/list-en-1440.png
+ M acceptance/evidence/assets/run-system-statistics/list-en-320.png
+ M acceptance/evidence/assets/run-system-statistics/list-en-960.png
+ M acceptance/evidence/assets/run-system-statistics/list-zh-CN-1440.png
+ M acceptance/evidence/assets/run-system-statistics/list-zh-CN-320.png
+ M acceptance/evidence/assets/run-system-statistics/list-zh-CN-960.png
+ M acceptance/evidence/assets/schedules-and-run-sorting/run-filter-sort-en-1280.png
+ M acceptance/evidence/assets/schedules-and-run-sorting/run-filter-sort-en-1440.png
+ M acceptance/evidence/assets/schedules-and-run-sorting/run-filter-sort-en-1920.png
+ M acceptance/evidence/assets/schedules-and-run-sorting/run-filter-sort-zh-CN-1280.png
+ M acceptance/evidence/assets/schedules-and-run-sorting/run-filter-sort-zh-CN-1440.png
+ M acceptance/evidence/assets/schedules-and-run-sorting/run-filter-sort-zh-CN-1920.png
+ M acceptance/evidence/assets/schedules-and-run-sorting/schedule-actions-en.png
+ M acceptance/evidence/assets/schedules-and-run-sorting/schedule-actions-zh-CN.png
+ M acceptance/evidence/assets/schedules-and-run-sorting/schedule-editor-en.png
+ M acceptance/evidence/assets/schedules-and-run-sorting/schedule-editor-zh-CN.png
+ M acceptance/evidence/frontend-design-conformance-v1/1440x900-keyboard-focus-tab.png
+ M acceptance/evidence/frontend-design-conformance-v1/1440x900-keyboard-focus-textarea.png
+ M acceptance/evidence/frontend-design-conformance-v1/1440x900-pointer-focus-search.png
+ M acceptance/evidence/frontend-design-conformance-v1/1440x900-pointer-focus-textarea.png
+ M acceptance/evidence/hardening-decision-en-1440.png
+ M acceptance/evidence/hardening-decision-en-320.png
+ M acceptance/evidence/hardening-decision-en-375.png
+ M acceptance/evidence/hardening-decision-zh-CN-1440.png
+ M acceptance/evidence/hardening-decision-zh-CN-320.png
+ M acceptance/evidence/hardening-decision-zh-CN-375.png
+ M acceptance/evidence/web-hover-contrast-repair/decision-en-1440.png
+ M acceptance/evidence/web-hover-contrast-repair/decision-en-320.png
+ M acceptance/evidence/web-hover-contrast-repair/decision-en-375.png
+ M acceptance/evidence/web-hover-contrast-repair/decision-zh-CN-1440.png
+ M acceptance/evidence/web-hover-contrast-repair/decision-zh-CN-320.png
+ M acceptance/evidence/web-hover-contrast-repair/decision-zh-CN-375.png
+ M acceptance/evidence/web-hover-contrast-repair/run-en-1440.png
+ M acceptance/evidence/web-hover-contrast-repair/run-en-320.png
+ M acceptance/evidence/web-hover-contrast-repair/run-en-375.png
+ M acceptance/evidence/web-hover-contrast-repair/run-zh-CN-1440.png
+ M acceptance/evidence/web-hover-contrast-repair/run-zh-CN-320.png
+ M acceptance/evidence/web-hover-contrast-repair/run-zh-CN-375.png
+ M acceptance/registry.yaml
+ M acceptance/traceability.yaml
+ M apps/api/server/app_test.go
+ M apps/api/server/operations_test.go
+ M apps/api/server/resource_deletions_test.go
+ M apps/api/server/run_statistics_test.go
+ M apps/api/server/runs.go
+ M apps/api/server/selection.go
+ M apps/api/server/selection_test.go
+ M apps/web/e2e/dataset-catalog.spec.ts
+ M apps/web/e2e/design-rules.spec.ts
+ M apps/web/e2e/frontend-design-conformance.spec.ts
+ M apps/web/e2e/run-progress-outcome.spec.ts
+ M apps/web/e2e/schedules-and-run-sorting.spec.ts
+ M apps/web/e2e/table-controls.ts
+ M apps/web/e2e/table-native-controls-evidence.spec.ts
+ M apps/web/e2e/template-variable-bindings.spec.ts
+ M apps/web/e2e/workspace.spec.ts
+ M apps/web/src/components/editable-field-list.tsx
+ M apps/web/src/components/help-tooltip.tsx
+ M apps/web/src/components/library-controls.tsx
+ M apps/web/src/components/resource-table.test.tsx
+ M apps/web/src/components/resource-table.tsx
+ M apps/web/src/theme.css
+ M apps/worker/config_test.go
+ M apps/worker/main.go
+ M docs/development/production-readiness-hardening.md
+ M go.mod
+ M go.sum
+ M openspec/config.yaml
+ M packages/core/model/selection.go
+ M packages/core/outbox/dispatcher_test.go
+ M packages/core/plans/service.go
+ M packages/core/process/review_publication_test.go
+ M packages/core/resource/repository.go
+ M packages/core/resource/service_test.go
+ M packages/core/store/checkpoint.go
+ M packages/core/store/memory.go
+ M packages/core/store/memory_selection.go
+ M packages/core/store/memory_test.go
+ M packages/core/store/pagination.go
+ M packages/core/store/postgres.go
+ M packages/core/store/postgres_integration_test.go
+ M packages/core/store/postgres_selection.go
+ M packages/core/store/result_pages.go
+ M packages/core/store/store.go
+ M packages/core/worker/checkpoint_test.go
+ M packages/core/worker/judge.go
+ M packages/core/worker/service.go
+ M packages/core/worker/service_test.go
+ M packages/dev/internal/devcli/cli.go
+ M packages/dev/internal/devcli/cli_test.go
+ M tests/integration/compose_runtime_test.go
+ M tests/mock-provider/Dockerfile
+ M versions.json
+?? .codex-tmp/
+?? acceptance/evidence/run-orchestration-integrity-v1/
+?? apps/api/server/run_integrity_test.go
+?? apps/web/src/components/help-tooltip.test.tsx
+?? openspec/changes/run-orchestration-integrity-v1/
+?? packages/core/store/run_integrity_memory_test.go
+?? packages/core/store/run_integrity_pagination_test.go
+?? packages/core/store/run_integrity_postgres_test.go
+?? packages/core/worker/run_integrity_test.go
+?? packages/sdk-python/src/solutionbench/_generated/api/artifacts/
+?? packages/sdk-python/src/solutionbench/_generated/api/runs/

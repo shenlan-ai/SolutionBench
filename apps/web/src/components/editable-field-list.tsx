@@ -69,7 +69,7 @@ export function EditableFieldList({ label, rows, nameLabel = t("字段名称"), 
       index,
       row,
       draft,
-      canReorder: reorderEnabled && row.reorderable !== false && !draft
+      canReorder: reorderEnabled && row.reorderable !== false
     };
   });
   const columns = useMemo<ResourceTableColumn<(typeof entries)[number]>[]>(() => [{

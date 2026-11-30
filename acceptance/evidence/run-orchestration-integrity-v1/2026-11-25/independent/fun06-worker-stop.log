@@ -1,0 +1,4 @@
+before=running|healthy
+solutionbench-run-integrity-worker-1
+after=exited
+EXIT_CODE=0

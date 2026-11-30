@@ -1,0 +1,6 @@
+date=2026-11-25T16:19:51.0563128+08:00
+command=go.exe test -count=1 ./apps/api/...
+?   	github.com/shenlan-ai/SolutionBench/apps/api	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/api/server	0.825s
+exit_code=0
+finished=2026-11-25T16:19:53.3761577+08:00

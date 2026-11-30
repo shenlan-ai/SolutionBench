@@ -1,0 +1,23 @@
+STARTED_UTC=2026-11-25T07:50:23.8424389Z
+ Container solutionbench-run-integrity-api-1 Recreate 
+ Container solutionbench-run-integrity-api-1 Recreated 
+ Container solutionbench-run-integrity-api-1 Starting 
+Error response from daemon: ports are not available: exposing port TCP 127.0.0.1:8080 -> 127.0.0.1:0: listen tcp4 127.0.0.1:8080: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+COMPOSE_UP_EXIT_CODE=1
+RETRY_UTC=2026-11-25T07:50:33.6087118Z
+ Container solutionbench-run-integrity-api-1 Recreate 
+ Container solutionbench-run-integrity-api-1 Recreated 
+ Container solutionbench-run-integrity-api-1 Starting 
+ Container solutionbench-run-integrity-api-1 Started 
+RETRY_COMPOSE_UP_EXIT_CODE=0
+HEALTH=starting AT=2026-11-25T07:50:36.3338843Z
+HEALTH=starting AT=2026-11-25T07:50:38.4061592Z
+HEALTH=healthy AT=2026-11-25T07:50:40.4741992Z
+NAME                                          IMAGE                                                 COMMAND                  SERVICE         CREATED          STATUS                    PORTS
+solutionbench-run-integrity-api-1             solutionbench-ri-20261125/api:fun-c16b9e7-r2          "/usr/local/bin/solu…"   api             7 seconds ago    Up 6 seconds (healthy)    127.0.0.1:18080->8080/tcp
+solutionbench-run-integrity-minio-1           quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z      "/usr/bin/docker-ent…"   minio           16 minutes ago   Up 16 minutes (healthy)   127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+solutionbench-run-integrity-mock-provider-1   solutionbench-ri-20261125/mock-provider:fun-c16b9e7   "/usr/local/bin/mock…"   mock-provider   16 minutes ago   Up 16 minutes (healthy)   8000/tcp
+solutionbench-run-integrity-postgres-1        postgres:16-alpine                                    "docker-entrypoint.s…"   postgres        16 minutes ago   Up 16 minutes (healthy)   127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1           redis:7-alpine                                        "docker-entrypoint.s…"   redis           16 minutes ago   Up 7 minutes (healthy)    127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-runner-code-1     solutionbench-ri-20261125/runner-code:fun-c16b9e7     "python -s -m soluti…"   runner-code     16 minutes ago   Up 16 minutes (healthy)   
+solutionbench-run-integrity-worker-1          solutionbench-ri-20261125/worker:fun-c16b9e7          "/usr/local/bin/solu…"   worker          16 minutes ago   Up 10 minutes (healthy)   

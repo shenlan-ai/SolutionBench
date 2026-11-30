@@ -1,0 +1,58 @@
+?   	github.com/shenlan-ai/SolutionBench/acceptance/evidence/run-orchestration-integrity-v1/2026-11-25	[no test files]
+?   	github.com/shenlan-ai/SolutionBench/acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/asynq-probe	[no test files]
+?   	github.com/shenlan-ai/SolutionBench/acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/asynq-redeliver	[no test files]
+?   	github.com/shenlan-ai/SolutionBench/acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/independent	[no test files]
+?   	github.com/shenlan-ai/SolutionBench/acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/independent/asynq-probe	[no test files]
+?   	github.com/shenlan-ai/SolutionBench/acceptance/evidence/run-orchestration-integrity-v1/2026-11-25/independent/asynq-redeliver	[no test files]
+?   	github.com/shenlan-ai/SolutionBench/apps/api	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/api/server	3.968s
+?   	github.com/shenlan-ai/SolutionBench/apps/mcp/cmd/solutionbench-mcp	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/mcp/internal/mcp	4.574s
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	1.244s
+ok  	github.com/shenlan-ai/SolutionBench/packages/agent	1.868s
+?   	github.com/shenlan-ai/SolutionBench/packages/cli/cmd/solutionbench	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/cli/internal/cli	1.553s
+ok  	github.com/shenlan-ai/SolutionBench/packages/contracts	1.750s
+?   	github.com/shenlan-ai/SolutionBench/packages/contracts/gen/runner/v1	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/artifact	3.579s
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cancellation	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/candidate	1.669s
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cmd/solutionbench-migrate	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/common	1.960s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/dataset	2.779s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/decision	2.114s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/evaluators	2.160s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/execution	2.268s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/formula	2.254s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/judge	1.669s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/mapping	2.160s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/media	1.883s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/metrics	1.780s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/migrations	1.960s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/model	1.779s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/netpolicy	1.622s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/outbox	2.355s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/plans	1.303s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/process	1.320s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/regression	1.289s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/report	2.575s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/resource	1.148s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/schema	1.528s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/secrets	1.393s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/stagekits	1.701s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/statistics	1.643s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	1.188s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/telemetry	3.191s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/templates	1.644s
+?   	github.com/shenlan-ai/SolutionBench/packages/core/version	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	1.182s
+?   	github.com/shenlan-ai/SolutionBench/packages/dev/cmd/solutionbench-dev	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/dev/internal/devcli	3.580s
+ok  	github.com/shenlan-ai/SolutionBench/packages/sdk-go	3.084s
+?   	github.com/shenlan-ai/SolutionBench/packages/sdk-go/generated	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/runners/code	3.719s
+ok  	github.com/shenlan-ai/SolutionBench/runners/http	2.772s
+ok  	github.com/shenlan-ai/SolutionBench/runners/local	2.703s
+?   	github.com/shenlan-ai/SolutionBench/runners/local/cmd/solutionbench-runner	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	1.270s
+?   	github.com/shenlan-ai/SolutionBench/tests/mock-provider	[no test files]

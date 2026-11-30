@@ -1,0 +1,240 @@
+start=2026-11-28T15:22:25.4561720+08:00
+ Image solutionbench/api:local Building 
+ Image solutionbench/worker:local Building 
+ Image solutionbench/runner-code:local Building 
+ Image solutionbench/mock-provider:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.50kB 0.0s done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile.worker
+#2 transferring dockerfile: 710B done
+#2 DONE 0.1s
+
+#3 [api internal] load build definition from Dockerfile.api
+#3 transferring dockerfile: 703B done
+#3 DONE 0.1s
+
+#4 [mock-provider internal] load build definition from Dockerfile
+#4 transferring dockerfile: 554B 0.0s done
+#4 DONE 0.1s
+
+#5 [api internal] load metadata for docker.io/library/alpine:3.22
+#5 DONE 0.1s
+
+#6 [runner-code internal] load build definition from Dockerfile
+#6 transferring dockerfile: 495B 0.0s done
+#6 DONE 0.1s
+
+#7 [mock-provider internal] load metadata for docker.io/library/golang:1.26.11-alpine
+#7 DONE 0.1s
+
+#8 [runner-code internal] load metadata for docker.io/library/python:3.14-slim
+#8 DONE 0.1s
+
+#9 [api internal] load .dockerignore
+#9 transferring context: 326B 0.0s done
+#9 DONE 0.0s
+
+#10 [worker stage-1 1/4] FROM docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+#10 resolve docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b 0.0s done
+#10 DONE 0.0s
+
+#11 [worker build 1/6] FROM docker.io/library/golang:1.26.11-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#11 resolve docker.io/library/golang:1.26.11-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab 0.0s done
+#11 DONE 0.0s
+
+#12 [api stage-1 1/4] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#12 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.0s done
+#12 DONE 0.0s
+
+#13 [mock-provider internal] load build context
+#13 transferring context: 166B done
+#13 DONE 0.1s
+
+#14 [runner-code internal] load build context
+#14 transferring context: 1.39kB done
+#14 DONE 0.1s
+
+#15 [runner-code 4/8] COPY runners/code/pyproject.toml /app/pyproject.toml
+#15 CACHED
+
+#16 [runner-code 6/8] COPY runners/code/src /app/src
+#16 CACHED
+
+#17 [runner-code 3/8] WORKDIR /app
+#17 CACHED
+
+#18 [runner-code 5/8] COPY runners/code/README.md /app/README.md
+#18 CACHED
+
+#19 [runner-code 2/8] RUN useradd --create-home --uid 10001 runner
+#19 CACHED
+
+#20 [runner-code 7/8] RUN pip install --no-cache-dir /app
+#20 CACHED
+
+#21 [mock-provider build 4/6] RUN go mod download
+#21 CACHED
+
+#22 [mock-provider stage-1 2/4] RUN apk add --no-cache ca-certificates
+#22 CACHED
+
+#23 [mock-provider build 6/6] RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/mock-provider ./tests/mock-provider
+#23 CACHED
+
+#24 [mock-provider stage-1 3/4] COPY --from=build /out/mock-provider /usr/local/bin/mock-provider
+#24 CACHED
+
+#25 [mock-provider build 3/6] COPY go.mod go.sum ./
+#25 CACHED
+
+#26 [mock-provider build 5/6] COPY tests/mock-provider/main.go ./tests/mock-provider/main.go
+#26 CACHED
+
+#27 [mock-provider build 2/6] WORKDIR /src
+#27 CACHED
+
+#28 [runner-code 8/8] RUN mkdir -p /run/solutionbench && chown -R runner:runner /run/solutionbench
+#28 CACHED
+
+#29 [mock-provider stage-1 4/4] RUN addgroup -S mock && adduser -S -G mock mock
+#29 CACHED
+
+#30 [mock-provider] exporting to image
+#30 exporting layers done
+#30 exporting manifest sha256:5e5151431ac01f2d22c1ca323415a1a18498bac4ba1c7fc15f587ac31cc170d7 done
+#30 exporting config sha256:0f532286efb34365bd7cce06fd71b750ee96182b21af8ae8e5a7ab1e81e6698d done
+#30 exporting attestation manifest sha256:cef857455eb56074fd7e8224f5d3d26076b3bad4c6ce21f9652bfa6027a88e01
+#30 exporting attestation manifest sha256:cef857455eb56074fd7e8224f5d3d26076b3bad4c6ce21f9652bfa6027a88e01 0.0s done
+#30 exporting manifest list sha256:fb3f5e1a26c23f03973fcfc8401f4a8039ca55a24a1d690d08ea1758f1a658f9 0.0s done
+#30 naming to docker.io/solutionbench/mock-provider:local done
+#30 unpacking to docker.io/solutionbench/mock-provider:local 0.0s done
+#30 DONE 0.1s
+
+#31 [runner-code] exporting to image
+#31 exporting layers done
+#31 exporting manifest sha256:8928f7c570d9afc3c86909f67225c376740ca01b52d68ff2d3aadb16c4752daf done
+#31 exporting config sha256:3e64c9bba6f211306ebc4e4ddf07e0a4157596c31f5fe9c52c925adddd9aff3c done
+#31 exporting attestation manifest sha256:46dd01c4c54dd1c701b733834793d40740eec91a604ad5960b93b5b22040e642 0.0s done
+#31 exporting manifest list sha256:feb6b2f7202585924187006c1692f8229783211eb4bd1660d8cd7cba2d1eccff 0.0s done
+#31 naming to docker.io/solutionbench/runner-code:local done
+#31 unpacking to docker.io/solutionbench/runner-code:local 0.0s done
+#31 DONE 0.2s
+
+#32 [mock-provider] resolving provenance for metadata file
+#32 DONE 0.0s
+
+#33 [runner-code] resolving provenance for metadata file
+#33 DONE 0.0s
+
+#34 [worker internal] load build context
+#34 transferring context: 6.47MB 2.5s done
+#34 DONE 2.6s
+
+#27 [api build 2/6] WORKDIR /src
+#27 CACHED
+
+#35 [api build 3/6] COPY go.mod go.sum ./
+#35 CACHED
+
+#36 [api build 4/6] RUN GOPROXY="https://proxy.golang.org|https://goproxy.cn,direct" go mod download
+#36 CACHED
+
+#35 [worker build 3/6] COPY go.mod go.sum ./
+#35 CACHED
+
+#27 [worker build 2/6] WORKDIR /src
+#27 CACHED
+
+#37 [worker build 5/6] COPY . .
+#37 DONE 1.9s
+
+#38 [worker build 6/6] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/solutionbench-worker ./apps/worker
+#38 ...
+
+#39 [api build 6/6] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/solutionbench-api ./apps/api
+#39 ...
+
+#38 [worker build 6/6] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/solutionbench-worker ./apps/worker
+#38 DONE 38.1s
+
+#40 [worker stage-1 3/4] COPY runners/code/src /opt/solutionbench/runners/code/src
+#40 CACHED
+
+#41 [worker stage-1 2/4] COPY --from=build /out/solutionbench-worker /usr/local/bin/solutionbench-worker
+#41 CACHED
+
+#42 [worker stage-1 4/4] RUN useradd --create-home --uid 10001 solutionbench
+#42 CACHED
+
+#43 [worker] exporting to image
+#43 exporting layers done
+#43 exporting manifest sha256:678f19c135acc5f4d3975923454f95d01c85c9998652f51f255eb08effd7a6e6 done
+#43 exporting config sha256:c29c307116bb1d700beeaa60ba72b13ec89c8f30f9587c15aa66bb9cffb48a32 done
+#43 exporting attestation manifest sha256:bec0b1140aa0565d0924934ea5b7b2b271589fa38c29f1615c48f38d9a51664c 0.0s done
+#43 exporting manifest list sha256:fc8a6d6b482eb51226e171a0043d55fcee9c511918d844e083376e5bae233243 done
+#43 naming to docker.io/solutionbench/worker:local done
+#43 unpacking to docker.io/solutionbench/worker:local
+#43 unpacking to docker.io/solutionbench/worker:local 0.0s done
+#43 DONE 0.1s
+
+#39 [api build 6/6] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/solutionbench-api ./apps/api
+#39 ...
+
+#44 [worker] resolving provenance for metadata file
+#44 DONE 0.0s
+
+#39 [api build 6/6] RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/solutionbench-api ./apps/api
+#39 DONE 41.0s
+
+#45 [api stage-1 2/4] RUN apk add --no-cache ca-certificates
+#45 CACHED
+
+#46 [api stage-1 3/4] COPY --from=build /out/solutionbench-api /usr/local/bin/solutionbench-api
+#46 CACHED
+
+#47 [api stage-1 4/4] RUN addgroup -S solutionbench && adduser -S -G solutionbench solutionbench
+#47 CACHED
+
+#48 [api] exporting to image
+#48 exporting layers done
+#48 exporting manifest sha256:a0004d80b8df29d97cb1c153a76658884e9a937274c1dd3c9787b4fd8cad7580 done
+#48 exporting config sha256:91d883d6ec7cc1a0671c4cd91e6d0b48827639e592862e1a85e378397a959130 done
+#48 exporting attestation manifest sha256:ab65e881e0e7ef7f596fc80f641ff100e3e2ed9eaf9aaef407100d433f01b511 0.0s done
+#48 exporting manifest list sha256:2427a3de358fd57b4beef8895beb0e4f3584f6350cb01c8c26b806ab6036485c done
+#48 naming to docker.io/solutionbench/api:local done
+#48 unpacking to docker.io/solutionbench/api:local done
+#48 DONE 0.1s
+
+#49 [api] resolving provenance for metadata file
+#49 DONE 0.0s
+ Image solutionbench/worker:local Built 
+ Image solutionbench/mock-provider:local Built 
+ Image solutionbench/runner-code:local Built 
+ Image solutionbench/api:local Built 
+ Container solutionbench-run-integrity-mock-provider-1 Recreate 
+ Container solutionbench-run-integrity-runner-code-1 Recreate 
+ Container solutionbench-run-integrity-mock-provider-1 Recreated 
+ Container solutionbench-run-integrity-api-1 Recreate 
+ Container solutionbench-run-integrity-api-1 Recreated 
+ Container solutionbench-run-integrity-runner-code-1 Recreated 
+ Container solutionbench-run-integrity-worker-1 Recreate 
+ Container solutionbench-run-integrity-worker-1 Recreated 
+ Container solutionbench-run-integrity-runner-code-1 Starting 
+ Container solutionbench-run-integrity-mock-provider-1 Starting 
+ Container solutionbench-run-integrity-runner-code-1 Started 
+ Container solutionbench-run-integrity-mock-provider-1 Started 
+ Container solutionbench-run-integrity-mock-provider-1 Waiting 
+ Container solutionbench-run-integrity-mock-provider-1 Healthy 
+ Container solutionbench-run-integrity-api-1 Starting 
+ Container solutionbench-run-integrity-api-1 Started 
+ Container solutionbench-run-integrity-mock-provider-1 Waiting 
+ Container solutionbench-run-integrity-runner-code-1 Waiting 
+ Container solutionbench-run-integrity-api-1 Waiting 
+ Container solutionbench-run-integrity-runner-code-1 Healthy 
+ Container solutionbench-run-integrity-mock-provider-1 Healthy 
+ Container solutionbench-run-integrity-api-1 Healthy 
+ Container solutionbench-run-integrity-worker-1 Starting 
+ Container solutionbench-run-integrity-worker-1 Started 
+EXIT_CODE=0

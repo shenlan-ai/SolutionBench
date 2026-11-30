@@ -1,0 +1,3 @@
+PACKAGE=./packages/core/worker/... EXIT_CODE=0
+PACKAGE=./apps/api/server/... EXIT_CODE=0
+PACKAGE=./apps/worker/... EXIT_CODE=0

@@ -1,0 +1,22 @@
+# Focused Playwright tooltip repeat
+Command: pnpm --dir apps/web exec playwright test e2e/run-progress-outcome.spec.ts --grep 'completion is not execution success en 1280' --repeat-each=3
+Started: 2026-11-27T20:39:41.8981674+08:00
+[WebServer] (node:28832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30448) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 3 workers
+
+(node:26348) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.8s)
+  ok 1 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.8s)
+  ok 3 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.8s)
+
+  3 passed (5.5s)
+VERIFY_EXIT_CODE=0

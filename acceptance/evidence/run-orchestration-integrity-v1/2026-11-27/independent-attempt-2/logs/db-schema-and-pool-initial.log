@@ -1,0 +1,32 @@
+                                         version                                          
+------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+ max_connections 
+-----------------
+ 100
+(1 row)
+
+ version | dirty 
+---------+-------
+      15 | f
+(1 row)
+
+   column_name   | is_nullable | data_type 
+-----------------+-------------+-----------
+ idempotency_key | NO          | text
+(1 row)
+
+        indexname         |                                         indexdef                                          
+--------------------------+-------------------------------------------------------------------------------------------
+ runs_idempotency_key_key | CREATE UNIQUE INDEX runs_idempotency_key_key ON public.runs USING btree (idempotency_key)
+(1 row)
+
+ state | count 
+-------+-------
+ idle  |     7
+(1 row)
+
+
+EXIT_CODE=0

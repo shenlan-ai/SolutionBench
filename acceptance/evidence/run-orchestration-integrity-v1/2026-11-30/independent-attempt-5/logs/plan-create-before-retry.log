@@ -1,0 +1,7 @@
+start=2026-11-30T23:48:44.1426486+08:00
+key=attempt5-plan-1796053724013
+command=go run acceptance/evidence/run-orchestration-integrity-v1/2026-11-30/independent-attempt-5/probes/runtime/main.go create-plan --fixture acceptance/evidence/run-orchestration-integrity-v1/2026-11-30/independent-attempt-5/fixtures/runtime-fixture.json --key attempt5-plan-1796053724013
+output:
+{   "id": "planexec_c0a3b737f00d99be4fd2644b24827048",   "plan_id": "fun-plan-1796053724505966200",   "plan_version": "1",   "run_group_id": "group_2241538a4fc65b1a44203e7ba517b7c2",   "idempotency_key": "attempt5-plan-1796053724013",   "status": "queued",   "item_count": 1,   "created_at": "2026-11-30T15:48:44.523598394Z" }
+exit_code=0
+end=2026-11-30T23:48:44.5454101+08:00

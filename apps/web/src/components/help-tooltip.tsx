@@ -7,6 +7,7 @@ import { t } from "../i18n";
 export function HelpTooltip({ label, children }: { label: string; children: ReactNode }) {
   const accessibleLabel = t("帮助：{name}", { name: label });
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const openRef = useRef(false);
   const pinnedRef = useRef(false);
   const suppressHoverRef = useRef(false);
   const [open, setOpen] = useState(false);
@@ -27,7 +28,10 @@ export function HelpTooltip({ label, children }: { label: string; children: Reac
       if (openTimer) return;
       openTimer = window.setTimeout(() => {
         openTimer = 0;
-        if (!suppressHoverRef.current) setOpen(true);
+        if (!suppressHoverRef.current) {
+          openRef.current = true;
+          setOpen(true);
+        }
       }, 150);
     };
     const closeOnHoverLeave = () => {
@@ -35,41 +39,40 @@ export function HelpTooltip({ label, children }: { label: string; children: Reac
       openTimer = 0;
       suppressHoverRef.current = false;
       if (pinnedRef.current) return;
-      closeTimer = window.setTimeout(() => setOpen(false), 80);
+      closeTimer = window.setTimeout(() => {
+        openRef.current = false;
+        setOpen(false);
+      }, 80);
     };
     const keepOpenOnFocus = () => {
       if (suppressHoverRef.current) return;
       window.clearTimeout(closeTimer);
+      openRef.current = true;
       setOpen(true);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || !openRef.current) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressHoverRef.current = true;
+      pinnedRef.current = false;
+      openRef.current = false;
+      setOpen(false);
     };
 
     button?.addEventListener("pointerenter", openOnHover);
     button?.addEventListener("pointerleave", closeOnHoverLeave);
     button?.addEventListener("focus", keepOpenOnFocus);
+    window.addEventListener("keydown", closeOnEscape, true);
     return () => {
       window.clearTimeout(openTimer);
       window.clearTimeout(closeTimer);
       button?.removeEventListener("pointerenter", openOnHover);
       button?.removeEventListener("pointerleave", closeOnHoverLeave);
       button?.removeEventListener("focus", keepOpenOnFocus);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      event.stopPropagation();
-      suppressHoverRef.current = true;
-      pinnedRef.current = false;
-      setOpen(false);
-    };
-    window.addEventListener("keydown", closeOnEscape, true);
-    return () => {
       window.removeEventListener("keydown", closeOnEscape, true);
     };
-  }, [open]);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -99,9 +102,15 @@ export function HelpTooltip({ label, children }: { label: string; children: Reac
     <SlTooltip
       open={open}
       onOpenChange={nextOpen => {
-        if (nextOpen && suppressHoverRef.current) return;
-        if (!nextOpen) pinnedRef.current = false;
-        setOpen(nextOpen);
+        if (nextOpen) {
+          if (suppressHoverRef.current) return;
+          openRef.current = true;
+          setOpen(true);
+          return;
+        }
+        if (pinnedRef.current) return;
+        openRef.current = false;
+        setOpen(false);
       }}
       content={<span className="help-tooltip-content">{children}</span>}
       placement="top"
@@ -112,8 +121,16 @@ export function HelpTooltip({ label, children }: { label: string; children: Reac
         size="sm"
         className="help-tooltip-trigger"
         onPress={() => {
+          if (pinnedRef.current && openRef.current) {
+            pinnedRef.current = false;
+            suppressHoverRef.current = true;
+            openRef.current = false;
+            setOpen(false);
+            return;
+          }
           suppressHoverRef.current = false;
           pinnedRef.current = true;
+          openRef.current = true;
           setOpen(true);
         }}
       >

@@ -1,0 +1,9 @@
+start=2026-12-01T00:11:25.3984746+08:00
+note=initial path expression preserved at protected-branch-audit-initial-path-error.log; corrected to ls-tree ref:openspec/changes
+dev active_change_count=0 active_changes=none
+test active_change_count=0 active_changes=none
+main active_change_count=0 active_changes=none
+source_worktree=HEAD c16b9e7588d6918e2ed2b24de68567e8cf201923 branch refs/heads/feature/shenlan-ui-migration-v1
+source_branch_in_second_worktree=feature/shenlan-ui-migration-v1
+source_head_matches=True
+end=2026-12-01T00:11:25.6026041+08:00

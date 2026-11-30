@@ -41,3 +41,12 @@ infra/secrets/*
 .claude/
 .codex-artifacts/
 .evidence/
+
+# Generated SDK endpoint packages whose names collide with runtime data directories.
+!packages/sdk-python/src/solutionbench/_generated/api/artifacts/
+!packages/sdk-python/src/solutionbench/_generated/api/artifacts/**
+!packages/sdk-python/src/solutionbench/_generated/api/runs/
+!packages/sdk-python/src/solutionbench/_generated/api/runs/**
+# Generated endpoint exceptions must not re-include Python bytecode caches.
+packages/sdk-python/src/solutionbench/_generated/api/**/__pycache__/
+packages/sdk-python/src/solutionbench/_generated/api/**/*.py[cod]

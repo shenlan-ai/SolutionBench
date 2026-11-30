@@ -1,0 +1,5 @@
+START=2026-11-27T23:33:24.4280848+08:00
+
+2026/11/27 15:32:17 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:389 [35;1mERROR: FUN-06 Attempt 2 independent injected transient plan refresh failure (SQLSTATE P0001)
+[0m[33m[1.160ms] [34;1m[rows:0][0m UPDATE plan_executions SET status = 'succeeded', completed_at = '2026-11-27 15:32:17.667' WHERE id = 'planexec_05a98482dba88b6c6e112fe2ff432567'
+EXIT_CODE=0

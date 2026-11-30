@@ -1,0 +1,11 @@
+               execution_id                | execution_status | item_count |                run_id                
+-------------------------------------------+------------------+------------+--------------------------------------
+ planexec_d5a284c8955360b2c11bb141a9e31599 | queued           |          1 | run_3c0abc275848be26277d4bcce202032e
+(1 row)
+
+ status | completed_at 
+--------+--------------
+ queued | 
+(1 row)
+
+EXIT_CODE=0

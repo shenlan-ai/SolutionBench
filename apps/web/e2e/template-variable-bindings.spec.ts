@@ -169,7 +169,8 @@ for (const language of ["zh-CN", "en"] as const) for (const width of [1440, 390,
         const runtimeLabel = label(`变量 ${variable} 的运行字段`, `Runtime field for ${variable}`);
         const select = drawer.getByRole("button", { name: new RegExp(runtimeLabel + "$") });
         await select.click();
-        const popup = page.getByRole("dialog", { name: runtimeLabel, exact: true });
+        const popup = page.getByRole("listbox", { name: runtimeLabel, exact: true });
+        await expect(popup).toBeVisible();
         await popup.getByRole("option", { name: option, exact: true }).click();
         await expect(popup).toBeHidden();
       }

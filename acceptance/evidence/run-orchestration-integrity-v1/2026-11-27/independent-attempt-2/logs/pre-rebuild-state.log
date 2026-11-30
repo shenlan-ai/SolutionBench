@@ -1,0 +1,31 @@
+date=2026-11-27T22:42:25.9708243+08:00
+worktree=D:\MyProject\shenlan-ai\SolutionBench-run-integrity
+branch=feature/run-orchestration-integrity-v1
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+status_count=112
+
+-- isolated compose images --
+CONTAINER                                     REPOSITORY                                TAG                            PLATFORM            IMAGE ID            SIZE                CREATED
+solutionbench-run-integrity-api-1             solutionbench-ri-20261125/api             fun-c16b9e7-r2                 linux/amd64         bf7ae0696234        37.1MB              2 days ago
+solutionbench-run-integrity-minio-1           quay.io/minio/minio                       RELEASE.2025-09-07T16-13-09Z   linux/amd64         14cea493d9a3        62.2MB              14 months ago
+solutionbench-run-integrity-mock-provider-1   solutionbench-ri-20261125/mock-provider   fun-c16b9e7                    linux/amd64         2d7da8121247        6.69MB              2 days ago
+solutionbench-run-integrity-postgres-1        postgres                                  16-alpine                      linux/amd64         721873c34ceb        116MB               2 months ago
+solutionbench-run-integrity-redis-1           redis                                     7-alpine                       linux/amd64         ff02b58f971e        16.3MB              3 months ago
+solutionbench-run-integrity-runner-code-1     solutionbench-ri-20261125/runner-code     fun-c16b9e7                    linux/amd64         dcb48ae0786a        56.4MB              2 days ago
+solutionbench-run-integrity-worker-1          solutionbench-ri-20261125/worker          fun-c16b9e7                    linux/amd64         a3b6b33a0a9f        55.3MB              2 days ago
+
+-- isolated containers --
+NAME                                          IMAGE                                                 COMMAND                  SERVICE         CREATED      STATUS                    PORTS
+solutionbench-run-integrity-api-1             solutionbench-ri-20261125/api:fun-c16b9e7-r2          "/usr/local/bin/solu…"   api             2 days ago   Up 56 minutes (healthy)   127.0.0.1:18080->8080/tcp
+solutionbench-run-integrity-minio-1           quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z      "/usr/bin/docker-ent…"   minio           2 days ago   Up 56 minutes (healthy)   127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+solutionbench-run-integrity-mock-provider-1   solutionbench-ri-20261125/mock-provider:fun-c16b9e7   "/usr/local/bin/mock…"   mock-provider   2 days ago   Up 56 minutes (healthy)   8000/tcp
+solutionbench-run-integrity-postgres-1        postgres:16-alpine                                    "docker-entrypoint.s…"   postgres        2 days ago   Up 56 minutes (healthy)   127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1           redis:7-alpine                                        "docker-entrypoint.s…"   redis           2 days ago   Up 56 minutes (healthy)   127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-runner-code-1     solutionbench-ri-20261125/runner-code:fun-c16b9e7     "python -s -m soluti…"   runner-code     2 days ago   Up 56 minutes (healthy)   
+solutionbench-run-integrity-worker-1          solutionbench-ri-20261125/worker:fun-c16b9e7          "/usr/local/bin/solu…"   worker          2 days ago   Up 56 minutes (healthy)   
+
+-- shared redis inspect --
+name=/solutionbench-redis-1 id=89d8a96e2b7e35322a05b793bda272d7db9f960052d609e3c7108ac7103e2c57 status=running health=healthy image=redis:7-alpine
+
+-- docker info --
+server=29.7.2 os=linux arch=amd64

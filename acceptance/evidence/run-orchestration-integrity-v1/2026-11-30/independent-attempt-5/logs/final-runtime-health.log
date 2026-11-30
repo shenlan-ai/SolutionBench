@@ -1,0 +1,28 @@
+start=2026-12-01T00:10:19.2894836+08:00
+branch=feature/run-orchestration-integrity-v1
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+active_change_directories=run-orchestration-integrity-v1
+archive_target_exists=False
+protected_branch_headers:
+dev
+main
+test
+worktrees:
+worktree D:/MyProject/shenlan-ai/SolutionBench
+HEAD c16b9e7588d6918e2ed2b24de68567e8cf201923
+branch refs/heads/feature/shenlan-ui-migration-v1
+
+worktree D:/MyProject/shenlan-ai/SolutionBench-run-integrity
+HEAD c16b9e7588d6918e2ed2b24de68567e8cf201923
+branch refs/heads/feature/run-orchestration-integrity-v1
+
+docker:
+solutionbench-run-integrity-worker-1|Up 18 minutes (healthy)|solutionbench-ri-20261130/worker:attempt3-c16b9e7-worktree
+solutionbench-run-integrity-api-1|Up 7 hours (healthy)|solutionbench-ri-20261130/api:attempt3-c16b9e7-worktree
+solutionbench-run-integrity-runner-code-1|Up 9 hours (healthy)|solutionbench/runner-code:local
+solutionbench-run-integrity-mock-provider-1|Up 9 hours (healthy)|solutionbench/mock-provider:local
+solutionbench-run-integrity-postgres-1|Up 9 hours (healthy)|postgres:16-alpine
+solutionbench-run-integrity-redis-1|Up 9 hours (healthy)|redis:7-alpine
+solutionbench-run-integrity-minio-1|Up 9 hours (healthy)|quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z
+api_health={"checks":{"artifacts":"ok","database":"ok"},"status":"ok","version":"0.1.0"}
+end=2026-12-01T00:10:19.6811565+08:00

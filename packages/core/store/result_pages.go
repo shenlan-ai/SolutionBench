@@ -35,25 +35,9 @@ func (repository *MemoryRepository) PageCaseResults(ctx context.Context, query P
 	if err != nil {
 		return Page[model.CaseResult]{}, err
 	}
-	filtered := make([]model.CaseResult, 0, len(items))
-	for _, item := range items {
-		if query.Status != "" && item.Status != query.Status {
-			continue
-		}
-		if len(query.CaseIDs) > 0 {
-			found := false
-			for _, id := range query.CaseIDs {
-				if item.CaseID == id {
-					found = true
-				}
-			}
-			if !found {
-				continue
-			}
-		}
-		filtered = append(filtered, item)
-	}
-	return memoryPage(filtered, query, "case_results", false, func(item model.CaseResult) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.CaseResult) string { return item.ID })
+	return memoryPage(items, query, "case_results", false, func(item model.CaseResult) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.CaseResult) string { return item.ID }, func(item model.CaseResult) bool {
+		return (query.Status == "" || item.Status == query.Status) && matchesPageCaseIDs(item.CaseID, query.CaseIDs)
+	})
 }
 
 func (repository *PostgresRepository) PageMetricResults(ctx context.Context, query PageQuery) (Page[model.MetricResult], error) {
@@ -64,14 +48,9 @@ func (repository *MemoryRepository) PageMetricResults(ctx context.Context, query
 	if err != nil {
 		return Page[model.MetricResult]{}, err
 	}
-	filtered := make([]model.MetricResult, 0, len(items))
-	for _, item := range items {
-		if query.Scope != "" && item.Scope != query.Scope {
-			continue
-		}
-		filtered = append(filtered, item)
-	}
-	return memoryPage(filtered, query, "metric_results", false, func(item model.MetricResult) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.MetricResult) string { return item.MetricName })
+	return memoryPage(items, query, "metric_results", false, func(item model.MetricResult) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.MetricResult) string { return item.MetricName }, func(item model.MetricResult) bool {
+		return query.Scope == "" || item.Scope == query.Scope
+	})
 }
 
 func (repository *PostgresRepository) PageReviewItems(ctx context.Context, query PageQuery) (Page[model.ReviewItem], error) {
@@ -82,7 +61,7 @@ func (repository *MemoryRepository) PageReviewItems(ctx context.Context, query P
 	if err != nil {
 		return Page[model.ReviewItem]{}, err
 	}
-	return memoryPage(items, query, "review_items", false, func(item model.ReviewItem) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.ReviewItem) string { return item.ExternalID })
+	return memoryPage(items, query, "review_items", false, func(item model.ReviewItem) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.ReviewItem) string { return item.ExternalID }, func(item model.ReviewItem) bool { return matchesPageCaseIDs(item.CaseID, query.CaseIDs) })
 }
 
 func (repository *PostgresRepository) PageReviewSessions(ctx context.Context, query PageQuery) (Page[model.ReviewSession], error) {
@@ -93,7 +72,7 @@ func (repository *MemoryRepository) PageReviewSessions(ctx context.Context, quer
 	if err != nil {
 		return Page[model.ReviewSession]{}, err
 	}
-	return memoryPage(items, query, "review_sessions", false, func(item model.ReviewSession) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.ReviewSession) string { return item.Name })
+	return memoryPage(items, query, "review_sessions", false, func(item model.ReviewSession) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.ReviewSession) string { return item.Name }, func(item model.ReviewSession) bool { return query.Status == "" || string(item.Status) == query.Status })
 }
 
 func (repository *PostgresRepository) PagePlans(ctx context.Context, query PageQuery) (Page[model.BenchmarkPlan], error) {
@@ -115,7 +94,7 @@ func (repository *MemoryRepository) PageDatasetVersions(ctx context.Context, que
 	if err != nil {
 		return Page[model.DatasetVersion]{}, err
 	}
-	return memoryPage(items, query, "dataset_versions", false, func(item model.DatasetVersion) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.DatasetVersion) string { return item.ID })
+	return memoryPage(items, query, "dataset_versions", false, func(item model.DatasetVersion) pagePosition { return pagePosition{Time: item.CreatedAt, ID: item.ID} }, func(item model.DatasetVersion) string { return item.ID }, func(item model.DatasetVersion) bool { return query.Status == "" || string(item.Status) == query.Status })
 }
 
 func (repository *PostgresRepository) GetCase(ctx context.Context, id string) (model.Case, error) {
