@@ -10,6 +10,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 )
@@ -60,7 +61,7 @@ var toolSpecs = map[string]toolSpec{
 	"pnpm": {
 		name:        "pnpm",
 		versionArgs: []string{"--version"},
-		windowsPath: []string{`D:\Devtools\pnpm\pnpm.cmd`},
+		windowsPath: []string{`D:\Devtools\pnpm\node_modules\pnpm\bin\pnpm.cjs`},
 		pathNames:   []string{"pnpm", "pnpm.cmd"},
 	},
 	"python": {
@@ -117,8 +118,44 @@ func resolveTool(name string) (string, error) {
 	return "", fmt.Errorf("%s was not found in its canonical location or PATH", name)
 }
 
+func toolCommand(ctx context.Context, executable string, args ...string) (*exec.Cmd, error) {
+	var command *exec.Cmd
+	if runtime.GOOS == "windows" && strings.EqualFold(filepath.Ext(executable), ".cjs") {
+		node, err := resolveTool("node")
+		if err != nil {
+			return nil, err
+		}
+		command = exec.CommandContext(ctx, node, append([]string{executable}, args...)...)
+	} else {
+		command = exec.CommandContext(ctx, executable, args...)
+	}
+	configureCommandCancellation(command)
+	return command, nil
+}
+
+func configureCommandCancellation(command *exec.Cmd) {
+	if runtime.GOOS != "windows" {
+		return
+	}
+	command.Cancel = func() error {
+		if command.Process == nil {
+			return os.ErrProcessDone
+		}
+		process := command.Process
+		//nolint:gosec // taskkill receives a fixed executable and the integer PID of the child process created above.
+		killer := exec.Command("taskkill.exe", "/T", "/F", "/PID", strconv.Itoa(process.Pid))
+		if err := killer.Run(); err == nil {
+			return nil
+		}
+		return process.Kill()
+	}
+}
+
 func commandOutput(ctx context.Context, executable string, args ...string) (string, error) {
-	command := exec.CommandContext(ctx, executable, args...)
+	command, err := toolCommand(ctx, executable, args...)
+	if err != nil {
+		return "", err
+	}
 	var stdout bytes.Buffer
 	var stderr bytes.Buffer
 	command.Stdout = &stdout
@@ -145,7 +182,10 @@ func runCommand(
 	args ...string,
 ) error {
 	fmt.Fprintf(stdout, "+ %s %s\n", filepath.Base(executable), strings.Join(args, " "))
-	command := exec.CommandContext(ctx, executable, args...)
+	command, err := toolCommand(ctx, executable, args...)
+	if err != nil {
+		return err
+	}
 	command.Dir = root
 	command.Stdout = stdout
 	command.Stderr = stderr

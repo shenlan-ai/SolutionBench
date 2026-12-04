@@ -1,11 +1,37 @@
-version: 87
-updated_at: "2026-11-13"
+version: 89
+updated_at: "2026-12-04"
 
 criteria:
   - id: ACC-TABLE-NATIVE-CONTROLS-001
+    version: 2
+    title: 业务数据集合使用 SlTable 且结构化配置使用折叠字段气泡
+    status: active
+    statement: >
+      Web 的资源目录、Dataset 用例与导入预览、Run 结果、Review、Decision Evidence 等业务数据集合
+      SHALL 通过 `@shenlan/ui` `SlTable` 渲染，并使用其原生搜索、字段过滤、排序与分页，
+      页面 SHALL NOT 保留重复的目录级搜索或表格过滤控件。
+      原生查询 SHALL 保持行打开、跨结果选择、批量动作、加载/空/无匹配/错误状态、长内容局部滚动和右侧 Drawer 路由。
+      Solution 模板参数、Evaluation 模板指标、对象、数组、参数和输出映射等结构化配置
+      SHALL 使用常规字段表单与独立可折叠气泡，一个参数、指标、对象、数组项或映射项对应一个气泡；
+      配置表面 SHALL NOT 使用 table 作为整体或局部布局，并 MUST NOT 出现 table 嵌套 table。
+      结构化编辑 SHALL 保留所有草稿项、嵌套详情、添加、删除和重排能力；搜索或过滤 SHALL NOT 静默移除未保存草稿。
+      指针操作 SHALL NOT 新增焦点框，键盘操作 SHALL 保留单一可见焦点，控件文字与状态 SHALL 保持可读，
+      原生筛选浮层与数据行 SHALL 无主转场长任务并尊重 reduced motion。
+      本次迁移 SHALL 不新增 API 写请求、后端筛选规则或测试夹具之外的数据变更。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/components/resource-table.test.tsx src/components/editable-field-list.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-native-controls-evidence.spec.ts e2e/dataset-catalog.spec.ts e2e/case-results.spec.ts e2e/editable-lists.spec.ts e2e/schedules-and-run-sorting.spec.ts e2e/garfish-microfrontend-evidence.spec.ts --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate --all --strict --no-interactive
+    introduced_by: openspec/changes/archive/2026-12-04-garfish-microfrontend-service-layers
+    supersedes:
+      - ACC-TABLE-NATIVE-CONTROLS-001@1
+
+  - id: ACC-TABLE-NATIVE-CONTROLS-001
     version: 1
     title: 全站业务表格使用 SlTable 原生数据控制
-    status: active
+    status: superseded
+    superseded_by: ACC-TABLE-NATIVE-CONTROLS-001@2
     statement: >
       Web 的资源目录、Dataset 用例与导入预览、Run 结果、Review、Decision Evidence 和结构化编辑表
       SHALL 全部通过 `@shenlan/ui` `SlTable` 渲染，并使用其原生搜索、字段过滤、排序与分页，
@@ -21,6 +47,49 @@ criteria:
       - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-native-controls-evidence.spec.ts e2e/dataset-catalog.spec.ts e2e/case-results.spec.ts e2e/editable-lists.spec.ts e2e/schedules-and-run-sorting.spec.ts --project=chromium
       - command: D:\Devtools\openspec\openspec.cmd validate --all --strict --no-interactive
     introduced_by: openspec/changes/archive/2026-11-13-shenlan-table-native-controls
+
+  - id: ACC-GARFISH-ONE-TAB-ONE-REMOTE-001
+    version: 1
+    title: 每个侧边栏一级页签对应一个 Garfish 远程
+    status: active
+    statement: >
+      总览、Solution 模板、评测模板、数据集、Task、Solution、Benchmark Plan、定时任务和运行结果
+      SHALL 各自对应且只对应一个 Garfish 远程；`SIDEBAR_APPS` SHALL 是页签、URL 前缀、远程名称和入口的唯一映射源。
+      宿主 SHALL 独占一个 React root、一个浏览器 history、一个 QueryClient、一个 i18n 上下文、`SlProvider` 和公共壳层；
+      每个远程 SHALL 拥有自己的页面路由解析、页面级查询、草稿上报和卸载清理，并 MUST NOT 创建竞争 history、第二应用壳或第二个 React root。
+      切换页签 SHALL 先卸载旧远程再挂载目标远程，同一时刻 SHALL 只有一个可见远程实例；
+      直接访问任一远程拥有的列表、新建、导入或详情 URL SHALL 激活正确远程且不得先挂载其他页签。
+      单个远程加载失败 SHALL 仅在内容区显示本地化错误与重试，Sidebar、Toolbar 和其他页签 SHALL 保持可用。
+      远程卸载 SHALL 清理 Query 订阅、SSE、轮询、timer、listener、ResizeObserver、Portal、草稿处理器和晚到响应副作用；
+      语言切换 SHALL 同步页面标签但不得改写用户输入、JSON 或公式。
+      完整开发与生产构建 SHALL 由一个 Vite 服务提供宿主和九个远程入口，并支持所有远程嵌套 URL 直接刷新。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/shared/microfrontend/routes.test.ts src/shared/microfrontend/garfish-loader.test.ts src/shared/microfrontend/HostNavigationProvider.test.tsx src/host/RemoteOutlet.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run build
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/garfish-microfrontend.spec.ts e2e/garfish-microfrontend-evidence.spec.ts --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate --all --strict --no-interactive
+    introduced_by: openspec/changes/archive/2026-12-04-garfish-microfrontend-service-layers
+
+  - id: ACC-MICROSERVICE-SERVICE-LAYERS-001
+    version: 1
+    title: 外部 Gateway、页面 BFF、内部 Gateway 与领域服务单向边界
+    status: active
+    statement: >
+      External Gateway SHALL 负责 TLS、WAF、CORS、限流、请求大小限制、浏览器插件鉴权、用户身份校验、BFF 路由和 SSE 入口，
+      SHALL NOT 聚合业务、直接访问数据库或承载页面逻辑。
+      Page BFF SHALL 负责页面级聚合、响应裁剪、API 版本适配、缓存、SSE/上传适配和页面工作流编排，
+      SHALL NOT 保存核心业务数据、替代领域服务或调用另一个 BFF。
+      Internal Gateway SHALL 负责服务发现、内部认证、mTLS、服务级限流、重试、熔断、灰度路由和跨服务流量治理，
+      SHALL NOT 处理用户登录、浏览器 Cookie 或页面响应拼接。
+      领域服务 SHALL 拥有业务规则、数据所有权、事务和领域事件，SHALL NOT 处理浏览器认证、页面布局或跨服务直接读表。
+      浏览器 SHALL 只访问页面 BFF 前缀；`service-layers.ts` SHALL 为九个功能域显式声明页面 BFF、领域能力及 SSE/上传能力，
+      且不得声称本变更已把现有单体进程物理拆分为独立生产服务。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/shared/service-layers.test.ts
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\openspec\openspec.cmd validate --all --strict --no-interactive
+    introduced_by: openspec/changes/archive/2026-12-04-garfish-microfrontend-service-layers
 
   - id: ACC-FRONTEND-CIRCULAR-CONFORMANCE-001
     version: 2

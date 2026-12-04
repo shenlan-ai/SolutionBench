@@ -4,7 +4,7 @@
 - Baseline: ready
 - Baseline version: 5.0.0
 - Initialized: 2026-11-10
-- Updated: 2026-11-10
+- Updated: 2026-11-17
 - Bootstrap change: `bootstrap-project-guidance`
 - Mode: update + merge
 - Evidence: `openspec/changes/archive/2026-11-10-bootstrap-project-guidance/audit.md`
@@ -35,12 +35,12 @@
 
 | Surface ID | Entry | Target platform | Viewports | Orientation | Input | Transitions |
 | --- | --- | --- | --- | --- | --- | --- |
-| `web-workbench` | `apps/web/src/main.tsx`, `apps/web/src/router.tsx` | Desktop browser Web application | 1280x720, 1440x900, 1920x1080 | Landscape | Mouse and keyboard | Desktop shell; the side rail may collapse. Existing narrow-viewport code/tests are retained as compatibility coverage and do not create a mobile or touch support promise. |
+| `web-workbench` | `apps/web/src/main.tsx`, `apps/web/src/host/RemoteOutlet.tsx` | Desktop browser Web application | 1280x720, 1440x900, 1920x1080 | Landscape | Mouse and keyboard | Desktop shell; the side rail may collapse. Existing narrow-viewport code/tests are retained as compatibility coverage and do not create a mobile or touch support promise. |
 
 ## Frontend Design Contract
 
 - Path: `openspec/context/frontend-design.contract.yaml`
-- Version: `2`
+- Version: `4`
 - Status: `ready`
 - Preset/system: existing `SolutionBench` monochrome workbench
 - Components: local `@shenlan/ui@0.1.0-alpha.0` for shared tables, drawers, select, inputs, checkboxes and forms; Motion for shared motion primitives; Lucide icons.
@@ -92,7 +92,7 @@ Current migration state: the Go control plane, Go development CLI, Go CLI/MCP, G
 
 - 字体角色固定为：英文、拉丁字符与常规数字使用 `Outfit Variable`；中文与中文标点使用项目自托管的 `MiSans VF`；代码、JSON、快捷键和确需等宽对齐的技术值使用 `IBM Plex Mono`。全局 UI 栈为 `"Outfit Variable", "MiSans VF", "MiSans", "PingFang SC", "Microsoft YaHei UI", sans-serif`，等宽栈为 `"IBM Plex Mono", "Cascadia Code", Consolas, "MiSans VF", "MiSans", monospace`。
 - 字号按语义 token 消费，不以局部随机 `rem` 值表达层级。当前基础 token 为：页标题 32px（窄视口 24px）、主要区块标题 20px、子区块标题 18px、正文/表格主文字 14px、字段标签/导航 13px、辅助说明 12px、代码 13px；行高依次保持约 1.18、1.30、1.35、1.50、1.45、1.50、1.55。父标题必须大于子标题，结构文字高于辅助文字，中文和英文均禁止负字距。
-- 布局采用“页头 → 主动作/筛选 → 业务区块 → 内容”的单一左对齐阅读轴。桌面壳层保留 200px 侧栏、52–64px 工具栏和 24–40px 工作区内边距；正文宽度优先 `min(100%, 1200px)`，详情 Drawer 使用独立滚动正文。
+- 布局采用“页头 → 主动作/筛选 → 业务区块 → 内容”的单一左对齐阅读轴。桌面壳层直接使用 `SlSidebar` 原生的 224px 展开宽度与 56px 收起宽度，保留 52–64px 工具栏和 24–40px 工作区内边距；正文宽度优先 `min(100%, 1200px)`，详情 Drawer 使用独立滚动正文。
 - 一级区块间距 24–32px，组内 12–16px，同一行控件间距约 8px；用留白、表面、单层轻分隔和字重表达层级，不使用重复卡片边框、装饰性渐变或通过缩小正文解决拥挤。
 - 表格、搜索、选择器、Drawer 和表单控件必须复用 `@shenlan/ui` 共享封装。长文案应换行或在所属容器内部滚动；不得隐藏、截断关键业务内容。
 - 字体变更必须在真实浏览器中核验中文、英文和代码样本的实际 Rendered Fonts/CDP 结果，并检查标题层级、长文案换行、键盘焦点、对比度和页面无横向溢出。专业依据记录在 `openspec/changes/workbench-typography-layout-v1/`，包括 Material Design 3 Typography 与 WCAG 2.2 对比度准则。
@@ -226,6 +226,7 @@ Repository tooling must resolve these canonical locations when a tool is not on 
 - Never parse structured configuration with ad hoc string operations when a parser is available.
 - Keep business logic out of HTTP handlers, CLI wrappers, MCP tools, and React components.
 - Use `@shenlan/ui` for Table, Drawer, Checkbox, Select, Input and other shared controls. Compose missing compound controls through shared adapters built from its public primitives. Do not add visible native select/search controls or page-specific table/drawer implementations.
+- Flexible configuration uses conventional fields and independent collapsible bubbles: one parameter, metric, object, array item or mapping item per bubble. Configuration surfaces MUST NOT use a table as their layout, MUST NOT wrap the complete form in a table, and MUST NOT contain nested tables. Resource catalogs, Cases, import previews, reviews, run results and evidence remain business data collections rendered through `SlTable`.
 - Frontend visual fixes MUST preserve existing regression tests and add focused evidence when new behavior is introduced.
 - Make mutations idempotent where retries are possible.
 - Preserve raw provider output separately from normalized results.

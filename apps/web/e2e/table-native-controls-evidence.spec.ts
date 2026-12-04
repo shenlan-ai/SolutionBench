@@ -150,7 +150,7 @@ test("capture native SlTable data controls across desktop viewports", async ({ p
     await searchTrigger.click();
     const pointerInput = await openTableSearch(table, labels);
     await pointerInput.click();
-    const searchForm = table.locator('[data-slot="table-search-form"]');
+    const searchForm = table.locator('[data-slot="table-search"]');
     const pointerFocus = await searchForm.evaluate(element => {
       const style = getComputedStyle(element);
       return {
@@ -172,7 +172,7 @@ test("capture native SlTable data controls across desktop viewports", async ({ p
     await expect(keyboardInput).toBeFocused();
     const keyboardFocus = await page
       .locator(".resource-data-table")
-      .locator('[data-slot="table-search-form"]')
+      .locator('[data-slot="table-search"]')
       .evaluate(element => {
         const style = getComputedStyle(element);
         return {

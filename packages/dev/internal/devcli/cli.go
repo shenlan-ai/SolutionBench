@@ -17,7 +17,7 @@ import (
 const (
 	repoMarker       = "go.mod"
 	openSpecMarker   = "openspec"
-	defaultTimeout   = 20 * time.Minute
+	defaultTimeout   = 60 * time.Minute
 	doctorReadyLabel = "doctor"
 )
 

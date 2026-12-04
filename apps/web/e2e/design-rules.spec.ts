@@ -23,7 +23,8 @@ test('long contextual help supports scrolling and closes without leaving the dra
 });
 
 async function audit(page: Page) {
-  await expect(page.locator('[data-slot="accordion-content"] table, .field-list-expand')).toHaveCount(0);
+  await expect(page.locator("table table")).toHaveCount(0);
+  await expect(page.locator(".editable-field-list table")).toHaveCount(0);
   await expect(page.locator('.field-list-detail-row[aria-hidden="true"]')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   expect(await page.locator('.editor-outline-label:visible').evaluateAll(labels => labels.every(label => label.scrollWidth <= label.clientWidth + 1))).toBe(true);
@@ -38,7 +39,7 @@ async function audit(page: Page) {
   for (const heading of headings) expect(heading.size).toBe(({ H3: 20, H4: 18, H5: 16, H6: 14 })[heading.level]);
   await expect(page.locator('.editor-intro:visible, .panel-title > div > span:visible, .pipeline-copy small:visible')).toHaveCount(0);
   expect(await page.locator('select:visible').evaluateAll(elements => elements.filter(element => !element.closest('[data-testid="hidden-select-container"]')).length)).toBe(0);
-  expect(await page.locator('input[type="search"]:visible').evaluateAll(elements => elements.filter(element => !element.closest('.library-search-field, [data-slot="table-search-form"]')).length)).toBe(0);
+  expect(await page.locator('input[type="search"]:visible').evaluateAll(elements => elements.filter(element => !element.closest('.library-search-field, [data-slot="table-search"]')).length)).toBe(0);
 }
 
 async function stage(dialog: Locator, index: number) {
@@ -58,7 +59,7 @@ for (const language of ['zh-CN', 'en'] as const) {
       const en = language === 'en';
       let writes = 0;
       page.on('request', request => { if (['POST', 'PUT', 'DELETE'].includes(request.method())) writes++; });
-      for (const path of ['/overview', '/solution-templates', '/evaluation-templates', '/datasets', '/tasks', '/solutions', '/plans', '/runs']) {
+      for (const path of ['/overview', '/solution-templates', '/evaluation-templates', '/datasets', '/tasks', '/solutions', '/plans', '/schedules', '/runs']) {
         await page.goto(path);
         await expect(page.locator('.page-header h1')).toBeVisible();
         await audit(page);

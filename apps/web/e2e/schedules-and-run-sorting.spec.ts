@@ -216,12 +216,16 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(rows).toHaveCount(1);
       await clearTableConditions(table, nativeLabels);
 
-      const expectCreatedPlanOrder = async () => {
-        const direction = await table
-          .getByRole("columnheader", {
-            name: language === "en" ? "Created" : "创建时间"
-          })
-          .getAttribute("aria-sort");
+      const createdHeader = table.getByRole("columnheader", {
+        name: language === "en" ? "Created" : "创建时间"
+      });
+      const cycleCreatedSort = async () => {
+        const previous = await createdHeader.getAttribute("aria-sort");
+        await table
+          .getByRole("button", { name: language === "en" ? "Created" : "创建时间" })
+          .click();
+        await expect.poll(() => createdHeader.getAttribute("aria-sort")).not.toBe(previous);
+        const direction = await createdHeader.getAttribute("aria-sort");
         await expectPlanOrder(
           page,
           direction === "ascending"
@@ -232,12 +236,9 @@ for (const language of ["zh-CN", "en"] as const) {
         );
       };
 
-      await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
-      await expectCreatedPlanOrder();
-      await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
-      await expectCreatedPlanOrder();
-      await table.getByRole("button", { name: language === "en" ? "Created" : "创建时间" }).click();
-      await expectCreatedPlanOrder();
+      await cycleCreatedSort();
+      await cycleCreatedSort();
+      await cycleCreatedSort();
 
       const durationHeader = table.getByRole("columnheader", {
         name: language === "en" ? "Run duration" : "运行耗时"

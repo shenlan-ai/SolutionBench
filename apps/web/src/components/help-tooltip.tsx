@@ -1,17 +1,77 @@
 import { SlIconButton, SlTooltip } from "@shenlan/ui";
 import { CircleHelp } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type ReactNode
+} from "react";
 
 import { t } from "../i18n";
+
+type PointerPosition = {
+  x: number;
+  y: number;
+};
+
+let pointerTrackerCount = 0;
+let lastPointerPosition: PointerPosition | null = null;
+
+function trackPointer(event: PointerEvent) {
+  lastPointerPosition = { x: event.clientX, y: event.clientY };
+}
+
+function acquirePointerTracking() {
+  if (typeof window === "undefined") return () => {};
+  pointerTrackerCount += 1;
+  if (pointerTrackerCount === 1) {
+    window.addEventListener("pointermove", trackPointer, { passive: true });
+    window.addEventListener("pointerdown", trackPointer, { passive: true });
+  }
+  return () => {
+    pointerTrackerCount = Math.max(0, pointerTrackerCount - 1);
+    if (pointerTrackerCount === 0) {
+      window.removeEventListener("pointermove", trackPointer);
+      window.removeEventListener("pointerdown", trackPointer);
+    }
+  };
+}
 
 export function HelpTooltip({ label, children }: { label: string; children: ReactNode }) {
   const accessibleLabel = t("帮助：{name}", { name: label });
   const triggerRef = useRef<HTMLButtonElement>(null);
   const pinnedRef = useRef(false);
   const suppressHoverRef = useRef(false);
+  const closeTimerRef = useRef(0);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
+  const openOnHover = useCallback((event?: Pick<PointerEvent, "clientX" | "clientY">) => {
+    if (event) {
+      lastPointerPosition = { x: event.clientX, y: event.clientY };
+    }
+    window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = 0;
+    if (!suppressHoverRef.current) setOpen(true);
+  }, []);
+
+  const closeOnHoverLeave = useCallback(() => {
+    suppressHoverRef.current = false;
+    if (pinnedRef.current) return;
+    closeTimerRef.current = window.setTimeout(() => setOpen(false), 80);
+  }, []);
+
+  const keepOpenOnFocus = useCallback(() => {
+    if (suppressHoverRef.current) return;
+    window.clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = 0;
+    setOpen(true);
+  }, []);
+
+  useEffect(acquirePointerTracking, []);
+
+  useLayoutEffect(() => {
     const button = triggerRef.current;
     const triggerRoot = button?.closest<HTMLElement>('[data-slot="icon-button"]');
     const tooltipTrigger = triggerRoot?.parentElement;
@@ -19,41 +79,41 @@ export function HelpTooltip({ label, children }: { label: string; children: Reac
     tooltipTrigger.tabIndex = -1;
     tooltipTrigger.dataset.helpTooltipTrigger = "true";
 
-    let openTimer = 0;
-    let closeTimer = 0;
-    const openOnHover = () => {
-      window.clearTimeout(closeTimer);
-      if (suppressHoverRef.current) return;
-      if (openTimer) return;
-      openTimer = window.setTimeout(() => {
-        openTimer = 0;
-        if (!suppressHoverRef.current) setOpen(true);
-      }, 150);
-    };
-    const closeOnHoverLeave = () => {
-      window.clearTimeout(openTimer);
-      openTimer = 0;
-      suppressHoverRef.current = false;
-      if (pinnedRef.current) return;
-      closeTimer = window.setTimeout(() => setOpen(false), 80);
-    };
-    const keepOpenOnFocus = () => {
-      if (suppressHoverRef.current) return;
-      window.clearTimeout(closeTimer);
-      setOpen(true);
-    };
-
     button?.addEventListener("pointerenter", openOnHover);
     button?.addEventListener("pointerleave", closeOnHoverLeave);
-    button?.addEventListener("focus", keepOpenOnFocus);
+
+    // Table data can replace a header while the pointer remains over its help
+    // trigger. Native pointerenter will not fire again for the replacement, so
+    // use the last tracked pointer position until the settled trigger is under it.
+    let hoverCheckFrame = 0;
+    let hoverChecksRemaining = 120;
+    const pointerIsOverButton = () => {
+      if (!lastPointerPosition || !button?.isConnected) return false;
+      const hit = document.elementFromPoint(lastPointerPosition.x, lastPointerPosition.y);
+      return Boolean(hit && (hit === button || button.contains(hit)));
+    };
+    const recoverPointerHover = () => {
+      hoverCheckFrame = 0;
+      if (hoverChecksRemaining <= 0) return;
+      hoverChecksRemaining -= 1;
+      if (pointerIsOverButton()) {
+        openOnHover();
+      }
+      hoverCheckFrame = window.requestAnimationFrame(recoverPointerHover);
+    };
+    hoverCheckFrame = window.requestAnimationFrame(recoverPointerHover);
+
     return () => {
-      window.clearTimeout(openTimer);
-      window.clearTimeout(closeTimer);
+      window.clearTimeout(closeTimerRef.current);
+      window.cancelAnimationFrame(hoverCheckFrame);
+      closeTimerRef.current = 0;
       button?.removeEventListener("pointerenter", openOnHover);
       button?.removeEventListener("pointerleave", closeOnHoverLeave);
-      button?.removeEventListener("focus", keepOpenOnFocus);
+      if (triggerRoot?.parentElement === tooltipTrigger) {
+        delete tooltipTrigger.dataset.helpTooltipTrigger;
+      }
     };
-  }, []);
+  }, [closeOnHoverLeave, openOnHover]);
 
   useEffect(() => {
     if (!open) return;
@@ -111,6 +171,8 @@ export function HelpTooltip({ label, children }: { label: string; children: Reac
         label={accessibleLabel}
         size="sm"
         className="help-tooltip-trigger"
+        onPointerMove={openOnHover}
+        onFocus={keepOpenOnFocus}
         onPress={() => {
           suppressHoverRef.current = false;
           pinnedRef.current = true;

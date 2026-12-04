@@ -5,7 +5,7 @@ import { useWorkspaceData } from "./WorkspaceContext";
 import type { PlanEditorCatalog } from "./planEditing";
 
 export function usePlanEditorCatalog(config: Record<string, unknown>) {
-  const { tasks, datasets, solutions, tasksLoading, datasetsLoading, solutionsLoading, workspaceError } = useWorkspaceData();
+  const { tasks, datasets, solutions, tasksLoading, datasetsLoading, solutionsLoading, workspaceError } = useWorkspaceData({ tasks: true, datasets: true, solutions: true });
   const [datasetDraft, setDatasetDraft] = useState("");
   const versionID = typeof config.dataset_version_id === "string" ? config.dataset_version_id : "";
   const version = useQuery({ queryKey: ["dataset-version", versionID], queryFn: () => api.datasetVersion(versionID), enabled: !!versionID });

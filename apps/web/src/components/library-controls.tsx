@@ -1,7 +1,7 @@
 import { HelpTooltip } from "./help-tooltip";
 import { SlIconButton, SlInput, SlSelect } from "@shenlan/ui";
 import { Search, Upload, X } from "lucide-react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
 import { t } from "@/i18n";
 import { cn } from "@/lib/utils";
@@ -36,6 +36,32 @@ export function LibrarySelect({
   describedBy?: string;
 }) {
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = useState(false);
+  const openingPointer = useRef(false);
+  const openingPointerTimer = useRef<number | null>(null);
+
+  function finishOpeningPointer() {
+    openingPointer.current = false;
+    if (openingPointerTimer.current !== null) {
+      window.clearTimeout(openingPointerTimer.current);
+      openingPointerTimer.current = null;
+    }
+  }
+
+  function handlePointerDownCapture(event: ReactPointerEvent<HTMLDivElement>) {
+    if (disabled || event.button !== 0) return;
+    if (open) {
+      finishOpeningPointer();
+      return;
+    }
+    openingPointer.current = true;
+    if (openingPointerTimer.current !== null) window.clearTimeout(openingPointerTimer.current);
+    openingPointerTimer.current = window.setTimeout(finishOpeningPointer, 250);
+  }
+
+  useEffect(() => () => {
+    if (openingPointerTimer.current !== null) window.clearTimeout(openingPointerTimer.current);
+  }, []);
 
   useEffect(() => {
     const trigger = triggerRef.current;
@@ -47,18 +73,29 @@ export function LibrarySelect({
   }, [ariaLabel, describedBy]);
 
   return (
-    <SlSelect
-      ref={triggerRef}
-      className={cn("library-select", className)}
-      disabled={disabled}
-      invalid={isInvalid}
-      aria-label={ariaLabel}
-      aria-describedby={describedBy}
-      placeholder={placeholder}
-      value={value}
-      options={options}
-      onValueChange={onChange}
-    />
+    <div
+      className="library-select-host"
+      onPointerDownCapture={handlePointerDownCapture}
+      onKeyDownCapture={finishOpeningPointer}
+    >
+      <SlSelect
+        ref={triggerRef}
+        className={cn("library-select", className)}
+        disabled={disabled}
+        invalid={isInvalid}
+        aria-label={ariaLabel}
+        aria-describedby={describedBy}
+        placeholder={placeholder}
+        value={value}
+        options={options}
+        open={open}
+        onOpenChange={nextOpen => {
+          if (!nextOpen && openingPointer.current) return;
+          setOpen(nextOpen);
+        }}
+        onValueChange={onChange}
+      />
+    </div>
   );
 }
 

@@ -765,6 +765,8 @@ const english: Record<string, string> = {
   "关闭导航": "Close navigation",
   "展开导航": "Expand navigation",
   "收起导航": "Collapse navigation",
+  "展开 {name}": "Expand {name}",
+  "收起 {name}": "Collapse {name}",
   "展开": "Expand",
   "收起": "Collapse",
   "跳过导航": "Skip navigation",
@@ -772,6 +774,7 @@ const english: Record<string, string> = {
   "数据已加载": "Data loaded",
   "正在同步": "Syncing",
   "需要检查连接": "Connection needs attention",
+  "页面暂时无法加载，请检查连接后重试。": "This page could not be loaded. Check the connection and retry.",
   "本地 API 已连接": "Local API connected",
   "API 未连接": "API disconnected",
   "正在同步资源": "Syncing resources",
@@ -1522,7 +1525,22 @@ Object.assign(english, {
   "等于": "equals",
   "评审项": "Review items",
   "需要仲裁": "Needs adjudication",
-  "预览第 {row} 行": "Preview row {row}"
+  "预览第 {row} 行": "Preview row {row}",
+  "公式计算": "Formula calculation",
+  "分位数": "Percentile",
+  "外部执行器": "External evaluator",
+  "异常": "Error",
+  "当前表单没有可用的保存操作": "No save action is available for the current form.",
+  "指标摘要": "Metric summary",
+  "按零计入": "Count as zero",
+  "方向": "Direction",
+  "方法": "Method",
+  "无默认值": "No default value",
+  "未设置": "Not set",
+  "未配置": "Not configured",
+  "求和": "Sum",
+  "聚合": "Aggregation",
+  "范围": "Scope"
 });
 
 const chinese: Record<string, string> = {
@@ -1899,15 +1917,28 @@ const I18nContext = createContext<I18nValue>({
   t
 });
 
-function initialLanguage(): Language {
+function resolveInitialLanguage(preferred?: Language): Language {
+  if (preferred) return preferred;
   if (typeof window === "undefined") return "en";
   const stored = window.localStorage.getItem(STORAGE_KEY);
   return stored === "zh-CN" ? "zh-CN" : "en";
 }
 
-export function I18nProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(initialLanguage);
+export function I18nProvider({
+  children,
+  initialLanguage
+}: {
+  children: ReactNode;
+  initialLanguage?: Language;
+}) {
+  const [language, setLanguageState] = useState<Language>(() =>
+    resolveInitialLanguage(initialLanguage)
+  );
   activeLanguage = language;
+
+  useEffect(() => {
+    if (initialLanguage) setLanguageState(initialLanguage);
+  }, [initialLanguage]);
 
   useEffect(() => {
     activeLanguage = language;

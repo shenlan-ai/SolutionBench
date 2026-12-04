@@ -85,6 +85,9 @@ export async function applyTableFilter(
   if (options.field) {
     await dialog.locator('[data-slot="filter-field"] [data-slot="select-trigger"]').click();
     await table.page().getByRole("option", { name: options.field, exact: true }).click();
+  } else if (options.value) {
+    await dialog.locator('[data-slot="filter-field"] [data-slot="select-trigger"]').click();
+    await table.page().getByRole("option").first().click();
   }
   if (options.value) {
     const selectTrigger = dialog.locator(
@@ -100,7 +103,7 @@ export async function applyTableFilter(
 
   await options.beforeApply?.();
   await dialog.locator('[data-slot="filter-add"]').click();
-  await dialog.locator('[data-slot="table-filter-apply"]').click();
+  await dialog.locator('[data-slot="filter-apply"]').click();
   await expect(dialog).toBeHidden();
 }
 
@@ -114,7 +117,9 @@ export async function clearTableConditions(table: Locator, labels: TableLabels) 
     .getByRole("button", { name: new RegExp(`^${escapeRegExp(labels.filters)}`) })
     .click();
   const dialog = table.page().locator('[role="dialog"]:has([data-slot="table-filter-draft"])');
-  await dialog.locator('[data-slot="table-filter-clear"]').click();
+  await expect(dialog).toBeVisible();
+  await dialog.locator('[data-slot="filter-clear"]').click();
+  await dialog.locator('[data-slot="filter-apply"]').click();
   await expect(dialog).toBeHidden();
 }
 

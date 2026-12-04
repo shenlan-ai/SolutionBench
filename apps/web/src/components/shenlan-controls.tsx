@@ -622,7 +622,12 @@ export function Sheet({
     if (!open) return;
 
     let frame = 0;
+    let userInteracted = false;
+    const markInteraction = () => {
+      userInteracted = true;
+    };
     const focusSafeAction = () => {
+      if (userInteracted) return;
       const close = sheetRef.current?.querySelector<HTMLElement>(
         '[data-slot="sheet-close"]:not([disabled])'
       );
@@ -635,11 +640,17 @@ export function Sheet({
         ?.focus({ preventScroll: true });
     };
 
+    document.addEventListener("pointerdown", markInteraction, true);
+    document.addEventListener("keydown", markInteraction, true);
     frame = window.requestAnimationFrame(() => {
       focusSafeAction();
       frame = window.requestAnimationFrame(focusSafeAction);
     });
-    return () => window.cancelAnimationFrame(frame);
+    return () => {
+      document.removeEventListener("pointerdown", markInteraction, true);
+      document.removeEventListener("keydown", markInteraction, true);
+      window.cancelAnimationFrame(frame);
+    };
   }, [open]);
 
   useEffect(() => {

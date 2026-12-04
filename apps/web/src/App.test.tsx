@@ -1,251 +1,120 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { fireEvent, render, screen, within, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import App from "./App";
+import type { MountRemote } from "./host/garfish-runtime";
+import { SIDEBAR_APPS } from "./shared/microfrontend/sidebar-apps";
+import { translate } from "./i18n";
 
-function response(body: unknown, status = 200) {
-  return Promise.resolve(new Response(JSON.stringify(body), { status }));
-}
+function renderHost(pathname = "/overview") {
+  window.history.replaceState(null, "", pathname);
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } }
+  });
+  const mounted: string[] = [];
+  const mountRemote: MountRemote = options => {
+    mounted.push(options.app.appId);
+    return {
+      ready: Promise.resolve(),
+      update: vi.fn(async () => undefined),
+      unmount: vi.fn(async () => undefined)
+    };
+  };
 
-function renderApp() {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
-  render(
-    <QueryClientProvider client={client}>
-      <App />
+  const result = render(
+    <QueryClientProvider client={queryClient}>
+      <App mountRemote={mountRemote} />
     </QueryClientProvider>
   );
+
+  return { ...result, queryClient, mounted };
 }
 
-function installFetch() {
-  vi.stubGlobal(
-    "fetch",
-    vi.fn((input: RequestInfo | URL) => {
-      const path = String(input);
-      if (path.endsWith("/api/v1/tasks")) {
-        return response({
-          items: [
-            {
-              id: "ocr",
-              name: "OCR",
-              version: "1",
-              kind: "ocr",
-              labels: ["production"],
-              input_schema: { properties: { image: {} } },
-              output_schema: { properties: { text: {} } },
-              reference_schema: { properties: { text: {} } },
-              asset_schema: {}
-            }
-          ]
-        });
-      }
-      if (path.endsWith("/api/v1/solution-templates")) {
-        return response({
-          items: [
-            {
-              id: "openai-compatible-chat",
-              version: "1",
-              name: "OpenAI Compatible Chat",
-              description: "OpenAI-compatible chat adapter",
-              parameters: [
-                {
-                  name: "base_url",
-                  description: "API base URL",
-                  type: "string",
-                  required: true,
-                  default: "https://api.example.com/v1"
-                },
-                {
-                  name: "temperature",
-                  description: "Sampling temperature",
-                  type: "number",
-                  required: false,
-                  advanced: true,
-                  default: 0
-                }
-              ],
-              manifest: { provider: "openai-compatible" },
-              source: "builtin",
-              content_hash: "sha256:solution",
-              created_at: "2026-09-26T00:00:00Z"
-            }
-          ]
-        });
-      }
-      if (path.endsWith("/api/v1/evaluation-templates")) {
-        return response({
-          items: [
-            {
-              id: "classification-evaluation",
-              version: "1",
-              name: "分类评测",
-              description: "Compare labels",
-              method_kind: "deterministic",
-              reference_policy: "required",
-              metrics: [
-                {
-                  name: "accuracy",
-                  version: "1",
-                  direction: "higher",
-                  scope: "aggregate"
-                }
-              ],
-              source: "builtin",
-              content_hash: "sha256:evaluation",
-              created_at: "2026-09-26T00:00:00Z"
-            }
-          ]
-        });
-      }
-      if (path.endsWith("/api/v1/solutions")) {
-        return response({
-          items: [
-            {
-              id: "sol-1",
-              name: "分类服务",
-              version: "1",
-              task_id: "ocr",
-              task_version: "1",
-              provider: "openai-compatible",
-              solution_template_id: "openai-compatible-chat",
-              solution_template_version: "1",
-              parameter_hash: "sha256:params",
-              resolved_parameters: {
-                base_url: "https://api.example.com/v1",
-                temperature: 0
-              },
-              manifest: {
-                api_version: "solutionbench/v1",
-                kind: "Solution",
-                name: "分类服务",
-                version: "1",
-                provider: "openai-compatible",
-                task: { id: "ocr", kind: "ocr", version: "1" },
-                mapping: {
-                  version: "solutionbench/mapping/v1",
-                  input: { input: "$.case.input" },
-                  output: { output: "$.choices[0].message.content" }
-                },
-                config: {
-                  base_url: "https://api.example.com/v1",
-                  temperature: 0
-                }
-              },
-              created_at: "2026-09-26T00:00:00Z"
-            }
-          ]
-        });
-      }
-      if (
-        path.includes("/api/v1/datasets") ||
-        path.includes("/api/v1/plans") ||
-        path.includes("/api/v1/runs")
-      ) {
-        return response({ items: [] });
-      }
-      return response({});
-    })
-  );
-}
-
-describe("App", () => {
+describe("App host shell", () => {
   beforeEach(() => {
     window.sessionStorage.clear();
+    window.localStorage.clear();
     window.localStorage.setItem("solutionbench.language", "zh-CN");
-    installFetch();
   });
 
-  it("exposes the new public workflow without legacy resources", async () => {
-    renderApp();
+  it("renders nine sidebar entries, the toolbar and one active remote host", async () => {
+    const { mounted } = renderHost();
 
-    expect(await screen.findByRole("heading", { name: "资源总览" })).toBeInTheDocument();
-    for (const label of [
-      "总览",
-      "方案模板",
-      "评测模板",
-      "数据集",
-      "任务",
-      "方案",
-      "评测计划",
-      "运行结果"
-    ]) {
-      expect(
-        screen.getByRole("link", { name: new RegExp(`^${label}$`) })
-      ).toBeInTheDocument();
+    const navigation = screen.getByRole("navigation", { name: "主导航" });
+    expect(within(navigation).getAllByRole("link")).toHaveLength(9);
+    expect(within(navigation).getByRole("link", { name: "总览" })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+    expect(screen.getByText("本地工作台")).toBeVisible();
+    expect(screen.getByRole("button", { name: "切换语言" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "刷新全部数据" })).toBeVisible();
+
+    await waitFor(() => {
+      expect(document.querySelector('[data-remote-app="overview"]')).toHaveAttribute(
+        "data-remote-state",
+        "ready"
+      );
+    });
+    expect(mounted).toEqual(["overview"]);
+  });
+
+  it("maps every sidebar tab to its own remote app and shared QueryClient", async () => {
+    const { mounted, queryClient } = renderHost();
+
+    for (const app of SIDEBAR_APPS) {
+      fireEvent.click(screen.getByRole("link", { name: translate("zh-CN", app.label) }));
+      await waitFor(() => {
+        expect(document.querySelector(`[data-remote-app="${app.appId}"]`)).toHaveAttribute(
+          "data-remote-state",
+          "ready"
+        );
+      });
     }
-    for (const removed of ["Provider", "Stage Kit", "Rubric", "模板"]) {
-      expect(
-        screen.queryByRole("link", { name: new RegExp(`^${removed}$`) })
-      ).not.toBeInTheDocument();
-    }
+
+    expect(mounted).toEqual(SIDEBAR_APPS.map(app => app.appId));
+    expect(queryClient).toBeInstanceOf(QueryClient);
   });
 
-  it("opens template authoring directly and preserves export", async () => {
-    renderApp();
-    fireEvent.click(await screen.findByRole("link", { name: "方案模板" }));
-    fireEvent.click(await screen.findByRole("button", { name: "编辑 OpenAI 兼容对话" }));
-    const dialog = await screen.findByRole("dialog");
-    expect(within(dialog).getByRole("heading", { name: "编辑方案模板" })).toBeInTheDocument();
-    expect(within(dialog).getByRole("textbox", { name: "名称" })).toHaveValue("OpenAI Compatible Chat");
-    expect(within(dialog).getByRole("button", { name: "导出 JSON" })).toBeInTheDocument();
-    expect(within(dialog).queryByRole("button", { name: "编辑方案模板" })).not.toBeInTheDocument();
-    fireEvent.click(
-      dialog.querySelector('[data-editor-target="parameters"] button')!
+  it("keeps the shell mounted when a remote fails and exposes a retry action", async () => {
+    window.history.replaceState(null, "", "/runs");
+    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+    const mountRemote: MountRemote = () => ({
+      ready: Promise.reject(new Error("remote chunk unavailable")),
+      update: vi.fn(async () => undefined),
+      unmount: vi.fn(async () => undefined)
+    });
+
+    const { container } = render(
+      <QueryClientProvider client={queryClient}>
+        <App mountRemote={mountRemote} />
+      </QueryClientProvider>
     );
-    expect(dialog.querySelectorAll(".template-parameter-editor .field-list-row")).toHaveLength(2);
-    expect(within(dialog).getAllByDisplayValue("base_url")).toHaveLength(1);
-    expect(within(dialog).getAllByDisplayValue("temperature")).toHaveLength(1);
+
+    const alert = await waitFor(() => {
+      const element = container.querySelector<HTMLElement>(".remote-error");
+      expect(element).not.toBeNull();
+      return element!;
+    });
+    expect(alert).toHaveTextContent("页面暂时无法加载，请检查连接后重试。");
+    expect(alert).not.toHaveTextContent("remote chunk unavailable");
+    expect(within(alert).getByRole("button", { name: "重试" })).toBeVisible();
+    expect(screen.getByRole("navigation", { name: "主导航" })).toBeVisible();
+    expect(screen.getByText("本地工作台")).toBeVisible();
   });
 
-  it("opens evaluation metrics in the editor", async () => {
-    renderApp();
-    fireEvent.click(await screen.findByRole("link", { name: "评测模板" }));
-    fireEvent.click(await screen.findByRole("button", { name: "编辑 分类评测" }));
-    const dialog = await screen.findByRole("dialog");
-    expect(within(dialog).getByRole("heading", { name: "编辑评测模板" })).toBeInTheDocument();
-    fireEvent.click(
-      dialog.querySelector('[data-editor-target="metrics"] button')!
+  it("switches the complete shell to English without remounting the host", async () => {
+    const { container } = renderHost();
+
+    fireEvent.click(screen.getByRole("button", { name: "切换语言" }));
+
+    expect(await screen.findByRole("link", { name: "Solution templates" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "Overview" })).toHaveAttribute(
+      "aria-current",
+      "page"
     );
-    expect(within(dialog).getByRole("textbox", { name: "指标名称" })).toHaveValue("accuracy");
-    expect(within(dialog).getByRole("button", { name: "编辑指标 accuracy" })).toBeInTheDocument();
-  });
-
-  it("keeps saved Solution configuration beside the editable draft", async () => {
-    renderApp();
-    fireEvent.click(await screen.findByRole("link", { name: "方案" }));
-    fireEvent.click(await screen.findByRole("button", { name: "编辑 分类服务" }));
-    const dialog = await screen.findByRole("dialog");
-    expect(await within(dialog).findByRole("textbox", { name: "方案实例名称" })).toHaveValue("分类服务");
-    fireEvent.click(within(dialog).getByRole("tab", { name: "固化快照" }));
-    await waitFor(() => expect(within(dialog).getByText("来源模板", { exact: true })).toBeVisible());
-    expect(within(dialog).getByText("目标任务", { exact: true })).toBeVisible();
-    fireEvent.click(within(dialog).getByRole("tab", { name: "执行配置" }));
-    expect(dialog.querySelector(".solution-config-code")?.textContent).toContain("temperature");
-    fireEvent.click(within(dialog).getByRole("tab", { name: "配置" }));
-    expect(within(dialog).getByRole("textbox", { name: "方案实例名称" })).toHaveValue("分类服务");
-  });
-
-  it("opens Task contracts for editing without metric configuration", async () => {
-    renderApp();
-    fireEvent.click(await screen.findByRole("link", { name: "任务" }));
-    fireEvent.click(await screen.findByRole("button", { name: "编辑 OCR" }));
-    const dialog = await screen.findByRole("dialog");
-    expect(within(dialog).getByRole("textbox", { name: "名称" })).toHaveValue("OCR");
-    fireEvent.click(
-      dialog.querySelector('[data-editor-target="contract"] button')!
-    );
-    expect(within(dialog).getByRole("heading", { name: "数据契约" })).toBeVisible();
-    expect(within(dialog).getByText("参考输出结构", { exact: true })).toBeVisible();
-    expect(within(dialog).getByText("资源附件结构", { exact: true })).toBeVisible();
-    expect(within(dialog).queryByText("指标配置")).not.toBeInTheDocument();
-  });
-
-  it("switches the complete interface to English", async () => {
-    renderApp();
-
-    fireEvent.click(await screen.findByRole("button", { name: "切换语言" }));
-    expect(await screen.findByRole("heading", { name: "Resource overview" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Solution templates" })).toBeInTheDocument();
-    expect(screen.queryByText("资源总览")).not.toBeInTheDocument();
+    expect(screen.getByText("Resource overview")).toBeVisible();
+    expect(container.querySelector('[data-remote-app="overview"]')).not.toBeNull();
   });
 });

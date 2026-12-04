@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { expectReadableText } from "./contrast";
+import { openFieldBubble } from "./field-bubbles";
 import { mockSchedulesAndRunCatalog, mockWorkspace, task } from "./fixtures";
 import { openTableSearch, tableLabels } from "./table-controls";
 
@@ -198,14 +199,15 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   await waitForVisualSettled(page);
 
   const table = page.locator(".resource-data-table");
-  const searchTrigger = table.locator('[data-slot="table-search-trigger"]');
+  const searchTrigger = table.locator('[data-slot="search-field-trigger"]');
   await searchTrigger.click();
   const searchInput = table.getByRole("searchbox", {
     name: tableLabels["zh-CN"].search,
     exact: true
   });
-  const searchGroup = table.locator('[data-slot="table-search-form"]');
+  const searchGroup = table.locator('[data-slot="table-search"]');
   await expect(searchInput).toBeVisible();
+  await waitForVisualSettled(page);
   const searchBox = await inspectFocusState(searchInput);
   await searchInput.click();
   await expectNoPointerFocusDecoration(searchInput);
@@ -245,8 +247,7 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   await expectNoPointerFocusDecoration(checkbox);
 
   await openTableSearch(table, tableLabels["zh-CN"]);
-  await page.keyboard.press("Shift");
-  await searchInput.focus();
+  await focusByKeyboard(page, searchInput);
   await expectVisibleKeyboardFocus(searchGroup);
   const keyboardSearch = await elementState(searchInput);
   const keyboardSearchGroup = await inspectFocusState(searchGroup);
@@ -267,6 +268,7 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   const parameterStep = dialog.locator('[data-editor-target="parameters"] button');
   await parameterStep.click();
   await expectNoPointerFocusDecoration(parameterStep);
+  const parameterBubble = await openFieldBubble(dialog, "base_url");
 
   const input = dialog.locator(".editor-form input:not([type='checkbox']):visible").first();
   const inputBox = await inspectFocusState(input);
@@ -276,20 +278,19 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   expect(Math.abs(pointerInput.width - inputBox.width)).toBeLessThanOrEqual(1);
   expect(Math.abs(pointerInput.height - inputBox.height)).toBeLessThanOrEqual(1);
 
-  const textarea = dialog.locator(".editor-form textarea:visible").first();
+  const textarea = parameterBubble.locator("textarea:visible").first();
   await textarea.click();
   await expectNoPointerFocusDecoration(textarea);
   const pointerTextarea = await inspectFocusState(textarea);
   await saveEvidence(page, "1440x900-pointer-focus-textarea.png");
 
-  await page.keyboard.press("Shift");
-  await textarea.focus();
+  await focusByKeyboard(page, textarea);
   await expectVisibleKeyboardFocus(textarea);
   const keyboardTextarea = await elementState(textarea);
   await saveEvidence(page, "1440x900-keyboard-focus-textarea.png");
   const previous = dialog.getByRole("button", { name: "上一步", exact: true });
   if (await previous.count()) {
-    await previous.focus();
+    await focusByKeyboard(page, previous);
     await expectVisibleKeyboardFocus(previous);
   }
 
@@ -303,8 +304,7 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   await expect(contextTab).toHaveAttribute("aria-selected", "true");
   await expectNoPointerFocusDecoration(contextTab);
   const pointerTab = await inspectFocusState(contextTab);
-  await page.keyboard.press("Shift");
-  await contextTab.focus();
+  await focusByKeyboard(page, contextTab);
   await expectVisibleKeyboardFocus(contextTab);
   await saveEvidence(page, "1440x900-keyboard-focus-tab.png");
 
@@ -649,7 +649,7 @@ test("search, select, input and tabs expose stable content slots and readable st
 
   const table = page.locator(".resource-data-table");
   const searchInput = await openTableSearch(table, tableLabels["zh-CN"]);
-  const search = table.locator('[data-slot="table-search-form"]');
+  const search = table.locator('[data-slot="table-search"]');
   await expect(search).toBeVisible();
   await searchInput.fill("OpenAI 模板 with a long query value");
   await searchInput.focus();
@@ -929,11 +929,9 @@ test("result evidence, review, formula and risk dialogs retain conformance", asy
   await page.goto("/evaluation-templates/formula-evaluation%401");
   const formulaEditor = page.getByRole("dialog");
   await formulaEditor.locator('[data-editor-target="metrics"] button').click();
-  await formulaEditor
-    .getByRole("button", { name: "编辑指标 total_tokens", exact: true })
-    .click();
-  const metricDialog = page.getByRole("dialog", { name: "编辑指标", exact: true });
-  await metricDialog.getByRole("button", { name: "试算公式", exact: true }).click();
+  const metricBubble = await openFieldBubble(formulaEditor, "total_tokens");
+  const tryoutTrigger = metricBubble.getByRole("button", { name: "试算公式", exact: true });
+  await tryoutTrigger.click();
   const tryout = page.getByRole("dialog", { name: "试算公式", exact: true });
   await expect(tryout).toBeVisible();
   const tryoutBounds = await tryout.boundingBox();
@@ -947,6 +945,7 @@ test("result evidence, review, formula and risk dialogs retain conformance", asy
   }
   await tryout.locator('[data-slot="dialog-close"]').click();
   await expect(tryout).toHaveCount(0);
+  await expect(tryoutTrigger).toBeFocused();
 
   await page.route("**/api/v1/resource-deletions/*", (route) => {
     if (!route.request().url().endsWith("/plan")) {
@@ -966,8 +965,6 @@ test("result evidence, review, formula and risk dialogs retain conformance", asy
       }
     });
   });
-  await page.keyboard.press("Escape");
-  await expect(metricDialog).toHaveCount(0);
   await expect(formulaEditor).toBeVisible();
   const deleteTrigger = formulaEditor.getByRole("button", { name: "删除", exact: true });
   await deleteTrigger.click();
@@ -1103,6 +1100,7 @@ test("retained compatibility widths keep routes and editors reachable", async ({
     for (const route of compatibilityRoutes) {
       await page.goto(route);
       await expect(page.locator("main h1, main .drawer-title").first()).toBeVisible();
+      await waitForVisualSettled(page);
       await expectNoPageOverflow(page);
       await expectButtonLabelsContained(page);
       await expectContentSizedActions(page);
@@ -1357,7 +1355,7 @@ async function collectFieldContentSlots(scope: Locator) {
         ".library-search-field:visible",
         ".library-select:visible",
         '[data-slot="select"]:visible',
-        '[data-slot="table-search-form"]:visible',
+        '[data-slot="table-search"]:visible',
         'input[data-slot="input"]:visible',
         'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="hidden"]):visible'
       ].join(",")
@@ -1404,13 +1402,13 @@ async function collectFieldContentSlots(scope: Locator) {
         if (
           root instanceof HTMLInputElement &&
           root.closest(
-            '.library-search-field, .library-select, [data-slot="select"], [data-slot="table-search-form"]'
+            '.library-search-field, .library-select, [data-slot="select"], [data-slot="table-search"]'
           )
         ) {
           return [];
         }
         const searchField = root.matches(
-          '.library-search-field, [data-slot="table-search-form"]'
+          '.library-search-field, [data-slot="table-search"]'
         );
         const select = root.matches('.library-select, [data-slot="select"]');
         const plainInput = root instanceof HTMLInputElement;
@@ -1441,7 +1439,7 @@ async function collectFieldContentSlots(scope: Locator) {
               );
         const trailing = searchField
           ? root.querySelector<HTMLElement>(
-              '.library-search-clear, [data-slot="search-field-clear-button"], [data-slot="table-search-clear"], [data-slot="table-search-submit"]'
+              '.library-search-clear, [data-slot="search-field-clear-button"], [data-slot="search-field-clear"], [data-slot="search-field-submit"]'
             )
           : select
             ? root.querySelector<HTMLElement>(
@@ -1694,6 +1692,7 @@ async function expectVisibleKeyboardFocus(locator: Locator) {
       const rect = candidate.getBoundingClientRect();
       const hasFocusMarker =
         candidate.matches(":focus-visible") ||
+        candidate.matches(":focus-within") ||
         candidate.getAttribute("data-focus-visible") === "true" ||
         candidate.querySelector('[data-focus-visible="true"]') !== null;
       const hasOutline = style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
@@ -1823,4 +1822,11 @@ async function waitForVisualSettled(page: Page) {
         .map((animation) => animation.finished.catch(() => undefined))
     );
   });
+}
+
+async function focusByKeyboard(page: Page, locator: Locator) {
+  await locator.focus();
+  await page.keyboard.press("Tab");
+  await page.keyboard.press("Shift+Tab");
+  await expect(locator).toBeFocused();
 }

@@ -33,6 +33,8 @@ artifacts/
 data/
 logs/
 runs/
+!apps/web/remotes/runs/
+!apps/web/remotes/runs/**
 infra/secrets/*
 !infra/secrets/.gitkeep
 

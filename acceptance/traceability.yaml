@@ -1,47 +1,106 @@
-version: 97
-updated_at: "2026-11-13"
+version: 99
+updated_at: "2026-12-04"
 
 links:
-  - criterion: ACC-TABLE-NATIVE-CONTROLS-001@1
-    change: shenlan-table-native-controls
+  - criterion: ACC-TABLE-NATIVE-CONTROLS-001@2
+    change: garfish-microfrontend-service-layers
     specs: [frontend-regression-guardrails, web-evaluation-workbench]
     code:
       - apps/web/src/components/resource-table.tsx
       - apps/web/src/components/editable-field-list.tsx
-      - apps/web/src/components/editable-list-controls.tsx
+      - apps/web/src/components/template-parameter-editor.tsx
       - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/components/configuration-editor.tsx
       - apps/web/src/components/resource-editors.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
-      - apps/web/src/pages/SchedulesPage.tsx
-      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/src/components/solution-output-mapping.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
+      - apps/web/remotes/schedules/SchedulesPage.tsx
+      - apps/web/remotes/runs/RunsPage.tsx
       - apps/web/src/ResultsWorkspace.tsx
       - apps/web/src/ReviewWorkspace.tsx
       - apps/web/src/DecisionEvidence.tsx
     tests:
       - apps/web/src/components/resource-table.test.tsx
+      - apps/web/src/components/editable-field-list.test.tsx
       - apps/web/e2e/table-controls.ts
       - apps/web/e2e/table-native-controls-evidence.spec.ts
       - apps/web/e2e/dataset-catalog.spec.ts
       - apps/web/e2e/case-results.spec.ts
       - apps/web/e2e/editable-lists.spec.ts
       - apps/web/e2e/schedules-and-run-sorting.spec.ts
+      - apps/web/e2e/garfish-microfrontend-evidence.spec.ts
     evidence:
+      - acceptance/evidence/garfish-microfrontend-service-layers/observations.json
+      - acceptance/evidence/garfish-microfrontend-service-layers/logs/full-verify-final-success.log
+      - acceptance/evidence/garfish-microfrontend-service-layers/screenshots/1440x900-solution-parameters-collapsed.png
+      - acceptance/evidence/garfish-microfrontend-service-layers/screenshots/1440x900-solution-parameters-expanded.png
+      - acceptance/evidence/garfish-microfrontend-service-layers/screenshots/1440x900-evaluation-metrics-collapsed.png
+      - acceptance/evidence/garfish-microfrontend-service-layers/screenshots/1440x900-evaluation-metrics-expanded.png
       - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-native-table-dom-audit.json
-      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-focus-probe.json
-      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-draft-edit-probe.json
-      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-tasks-filter-probe.json
-      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-state-color-probe.json
-      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/real-input-table-performance-probe.json
-      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-tasks-1440x900.png
-      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-dataset-cases-1440x900.png
-      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-run-review-draft-1440x900.png
-      - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-structured-editor-1440x900.png
-      - openspec/changes/archive/2026-11-13-shenlan-table-native-controls/verification.md
+
+  - criterion: ACC-GARFISH-ONE-TAB-ONE-REMOTE-001@1
+    change: garfish-microfrontend-service-layers
+    specs: [garfish-microfrontend-host, garfish-microfrontend-remote, frontend-regression-guardrails]
+    code:
+      - apps/web/src/shared/microfrontend/sidebar-apps.ts
+      - apps/web/src/shared/microfrontend/routes.ts
+      - apps/web/src/shared/microfrontend/HostNavigationProvider.tsx
+      - apps/web/src/shared/microfrontend/create-react-remote.tsx
+      - apps/web/src/shared/microfrontend/remote-root.tsx
+      - apps/web/src/host/RemoteOutlet.tsx
+      - apps/web/src/host/garfish-runtime.ts
+      - apps/web/src/App.tsx
+      - apps/web/src/AppShell.tsx
+      - apps/web/vite.config.ts
+      - apps/web/remotes/overview/index.tsx
+      - apps/web/remotes/solution-templates/index.tsx
+      - apps/web/remotes/evaluation-templates/index.tsx
+      - apps/web/remotes/datasets/index.tsx
+      - apps/web/remotes/tasks/index.tsx
+      - apps/web/remotes/solutions/index.tsx
+      - apps/web/remotes/plans/index.tsx
+      - apps/web/remotes/schedules/index.tsx
+      - apps/web/remotes/runs/index.tsx
+    tests:
+      - apps/web/src/shared/microfrontend/routes.test.ts
+      - apps/web/src/shared/microfrontend/garfish-loader.test.ts
+      - apps/web/src/shared/microfrontend/HostNavigationProvider.test.tsx
+      - apps/web/src/host/RemoteOutlet.test.tsx
+      - apps/web/remotes/overview/index.test.tsx
+      - apps/web/remotes/solution-templates/index.test.tsx
+      - apps/web/remotes/evaluation-templates/index.test.tsx
+      - apps/web/remotes/datasets/index.test.tsx
+      - apps/web/remotes/tasks/index.test.tsx
+      - apps/web/remotes/solutions/index.test.tsx
+      - apps/web/remotes/plans/index.test.tsx
+      - apps/web/remotes/schedules/index.test.tsx
+      - apps/web/remotes/runs/index.test.tsx
+      - apps/web/e2e/garfish-microfrontend.spec.ts
+      - apps/web/e2e/garfish-microfrontend-evidence.spec.ts
+    evidence:
+      - acceptance/evidence/garfish-microfrontend-service-layers/environment.txt
+      - acceptance/evidence/garfish-microfrontend-service-layers/observations.json
+      - acceptance/evidence/garfish-microfrontend-service-layers/logs/full-verify-final-success.log
+      - acceptance/evidence/garfish-microfrontend-service-layers/screenshots/1440x900-runs-remote-error.png
+      - acceptance/evidence/garfish-microfrontend-service-layers/screenshots/1440x900-runs-remote-recovered.png
+      - acceptance/evidence/garfish-microfrontend-service-layers/screenshots/1440x900-dataset-create.png
+      - acceptance/evidence/garfish-microfrontend-service-layers/screenshots/1440x900-dataset-detail.png
+      - acceptance/evidence/garfish-microfrontend-service-layers/screenshots/1440x900-drawer-focus-return.png
+
+  - criterion: ACC-MICROSERVICE-SERVICE-LAYERS-001@1
+    change: garfish-microfrontend-service-layers
+    specs: [microservice-service-layers]
+    code:
+      - apps/web/src/shared/service-layers.ts
+      - apps/web/src/shared/service-layers.test.ts
+    tests:
+      - apps/web/src/shared/service-layers.test.ts
+    evidence: []
 
   - criterion: ACC-FRONTEND-CIRCULAR-CONFORMANCE-001@2
     change: frontend-design-conformance-v1
@@ -55,8 +114,8 @@ links:
       - apps/web/src/focusReturn.ts
       - apps/web/src/components/resource-table.tsx
       - apps/web/src/components/resource-deletion.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/schedules/SchedulesPage.tsx
       - apps/web/src/components/shenlan-controls.tsx
       - apps/web/src/components/library-controls.tsx
     tests:
@@ -104,7 +163,7 @@ links:
     code:
       - apps/web/src/ui.tsx
       - apps/web/src/theme.css
-      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/remotes/schedules/SchedulesPage.tsx
       - apps/web/src/components/resource-deletion.tsx
       - apps/web/src/components/resource-editors.tsx
       - apps/web/src/use-task-draft-guard.tsx
@@ -126,9 +185,10 @@ links:
       - packages/core/regression/service.go
       - apps/api/server/selection.go
       - packages/contracts/openapi.yaml
-      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/remotes/schedules/SchedulesPage.tsx
       - apps/web/src/scheduleEditing.ts
-      - apps/web/src/router.tsx
+      - apps/web/src/host/RemoteOutlet.tsx
+      - apps/web/src/shared/microfrontend/HostNavigationProvider.tsx
       - apps/web/src/api.ts
       - apps/web/src/types.ts
       - apps/web/src/i18n.tsx
@@ -145,7 +205,7 @@ links:
     specs: [web-evaluation-workbench, frontend-regression-guardrails]
     code:
       - apps/web/src/runSorting.ts
-      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/remotes/runs/RunsPage.tsx
       - apps/web/src/types.ts
       - apps/web/src/i18n.tsx
     tests:
@@ -171,10 +231,10 @@ links:
     code:
       - apps/web/src/AppShell.tsx
       - apps/web/src/workbench.tsx
-      - apps/web/src/pages/OverviewPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/overview/OverviewPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/DecisionEvidence.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
       - apps/web/src/components/resource-editor-workspace.tsx
       - apps/web/src/theme.css
       - apps/web/src/styles.css
@@ -190,7 +250,7 @@ links:
     change: desktop-only-reviewed-ui-improvements-v1
     specs: [web-evaluation-workbench, frontend-regression-guardrails]
     code:
-      - apps/web/src/pages/DatasetsPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
       - apps/web/src/dataset-catalog.ts
       - apps/web/src/theme.css
       - apps/web/src/i18n.tsx
@@ -206,13 +266,13 @@ links:
       - apps/web/src/useResourceDetail.ts
       - apps/web/src/api.ts
       - apps/web/src/components/resource-detail-state.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
-      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
+      - apps/web/remotes/runs/RunsPage.tsx
     tests:
       - apps/web/e2e/resource-detail-state.spec.ts
       - apps/web/e2e/direct-editors.spec.ts
@@ -227,7 +287,7 @@ links:
     specs: [web-evaluation-workbench]
     code:
       - apps/web/src/ResultsWorkspace.tsx
-      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/remotes/runs/RunsPage.tsx
       - apps/web/src/theme.css
       - apps/web/src/i18n.tsx
     tests:
@@ -240,7 +300,7 @@ links:
     change: desktop-only-reviewed-ui-improvements-v1
     specs: [web-evaluation-workbench]
     code:
-      - apps/web/src/pages/OverviewPage.tsx
+      - apps/web/remotes/overview/OverviewPage.tsx
     tests:
       - apps/web/e2e/overview-recent-plans.spec.ts
     evidence:
@@ -250,9 +310,9 @@ links:
     change: desktop-only-reviewed-ui-improvements-v1
     specs: [web-evaluation-workbench]
     code:
-      - apps/web/src/pages/TasksPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
       - apps/web/src/components/resource-editors.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
       - apps/web/src/editor-draft.ts
     tests:
       - apps/web/e2e/resource-save-dirty.spec.ts
@@ -266,7 +326,7 @@ links:
     change: desktop-only-reviewed-ui-improvements-v1
     specs: [web-evaluation-workbench]
     code:
-      - apps/web/src/pages/TasksPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
       - apps/web/src/use-task-draft-guard.tsx
       - apps/web/src/i18n.tsx
       - apps/web/src/theme.css
@@ -297,7 +357,7 @@ links:
       - packages/core/store/run_statistics.go
       - apps/api/server/run_statistics.go
       - packages/contracts/openapi.yaml
-      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/remotes/runs/RunsPage.tsx
       - apps/web/src/components/run-execution-statistics.tsx
     tests:
       - packages/core/store/run_statistics_test.go
@@ -332,7 +392,7 @@ links:
       - apps/web/src/components/plan-configuration-fields.tsx
       - apps/web/src/components/resource-editors.tsx
       - apps/web/src/workbench.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
       - apps/web/src/theme.css
     tests:
       - apps/web/src/contentDisclosure.test.tsx
@@ -354,7 +414,7 @@ links:
       - apps/web/src/components/plan-configuration-fields.tsx
       - apps/web/src/components/resource-editors.tsx
       - apps/web/src/workbench.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
       - apps/web/src/theme.css
     tests:
       - apps/web/src/contentDisclosure.test.tsx
@@ -376,7 +436,7 @@ links:
       - apps/web/src/components/plan-configuration-fields.tsx
       - apps/web/src/components/resource-editors.tsx
       - apps/web/src/workbench.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
       - apps/web/src/theme.css
     tests:
       - apps/web/src/contentDisclosure.test.tsx
@@ -398,7 +458,7 @@ links:
       - apps/web/src/components/plan-configuration-fields.tsx
       - apps/web/src/components/resource-editors.tsx
       - apps/web/src/workbench.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
       - apps/web/src/theme.css
     tests:
       - apps/web/src/contentDisclosure.test.tsx
@@ -450,9 +510,9 @@ links:
       - apps/web/src/components/plan-configuration-fields.tsx
       - apps/web/src/components/resource-editors.tsx
       - apps/web/src/components/template-parameter-editor.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/TasksPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
       - apps/web/src/configurationEditing.ts
       - apps/web/src/styles.css
       - apps/web/src/theme.css
@@ -470,7 +530,7 @@ links:
     change: compact-evaluation-editor-header-v1
     specs: [web-evaluation-workbench, frontend-regression-guardrails]
     code:
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
     tests:
       - apps/web/e2e/workspace.spec.ts
     evidence:
@@ -479,8 +539,8 @@ links:
     change: simplify-evaluation-method-labels-v1
     specs: [web-evaluation-workbench, frontend-regression-guardrails]
     code:
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/resourceConfiguration.ts
       - apps/web/src/i18n.tsx
     tests:
@@ -519,11 +579,11 @@ links:
       - apps/web/src/components/metric-formula-tryout.tsx
       - apps/web/src/components/solution-instance-name.tsx
       - apps/web/src/workbench.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/ReviewWorkspace.tsx
     tests: []
     evidence:
@@ -808,7 +868,7 @@ links:
     specs:
       - web-evaluation-workbench
     code:
-      - apps/web/src/pages/TasksPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
       - apps/web/src/workbench.tsx
       - apps/web/src/i18n.tsx
     tests:
@@ -828,7 +888,7 @@ links:
       - apps/web/src/templateParameterEditor.ts
       - apps/web/src/components/template-parameter-editor.tsx
       - apps/web/src/components/resource-editors.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
     tests:
       - packages/core/model/solution_template_authoring_test.go
       - apps/api/server/solution_template_editor_test.go
@@ -849,8 +909,8 @@ links:
       - apps/web/src/solutionInstanceName.ts
       - apps/web/src/components/solution-instance-name.tsx
       - apps/web/src/components/resource-editors.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
     tests:
       - packages/core/model/solution_instance_name_test.go
       - apps/api/server/solution_instance_name_test.go
@@ -901,17 +961,17 @@ links:
       - apps/web/src/components/resource-deletion.tsx
       - apps/web/src/workbench.tsx
       - apps/web/src/ResultsWorkspace.tsx
-      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/remotes/runs/RunsPage.tsx
       - apps/web/src/i18n.tsx
       - apps/web/src/theme.css
       - apps/web/src/styles.css
       - apps/web/src/AppShell.tsx
       - apps/web/src/ui.tsx
       - apps/web/src/components/resource-table.tsx
-      - apps/web/src/pages/OverviewPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
+      - apps/web/remotes/overview/OverviewPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
       - docs/design/frontend-visual-system.md
     tests:
       - apps/web/e2e/workspace.spec.ts
@@ -977,8 +1037,8 @@ links:
       - apps/web/src/components/library-controls.tsx
       - apps/web/src/components/shenlan-controls.tsx
       - apps/web/src/labels.ts
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
       - apps/web/src/styles.css
     tests:
       - apps/web/src/labels.test.ts
@@ -998,7 +1058,7 @@ links:
     specs:
       - web-evaluation-workbench
     code:
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
       - apps/web/src/solutionTemplateFile.ts
       - apps/web/src/styles.css
     tests:
@@ -1030,7 +1090,7 @@ links:
       - packages/sdk-python/src/solutionbench/client.py
       - apps/web/src/types.ts
       - apps/web/src/solutionTemplateFile.ts
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
       - apps/web/src/api.ts
     tests:
       - packages/core/model/process_test.go
@@ -1372,7 +1432,7 @@ links:
       - runners/http/provider.go
       - runners/http/config.go
       - runners/http/catalog.go
-      - apps/api/server/providers.go
+      - apps/worker/providers.go
       - packages/cli/internal/cli/cli.go
     tests:
       - runners/http/provider_test.go
@@ -1650,7 +1710,7 @@ links:
     code:
       - packages/core/stagekits
       - packages/core/model/selection.go
-      - apps/api/server/stagekits.go
+      - packages/core/stagekits
       - packages/cli/internal/cli/cli.go
       - apps/mcp/internal/mcp/server.go
       - apps/web/src/App.tsx
@@ -1674,7 +1734,7 @@ links:
       - runners/http/config.go
       - runners/http/catalog.go
       - runners/http/templates.go
-      - apps/api/server/providers.go
+      - apps/worker/providers.go
     tests:
       - runners/http/provider_test.go
       - apps/api/server/app_test.go
@@ -1722,7 +1782,7 @@ links:
       - runners/http/catalog.go
       - runners/http/templates.go
       - packages/contracts/openapi.yaml
-      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
       - docs/development/provider-protocols.md
     tests:
       - runners/http/provider_test.go
@@ -1801,7 +1861,7 @@ links:
       - packages/core/model/template.go
       - packages/core/templates/project.go
       - packages/core/migrations/000008_project_templates.up.sql
-      - apps/api/server/templates.go
+      - packages/core/templates/project.go
       - packages/cli/internal/cli/cli.go
       - apps/mcp/internal/mcp/server.go
       - apps/web/src/App.tsx
@@ -1819,13 +1879,13 @@ links:
       - web-evaluation-workbench
     code:
       - apps/web/src/App.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/ResultsWorkspace.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/OverviewPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/overview/OverviewPage.tsx
       - apps/web/src/types.ts
       - apps/web/src/api.ts
       - apps/web/src/types.ts
@@ -1847,12 +1907,12 @@ links:
       - apps/web/vite.config.ts
       - apps/web/tsconfig.app.json
       - apps/web/src/App.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
       - apps/web/src/ResultsWorkspace.tsx
       - apps/web/src/ui.tsx
       - apps/web/src/styles.css
       - apps/web/src/lib/utils.ts
-      - apps/web/src/components/animate-ui
+      - apps/web/src/components/shenlan-controls.tsx
       - apps/web/src/hooks/use-is-in-view.tsx
     tests:
       - apps/web/src/App.test.tsx
@@ -1868,11 +1928,11 @@ links:
       - web-evaluation-workbench
     code:
       - apps/web/src/labels.ts
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/ResultsWorkspace.tsx
       - apps/web/src/ui.tsx
       - apps/web/src/styles.css
@@ -1895,8 +1955,8 @@ links:
       - apps/web/src/styles.css
       - apps/web/src/App.tsx
       - apps/web/src/ui.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/ResultsWorkspace.tsx
     tests:
       - apps/web/src/App.test.tsx
@@ -1913,15 +1973,16 @@ links:
       - evaluation-plans
     code:
       - apps/web/src/App.tsx
-      - apps/web/src/router.tsx
+      - apps/web/src/host/RemoteOutlet.tsx
+      - apps/web/src/shared/microfrontend/HostNavigationProvider.tsx
       - apps/web/src/AppShell.tsx
       - apps/web/src/WorkspaceContext.tsx
-      - apps/web/src/pages/TaskDetailPage.tsx
+      - apps/web/remotes/tasks/TaskDetailPage.tsx
       - apps/web/src/ui.tsx
       - apps/web/src/styles.css
-      - apps/web/src/components/ui
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/src/components/library-controls.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/types.ts
       - apps/api/server/selection.go
       - packages/core/model/selection.go
@@ -1941,18 +2002,19 @@ links:
       - web-evaluation-workbench
     code:
       - apps/web/src/App.tsx
-      - apps/web/src/router.tsx
+      - apps/web/src/host/RemoteOutlet.tsx
+      - apps/web/src/shared/microfrontend/HostNavigationProvider.tsx
       - apps/web/src/AppShell.tsx
-      - apps/web/src/pages/TaskDetailPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/tasks/TaskDetailPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/ResultsWorkspace.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
       - apps/web/src/ui.tsx
       - apps/web/src/styles.css
-      - apps/web/src/components/ui
+      - apps/web/src/components/library-controls.tsx
       - apps/web/vite.config.ts
     tests:
       - apps/web/src/App.test.tsx
@@ -1966,13 +2028,14 @@ links:
       - web-evaluation-workbench
     code:
       - apps/web/src/App.tsx
-      - apps/web/src/router.tsx
+      - apps/web/src/host/RemoteOutlet.tsx
+      - apps/web/src/shared/microfrontend/HostNavigationProvider.tsx
       - apps/web/src/AppShell.tsx
       - apps/web/src/WorkspaceContext.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/TaskDetailPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/tasks/TaskDetailPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/ResultsWorkspace.tsx
       - apps/web/src/styles.css
     tests:
@@ -1986,11 +2049,12 @@ links:
     specs:
       - web-evaluation-workbench
     code:
-      - apps/web/src/router.tsx
+      - apps/web/src/host/RemoteOutlet.tsx
+      - apps/web/src/shared/microfrontend/HostNavigationProvider.tsx
       - apps/web/src/AppShell.tsx
       - apps/web/src/WorkspaceContext.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/TaskDetailPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/tasks/TaskDetailPage.tsx
       - apps/web/src/App.tsx
       - apps/web/src/styles.css
       - apps/web/nginx.conf
@@ -2008,7 +2072,7 @@ links:
       - apps/web/src/AppShell.tsx
       - apps/web/src/WorkspaceContext.tsx
       - apps/web/src/WorkspaceContext.tsx
-      - apps/web/src/pages/TasksPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
       - apps/web/src/styles.css
     tests:
       - apps/web/e2e/workspace.spec.ts
@@ -2077,14 +2141,15 @@ links:
       - task-centric-workspace
     code:
       - apps/web/src/AppShell.tsx
-      - apps/web/src/router.tsx
-      - apps/web/src/pages/OverviewPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/TaskDetailPage.tsx
+      - apps/web/src/host/RemoteOutlet.tsx
+      - apps/web/src/shared/microfrontend/HostNavigationProvider.tsx
+      - apps/web/remotes/overview/OverviewPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/tasks/TaskDetailPage.tsx
     tests:
       - apps/web/src/App.test.tsx
       - apps/web/e2e/workspace.spec.ts
@@ -2161,9 +2226,10 @@ links:
     specs:
       - web-evaluation-workbench
     code:
-      - apps/web/src/router.tsx
+      - apps/web/src/host/RemoteOutlet.tsx
+      - apps/web/src/shared/microfrontend/HostNavigationProvider.tsx
       - apps/web/src/AppShell.tsx
-      - apps/web/src/pages/TaskDetailPage.tsx
+      - apps/web/remotes/tasks/TaskDetailPage.tsx
       - apps/web/src/ResultsWorkspace.tsx
     tests:
       - apps/web/src/App.test.tsx
@@ -2211,13 +2277,13 @@ links:
       - frontend-regression-guardrails
     code:
       - apps/web/src/components/resource-deletion.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
       - apps/web/src/components/shenlan-controls.tsx
-      - apps/web/src/pages/PlansPage.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
       - apps/web/src/components/resource-editors.tsx
       - apps/web/src/useResourceEditing.ts
       - apps/web/src/ResultsWorkspace.tsx
@@ -2249,7 +2315,7 @@ links:
       - packages/core/process/builtins.go
       - packages/core/templates/templates.go
       - packages/core/templates/builtins/text-classification
-      - apps/web/src/pages/TasksPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
       - docs/decisions/technical-decision-register.md
     tests:
       - packages/core/process/service_test.go
@@ -2298,7 +2364,7 @@ links:
       - web-evaluation-workbench
       - frontend-regression-guardrails
     code:
-      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
       - apps/web/src/types.ts
       - apps/web/src/styles.css
       - apps/web/src/i18n.tsx
@@ -2316,9 +2382,9 @@ links:
     code:
       - apps/web/src/styles.css
       - apps/web/src/theme.css
-      - apps/web/src/pages/PlansPage.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
       - apps/web/src/workbench.tsx
       - apps/web/src/labels.ts
       - apps/web/src/i18n.tsx
@@ -2350,10 +2416,10 @@ links:
     tests:
       - apps/web/e2e/workspace.spec.ts
     evidence:
-      - .codex-artifacts/uiux-review-20261023/17-typography-tokens/manifest.json
-      - .codex-artifacts/uiux-review-20261023/17-typography-tokens/font-evidence.json
-      - .codex-artifacts/uiux-review-20261023/17-typography-tokens/before-overview-1440.png
-      - .codex-artifacts/uiux-review-20261023/17-typography-tokens/after-overview-1440.png
+      - acceptance/evidence/reference-shell-layout-v1-2026-10-10.json
+      - acceptance/evidence/frontend-design-conformance-v1/logs/pointer-keyboard-focus-results.json
+      - acceptance/evidence/reference-shell-layout-v1-2026-10-10/overview-1440.png
+      - acceptance/evidence/reference-shell-layout-v1-2026-10-10/templates-1440.png
 
   - criterion: ACC-WEB-VISUAL-SYSTEM-001@1
     change: saas-workbench-visual-system-v1
@@ -2581,8 +2647,8 @@ links:
       - apps/web/src/components/resource-editors.tsx
       - apps/web/src/components/template-parameter-editor.tsx
       - apps/web/src/workbench.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
     tests: []
     evidence:
       - acceptance/evidence/visual-resource-editors-2026-10-19.md
@@ -2597,12 +2663,12 @@ links:
       - packages/core/store
       - apps/api/server
       - apps/web/src/components/resource-deletion.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
     tests:
       - packages/core/resource/*_test.go
       - apps/api/server/*_test.go
@@ -2685,7 +2751,7 @@ links:
       - template-formula-variable-bindings-v1
     specs: [web-evaluation-workbench, frontend-regression-guardrails]
     code:
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
       - apps/web/src/components/editable-list-controls.tsx
       - apps/web/src/components/plan-configuration-fields.tsx
       - apps/web/src/components/editable-field-list.tsx
@@ -2734,8 +2800,8 @@ links:
       - apps/web/src/components/configuration-editor.tsx
       - apps/web/src/components/resource-editors.tsx
       - apps/web/src/components/plan-configuration-fields.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
       - apps/web/src/theme.css
     tests:
       - apps/web/e2e/workspace.spec.ts
@@ -2754,15 +2820,15 @@ links:
       - apps/web/src/ui.tsx
       - apps/web/src/workbench.tsx
       - apps/web/src/ResultsWorkspace.tsx
-      - apps/web/src/pages/OverviewPage.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/remotes/overview/OverviewPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/runs/RunsPage.tsx
       - apps/web/vite.config.ts
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/theme.css
       - design.md
     tests:
@@ -2784,15 +2850,15 @@ links:
       - apps/web/src/ui.tsx
       - apps/web/src/workbench.tsx
       - apps/web/src/ResultsWorkspace.tsx
-      - apps/web/src/pages/OverviewPage.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/remotes/overview/OverviewPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/runs/RunsPage.tsx
       - apps/web/vite.config.ts
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/theme.css
       - design.md
     tests:
@@ -2812,12 +2878,12 @@ links:
       - apps/web/src/resourceConfiguration.ts
       - apps/web/src/theme.css
       - apps/web/src/AppShell.tsx
-      - apps/web/src/pages/TasksPage.tsx
-      - apps/web/src/pages/DatasetsPage.tsx
-      - apps/web/src/pages/SolutionTemplatesPage.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
-      - apps/web/src/pages/SolutionsPage.tsx
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/tasks/TasksPage.tsx
+      - apps/web/remotes/datasets/DatasetsPage.tsx
+      - apps/web/remotes/solution-templates/SolutionTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/solutions/SolutionsPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
     tests:
       - apps/web/e2e/direct-editors.spec.ts
       - apps/web/e2e/workspace.spec.ts
@@ -2833,7 +2899,7 @@ links:
     code:
       - apps/web/src/components/plan-execution-fields.tsx
       - apps/web/src/components/plan-configuration-fields.tsx
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
       - apps/web/src/resourceConfiguration.ts
     tests:
       - apps/web/src/planExecutionFields.test.tsx
@@ -2850,7 +2916,7 @@ links:
       - packages/contracts/openapi.yaml
       - apps/web/src/components/metric-calculation-editor.tsx
       - apps/web/src/planEditorSections.ts
-      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/remotes/plans/PlansPage.tsx
     tests:
       - packages/core/model/process_test.go
       - apps/api/server/plan_request_test.go
@@ -2866,7 +2932,7 @@ links:
     code:
       - apps/web/src/editor-draft.ts
       - apps/web/src/components/editor-section.tsx
-      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/remotes/evaluation-templates/EvaluationTemplatesPage.tsx
       - apps/web/src/components/resource-table.tsx
       - apps/web/src/theme.css
       - apps/web/src/styles.css

@@ -103,7 +103,7 @@ for (const language of ["zh-CN", "en"] as const) {
         const css = (el: Element) => ({ size: parseFloat(getComputedStyle(el).fontSize), align: getComputedStyle(el).textAlign });
         const icon = section.querySelector("th .help-tooltip-icon")!;
         return {
-          heading: css(heading), header: css(th), cell: css(td), searchWidth: input.closest('[data-slot="table-search-form"]')!.getBoundingClientRect().width,
+          heading: css(heading), header: css(th), cell: css(td), searchWidth: input.closest('[data-slot="table-search"]')!.getBoundingClientRect().width,
           tableWidth: section.querySelector("table")!.getBoundingClientRect().width,
           question: { icon: icon.getBoundingClientRect().width, target: icon.closest("button")!.getBoundingClientRect().width },
           overflow: document.documentElement.scrollWidth > innerWidth,
