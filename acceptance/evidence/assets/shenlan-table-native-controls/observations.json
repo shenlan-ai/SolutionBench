@@ -28,7 +28,7 @@
       "modality": "pointer"
     },
     "keyboardFocus": {
-      "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.14) 0px 0px 0px 3px",
+      "boxShadow": "none",
       "outline": "none",
       "modality": "keyboard"
     },
@@ -87,7 +87,7 @@
       "modality": "pointer"
     },
     "keyboardFocus": {
-      "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.14) 0px 0px 0px 3px",
+      "boxShadow": "none",
       "outline": "none",
       "modality": "keyboard"
     },
@@ -146,7 +146,7 @@
       "modality": "pointer"
     },
     "keyboardFocus": {
-      "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.14) 0px 0px 0px 3px",
+      "boxShadow": "none",
       "outline": "none",
       "modality": "keyboard"
     },
@@ -157,7 +157,7 @@
         "left": 424,
         "overflowWrap": "anywhere",
         "right": 476,
-        "rowHeight": 180.42184448242188,
+        "rowHeight": 180.421875,
         "scrollHeight": 179,
         "scrollWidth": 52,
         "width": 52
@@ -173,7 +173,7 @@
         "labelWhiteSpace": "normal",
         "overflowWrap": "anywhere",
         "right": 950.9375,
-        "rowHeight": 180.42184448242188,
+        "rowHeight": 180.421875,
         "scrollHeight": 179,
         "scrollWidth": 475,
         "width": 474.9375,

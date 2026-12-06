@@ -1,0 +1,30 @@
+
+[WebServer] (node:8600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:23792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 16 tests using 1 worker
+
+(node:32968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1/16] [chromium] › e2e\workspace.spec.ts:970:5 › required solution instance name zh-CN 1440
+[2/16] [chromium] › e2e\workspace.spec.ts:1061:5 › required template instance name zh-CN 1440
+[3/16] [chromium] › e2e\workspace.spec.ts:970:5 › required solution instance name zh-CN 960
+[4/16] [chromium] › e2e\workspace.spec.ts:1061:5 › required template instance name zh-CN 960
+[5/16] [chromium] › e2e\workspace.spec.ts:970:5 › required solution instance name zh-CN 375
+[6/16] [chromium] › e2e\workspace.spec.ts:1061:5 › required template instance name zh-CN 375
+[7/16] [chromium] › e2e\workspace.spec.ts:970:5 › required solution instance name zh-CN 320
+[8/16] [chromium] › e2e\workspace.spec.ts:1061:5 › required template instance name zh-CN 320
+[9/16] [chromium] › e2e\workspace.spec.ts:970:5 › required solution instance name en 1440
+[10/16] [chromium] › e2e\workspace.spec.ts:1061:5 › required template instance name en 1440
+[11/16] [chromium] › e2e\workspace.spec.ts:970:5 › required solution instance name en 960
+[12/16] [chromium] › e2e\workspace.spec.ts:1061:5 › required template instance name en 960
+[13/16] [chromium] › e2e\workspace.spec.ts:970:5 › required solution instance name en 375
+[14/16] [chromium] › e2e\workspace.spec.ts:1061:5 › required template instance name en 375
+[15/16] [chromium] › e2e\workspace.spec.ts:970:5 › required solution instance name en 320
+[16/16] [chromium] › e2e\workspace.spec.ts:1061:5 › required template instance name en 320
+  16 passed (2.3m)

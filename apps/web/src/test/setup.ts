@@ -39,6 +39,31 @@ Object.defineProperty(globalThis, "ResizeObserver", {
   writable: true,
   value: ResizeObserverMock
 });
+function findById(root: ParentNode, id: string) {
+  for (const element of root.querySelectorAll<HTMLElement>("[id]")) {
+    if (element.id === id) return element;
+  }
+  return null;
+}
+
+if (typeof DocumentFragment !== "undefined" && !DocumentFragment.prototype.getElementById) {
+  Object.defineProperty(DocumentFragment.prototype, "getElementById", {
+    configurable: true,
+    value(this: DocumentFragment, id: string) {
+      return findById(this, id);
+    }
+  });
+}
+
+if (!("getElementById" in Element.prototype)) {
+  Object.defineProperty(Element.prototype, "getElementById", {
+    configurable: true,
+    value(this: Element, id: string) {
+      return findById(this, id);
+    }
+  });
+}
+
 Object.defineProperty(window, "scrollTo", {
   writable: true,
   value: () => {}

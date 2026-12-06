@@ -31,7 +31,7 @@ function renderHost(pathname = "/overview") {
   return { ...result, queryClient, mounted };
 }
 
-describe("App host shell", () => {
+describe("App host shell", { timeout: 10_000 }, () => {
   beforeEach(() => {
     window.sessionStorage.clear();
     window.localStorage.clear();

@@ -115,11 +115,12 @@ export function HelpTooltip({ label, children }: { label: string; children: Reac
     };
   }, [closeOnHoverLeave, openOnHover]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       event.preventDefault();
+      event.stopImmediatePropagation();
       event.stopPropagation();
       suppressHoverRef.current = true;
       pinnedRef.current = false;

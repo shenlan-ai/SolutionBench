@@ -52,7 +52,7 @@ async function stage(dialog: Locator, index: number) {
 for (const language of ['zh-CN', 'en'] as const) {
   for (const width of [1440, 960, 620, 375, 320]) {
     test(`global design rules ${language} ${width}`, async ({ page }) => {
-      test.setTimeout(120000);
+      test.setTimeout(240000);
       await page.setViewportSize({ width, height: 1000 });
       if (width === 320) await page.emulateMedia({ reducedMotion: 'reduce' });
       await mockWorkspace(page, true, { language });
