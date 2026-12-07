@@ -22,7 +22,7 @@ import { useWorkspaceData } from "../WorkspaceContext";
 
 export function OverviewPage() {
   useI18n();
-  const { tasks, datasets, solutions, plans, runs, workspaceError, workspaceLoading } =
+  const { tasks, datasets, solutions, plans, runs, workspaceLoading } =
     useWorkspaceData();
   const solutionTemplates = useQuery({
     queryKey: ["solution-templates"],
@@ -121,12 +121,6 @@ export function OverviewPage() {
           </Link>
         }
       />
-
-      {workspaceError ? (
-        <div className="page-alert">
-          <div className="help-heading"><strong>{t("平台 API 暂时不可用")}</strong><HelpTooltip label={t("平台 API 暂时不可用")}>{t("先启动本地 API，再刷新页面。当前展示的计数和资源列表可能不完整。")}</HelpTooltip></div>
-        </div>
-      ) : null}
 
       <div className="overview-content">
       <WorkbenchSection

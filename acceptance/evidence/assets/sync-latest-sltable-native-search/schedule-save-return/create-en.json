@@ -1,0 +1,13 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "event": "create-success",
+  "language": "en",
+  "route": "/schedules",
+  "editorCount": 0,
+  "rowCount": 3,
+  "createdName": "Nightly regression check",
+  "failedSaveStayedOnEditor": true
+}

@@ -26,7 +26,7 @@ test("real stack read-only schedules and runs desktop QA", async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/schedules");
     await expect(page.getByRole("heading", { name: "定时任务", exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "调度目录", exact: true })).toBeVisible();
+    await expect(page.getByRole("region", { name: "调度目录", exact: true })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: `${evidenceDirectory}/schedules-zh-CN-${width}.png`, fullPage: true });
 
@@ -82,7 +82,7 @@ test("real stack read-only schedules and runs desktop QA", async ({ page }) => {
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(rows.first()).toBeVisible();
-    expect(await page.locator(".workbench-motion-section").first().evaluate(element => {
+    expect(await page.locator(".page-header").first().evaluate(element => {
       const style = getComputedStyle(element);
       return style.opacity === "1" && style.transform === "none";
     })).toBe(true);

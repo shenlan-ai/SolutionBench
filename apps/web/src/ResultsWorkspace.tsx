@@ -188,9 +188,8 @@ export function ResultsWorkspace({
               title={t("刷新运行")}
               aria-label={t("刷新运行")}
               onClick={() => queryClient.invalidateQueries({ queryKey: ["runs"] })}
-            >
-              <RefreshCw size={15} />
-            </Button>
+              iconStart={<RefreshCw size={15} aria-hidden="true" />}
+            />
           }
         />
         <SlScrollArea className="run-selector-scroll" label={t("运行选择器")} orientation="vertical">
@@ -394,6 +393,7 @@ function ResultTable({
         columns={columns}
         rowKey={(result) => result.id}
         onOpen={(result, trigger) => onSelect(result.id, trigger)}
+        title={null}
         selectAllLabel={t("个案结果")}
         selectRowLabel={(result) => `${t("Case")} ${result.position}`}
         openRowLabel={(result) => `${t("Case 详情")} ${result.position}`}

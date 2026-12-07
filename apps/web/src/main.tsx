@@ -12,6 +12,25 @@ import "./theme.css";
 const documentElement = document.documentElement;
 documentElement.dataset.inputModality ??= "keyboard";
 
+const valueEntrySelector = [
+  'input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="image"])',
+  "textarea",
+  "select",
+  '[contenteditable]:not([contenteditable="false"])'
+].join(",");
+
+// Typing into a pointer-focused value control is not keyboard navigation.
+// Only Tab restores the keyboard treatment from inside that control.
+function keepsPointerModality(event: KeyboardEvent) {
+  if (event.key === "Tab") {
+    return false;
+  }
+  return (
+    event.target instanceof Element &&
+    event.target.closest(valueEntrySelector) !== null
+  );
+}
+
 if (documentElement.dataset.inputModalityTracking !== "ready") {
   documentElement.dataset.inputModalityTracking = "ready";
   window.addEventListener(
@@ -23,8 +42,10 @@ if (documentElement.dataset.inputModalityTracking !== "ready") {
   );
   window.addEventListener(
     "keydown",
-    () => {
-      documentElement.dataset.inputModality = "keyboard";
+    (event) => {
+      if (!keepsPointerModality(event)) {
+        documentElement.dataset.inputModality = "keyboard";
+      }
     },
     { capture: true }
   );

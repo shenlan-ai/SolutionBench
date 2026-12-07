@@ -103,7 +103,7 @@ Input、Select、Combobox、DatePicker、搜索框以及带前导图标、前后
 
 - 记录 Dialog、Drawer、Menu、Popover 的来源元素，实际操作取消、Escape、关闭按钮和成功后读取 `document.activeElement`。
 - 焦点落在 `BODY`、被删除节点或与流程无关的位置即失败。来源消失时按 Design Freeze 回到父级标题、结果区或替代触发器。
-- 组件库存在关闭转场时，等落定后复查焦点，避免只验证一开始的 `focus()` 调用。
+- 组件库存在关闭转场时，先验证焦点已立即可用且未等待动画，再在落定后复查是否被库二次覆盖；不能只调用一次 `focus()` 就假定成功。
 - Slider、RangeSlider、颜色滑杆等复合控件逐个查询内部手柄的可访问名称；只命名外层容器不算通过。
 
 ## 异常定位

@@ -147,9 +147,11 @@ components:
         SolutionTemplateCreate:
             type: object
             additionalProperties: false
-            required: [id, version, name, manifest]
+            required: [version, name, manifest]
             properties:
-                id: {type: string}
+                id:
+                    type: string
+                    description: Optional explicit identity. When omitted or blank, the server generates a lowercase kebab-case template ID with a Snowflake suffix.
                 version: {type: string}
                 name: {type: string}
                 description: {type: string}
@@ -161,9 +163,11 @@ components:
         EvaluationTemplateCreate:
             type: object
             additionalProperties: false
-            required: [id, version, name, method_kind, metrics]
+            required: [version, name, method_kind, metrics]
             properties:
-                id: {type: string}
+                id:
+                    type: string
+                    description: Optional explicit identity. When omitted or blank, the server generates a lowercase kebab-case evaluation template ID with a Snowflake suffix.
                 version: {type: string}
                 name: {type: string}
                 description: {type: string}
@@ -3000,6 +3004,7 @@ components:
                     type: object
                 id:
                     type: string
+                    description: Optional explicit identity. When omitted or blank, the server generates a task ID with a Snowflake suffix.
                 input_schema:
                     additionalProperties: true
                     type: object
@@ -3026,7 +3031,6 @@ components:
                 version:
                     type: string
             required:
-                - id
                 - name
                 - version
                 - task_kind

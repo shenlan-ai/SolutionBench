@@ -22,6 +22,8 @@
 4. 业务逻辑成功、失败、取消或可恢复异常落定后清除 pending。使用 `finally` 或等价保证，不能只在成功分支恢复。
 5. 不增加伪造等待时间来展示 spinner。同步操作可以短暂进入 pending，但不应人为延迟结果；卸载或路由离开后不得继续更新旧组件状态。
 
+pending 到成功、失败或取消的视觉变化使用合同 `submission` recipe，优先短 opacity/状态色/内容槽连续性。动画不能把业务结果标记为仍 pending，也不能让按钮、焦点或下一次操作等待观赏性尾声。
+
 pending 是一种可见状态，必须使用完整的按钮状态色对。spinner 继承当前 `color` 或明确前景 token；按钮 hover、pressed、selected 或 disabled 状态不能把 spinner 淹没。默认态文字可读、pending 只剩一个不可见 spinner，同样属于失败。
 
 ## 加载视觉

@@ -1,0 +1,20 @@
+[
+  {
+    "route": "/tasks/new",
+    "name": "create",
+    "idInputs": 0,
+    "advancedIdText": 0,
+    "editorCount": 1,
+    "pageOverflow": false,
+    "value": ""
+  },
+  {
+    "route": "/tasks/text-classification-formulas",
+    "name": "edit",
+    "idInputs": 0,
+    "advancedIdText": 0,
+    "editorCount": 1,
+    "pageOverflow": false,
+    "value": "文本分类 · 多字段输出"
+  }
+]

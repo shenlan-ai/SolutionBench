@@ -6,6 +6,7 @@ import { join, relative } from "node:path";
 const root = process.cwd();
 const webSource = join(root, "apps", "web", "src");
 const webPackagePath = join(root, "apps", "web", "package.json");
+const stylesPath = join(webSource, "styles.css");
 const themePath = join(webSource, "theme.css");
 const mainPath = join(webSource, "main.tsx");
 const failures = [];
@@ -34,10 +35,12 @@ function fail(message) {
   failures.push(message);
 }
 
+const styles = readFileSync(stylesPath, "utf8");
 const theme = readFileSync(themePath, "utf8");
 const main = readFileSync(mainPath, "utf8");
 const appShell = readFileSync(join(webSource, "AppShell.tsx"), "utf8");
 const app = readFileSync(join(webSource, "App.tsx"), "utf8");
+const workbench = readFileSync(join(webSource, "workbench.tsx"), "utf8");
 const webPackage = JSON.parse(readFileSync(webPackagePath, "utf8"));
 const requiredTokens = [
   "--ink",
@@ -86,6 +89,47 @@ if (!app.includes("<SlProvider") || !app.includes('surface="workbench"')) {
   fail("App.tsx must wrap the workbench with @shenlan/ui SlProvider");
 }
 
+if (!workbench.includes('data-page-region="table-catalog"')) {
+  fail("workbench.tsx must expose the shared TableCatalog page region");
+}
+
+for (const rule of [
+  ".table-catalog { display: grid; min-width: 0; gap: 16px; background: transparent !important; border: 0 !important; box-shadow: none !important; }",
+  ".table-catalog > .resource-data-table { width: 100%; min-width: 0; }"
+]) {
+  if (!theme.includes(rule)) {
+    fail(`theme.css is missing the transparent table catalog rule: ${rule}`);
+  }
+}
+
+const primaryCatalogPages = [
+  "TasksPage.tsx",
+  "SolutionTemplatesPage.tsx",
+  "EvaluationTemplatesPage.tsx",
+  "DatasetsPage.tsx",
+  "SolutionsPage.tsx",
+  "PlansPage.tsx",
+  "RunsPage.tsx",
+  "SchedulesPage.tsx"
+];
+
+for (const filename of primaryCatalogPages) {
+  const source = readFileSync(join(webSource, "pages", filename), "utf8");
+  const catalogBlocks = [
+    ...source.matchAll(/<TableCatalog\b[\s\S]*?<\/TableCatalog>/g)
+  ];
+  if (catalogBlocks.length !== 1) {
+    fail(`${filename} must render exactly one shared TableCatalog`);
+    continue;
+  }
+  const block = catalogBlocks[0][0];
+  for (const banned of ["<WorkbenchSection", "resource-table-shell", "<h2"]) {
+    if (block.includes(banned)) {
+      fail(`${filename} must not wrap the primary table with ${banned}`);
+    }
+  }
+}
+
 if (
   !main.includes('dataset.inputModality ??= "keyboard"') ||
   !main.includes('"pointerdown"') ||
@@ -108,12 +152,20 @@ if (appShell.includes('<small>{t("本地评测工作台")}</small>')) {
   fail("AppShell.tsx must not render a secondary sidebar brand subtitle");
 }
 
-if (!theme.includes("grid-template-columns: 200px minmax(0, 1fr);")) {
-  fail("theme.css must keep the desktop sidebar compact at 200px");
+if (!theme.includes("grid-template-columns: auto minmax(0, 1fr);")) {
+  fail("theme.css must size the desktop sidebar track from the rendered native component");
 }
 
-if (!theme.includes("width: min(264px, 88vw) !important;")) {
-  fail("theme.css must bound the mobile navigation drawer");
+if (/--sl-component-sidebar-width-(?:expanded|collapsed):/.test(theme)) {
+  fail("theme.css must not override native SlSidebar width tokens");
+}
+
+if (theme.includes(".sidebar-brand-lockup") || styles.includes(".sidebar-brand-lockup")) {
+  fail("project styles must not recreate the native SlSidebar brand lockup");
+}
+
+if ((appShell.match(/<SlSidebar\b/g) ?? []).length !== 1) {
+  fail("AppShell.tsx must render exactly one native SlSidebar");
 }
 
 for (const rule of [
@@ -121,20 +173,17 @@ for (const rule of [
   "--radius-interactive: 7px;",
   "--radius-interactive-circle: 50%;",
   "--sl-component-fill",
-  '[data-slot="input-surface"]',
   '[data-slot="textarea-surface"]',
   '[data-slot="select-surface"]',
   '[data-slot="sheet-surface"]',
   '[data-slot="table-scroller"]',
   '[data-slot="tabs-list"]',
   '[data-slot="badge"]',
+  '[data-slot="field-label"]',
   'padding: 18px 20px 15px;',
   'padding: 16px 20px 20px;',
   "align-self: center;",
   "text-overflow: ellipsis;",
-  ".resource-data-table tbody tr:hover *",
-  ".resource-data-table tbody tr:hover .template-source-badge",
-  ".nav-link:hover *",
   ".selection-card:hover *",
   ".selection-card:hover small",
   '.motion-button[data-pending="true"]',
@@ -149,6 +198,62 @@ for (const rule of [
   }
 }
 
+for (const [filename, source] of [
+  ["styles.css", styles],
+  ["theme.css", theme]
+]) {
+  for (const rule of [
+    '[data-slot="table-search"]',
+    '[data-slot="table-search-form"]',
+    '[data-slot="table-search-trigger"]',
+    '[data-slot="table-search-submit"]',
+    '[data-slot="table-search-clear"]'
+  ]) {
+    if (source.includes(rule)) {
+      fail(`${filename} must not add a project table-search skin: ${rule}`);
+    }
+  }
+}
+
+for (const [filename, source] of [
+  ["styles.css", styles],
+  ["theme.css", theme],
+  ["AppShell.tsx", appShell]
+]) {
+  for (const retiredSelector of [
+    ".app-rail",
+    ".nav-link",
+    ".nav-link-active",
+    ".rail-collapse-toggle",
+    ".rail-close",
+    ".brand-lockup",
+    ".search-field",
+    ".library-search-field",
+    ".file-picker-label",
+    ".detail-ledger",
+    ".resource-primary {",
+    ".resource-primary >",
+    ".resource-primary strong",
+    ".resource-primary small",
+    ".resource-icon,",
+    ".resource-contract",
+    ".resource-counts",
+    ".resource-table-head",
+    ".resource-table-row",
+    ".resource-table-runs",
+    ".resource-table-deferred {",
+    ".resource-table-deferred-toolbar",
+    ".resource-table-deferred-grid",
+    ".resource-table-deferred-head",
+    ".resource-table-deferred-cell",
+    '[data-slot="table-search-form"]'
+  ]) {
+    if (source.includes(retiredSelector)) {
+      fail(`${filename} retains retired selector ${retiredSelector}`);
+    }
+  }
+}
+
 if (
   !/html\[data-input-modality="pointer"\][\s\S]{0,500}input,[\s\S]{0,120}textarea,/u.test(
     theme
@@ -158,7 +263,7 @@ if (
 }
 
 if (
-  !/html\[data-input-modality="pointer"\][\s\S]{0,800}\.library-search-field:focus-within/u.test(
+  !/html\[data-input-modality="pointer"\][\s\S]{0,800}\[data-slot="search-field"\]:focus-within/u.test(
     theme
   )
 ) {

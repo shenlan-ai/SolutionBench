@@ -1,0 +1,12 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "event": "update-success",
+  "language": "zh-CN",
+  "route": "/schedules",
+  "editorCount": 0,
+  "updatedName": "每日回归已更新",
+  "pendingClearedAfterReturn": true
+}

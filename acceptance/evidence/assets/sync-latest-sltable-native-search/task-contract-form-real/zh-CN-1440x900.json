@@ -1,0 +1,107 @@
+{
+  "language": "zh-CN",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "contractBubbles": 4,
+  "inputFields": 1,
+  "outputFields": 6,
+  "referenceFields": 1,
+  "enumValues": [
+    "positive",
+    "negative"
+  ],
+  "audit": {
+    "rootCount": 5,
+    "bubbleCount": 32,
+    "roots": [
+      {
+        "classes": "configuration-editor",
+        "kinds": [
+          "configuration-editor"
+        ],
+        "label": "完整任务数据契约",
+        "bubbleCount": 12,
+        "directBubbleCount": 0,
+        "expectedItemCount": null,
+        "requiresItemCount": false,
+        "violations": []
+      },
+      {
+        "classes": "task-contract-editor",
+        "kinds": [
+          "task-contract"
+        ],
+        "label": "task-contract",
+        "bubbleCount": 12,
+        "directBubbleCount": 4,
+        "expectedItemCount": 4,
+        "requiresItemCount": true,
+        "violations": []
+      },
+      {
+        "classes": "editable-field-list task-schema-field-list",
+        "kinds": [
+          "editable-field-list"
+        ],
+        "label": "完整任务数据契约.input_schema.properties",
+        "bubbleCount": 1,
+        "directBubbleCount": 1,
+        "expectedItemCount": 1,
+        "requiresItemCount": true,
+        "violations": []
+      },
+      {
+        "classes": "editable-field-list task-schema-field-list",
+        "kinds": [
+          "editable-field-list"
+        ],
+        "label": "完整任务数据契约.output_schema.properties",
+        "bubbleCount": 6,
+        "directBubbleCount": 6,
+        "expectedItemCount": 6,
+        "requiresItemCount": true,
+        "violations": []
+      },
+      {
+        "classes": "editable-field-list task-schema-field-list",
+        "kinds": [
+          "editable-field-list"
+        ],
+        "label": "完整任务数据契约.reference_schema.properties",
+        "bubbleCount": 1,
+        "directBubbleCount": 1,
+        "expectedItemCount": 1,
+        "requiresItemCount": true,
+        "violations": []
+      }
+    ],
+    "mismatches": [],
+    "missingCounts": [],
+    "violations": []
+  },
+  "overflow": 0,
+  "pointerFocus": {
+    "modality": "pointer",
+    "activeTag": "BUTTON",
+    "activeClass": "_button_vrq0u_70",
+    "focusVisible": false,
+    "focusVisibleData": false,
+    "outlineWidth": "3px",
+    "outlineStyle": "none",
+    "boxShadow": "none",
+    "decorated": true
+  },
+  "keyboardFocus": {
+    "modality": "keyboard",
+    "activeTag": "BUTTON",
+    "activeClass": "_button_vrq0u_70",
+    "focusVisible": true,
+    "focusVisibleData": true,
+    "outlineWidth": "3px",
+    "outlineStyle": "none",
+    "boxShadow": "none",
+    "decorated": true
+  }
+}

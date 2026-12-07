@@ -1,0 +1,47 @@
+Attempt 8 command evidence
+
+PASS: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+Result: 23 test files passed, 95 tests passed.
+
+PASS: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run lint
+Result: exit 0, 0 errors, 4 existing warnings.
+
+PASS: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+Result: exit 0.
+
+PASS: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run build
+Result: exit 0; Vite production build completed. Existing chunk-size warning retained.
+
+PASS: D:\Devtools\node\node.exe scripts\check-web-design-system.mjs
+Result: Web design-system checks passed.
+
+PASS: D:\Devtools\node\node.exe scripts\check-web-i18n.mjs
+Result: All 845 Web translation keys are mapped.
+
+PASS: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+Result: Change 'sync-latest-sltable-native-search' is valid.
+
+FAIL (expected delivery blocker): D:\Devtools\govulncheck\govulncheck.exe ./...
+Result: exit 1.
+Finding: GO-2026-6859 in net/http@go1.26.10; fixed in net/http@go1.26.11.
+Trace roots include packages/core/artifact/store.go, packages/sdk-go/client.go,
+runners/code/adapter.go, runners/local/server.go, apps/api/main.go and other
+http call paths. The pinned Go version is go1.26.10 windows/amd64.
+
+INTERRUPTED BY USER REQUEST:
+PLAYWRIGHT_BASE_URL=http://127.0.0.1:5173 PLAYWRIGHT_WORKERS=1
+pnpm --dir apps/web exec playwright test e2e/workspace.spec.ts --project=chromium --workers=1
+Observed: 228 tests passed with no failure before the requested stop.
+The run did not complete and is not reported as a full-suite pass.
+
+Prior independently supplied/recorded frontend facts retained as history:
+- Full workspace.spec.ts had 254/255 passing. The single transient Task draft
+  failure did not reproduce in 13 focused repetitions, which passed 13/13.
+- Focused Chromium coverage passed 19/19.
+- Production preview native-search performance passed 3/3 scenarios across
+  9 samples, with no long task above 50ms and maximum CLS about 0.003.
+
+NOT RUN IN THIS ATTEMPT:
+- Complete solutionbench-dev verify, because the user explicitly requested
+  that no new heavy verification run start after the full E2E interruption.
+- New performance sampling, for the same reason.

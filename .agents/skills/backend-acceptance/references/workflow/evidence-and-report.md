@@ -58,7 +58,8 @@ database-sessions-after.json
 `verification.md` 至少记录：
 
 - 最新结果。
-- 精确 change ID、feature branch、source branch 和 active-change 数。
+- 精确 change ID、feature 工作流分支、source branch、worktree active-change 数、同一分支已有归档 change 和 protected-branch active-change 数。
+- 计划中的 delivery commit subject、唯一 `OpenSpec-Change:` trailer 和 archive path。
 - 被测 revision、接口和数据范围。
 - 环境、迁移和 fixture 状态。
 - Requirement/scenario 覆盖。
@@ -74,7 +75,7 @@ database-sessions-after.json
 | `logs/api-repeated-create.json` | Idempotent retry returned the original task |
 ```
 
-`passed` 只允许在绑定 feature 分支归档，不直接授权晋级。普通 feature 的归档和 canonical specs 随 feature-to-`dev` PR 合入；hotfix 的归档和 canonical specs 随 squash PR 进入 `main`，发布后从同一 hotfix 分支直接同步 `test` 和 `dev`。普通 `dev -> test -> main` 不得修改 OpenSpec。
+`passed` 只允许在当前 feature 工作流分支归档并创建唯一 delivery commit，不直接授权晋级。该 commit 包含实现、归档、canonical specs、验证记录和唯一 `OpenSpec-Change:` trailer；一个分支可以包含多个归档 delivery commit。普通 feature 的 delivery commits 随 feature-to-`dev` PR 合入；hotfix 的 delivery commits 和归档随 squash PR 进入 `main`，发布后从同一 hotfix 分支直接同步 `test` 和 `dev`。普通 `dev -> test -> main` 不得修改 OpenSpec，`main` 聚合 commit 使用 `Included-OpenSpec-Changes:` 且不使用 `OpenSpec-Change:`。
 
 ## Attempt
 

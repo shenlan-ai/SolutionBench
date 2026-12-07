@@ -1,0 +1,39 @@
+{
+  "language": "en",
+  "url": "http://127.0.0.1:5173/solutions/solution_7cb7a124-ef17-476a-9397-844821b0a94f",
+  "tables": [
+    {
+      "caption": "Full output mapping",
+      "headers": [
+        {
+          "text": "Task output field",
+          "checkbox": "",
+          "column": "field"
+        },
+        {
+          "text": "Response path or expression",
+          "checkbox": "",
+          "column": "value"
+        },
+        {
+          "text": "Omit when missing",
+          "checkbox": "",
+          "column": "flag"
+        },
+        {
+          "text": "Actions",
+          "checkbox": "",
+          "column": "action"
+        }
+      ],
+      "rowCellCounts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}

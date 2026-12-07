@@ -1,0 +1,90 @@
+{
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "evidence": {
+    "direct": "direct",
+    "nestedTable": false,
+    "nestedSearch": false,
+    "nestedFilter": false,
+    "root": {
+      "x": 412,
+      "y": 531.5,
+      "width": 1320,
+      "height": 94,
+      "top": 531.5,
+      "right": 1732,
+      "bottom": 625.5,
+      "left": 412
+    },
+    "rows": [
+      {
+        "key": "response_format.format",
+        "name": "字段名称format",
+        "type": "布尔值",
+        "control": {
+          "x": 848.453125,
+          "y": 533.5,
+          "width": 88,
+          "height": 34,
+          "top": 533.5,
+          "right": 936.453125,
+          "bottom": 567.5,
+          "left": 848.453125
+        }
+      }
+    ],
+    "pageOverflow": 0
+  },
+  "removeAction": {
+    "accessibleName": "移除 response_format.format",
+    "title": "移除 response_format.format",
+    "iconOnly": "true",
+    "variant": "ghost",
+    "labelPresent": false,
+    "iconPresent": true,
+    "iconRect": {
+      "x": 1709,
+      "y": 543.5,
+      "width": 14,
+      "height": 14,
+      "top": 543.5,
+      "right": 1723,
+      "bottom": 557.5,
+      "left": 1709
+    },
+    "controlRect": {
+      "x": 1701,
+      "y": 535.5,
+      "width": 30,
+      "height": 30,
+      "top": 535.5,
+      "right": 1731,
+      "bottom": 565.5,
+      "left": 1701
+    },
+    "rootRect": {
+      "x": 1700,
+      "y": 534.5,
+      "width": 32,
+      "height": 32,
+      "top": 534.5,
+      "right": 1732,
+      "bottom": 566.5,
+      "left": 1700
+    },
+    "background": "rgba(0, 0, 0, 0)"
+  },
+  "removeFocus": {
+    "rootBorderWidth": "1px",
+    "rootBorderColor": "oklab(0.795631 0.0000362134 0.0000159485)",
+    "controlOutlineStyle": "none",
+    "controlOutlineWidth": "3px",
+    "controlOutlineOffset": "0px",
+    "focusVisible": "true"
+  },
+  "responseFormat": {
+    "format": true
+  }
+}

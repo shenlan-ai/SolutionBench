@@ -15,7 +15,7 @@ Agent 只在 `L3` 有实现自由。缺少或冲突的 `L0` 至 `L2` 决策不�
 
 ## 合同位置
 
-- `AGENTS.md` 的 `Frontend Design Contract` 只记录合同路径、版本、状态、预设、组件库、密度、动效等级和例外入口。
+- `AGENTS.md` 的 `Frontend Design Contract` 只记录合同路径、版本、状态、预设、组件库、密度、motion profile/intensity/coverage 和例外入口。
 - 完整项目合同保存在 `openspec/context/frontend-design.contract.yaml`。
 - 每个 UI change 在 `design.md` 记录本次使用的合同版本和 `Design Freeze`。
 - `verification-plan.md` 和 `verification.md` 引用同一合同版本与冻结结果。
@@ -38,7 +38,7 @@ Agent 只在 `L3` 有实现自由。缺少或冲突的 `L0` 至 `L2` 决策不�
 | `shell` | 导航、顶栏、内容宽度、页边距、账户区和应用壳工具控件槽位 |
 | `surfaces` | 每个 Surface ID 的响应式转换和目标尺寸 |
 | `page_patterns` | 已采用的页面原型 ID |
-| `motion` | `functional`、`signature` 或项目明确配置 |
+| `motion` | `profile`、`intensity`、`coverage`、`grammar`、duration/easing `tokens`、实际 `recipes`、`interruption`、`reduced_motion`、`performance`、`surface_overrides` 和可选 `signature_moments` |
 | `copy` | 文档语言、操作文案、数字、日期、金额和状态格式 |
 | `forbidden_patterns` | 本项目明确禁止的视觉和交互模式 |
 | `exceptions` | 已批准例外的范围、原因、过期条件和验收方式 |
@@ -47,6 +47,7 @@ Agent 只在 `L3` 有实现自由。缺少或冲突的 `L0` 至 `L2` 决策不�
 `color.interactive_states` 必须规定所有可见常规文字 `4.5:1`、大号文字 `3:1`、必要非文字 `3:1`，其中 disabled/readonly 等可读文字也不得低于 `4.5:1`。合同还要为实际组件族记录 default、hover、focus、pressed、selected、disabled 和 pending 的前景/背景 token，并覆盖正文、次要文字、placeholder、帮助、错误、caption、表头和元数据。透明背景记录 `surface_context`，渐变或图片记录最差背景取证方式。只写 `transparent`、`auto` 或一组通用前景不构成有效色对。
 `components.button_loading` 必须规定所有点击按钮进入 pending、阻止重复触发、文字按钮显示 spinner 与文字、图标按钮只显示 spinner，并在成功或失败后恢复。
 `components.control_content_slots` 必须规定 Input、Select、Combobox、DatePicker 和搜索框存在前导/尾随内容时的槽结构、值区收缩与省略、图标和文字间距及状态一致性；项目没有此类控件时，在 `structure` 明确记录 `none`。
+`motion.profile` 必须是 `functional`、`fluent` 或 `expressive`；新项目无明确偏好时推荐 `fluent`。合同必须为实际存在的页面切换、壳层导航、浮层、列表变化、详情展开、Tabs、Accordion、加载交接、提交结果、Toast、数字变化、拖动排序和面板伸缩选择 recipe，并记录打断、运行时 reduced motion、目标帧率、长任务和布局稳定性预算。只写“动画丰富”“丝滑”“适当动效”或一个全局 duration 不构成有效动效合同。
 
 ## 读取与判定
 
@@ -93,4 +94,6 @@ Agent 只在 `L3` 有实现自由。缺少或冲突的 `L0` 至 `L2` 决策不�
 - 所有可见常规文字均有可追溯的 foreground/background 角色，placeholder、辅助文字、disabled、readonly 和浮层文案没有被低对比默认样式豁免。
 - 复合控件的前导图标、值区和尾随指示使用合同槽结构，文字与图标没有重叠或共享未预留区域。
 - 侧栏伸缩等应用壳工具控件有冻结归属区域、基础配方和展开/收起状态。
+- 动效 profile、intensity、coverage、tokens 和 recipes 能覆盖所有实际转场；页面、浮层、列表、详情、加载、提交和直接操作均有可验收行为。
+- 动效打断、runtime reduced motion、帧率/长任务/CLS 预算和端面降级可执行，不以静态截图替代过程证据。
 - 不存在“实现完成后才补设计规则”的情况。

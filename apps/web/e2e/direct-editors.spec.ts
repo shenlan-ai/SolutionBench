@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
-import { mockWorkspace } from "./fixtures";
+import { mockSchedulesAndRunCatalog, mockWorkspace } from "./fixtures";
+import { routedEditor } from "./routed-editor";
 
 const resources = [
   { path: "/tasks/text-classification", title: ["编辑 Task", "Edit Task"], name: "文本分类", context: ["关联资源", "Related resources"] },
@@ -7,7 +8,8 @@ const resources = [
   { path: "/solution-templates/openai-compatible-chat%401", title: ["编辑方案模板", "Edit solution template"], name: "OpenAI Compatible Chat" },
   { path: "/evaluation-templates/classification-evaluation%401", title: ["编辑评测模板", "Edit evaluation template"], name: "分类评测" },
   { path: "/solutions/sol-1", title: ["编辑方案", "Edit solution"], name: "分类服务", context: ["固化快照", "Saved snapshot"] },
-  { path: "/plans/plan-1", title: ["编辑评测计划", "Edit benchmark plan"], name: "分类服务对比", context: ["执行与结果", "Execution and results"] }
+  { path: "/plans/plan-1", title: ["编辑评测计划", "Edit benchmark plan"], name: "分类服务对比", context: ["执行与结果", "Execution and results"] },
+  { path: "/schedules/schedule-1", title: ["编辑定时任务", "Edit scheduled task"], name: "每日分类回归", nameLabel: ["任务名称", "Task name"] }
 ];
 
 for (const language of ["zh-CN", "en"] as const) {
@@ -18,24 +20,35 @@ for (const language of ["zh-CN", "en"] as const) {
       page.setDefaultNavigationTimeout(30000);
       await page.setViewportSize({ width, height: 1000 });
       if (width === 320) await page.emulateMedia({ reducedMotion: "reduce" });
-      await mockWorkspace(page, true, { language });
+      await mockSchedulesAndRunCatalog(page, language);
       const index = language === "en" ? 1 : 0;
       const writes: string[] = [];
       page.on("request", request => { if (["POST", "PUT", "PATCH", "DELETE"].includes(request.method()) && !request.url().endsWith("/metrics/preview")) writes.push(request.url()); });
       for (const resource of resources) {
         await page.goto(resource.path);
-        const dialog = page.getByRole("dialog");
-        await expect(dialog.getByRole("heading", { name: resource.title[index], exact: true })).toBeVisible();
+        const editor = routedEditor(page);
+        await expect(editor.getByRole("heading", { name: resource.title[index], exact: true })).toBeVisible();
         await expect(page).toHaveTitle(`${resource.title[index]} · SolutionBench`);
-        await expect(dialog.getByRole("button", { name: resource.title[index], exact: true })).toHaveCount(0);
-        const name = dialog.getByRole("textbox", { name: resource.path.startsWith("/solutions/") ? language === "en" ? "Solution instance name" : "方案实例名称" : language === "en" ? "Name" : "名称", exact: true });
+        await expect(editor.getByRole("button", { name: resource.title[index], exact: true })).toHaveCount(0);
+        const name = editor.getByRole("textbox", {
+          name:
+            resource.nameLabel?.[index] ??
+            (resource.path.startsWith("/solutions/")
+              ? language === "en"
+                ? "Solution instance name"
+                : "方案实例名称"
+              : language === "en"
+                ? "Name"
+                : "名称"),
+          exact: true
+        });
         await expect(name).not.toBeEmpty();
         await name.click();
         await name.fill("Draft name");
         if (resource.context) {
-          await dialog.getByRole("tab", { name: resource.context[index], exact: true }).click();
+          await editor.getByRole("tab", { name: resource.context[index], exact: true }).click();
           await expect(name).toBeHidden();
-          await dialog.getByRole("tab", { name: language === "en" ? "Configuration" : "配置", exact: true }).press("Enter");
+          await editor.getByRole("tab", { name: language === "en" ? "Configuration" : "配置", exact: true }).press("Enter");
           await expect(name).toHaveValue("Draft name");
         }
         await name.click();
@@ -45,7 +58,7 @@ for (const language of ["zh-CN", "en"] as const) {
         await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await expect.poll(() => page.evaluate(() => document.getAnimations().filter(animation => animation.playState === "running" && animation.effect?.getComputedTiming().iterations !== Infinity).length)).toBe(0);
         if (process.env.DIRECT_EDITOR_EVIDENCE) await page.screenshot({ path: `${process.env.DIRECT_EDITOR_EVIDENCE}/${language}-${width}-${resource.path.split("/")[1]}.png` });
-        await dialog.getByRole("button", { name: language === "en" ? "Cancel" : "取消", exact: true }).click();
+        await editor.getByRole("button", { name: language === "en" ? "Cancel" : "取消", exact: true }).click();
         if (resource.path.startsWith("/tasks/")) {
           await page.getByRole("alertdialog", { name: language === "en" ? "Unsaved changes" : "有未保存的修改", exact: true })
             .getByRole("button", { name: language === "en" ? "Discard changes" : "放弃修改", exact: true }).click();
@@ -65,7 +78,7 @@ test("catalog, refresh and history open configuration directly while results rem
   await expect(page.getByRole("heading", { name: "编辑 Task", exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("textbox", { name: "名称", exact: true })).toHaveValue("文本分类");
-  await page.getByRole("button", { name: "关闭", exact: true }).click();
+  await routedEditor(page).getByRole("button", { name: "取消", exact: true }).click();
   await page.goBack();
   await expect(page.getByRole("heading", { name: "编辑 Task", exact: true })).toBeVisible();
   await page.goto("/runs/run-1");
@@ -90,32 +103,32 @@ test("saving locks context and delete, failure retains the draft and success unl
     return route.fulfill({ json: dataset });
   });
   await page.goto("/datasets/data-1");
-  const dialog = page.getByRole("dialog");
-  const name = dialog.getByRole("textbox", { name: "名称", exact: true });
+  const editor = routedEditor(page);
+  const name = editor.getByRole("textbox", { name: "名称", exact: true });
   await name.fill("Updated dataset");
-  await dialog.getByRole("button", { name: "保存数据集", exact: true }).click();
+  await editor.getByRole("button", { name: "保存数据集", exact: true }).click();
   await expect.poll(() => received).toBe(true);
-  await expect(dialog.getByRole("tab", { name: "数据版本", exact: true })).toBeDisabled();
-  await expect(dialog.getByRole("button", { name: "删除", exact: true })).toBeDisabled();
-  await expect(dialog.getByRole("button", { name: "关闭", exact: true })).toBeDisabled();
+  await expect(editor.getByRole("tab", { name: "数据版本", exact: true })).toBeDisabled();
+  await expect(editor.getByRole("button", { name: "删除", exact: true })).toBeDisabled();
+  await expect(editor.getByRole("button", { name: "取消", exact: true })).toBeDisabled();
   release();
   await expect(
-    dialog.locator(".inline-error").filter({ visible: true })
+    editor.locator(".inline-error").filter({ visible: true })
   ).toContainText("Dataset save unavailable");
   await expect(name).toHaveValue("Updated dataset");
   fail = false;
-  await dialog.getByRole("button", { name: "保存数据集", exact: true }).click();
-  await expect(dialog.locator(".resource-editor-identity")).toContainText("Updated dataset");
+  await editor.getByRole("button", { name: "保存数据集", exact: true }).click();
+  await expect(editor.locator(".resource-editor-identity")).toContainText("Updated dataset");
   await expect(name).toHaveValue("Updated dataset");
-  await expect(dialog.getByRole("tab", { name: "数据版本", exact: true })).toBeEnabled();
-  await expect(dialog.getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
-  await expect(dialog.locator(".editor-save-status")).toBeEmpty();
+  await expect(editor.getByRole("tab", { name: "数据版本", exact: true })).toBeEnabled();
+  await expect(editor.getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
+  await expect(editor.locator(".editor-save-status")).toBeEmpty();
   await name.fill("Updated again");
-  await expect(dialog.getByRole("button", { name: "保存数据集", exact: true })).toBeEnabled();
+  await expect(editor.getByRole("button", { name: "保存数据集", exact: true })).toBeEnabled();
   await name.fill("Updated dataset");
-  await expect(dialog.getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
-  await dialog.getByRole("tab", { name: "数据版本", exact: true }).click();
-  const casesTable = dialog.locator('.dataset-cases-table [data-slot="table"]');
+  await expect(editor.getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
+  await editor.getByRole("tab", { name: "数据版本", exact: true }).click();
+  const casesTable = editor.locator('.dataset-cases-table [data-slot="table"]');
   await expect(casesTable.locator('[data-slot="table-body"] [data-slot="table-row"]')).toHaveCount(10);
   await expect(casesTable).toHaveAttribute("data-page-count", "2");
 });

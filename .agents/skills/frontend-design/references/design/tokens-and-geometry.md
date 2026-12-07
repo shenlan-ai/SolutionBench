@@ -12,10 +12,12 @@
 | 尺寸 | control、row、icon、sidebar、topbar、dialog、drawer |
 | 几何 | radius、border、divider、shadow |
 | 层级 | z-index 或组件库等价层级 |
-| 动效 | duration、easing 和 reduced-motion 行为 |
+| 动效 | feedback/micro/overlay/page/stagger duration、enter/move/exit easing、interrupt、performance 和 reduced-motion 行为 |
 | 响应式 | 每个 Surface ID 的目标范围与转换点 |
 
 业务组件必须使用语义 token 或项目既有主题变量，不能在 JSX、模板和局部 CSS 中散落新的颜色、字号、间距、圆角、阴影和 z-index 字面值。
+
+动效 token 至少区分 `feedback_ms`、`micro_ms`、`overlay_ms`、`page_ms`、`stagger_ms`、`enter_easing`、`move_easing` 和 `exit_easing`。短反馈不能复用到整个页面，页面转场也不能拖慢 hover/pressed。项目可以映射现有 duration/easing token，但必须保留语义和比例。
 
 动作和交互状态色必须按成对角色定义。默认背景、hover 背景、pressed 背景、selected 背景和 disabled 背景各自拥有对应前景；不能用一个 `on-action` 覆盖所有明暗背景。深色背景还要有对应焦点环和 spinner 可见性。正文与辅助文字同样使用可追溯的 foreground/background 角色。完整规则读取 [文字与交互态颜色对比度](state-color-contrast.md)。
 
@@ -164,6 +166,7 @@ compact 密度可以把 `field_to_field` 降至 `12px`，但不得低于字段�
 - 同一行字段的 label 顶边、控件顶边、控件高度和底边稳定一致。
 - 复合控件的图标、值区和尾随指示各有独立渲染边界，没有任何重叠。
 - 不同状态切换不改变容器尺寸。
+- 动效 token 能区分反馈、局部、浮层和页面层级，recipe 实际使用对应语义而不是单一全局 duration。
 - 卡片、边线、阴影没有无意义叠加。
 - 每个受影响 Surface ID 都有明确的几何转换。
 - 新增 token 只存在于当前 change 已批准的例外或更新后的合同。

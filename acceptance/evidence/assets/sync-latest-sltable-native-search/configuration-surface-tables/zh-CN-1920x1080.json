@@ -1,0 +1,456 @@
+{
+  "language": "zh-CN",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "routeCount": 26,
+  "configurationRootSelector": "[data-configuration-editor],.parameter-form-list,.template-metric-list,.metric-variable-mappings,[data-configuration-object-fields=\"bubble\"],[data-configuration-array-fields=\"bubble\"],.editable-field-list",
+  "checkpointCount": 46,
+  "totalRoots": 98,
+  "totalBubbles": 297,
+  "checkpoints": [
+    {
+      "route": "/overview",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/tasks",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/tasks/new",
+      "step": "01 基本信息",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/tasks/new",
+      "step": "02 数据契约",
+      "rootCount": 23,
+      "bubbleCount": 88,
+      "roots": [
+        "configuration-editor:完整任务数据契约",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.input_schema",
+        "array-fields:array-fields",
+        "editable-field-list:完整任务数据契约.input_schema.required",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.input_schema.properties",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.input_schema.properties.text",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.output_schema",
+        "array-fields:array-fields",
+        "editable-field-list:完整任务数据契约.output_schema.required",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.output_schema.properties",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.output_schema.properties.output",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.reference_schema",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.asset_schema"
+      ]
+    },
+    {
+      "route": "/tasks/text-classification",
+      "step": "01 基本信息",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/tasks/text-classification",
+      "step": "02 数据契约",
+      "rootCount": 23,
+      "bubbleCount": 90,
+      "roots": [
+        "configuration-editor:完整任务数据契约",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.input_schema",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.input_schema.properties",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.input_schema.properties.text",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.output_schema",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.output_schema.properties",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.output_schema.properties.output",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.reference_schema",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.reference_schema.properties",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.reference_schema.properties.output",
+        "object-fields:object-fields",
+        "editable-field-list:完整任务数据契约.asset_schema"
+      ]
+    },
+    {
+      "route": "/solution-templates",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solution-templates/new",
+      "step": "01 基本信息",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solution-templates/new",
+      "step": "02 模板参数",
+      "rootCount": 1,
+      "bubbleCount": 1,
+      "roots": [
+        "parameter-form-list:参数定义"
+      ]
+    },
+    {
+      "route": "/solution-templates/new",
+      "step": "03 高级设置",
+      "rootCount": 17,
+      "bubbleCount": 97,
+      "roots": [
+        "configuration-editor:模板清单",
+        "object-fields:object-fields",
+        "editable-field-list:模板清单",
+        "object-fields:object-fields",
+        "editable-field-list:模板清单.task",
+        "object-fields:object-fields",
+        "editable-field-list:模板清单.mapping",
+        "object-fields:object-fields",
+        "editable-field-list:模板清单.mapping.input",
+        "object-fields:object-fields",
+        "editable-field-list:模板清单.mapping.output",
+        "object-fields:object-fields",
+        "editable-field-list:模板清单.config",
+        "object-fields:object-fields",
+        "editable-field-list:模板清单.config.request",
+        "object-fields:object-fields",
+        "editable-field-list:模板清单.config.response"
+      ]
+    },
+    {
+      "route": "/solution-templates/import",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solution-templates/openai-compatible-chat%401",
+      "step": "01 基本信息",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solution-templates/openai-compatible-chat%401",
+      "step": "02 模板参数",
+      "rootCount": 1,
+      "bubbleCount": 2,
+      "roots": [
+        "parameter-form-list:参数定义"
+      ]
+    },
+    {
+      "route": "/solution-templates/openai-compatible-chat%401",
+      "step": "03 高级设置",
+      "rootCount": 3,
+      "bubbleCount": 12,
+      "roots": [
+        "configuration-editor:模板清单",
+        "object-fields:object-fields",
+        "editable-field-list:模板清单"
+      ]
+    },
+    {
+      "route": "/evaluation-templates",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/evaluation-templates/new",
+      "step": "01 基本信息",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/evaluation-templates/new",
+      "step": "02 指标配置",
+      "rootCount": 2,
+      "bubbleCount": 3,
+      "roots": [
+        "template-metric-list:指标配置",
+        "editable-field-list:公式变量"
+      ]
+    },
+    {
+      "route": "/evaluation-templates/new",
+      "step": "03 高级设置",
+      "rootCount": 9,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:模板参数",
+        "array-fields:array-fields",
+        "editable-field-list:模板参数",
+        "configuration-editor:必须存在的输入字段",
+        "array-fields:array-fields",
+        "editable-field-list:必须存在的输入字段",
+        "configuration-editor:必须存在的参考字段",
+        "array-fields:array-fields",
+        "editable-field-list:必须存在的参考字段"
+      ]
+    },
+    {
+      "route": "/evaluation-templates/import",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/evaluation-templates/classification-evaluation%401",
+      "step": "01 基本信息",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/evaluation-templates/classification-evaluation%401",
+      "step": "02 指标配置",
+      "rootCount": 1,
+      "bubbleCount": 1,
+      "roots": [
+        "template-metric-list:指标配置"
+      ]
+    },
+    {
+      "route": "/evaluation-templates/classification-evaluation%401",
+      "step": "03 高级设置",
+      "rootCount": 9,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:模板参数",
+        "array-fields:array-fields",
+        "editable-field-list:模板参数",
+        "configuration-editor:必须存在的输入字段",
+        "array-fields:array-fields",
+        "editable-field-list:必须存在的输入字段",
+        "configuration-editor:必须存在的参考字段",
+        "array-fields:array-fields",
+        "editable-field-list:必须存在的参考字段"
+      ]
+    },
+    {
+      "route": "/datasets",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/datasets/new",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/datasets/data-1",
+      "step": "single",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:数据集信息"
+      ]
+    },
+    {
+      "route": "/solutions",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solutions/new",
+      "step": "01 基本信息",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solutions/new",
+      "step": "02 方案参数",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solutions/sol-1",
+      "step": "01 基本信息",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solutions/sol-1",
+      "step": "02 方案参数",
+      "rootCount": 3,
+      "bubbleCount": 3,
+      "roots": [
+        "configuration-editor:完整方案参数 JSON",
+        "object-fields:object-fields",
+        "editable-field-list:扩展参数"
+      ]
+    },
+    {
+      "route": "/plans",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "01 实验上下文",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "02 参评方案",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "03 评测方法",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "04 执行设置",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "05 计划摘要",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "01 基本信息",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:基本信息"
+      ]
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "02 任务与数据",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:任务与数据"
+      ]
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "03 参评方案",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:参评方案"
+      ]
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "04 评测方法",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:评测方法"
+      ]
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "05 执行设置",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:执行设置"
+      ]
+    },
+    {
+      "route": "/runs",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/runs/run-1",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/schedules",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/schedules/new",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/schedules/schedule-1",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    }
+  ],
+  "violations": [],
+  "mismatches": [],
+  "missingCounts": [],
+  "overflowViolations": [],
+  "nestedTablePages": []
+}

@@ -5,9 +5,9 @@
 ## 开始前
 
 - 读取 AGENTS.md、项目设计合同、当前 change、design、Design Freeze、verification-plan、tasks 和项目现有界面。
-- 确认当前分支精确为 `feature/<change-id>` 或 `feature/hotfix-<change-id>`，分支名中的 change ID 与当前 active change 完全一致，且分支只有一个 active primary change；不满足时报告 `blocked`，不编辑产品代码。
+- 确认当前分支是合法的 `feature/<workstream>` 或 `feature/hotfix-<workstream>`，当前 worktree 只选中一个 active primary change；分支已有其他归档 change 不构成阻塞。不满足时报告 `blocked`，不编辑产品代码。
 - 确认所有受影响 Surface ID、入口、目标视口、输入方式和不可用环境。
-- 确认合同状态为 `ready`，design 中的合同版本、页面原型、token、组件映射、状态矩阵、响应式、文案和动效已经冻结。
+- 确认合同状态为 `ready`，design 中的合同版本、页面原型、token、组件映射、状态矩阵、响应式、文案以及 motion profile、recipes、打断、性能和 reduced motion 已经冻结。
 - 检查工作区已有改动，保留无关用户内容。
 - 找到现有应用壳、组件库、主题、字体、token 和共用交互实现。
 
@@ -17,21 +17,29 @@
 2. 接入合同指定的组件库、主题、字体、图标和共用 token。
 3. 完成应用壳、导航、核心页面和主要业务闭环。
 4. 完成输入、校验、保存、失败恢复、风险操作确认和冻结文案；所有交互控件同时落实成对的状态前景/背景 token。
-5. 完成合同的 functional 或 signature 动效、状态落定和 reduced motion。
+5. 按合同实现页面、壳层、浮层、列表、详情、加载、提交、Toast、数字、拖动和面板伸缩对应的 motion recipes，完成打断、状态落定和 runtime reduced motion。
 6. 适配每个受影响端面，而不是只补桌面与窄屏截图。
 7. 更新 tasks，运行项目已有的格式、类型、构建和相关测试。
 
 ## 实现纪律
 
+- 冻结后先确定最小改动集：共用 token/组件、实际页面和必要测试。优先复用现有实现，避免为未来页面预建变体、抽象层或示例。
+- 对不确定的响应式、动效或组件行为，先在一个代表页面和一个目标端面完成最小验证，再把确认后的配方应用到其余受影响页面和端面。
 - 先修共用组件和 token，再处理局部差异。不要用全局 `outline:none`、`overflow:hidden` 或隐藏内容掩盖问题。
 - 只使用合同和 Design Freeze 中的页面原型、token、组件配方和状态。不得临时引入第二套组件库、图标、字体或页面骨架。
 - 搜索、筛选、详情、保存等可见承诺必须有真实结果或明确的范围外限制。
 - 演示数据可虚构，但汇总、明细、状态与交互结果必须一致，并在交付说明中标注。
 - 动画只使用组件公开接口和现有引擎。真实失败、取消、重复提交和快速打断都必须收敛到稳定状态。
+- 公共壳和内容不能同时控制同一 transform；列表重排优先 FLIP，连续布局使用测量或平台等价能力，不在每帧读取布局。
+- 页面转场不能等待所有数据完成，不能让旧路由闪回；快速返回或重复筛选必须取消、反向或立即落定旧动画。
+- 提交、焦点、输入和请求不等待视觉尾声。禁止用动画掩盖慢请求、失败或伪造成功。
+- `prefers-reduced-motion` 应对初始和运行时切换同时生效；位移、缩放、弹簧、错峰、数字插值和大幅转场直接呈现最终状态。
 - 对风险操作使用真正可聚焦、可取消、可返回的确认弹窗，不能用 `window.confirm` 或只靠颜色提示。
 - 实现需要偏离冻结设计时，先停止代码修改，更新 design、verification-plan 和必要的用户批准，再继续。
 
 ## 自测
+
+按风险从窄到宽执行；已通过且未被改动影响的检查不重复运行。
 
 至少检查：
 
@@ -43,8 +51,11 @@
 - 代表页面的正文、次要文字、placeholder、帮助、错误、caption、标签、表头、元数据和浮层文字与实际背景至少 `4.5:1`；辅助信息和 disabled/readonly 不能使用过淡默认值。
 - 菜单、选择器、弹层、抽屉和表格的实际展开态。
 - 核心提交的成功、失败、取消和重复点击。
-- 长文本、空结果、加载、200% 缩放和 reduced motion。
+- 页面前进/返回、壳层切换和一个适用浮层的真实播放。
+- 一个列表重排、详情展开、Skeleton/加载落定，以及快速反向和旧请求晚到。
+- 长文本、空结果、加载、200% 缩放和初始/运行时 reduced motion。
+- 目标设备上的转场时长/easing、长任务、掉帧、CLS、焦点和 pointer/键盘响应。
 
 自测用于发现实现问题，不生成最终验收结论。
 
-独立验收通过后，只能回到绑定的 feature 分支完成归档；归档后不得继续在该分支修改产品行为。普通 feature 的 `dev -> test -> main` 仅做代码晋级；hotfix 归档后通过 squash PR 进入 `main`，发布后从同一 hotfix 分支直接提 PR 同步 `test` 和 `dev`。
+独立验收通过后，只能在当前 feature 工作流分支归档，并创建一个且仅一个 delivery commit。该 commit 同时包含实现、归档、canonical specs、验证记录和唯一 `OpenSpec-Change:` trailer；不得为同一 change 再创建第二个交付 commit。一个分支可以继续用新的 change 和新的 delivery commit 处理后续工作。普通 `dev -> test -> main` 仅做代码晋级；hotfix 归档后通过 squash PR 进入 `main`，发布后从同一 hotfix 分支直接提 PR 同步 `test` 和 `dev`。

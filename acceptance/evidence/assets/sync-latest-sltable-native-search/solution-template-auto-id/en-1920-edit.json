@@ -1,0 +1,116 @@
+{
+  "url": "http://127.0.0.1:4187/solution-templates/template-fe1be76b-c20e-4388-bbe6-cbb20589b034%402",
+  "writes": [
+    {
+      "name": "Generated identity template",
+      "version": "1",
+      "description": "",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Solution instance name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "description": "HTTP endpoint URL",
+          "required": true,
+          "advanced": false
+        }
+      ],
+      "manifest": {
+        "api_version": "solutionbench/v1",
+        "kind": "Solution",
+        "name": "{{name}}",
+        "version": "1",
+        "provider": "http",
+        "task": {
+          "id": "placeholder",
+          "version": "1"
+        },
+        "mapping": {
+          "version": "solutionbench/mapping/v1",
+          "input": {
+            "input": "case.input"
+          },
+          "output": {
+            "output": "output"
+          }
+        },
+        "config": {
+          "url": "{{url}}",
+          "method": "POST",
+          "request": {
+            "encoding": "json"
+          },
+          "response": {
+            "encoding": "json"
+          }
+        }
+      }
+    },
+    {
+      "id": "template-fe1be76b-c20e-4388-bbe6-cbb20589b034",
+      "name": "Generated identity template v2",
+      "version": "2",
+      "description": "",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Solution instance name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "description": "HTTP endpoint URL",
+          "required": true,
+          "advanced": false
+        }
+      ],
+      "manifest": {
+        "api_version": "solutionbench/v1",
+        "kind": "Solution",
+        "name": "{{name}}",
+        "version": "1",
+        "provider": "http",
+        "task": {
+          "id": "placeholder",
+          "version": "1"
+        },
+        "mapping": {
+          "version": "solutionbench/mapping/v1",
+          "input": {
+            "input": "case.input"
+          },
+          "output": {
+            "output": "output"
+          }
+        },
+        "config": {
+          "url": "{{url}}",
+          "method": "POST",
+          "request": {
+            "encoding": "json"
+          },
+          "response": {
+            "encoding": "json"
+          }
+        }
+      }
+    }
+  ],
+  "evidence": {
+    "idInputCount": 0,
+    "dialog": {
+      "width": 760,
+      "height": 900,
+      "left": 1160,
+      "top": 0
+    },
+    "pageOverflow": false
+  }
+}

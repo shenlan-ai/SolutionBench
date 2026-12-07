@@ -2,20 +2,85 @@ package solcommon
 
 import (
 	"crypto/sha256"
+	"encoding/binary"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
+	"os"
+	"strconv"
 	"strings"
+	"sync"
 	"time"
-
-	"github.com/google/uuid"
 )
+
+const (
+	snowflakeEpoch        int64 = 1704067200000
+	snowflakeNodeBits           = 10
+	snowflakeSequenceBits       = 12
+	snowflakeNodeMax      int64 = (1 << snowflakeNodeBits) - 1
+	snowflakeSequenceMax  int64 = (1 << snowflakeSequenceBits) - 1
+	snowflakeNodeShift          = snowflakeSequenceBits
+	snowflakeTimeShift          = snowflakeNodeBits + snowflakeSequenceBits
+)
+
+type snowflakeGenerator struct {
+	mu         sync.Mutex
+	node       int64
+	lastMillis int64
+	sequence   int64
+}
+
+var defaultSnowflake = &snowflakeGenerator{node: resolveSnowflakeNode()}
+
+func resolveSnowflakeNode() int64 {
+	if raw := strings.TrimSpace(os.Getenv("SOLUTIONBENCH_SNOWFLAKE_NODE_ID")); raw != "" {
+		if value, err := strconv.ParseInt(raw, 10, 64); err == nil && value >= 0 && value <= snowflakeNodeMax {
+			return value
+		}
+	}
+	host, _ := os.Hostname()
+	sum := sha256.Sum256([]byte(host + ":" + strconv.Itoa(os.Getpid())))
+	return int64(binary.BigEndian.Uint64(sum[:8]) % uint64(snowflakeNodeMax+1))
+}
+
+func (generator *snowflakeGenerator) next() int64 {
+	generator.mu.Lock()
+	defer generator.mu.Unlock()
+
+	now := time.Now().UnixMilli()
+	if now < generator.lastMillis {
+		now = generator.lastMillis
+	}
+	if now == generator.lastMillis {
+		generator.sequence = (generator.sequence + 1) & snowflakeSequenceMax
+		if generator.sequence == 0 {
+			generator.lastMillis++
+			now = generator.lastMillis
+		}
+	} else {
+		generator.sequence = 0
+	}
+	generator.lastMillis = now
+	return ((now - snowflakeEpoch) << snowflakeTimeShift) | (generator.node << snowflakeNodeShift) | generator.sequence
+}
+
+func newSnowflakeID() string {
+	return strconv.FormatInt(defaultSnowflake.next(), 10)
+}
 
 func NewID(prefix string) string {
 	if prefix == "" {
 		prefix = "id"
 	}
-	return strings.TrimSuffix(prefix, "_") + "_" + uuid.NewString()
+	return strings.TrimSuffix(prefix, "_") + "_" + newSnowflakeID()
+}
+
+func NewKebabID(prefix string) string {
+	prefix = strings.Trim(strings.TrimSpace(prefix), "-")
+	if prefix == "" {
+		prefix = "id"
+	}
+	return prefix + "-" + newSnowflakeID()
 }
 
 func DeterministicID(prefix string, parts ...string) string {

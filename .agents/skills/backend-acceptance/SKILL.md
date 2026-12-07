@@ -11,7 +11,7 @@ description: 为后端 change 预先编写可执行验收标准和证据要求�
 
 在 Apply 前：
 
-1. 读取 `AGENTS.md`、当前 change、行为 specs、design 和运行方式，并记录 change ID、feature/source branch 与 active-change 状态。
+1. 读取 `AGENTS.md`、当前 change、行为 specs、design 和运行方式，并记录 change ID、当前 feature 工作流/source branch、worktree active-change 状态、同一分支已有归档 change 与 protected-branch active-change 状态。
 2. 读取 [验收计划](references/workflow/plan.md) 和本次涉及的检查文件。
 3. 创建或更新 `verification-plan.md`。
 4. 将每个 requirement 和 scenario 映射到接口、数据、失败或性能检查。
@@ -24,7 +24,7 @@ description: 为后端 change 预先编写可执行验收标准和证据要求�
 
 1. 使用新的独立 Subagent，不接收 Main Agent 的实现推理或结论。
 2. 读取 `AGENTS.md`、change、`verification-plan.md`、commit/diff 和运行环境。
-3. 核对精确 change ID、绑定 feature 分支、source branch 和 `dev`/`test`/`main` 的 active-change 状态；不匹配时结果为 `blocked`。
+3. 核对精确 change ID、当前 feature 工作流分支、source branch、worktree 中选中的 active primary change、同一分支已有的归档 change 和 `dev`/`test`/`main` 的 active-change 状态；Change-Commit 绑定不成立时结果为 `blocked`。
 4. 读取 [验收执行](references/workflow/execute.md) 和 [证据与报告](references/workflow/evidence-and-report.md)，再按覆盖范围加载检查文件。
 5. 执行真实接口、数据、失败、并发和回归检查。
 6. 直接写 `verification.md`，结论只能是 `passed`、`failed` 或 `blocked`。
@@ -49,13 +49,20 @@ description: 为后端 change 预先编写可执行验收标准和证据要求�
 
 - 独立 Subagent 不可用时结果必须是 `blocked`，不得建议合并。
 - Main Agent 的单元测试和自测不能替代独立验收。
-- 只有最新 Attempt 为 passed 才允许建议归档；归档只能发生在绑定的 feature 分支，且必须与 canonical specs 随同一 PR 合入 `dev`。
+- 只有最新 Attempt 为 passed 才允许建议归档；归档只能发生在当前 feature 工作流分支，并随后创建一个唯一 delivery commit。commit 必须包含实现、归档、canonical specs 和验证报告，使用唯一 `OpenSpec-Change:` trailer；一个分支可以包含多个归档 delivery commit。
 - `dev`、`test`、`main` 存在 active changes，或晋级修改 OpenSpec 时，结论必须为 `blocked`。
-- `passed` 不直接授权晋级。普通 `dev -> test` 或 `test -> main` 前仍需确认 protected branches 零 active changes 且无 OpenSpec mutation；hotfix 只有在归档后才可 squash PR 到 `main`，发布后再从同一 hotfix 分支直接同步 `test` 和 `dev`。
+- `passed` 不直接授权晋级。普通 `dev -> test` 或 `test -> main` 前仍需确认每个 change 有唯一 delivery commit、protected branches 零 active changes 且无 OpenSpec mutation；hotfix 只有在归档和 delivery commit 后才可 squash PR 到 `main`，发布后再从同一 hotfix 分支直接同步 `test` 和 `dev`。
 - 修复后使用新的 Subagent，并在同一 `verification.md` 追加 Attempt。
 - 没有运行真实接口或数据检查时，不能把依赖这些行为的 requirement 写成 passed。
 - 涉及数据库连接的 change 不能只验证查询结果。每次连接获取都必须在成功、异常、超时和取消路径释放；缺少可用的连接池或数据库会话观测证据时，相关 requirement 为 `blocked`。
 - 不修改产品代码、配置、specs 或 tasks 来让验收通过。
+
+## 执行效率
+
+- 按检查优先级执行，先覆盖可能造成数据损坏、权限绕过、秘密泄漏、连接耗尽和不可逆迁移的路径。
+- 相同 handler、权限范围和失败类别且共享 fixture 的重复实例可以共用代表证据；不同认证、租户、数据分支、事务结果或退出路径必须分别覆盖。
+- 并行执行互不依赖的接口、Worker、日志和静态检查；共享数据库、队列、端口或可写 fixture 时保持串行或隔离环境。
+- 修复后由新的独立 Subagent 重跑受影响路径和共用层回归，不重复运行未变化且证据仍有效的无关项。
 
 ## 检查优先级
 
@@ -71,7 +78,8 @@ description: 为后端 change 预先编写可执行验收标准和证据要求�
 报告：
 
 - 最新结果。
-- 精确 change ID、feature branch、source branch 和 active-change 数。
+- 精确 change ID、feature 工作流分支、source branch、worktree active-change 数、同一分支已有归档 change 和 protected-branch active-change 数。
+- 计划中的 delivery commit subject、唯一 `OpenSpec-Change:` trailer 和 archive path。
 - 被测 revision、接口和数据范围。
 - 环境、迁移和 fixture 状态。
 - 数据库连接池配置、压力前后基线、数据库活动会话和资源回落结果。

@@ -14,7 +14,7 @@
 
 ## 检查顺序
 
-1. 记录合同版本、页面原型映射、组件库、图标库、密度、motion profile 和已批准例外。
+1. 记录合同版本、页面原型映射、组件库、图标库、密度、motion profile/intensity/coverage、tokens、recipes、interruption、performance、surface overrides 和已批准例外。
 2. 逐页确认采用了冻结的页面原型，主任务、主操作和必要区域没有实质漂移。
 3. 检查代表页面和控件的 computed color、font-family、font-size、line-height、spacing、height、radius、border 和 shadow 是否来自合同 token。
 4. 对实际交互组件族触发 default、hover、focus、pressed、selected、disabled 和 pending，核对每一状态的前景与背景都来自合同色对，并按有效背景达到阈值。只验证默认态色值不算完成。
@@ -24,8 +24,10 @@
 8. 检查冻结状态矩阵中的实际状态。
 9. 检查文案、状态词、日期、金额、数量、空值和错误格式。
 10. 对每个受影响 Surface ID 检查冻结的响应式转换。
-11. 检查 motion profile；普通工作页缺少装饰入场不判失败。
-12. 核对每个未遵循项是否在 Design Freeze 中有批准例外和验收方式。
+11. 检查 motion profile 和适用 recipes。`functional` 缺少未要求的装饰入场不判失败；`fluent` 或 `expressive` 缺少合同要求的页面、壳层、浮层、列表、详情、加载或状态转场判失败。
+12. 检查实际转场时长与 easing 是否使用对应语义 token，快速反向、旧请求晚到和 rerender 是否收敛到最新状态。
+13. 检查 runtime reduced motion、帧率/长任务/CLS 预算和目标端面降级是否实际生效。
+14. 核对每个未遵循项是否在 Design Freeze 中有批准例外和验收方式。
 
 ## 页面一致性
 
@@ -62,6 +64,7 @@
 - 状态颜色不是唯一语义。
 - 状态色对不是只存在于 token 表；实际 hover、focus、pressed、selected、disabled 和 pending 状态都使用对应前景/背景组合。
 - 图标来自合同指定库，未知图标动作有名称和 Tooltip。
+- 页面、壳层、浮层、列表、详情、加载、提交和直接操作的实际动效能映射到合同 recipe，不使用单一全局 duration 或临时动画库。
 
 ## 状态与文案
 
@@ -97,4 +100,5 @@
 - computed style、DOM 尺寸或主题 token 记录。
 - 组件 import、registry 或封装来源。
 - 响应式、键盘、错误和风险确认证据。
+- 动效 profile、recipe 覆盖、实际时长/easing、打断、reduced motion、帧率、长任务和 CLS 证据。
 - 每个未遵循项的处理结果和例外路径。

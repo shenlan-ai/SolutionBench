@@ -82,9 +82,13 @@ export async function applyTableFilter(
   const dialog = table.page().locator('[role="dialog"]:has([data-slot="table-filter-draft"])');
   await expect(dialog).toBeVisible();
 
+  await dialog.locator('[data-slot="filter-field"] [data-slot="select-trigger"]').click();
   if (options.field) {
-    await dialog.locator('[data-slot="filter-field"] [data-slot="select-trigger"]').click();
     await table.page().getByRole("option", { name: options.field, exact: true }).click();
+  } else {
+    const firstField = table.page().getByRole("option").first();
+    await expect(firstField).toBeVisible();
+    await firstField.click();
   }
   if (options.value) {
     const selectTrigger = dialog.locator(

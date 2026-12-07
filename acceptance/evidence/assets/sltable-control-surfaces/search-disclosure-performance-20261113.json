@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-13",
+  "timezone": "Asia/Shanghai",
+  "route": "/tasks",
+  "url": "http://127.0.0.1:4173/tasks",
+  "browser": "Chromium",
+  "viewport": {
+    "width": 1280,
+    "height": 720,
+    "deviceScaleFactor": 1
+  },
+  "componentLibraryCommit": "ccc3dba3d36edbc8b7d310a748f9c1e39d4573d9",
+  "sampleMethod": {
+    "settleAfterNetworkIdleMs": 3000,
+    "input": "page.mouse.move/down/up from table-search-trigger bounding box",
+    "observer": "PerformanceObserver longtask buffered=false",
+    "waitAfterOpenMs": 240
+  },
+  "searchTransition": {
+    "property": "background-color, border-color, box-shadow",
+    "duration": "0.14s, 0.14s, 0.14s",
+    "layoutPropertiesAnimated": false
+  },
+  "runs": {
+    "total": 20,
+    "longTaskRuns": 0,
+    "maxLongTaskMs": 0,
+    "formWidthPx": 235,
+    "formHeightPx": 30,
+    "inputFocusedAfterEveryRun": true
+  },
+  "result": "passed"
+}

@@ -1,0 +1,237 @@
+{
+  "browser": "Chromium",
+  "route": "/tasks/text-classification-formulas",
+  "tableCount": 21,
+  "observations": [
+    {
+      "caption": "Complete Task data contract",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 21,
+      "dataCells": 58
+    },
+    {
+      "caption": "Complete Task data contract.input_schema",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 4,
+      "dataCells": 6
+    },
+    {
+      "caption": "Complete Task data contract.input_schema.required",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 1
+    },
+    {
+      "caption": "Complete Task data contract.input_schema.properties",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 2,
+      "dataCells": 2
+    },
+    {
+      "caption": "Complete Task data contract.input_schema.properties.text",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 1
+    },
+    {
+      "caption": "Complete Task data contract.output_schema",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 10,
+      "dataCells": 39
+    },
+    {
+      "caption": "Complete Task data contract.output_schema.required",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 1
+    },
+    {
+      "caption": "Complete Task data contract.output_schema.properties",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 8,
+      "dataCells": 35
+    },
+    {
+      "caption": "Complete Task data contract.output_schema.properties.label",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 2,
+      "dataCells": 4
+    },
+    {
+      "caption": "Complete Task data contract.output_schema.properties.label.enum",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 2
+    },
+    {
+      "caption": "Complete Task data contract.output_schema.properties.input_tokens",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 5
+    },
+    {
+      "caption": "Complete Task data contract.output_schema.properties.total_tokens",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 5
+    },
+    {
+      "caption": "Complete Task data contract.output_schema.properties.cached_tokens",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 5
+    },
+    {
+      "caption": "Complete Task data contract.output_schema.properties.output_tokens",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 5
+    },
+    {
+      "caption": "Complete Task data contract.output_schema.properties.reasoning_tokens",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 5
+    },
+    {
+      "caption": "Complete Task data contract.reference_schema",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 5,
+      "dataCells": 9
+    },
+    {
+      "caption": "Complete Task data contract.reference_schema.required",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 1
+    },
+    {
+      "caption": "Complete Task data contract.reference_schema.properties",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 3,
+      "dataCells": 5
+    },
+    {
+      "caption": "Complete Task data contract.reference_schema.properties.label",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 2,
+      "dataCells": 4
+    },
+    {
+      "caption": "Complete Task data contract.reference_schema.properties.label.enum",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 2
+    },
+    {
+      "caption": "Complete Task data contract.asset_schema",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [],
+      "dataColumns": 1,
+      "dataCells": 0
+    }
+  ],
+  "documentOverflow": 0
+}

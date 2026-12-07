@@ -1,0 +1,69 @@
+{
+  "url": "http://127.0.0.1:5173/tasks/task-96213f3a-1de0-4fc6-a5b3-eec0aefeab0f",
+  "writes": [
+    {
+      "name": "自动标识任务",
+      "version": "1",
+      "task_kind": "ocr",
+      "labels": [],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "output"
+        ],
+        "properties": {
+          "output": {
+            "type": "string"
+          }
+        }
+      },
+      "reference_schema": {},
+      "asset_schema": {}
+    },
+    {
+      "name": "自动标识任务 revision",
+      "version": "1",
+      "task_kind": "ocr",
+      "labels": [],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "output"
+        ],
+        "properties": {
+          "output": {
+            "type": "string"
+          }
+        }
+      },
+      "reference_schema": {},
+      "asset_schema": {}
+    }
+  ],
+  "evidence": {
+    "idInputs": 0,
+    "pageOverflow": false
+  }
+}

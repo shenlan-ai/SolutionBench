@@ -1,0 +1,39 @@
+{
+  "browser": "Chromium",
+  "route": "/tasks",
+  "samplingEnvironment": "production preview",
+  "thresholdMs": 50,
+  "trials": [
+    {
+      "cls": 0.000897,
+      "longTasks": [],
+      "maxLongTaskMs": 0,
+      "overBudgetLongTasks": [],
+      "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+      "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+      "trial": 1
+    },
+    {
+      "cls": 0.000906,
+      "longTasks": [],
+      "maxLongTaskMs": 0,
+      "overBudgetLongTasks": [],
+      "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+      "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+      "trial": 2
+    },
+    {
+      "cls": 0.000898,
+      "longTasks": [],
+      "maxLongTaskMs": 0,
+      "overBudgetLongTasks": [],
+      "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+      "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+      "trial": 3
+    }
+  ],
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  }
+}

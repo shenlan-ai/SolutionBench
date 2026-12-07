@@ -1,0 +1,126 @@
+{
+  "language": "en",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "surfaces": [
+    {
+      "borderTopWidth": "1px",
+      "borderBottomWidth": "1px",
+      "borderInlineWidth": "1px",
+      "borderTopColor": "rgb(229, 229, 229)",
+      "borderBottomColor": "rgb(229, 229, 229)",
+      "borderRadius": "10px",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px",
+      "rect": {
+        "top": 743.681640625,
+        "bottom": 1125.556640625,
+        "left": 412,
+        "right": 1732,
+        "width": 1320,
+        "height": 381.875
+      },
+      "heading": {
+        "left": 413,
+        "right": 1731,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "borderBottomWidth": "1px",
+        "paddingTop": "8px",
+        "paddingInline": "16px"
+      },
+      "bodyPaddingInline": "16px",
+      "titleHeight": 24,
+      "checkboxBeforeTitle": true,
+      "checkboxInlineOffset": 12,
+      "checkboxTitleGap": 8,
+      "titleInsideTrigger": false,
+      "titleWrappedInButton": false,
+      "iconTrigger": {
+        "text": "",
+        "labelSlots": 0,
+        "chevrons": 1,
+        "ariaLabel": "Collapse Accuracy",
+        "ariaExpanded": "true",
+        "buttonWidth": 30,
+        "buttonHeight": 32,
+        "wrapperWidth": 32,
+        "wrapperHeight": 32
+      }
+    },
+    {
+      "borderTopWidth": "1px",
+      "borderBottomWidth": "1px",
+      "borderInlineWidth": "1px",
+      "borderTopColor": "rgb(229, 229, 229)",
+      "borderBottomColor": "rgb(229, 229, 229)",
+      "borderRadius": "10px",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px",
+      "rect": {
+        "top": 1141.556640625,
+        "bottom": 1523.431640625,
+        "left": 412,
+        "right": 1732,
+        "width": 1320,
+        "height": 381.875
+      },
+      "heading": {
+        "left": 413,
+        "right": 1731,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "borderBottomWidth": "1px",
+        "paddingTop": "8px",
+        "paddingInline": "16px"
+      },
+      "bodyPaddingInline": "16px",
+      "titleHeight": 24,
+      "checkboxBeforeTitle": true,
+      "checkboxInlineOffset": 12,
+      "checkboxTitleGap": 8,
+      "titleInsideTrigger": false,
+      "titleWrappedInButton": false,
+      "iconTrigger": {
+        "text": "",
+        "labelSlots": 0,
+        "chevrons": 1,
+        "ariaLabel": "Collapse Macro precision",
+        "ariaExpanded": "true",
+        "buttonWidth": 30,
+        "buttonHeight": 32,
+        "wrapperWidth": 32,
+        "wrapperHeight": 32
+      }
+    }
+  ],
+  "collapsedSurface": {
+    "borderTopWidth": "1px",
+    "borderRightWidth": "1px",
+    "borderBottomWidth": "1px",
+    "borderLeftWidth": "1px",
+    "borderTopColor": "rgb(229, 229, 229)",
+    "borderRightColor": "rgb(229, 229, 229)",
+    "borderBottomColor": "rgb(229, 229, 229)",
+    "borderLeftColor": "rgb(229, 229, 229)",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px",
+    "headingBorderBottomWidth": "0px",
+    "titleText": "Accuracy",
+    "checkboxBeforeTitle": true,
+    "checkboxInlineOffset": 12,
+    "checkboxTitleGap": 8
+  },
+  "restoredSurface": {
+    "borderTopColor": "rgb(229, 229, 229)",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px"
+  },
+  "collapse": {
+    "openHeight": 381.875,
+    "collapsedHeight": 54
+  },
+  "overflow": 0
+}

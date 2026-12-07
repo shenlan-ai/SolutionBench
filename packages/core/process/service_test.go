@@ -3,6 +3,7 @@ package process
 import (
 	"context"
 	"encoding/json"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -377,6 +378,58 @@ func TestUserTemplateValidationAndReservedIDs(t *testing.T) {
 	}
 }
 
+func TestCreateSolutionTemplateGeneratesOrPreservesID(t *testing.T) {
+	t.Parallel()
+
+	repository := store.NewMemoryRepository()
+	service := NewService(repository)
+	ctx := context.Background()
+	manifest := model.SolutionManifest{
+		APIVersion: "solutionbench/v1",
+		Kind:       "Solution",
+		Name:       "{{name}}",
+		Version:    "1",
+		Provider:   model.ProviderHTTP,
+		Task:       model.ManifestTaskRef{ID: "task", Version: "1"},
+		Mapping: model.MappingSpec{
+			Version: model.MappingVersionV1,
+			Input:   map[string]any{"text": "case.input.text"},
+			Output:  map[string]any{"label": "label"},
+		},
+		Config: map[string]any{"url": "https://example.test"},
+	}
+
+	generated, err := service.CreateSolutionTemplate(ctx, model.SolutionTemplate{
+		Version:   "1",
+		Name:      "Generated identity",
+		Manifest:  manifest,
+		CreatedAt: time.Now().UTC(),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(generated.ID, "template-") {
+		t.Fatalf("generated template ID = %q", generated.ID)
+	}
+	if _, err := service.GetSolutionTemplate(ctx, generated.ID, generated.Version); err != nil {
+		t.Fatalf("get generated template: %v", err)
+	}
+
+	explicit, err := service.CreateSolutionTemplate(ctx, model.SolutionTemplate{
+		ID:        "  explicit-http  ",
+		Version:   "1",
+		Name:      "Explicit identity",
+		Manifest:  manifest,
+		CreatedAt: time.Now().UTC(),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if explicit.ID != "explicit-http" {
+		t.Fatalf("explicit template ID = %q", explicit.ID)
+	}
+}
+
 func TestEvaluationTemplateMethodCoverage(t *testing.T) {
 	t.Parallel()
 
@@ -429,6 +482,42 @@ func TestPythonPluginTemplateRequiresPinnedArtifact(t *testing.T) {
 	}
 	if err := template.Validate(); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestCreateEvaluationTemplateGeneratesOrPreservesID(t *testing.T) {
+	t.Parallel()
+
+	repository := store.NewMemoryRepository()
+	service := NewService(repository)
+	ctx := context.Background()
+	template := model.EvaluationTemplate{
+		Version:    "1",
+		Name:       "Generated evaluation identity",
+		MethodKind: model.EvaluationMethodDeterministic,
+		Metrics: []model.EvaluationMetricDefinition{
+			{Name: "accuracy", Version: "1", Direction: model.MetricDirectionHigher, Scope: "aggregate"},
+		},
+	}
+
+	generated, err := service.CreateEvaluationTemplate(ctx, template)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !regexp.MustCompile(`^eval-template-[0-9]+$`).MatchString(generated.ID) {
+		t.Fatalf("generated evaluation template ID = %q", generated.ID)
+	}
+
+	revision := template
+	revision.ID = generated.ID
+	revision.Version = "2"
+	revision.Name = "Generated evaluation identity revision"
+	revised, err := service.CreateEvaluationTemplate(ctx, revision)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if revised.ID != generated.ID {
+		t.Fatalf("revised evaluation template ID = %q, want %q", revised.ID, generated.ID)
 	}
 }
 

@@ -1,0 +1,477 @@
+{
+  "browser": "Chromium",
+  "catalogs": [
+    {
+      "path": "/tasks",
+      "documentOverflow": 0,
+      "region": {
+        "height": 148.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderWidth": 0,
+        "boxShadow": "none"
+      },
+      "table": {
+        "height": 148.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "borderRadius": 10,
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "overflow": "hidden"
+      },
+      "singleLine": {
+        "cells": 7,
+        "maxRowHeight": 60,
+        "maxTextLines": 1,
+        "nonNowrapCells": 0
+      },
+      "headerIntegrity": {
+        "bodyCellCount": 7,
+        "headerCount": 7,
+        "invalidHeaders": []
+      },
+      "alignment": {
+        "headers": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ],
+        "cells": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ]
+      }
+    },
+    {
+      "path": "/solution-templates",
+      "documentOverflow": 0,
+      "region": {
+        "height": 148.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderWidth": 0,
+        "boxShadow": "none"
+      },
+      "table": {
+        "height": 148.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "borderRadius": 10,
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "overflow": "hidden"
+      },
+      "singleLine": {
+        "cells": 6,
+        "maxRowHeight": 60,
+        "maxTextLines": 1,
+        "nonNowrapCells": 0
+      },
+      "headerIntegrity": {
+        "bodyCellCount": 6,
+        "headerCount": 6,
+        "invalidHeaders": []
+      },
+      "alignment": {
+        "headers": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ],
+        "cells": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ]
+      }
+    },
+    {
+      "path": "/evaluation-templates",
+      "documentOverflow": 0,
+      "region": {
+        "height": 148.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderWidth": 0,
+        "boxShadow": "none"
+      },
+      "table": {
+        "height": 148.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "borderRadius": 10,
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "overflow": "hidden"
+      },
+      "singleLine": {
+        "cells": 7,
+        "maxRowHeight": 60,
+        "maxTextLines": 1,
+        "nonNowrapCells": 0
+      },
+      "headerIntegrity": {
+        "bodyCellCount": 7,
+        "headerCount": 7,
+        "invalidHeaders": []
+      },
+      "alignment": {
+        "headers": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ],
+        "cells": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ]
+      }
+    },
+    {
+      "path": "/datasets",
+      "documentOverflow": 0,
+      "region": {
+        "height": 148.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderWidth": 0,
+        "boxShadow": "none"
+      },
+      "table": {
+        "height": 148.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "borderRadius": 10,
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "overflow": "hidden"
+      },
+      "singleLine": {
+        "cells": 5,
+        "maxRowHeight": 60,
+        "maxTextLines": 1,
+        "nonNowrapCells": 0
+      },
+      "headerIntegrity": {
+        "bodyCellCount": 5,
+        "headerCount": 5,
+        "invalidHeaders": []
+      },
+      "alignment": {
+        "headers": [
+          "center",
+          "center",
+          "center",
+          "center"
+        ],
+        "cells": [
+          "center",
+          "center",
+          "center",
+          "center"
+        ]
+      }
+    },
+    {
+      "path": "/solutions",
+      "documentOverflow": 0,
+      "region": {
+        "height": 148.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderWidth": 0,
+        "boxShadow": "none"
+      },
+      "table": {
+        "height": 148.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "borderRadius": 10,
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "overflow": "hidden"
+      },
+      "singleLine": {
+        "cells": 5,
+        "maxRowHeight": 60,
+        "maxTextLines": 1,
+        "nonNowrapCells": 0
+      },
+      "headerIntegrity": {
+        "bodyCellCount": 5,
+        "headerCount": 5,
+        "invalidHeaders": []
+      },
+      "alignment": {
+        "headers": [
+          "center",
+          "center",
+          "center",
+          "center"
+        ],
+        "cells": [
+          "center",
+          "center",
+          "center",
+          "center"
+        ]
+      }
+    },
+    {
+      "path": "/plans",
+      "documentOverflow": 0,
+      "region": {
+        "height": 209.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderWidth": 0,
+        "boxShadow": "none"
+      },
+      "table": {
+        "height": 209.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "borderRadius": 10,
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "overflow": "hidden"
+      },
+      "singleLine": {
+        "cells": 12,
+        "maxRowHeight": 61.000030517578125,
+        "maxTextLines": 1,
+        "nonNowrapCells": 0
+      },
+      "headerIntegrity": {
+        "bodyCellCount": 6,
+        "headerCount": 6,
+        "invalidHeaders": []
+      },
+      "alignment": {
+        "headers": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ],
+        "cells": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ]
+      }
+    },
+    {
+      "path": "/runs",
+      "documentOverflow": 0,
+      "region": {
+        "height": 331.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderWidth": 0,
+        "boxShadow": "none"
+      },
+      "table": {
+        "height": 331.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "borderRadius": 10,
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "overflow": "hidden"
+      },
+      "singleLine": {
+        "cells": 40,
+        "maxRowHeight": 61,
+        "maxTextLines": 1,
+        "nonNowrapCells": 0
+      },
+      "headerIntegrity": {
+        "bodyCellCount": 10,
+        "headerCount": 10,
+        "invalidHeaders": []
+      },
+      "alignment": {
+        "headers": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ],
+        "cells": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ]
+      }
+    },
+    {
+      "path": "/schedules",
+      "documentOverflow": 0,
+      "region": {
+        "height": 213.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderWidth": 0,
+        "boxShadow": "none"
+      },
+      "table": {
+        "height": 213.390625,
+        "width": 1100.8125,
+        "x": 281.59375,
+        "y": 166,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "borderRadius": 10,
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "overflow": "hidden"
+      },
+      "singleLine": {
+        "cells": 14,
+        "maxRowHeight": 63,
+        "maxTextLines": 1,
+        "nonNowrapCells": 0
+      },
+      "headerIntegrity": {
+        "bodyCellCount": 7,
+        "headerCount": 7,
+        "invalidHeaders": []
+      },
+      "alignment": {
+        "headers": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ],
+        "cells": [
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center",
+          "center"
+        ]
+      }
+    }
+  ],
+  "language": "zh-CN",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  }
+}

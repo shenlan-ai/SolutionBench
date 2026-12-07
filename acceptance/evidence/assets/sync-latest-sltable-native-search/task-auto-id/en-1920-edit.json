@@ -1,0 +1,69 @@
+{
+  "url": "http://127.0.0.1:5173/tasks/task-64fe1ae3-dcdc-43bb-818b-3f3c11845046",
+  "writes": [
+    {
+      "name": "Generated identity task",
+      "version": "1",
+      "task_kind": "ocr",
+      "labels": [],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "output"
+        ],
+        "properties": {
+          "output": {
+            "type": "string"
+          }
+        }
+      },
+      "reference_schema": {},
+      "asset_schema": {}
+    },
+    {
+      "name": "Generated identity task revision",
+      "version": "1",
+      "task_kind": "ocr",
+      "labels": [],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "output"
+        ],
+        "properties": {
+          "output": {
+            "type": "string"
+          }
+        }
+      },
+      "reference_schema": {},
+      "asset_schema": {}
+    }
+  ],
+  "evidence": {
+    "idInputs": 0,
+    "pageOverflow": false
+  }
+}

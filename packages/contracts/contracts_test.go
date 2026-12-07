@@ -68,6 +68,9 @@ func TestOpenAPIContainsRequiredPaths(t *testing.T) {
 		if field == "labels" {
 			t.Error("OpenAPI TaskCreate must not require labels for multimodal task kinds")
 		}
+		if field == "id" {
+			t.Error("OpenAPI TaskCreate must allow the server to generate a missing identity")
+		}
 	}
 }
 

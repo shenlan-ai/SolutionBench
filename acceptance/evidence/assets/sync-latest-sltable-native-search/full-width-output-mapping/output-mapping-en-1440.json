@@ -1,0 +1,32 @@
+{
+  "language": "en",
+  "width": 1440,
+  "tableCaption": "Full output mapping",
+  "externalHeadingCount": 0,
+  "externalHelpTriggerCount": 0,
+  "singleLineRows": {
+    "cells": 4,
+    "headers": [
+      "Task output field",
+      "Response path or expression",
+      "Omit when missing",
+      "Actions"
+    ],
+    "nonNowrapCells": 0,
+    "rowMetrics": [
+      {
+        "cellCount": 4,
+        "height": 60
+      }
+    ]
+  },
+  "fullRowWidth": {
+    "formGrid": 1100.8125,
+    "mapping": 1100.8125,
+    "table": 1100.8125,
+    "scalar": 448,
+    "scalarBottom": 573.3727416992188,
+    "mappingTop": 591.3727416992188,
+    "parentClass": "parameter-grid"
+  }
+}

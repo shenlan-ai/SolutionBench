@@ -5,11 +5,11 @@ import { t } from "../i18n";
 import { Button } from "../ui";
 
 export function ListAddButton({ label, onAdd, disabled }: { label: string; onAdd: () => void; disabled?: boolean }) {
-  return <div className="field-list-add-bar"><Button type="button" variant="ghost" className="field-list-add" aria-label={label} disabled={disabled} onClick={onAdd}><Plus size={16} aria-hidden="true" /></Button></div>;
+  return <div className="field-list-add-bar"><Button type="button" variant="ghost" size="md" className="field-list-add" aria-label={label} title={label} disabled={disabled} onClick={onAdd} iconStart={<Plus size={14} aria-hidden="true" />} /></div>;
 }
 
 export function ListDragHandle({ index, label }: { index: number; label?: string }) {
-  return <Button type="button" variant="ghost" draggable={false} className="field-list-drag-handle" aria-label={label ?? t("拖动调整顺序")} data-list-drag-index={index}><GripVertical size={16} aria-hidden="true" /></Button>;
+  return <Button type="button" variant="ghost" size="md" draggable={false} className="field-list-drag-handle" aria-label={label ?? t("拖动调整顺序")} title={label ?? t("拖动调整顺序")} data-list-drag-index={index} iconStart={<GripVertical size={14} aria-hidden="true" />} />;
 }
 
 // Scope all events to the owning list so nested lists never reorder their parents.

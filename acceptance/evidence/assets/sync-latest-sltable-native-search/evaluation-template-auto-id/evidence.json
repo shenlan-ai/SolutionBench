@@ -1,0 +1,271 @@
+{
+  "capturedAt": "2026-11-19T09:49:51.913Z",
+  "baseURL": "http://127.0.0.1:5173",
+  "viewport": "1440x900",
+  "browser": "Microsoft Edge Chromium",
+  "createForm": {
+    "uniqueId": {
+      "textboxes": 0,
+      "text": 0
+    },
+    "advancedIdentifier": 0
+  },
+  "editForm": {
+    "uniqueId": {
+      "textboxes": 0,
+      "text": 0
+    },
+    "advancedIdentifier": 0
+  },
+  "createdId": "eval-template-381742864010379265",
+  "createdURL": "http://127.0.0.1:5173/evaluation-templates/eval-template-381742864010379265%401",
+  "revisionURL": "http://127.0.0.1:5173/evaluation-templates/eval-template-381742864010379265%402",
+  "createRequest": {
+    "name": "雪花标识验证 1795081790495",
+    "version": "1",
+    "description": "通过真实 API 验证创建与修订不暴露 ID 编辑器。",
+    "method_kind": "deterministic",
+    "reference_policy": "none",
+    "metrics": [
+      {
+        "name": "latency_ms_average",
+        "version": "1",
+        "direction": "lower",
+        "unit": "ms",
+        "scope": "aggregate",
+        "calculation": {
+          "engine": "metric-formula/v3",
+          "expression": "mean([value])",
+          "variables": [
+            {
+              "name": "value"
+            }
+          ],
+          "missing": "skip"
+        }
+      }
+    ],
+    "parameters": [],
+    "required_input_paths": [],
+    "required_reference_paths": []
+  },
+  "createResponse": {
+    "id": "eval-template-381742864010379265",
+    "version": "1",
+    "name": "雪花标识验证 1795081790495",
+    "description": "通过真实 API 验证创建与修订不暴露 ID 编辑器。",
+    "method_kind": "deterministic",
+    "reference_policy": "none",
+    "metrics": [
+      {
+        "calculation": {
+          "engine": "metric-formula/v3",
+          "expression": "mean([value])",
+          "variables": [
+            {
+              "name": "value"
+            }
+          ],
+          "missing": "skip"
+        },
+        "name": "latency_ms_average",
+        "version": "1",
+        "direction": "lower",
+        "unit": "ms",
+        "scope": "aggregate"
+      }
+    ],
+    "source": "user",
+    "content_hash": "sha256:548133117263e5dd43a5e80a3e1badbd55c1c006a57400a071cdf3fc15c1acd9",
+    "created_at": "2026-11-19T09:49:51.2199058Z"
+  },
+  "revisionRequest": {
+    "id": "eval-template-381742864010379265",
+    "name": "雪花标识验证 1795081790495",
+    "version": "2",
+    "description": "修订内容：ID 由服务端生成并在新版本中沿用。",
+    "method_kind": "deterministic",
+    "reference_policy": "none",
+    "metrics": [
+      {
+        "calculation": {
+          "engine": "metric-formula/v3",
+          "expression": "mean([value])",
+          "variables": [
+            {
+              "name": "value"
+            }
+          ],
+          "missing": "skip"
+        },
+        "name": "latency_ms_average",
+        "version": "1",
+        "direction": "lower",
+        "unit": "ms",
+        "scope": "aggregate"
+      }
+    ],
+    "parameters": [],
+    "required_input_paths": [],
+    "required_reference_paths": []
+  },
+  "revisionResponse": {
+    "id": "eval-template-381742864010379265",
+    "version": "2",
+    "name": "雪花标识验证 1795081790495",
+    "description": "修订内容：ID 由服务端生成并在新版本中沿用。",
+    "method_kind": "deterministic",
+    "reference_policy": "none",
+    "metrics": [
+      {
+        "calculation": {
+          "engine": "metric-formula/v3",
+          "expression": "mean([value])",
+          "variables": [
+            {
+              "name": "value"
+            }
+          ],
+          "missing": "skip"
+        },
+        "name": "latency_ms_average",
+        "version": "1",
+        "direction": "lower",
+        "unit": "ms",
+        "scope": "aggregate"
+      }
+    ],
+    "source": "user",
+    "content_hash": "sha256:9f0845d9f7d56054e3fb1845bdedc3cc93651053f6057b2d3768eba95acb73c7",
+    "created_at": "2026-11-19T09:49:51.6767634Z"
+  },
+  "posts": [
+    {
+      "url": "http://127.0.0.1:5173/api/v1/evaluation-templates",
+      "status": 201,
+      "request": {
+        "name": "雪花标识验证 1795081790495",
+        "version": "1",
+        "description": "通过真实 API 验证创建与修订不暴露 ID 编辑器。",
+        "method_kind": "deterministic",
+        "reference_policy": "none",
+        "metrics": [
+          {
+            "name": "latency_ms_average",
+            "version": "1",
+            "direction": "lower",
+            "unit": "ms",
+            "scope": "aggregate",
+            "calculation": {
+              "engine": "metric-formula/v3",
+              "expression": "mean([value])",
+              "variables": [
+                {
+                  "name": "value"
+                }
+              ],
+              "missing": "skip"
+            }
+          }
+        ],
+        "parameters": [],
+        "required_input_paths": [],
+        "required_reference_paths": []
+      },
+      "response": {
+        "id": "eval-template-381742864010379265",
+        "version": "1",
+        "name": "雪花标识验证 1795081790495",
+        "description": "通过真实 API 验证创建与修订不暴露 ID 编辑器。",
+        "method_kind": "deterministic",
+        "reference_policy": "none",
+        "metrics": [
+          {
+            "calculation": {
+              "engine": "metric-formula/v3",
+              "expression": "mean([value])",
+              "variables": [
+                {
+                  "name": "value"
+                }
+              ],
+              "missing": "skip"
+            },
+            "name": "latency_ms_average",
+            "version": "1",
+            "direction": "lower",
+            "unit": "ms",
+            "scope": "aggregate"
+          }
+        ],
+        "source": "user",
+        "content_hash": "sha256:548133117263e5dd43a5e80a3e1badbd55c1c006a57400a071cdf3fc15c1acd9",
+        "created_at": "2026-11-19T09:49:51.2199058Z"
+      }
+    },
+    {
+      "url": "http://127.0.0.1:5173/api/v1/evaluation-templates",
+      "status": 201,
+      "request": {
+        "id": "eval-template-381742864010379265",
+        "name": "雪花标识验证 1795081790495",
+        "version": "2",
+        "description": "修订内容：ID 由服务端生成并在新版本中沿用。",
+        "method_kind": "deterministic",
+        "reference_policy": "none",
+        "metrics": [
+          {
+            "calculation": {
+              "engine": "metric-formula/v3",
+              "expression": "mean([value])",
+              "variables": [
+                {
+                  "name": "value"
+                }
+              ],
+              "missing": "skip"
+            },
+            "name": "latency_ms_average",
+            "version": "1",
+            "direction": "lower",
+            "unit": "ms",
+            "scope": "aggregate"
+          }
+        ],
+        "parameters": [],
+        "required_input_paths": [],
+        "required_reference_paths": []
+      },
+      "response": {
+        "id": "eval-template-381742864010379265",
+        "version": "2",
+        "name": "雪花标识验证 1795081790495",
+        "description": "修订内容：ID 由服务端生成并在新版本中沿用。",
+        "method_kind": "deterministic",
+        "reference_policy": "none",
+        "metrics": [
+          {
+            "calculation": {
+              "engine": "metric-formula/v3",
+              "expression": "mean([value])",
+              "variables": [
+                {
+                  "name": "value"
+                }
+              ],
+              "missing": "skip"
+            },
+            "name": "latency_ms_average",
+            "version": "1",
+            "direction": "lower",
+            "unit": "ms",
+            "scope": "aggregate"
+          }
+        ],
+        "source": "user",
+        "content_hash": "sha256:9f0845d9f7d56054e3fb1845bdedc3cc93651053f6057b2d3768eba95acb73c7",
+        "created_at": "2026-11-19T09:49:51.6767634Z"
+      }
+    }
+  ]
+}

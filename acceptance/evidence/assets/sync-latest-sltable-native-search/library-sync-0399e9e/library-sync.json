@@ -1,0 +1,70 @@
+{
+  "observed_at": "2026-11-19",
+  "component_library": {
+    "commit": "0399e9edce7dc6255670e92445827e35749e3a2c",
+    "subject": "feat(ui): add table editing and column reordering workflows",
+    "parent_commit": "c21d1bb1c5af68a70184d127d2a9a00dbd98a52d",
+    "previous_synced_commit": "c21d1bb1c5af68a70184d127d2a9a00dbd98a52d",
+    "version": "0.1.0-alpha.0",
+    "dependency": "file:../../../shenlan-UI-library/packages/ui",
+    "source_path": "D:\\MyProject\\shenlan-ai\\shenlan-UI-library\\packages\\ui\\dist",
+    "installed_path": "D:\\MyProject\\shenlan-ai\\SolutionBench\\apps\\web\\node_modules\\@shenlan\\ui\\dist",
+    "build_command": "D:\\Devtools\\pnpm\\pnpm.cmd --dir D:\\MyProject\\shenlan-ai\\shenlan-UI-library\\packages\\ui run build",
+    "build_exit_code": 0,
+    "clean_source_worktree": true
+  },
+  "sha256": {
+    "components/Data/Table.d.ts": {
+      "match": true,
+      "installed": "ae7f68e778d821bc29069b6c9f8e7e4c4025030f641d9688e17344f8f1b281ae",
+      "source": "ae7f68e778d821bc29069b6c9f8e7e4c4025030f641d9688e17344f8f1b281ae"
+    },
+    "components/Workflow/FilterBar.js": {
+      "match": true,
+      "installed": "42071ce8b3c512f4ff25e77df2c48700d52f49067cb100370d3345e06a4affcb",
+      "source": "42071ce8b3c512f4ff25e77df2c48700d52f49067cb100370d3345e06a4affcb"
+    },
+    "components/Data/Table.js": {
+      "match": true,
+      "installed": "1b7c7ba1e3dee906730df2281d832a08779dd71f17ae92986eb52f3618560e4c",
+      "source": "1b7c7ba1e3dee906730df2281d832a08779dd71f17ae92986eb52f3618560e4c"
+    },
+    "styles.css": {
+      "match": true,
+      "installed": "61c8977600b8f6287bd8466e90c3e1a6ff7aca5fed8b6d900229fcdf47b302e5",
+      "source": "61c8977600b8f6287bd8466e90c3e1a6ff7aca5fed8b6d900229fcdf47b302e5"
+    },
+    "components/Data/data.module.css.js": {
+      "match": true,
+      "installed": "b0ecb2bc0e0bbac3adcc22d920234f07d3166357d826691b598912fcbd59c3a9",
+      "source": "b0ecb2bc0e0bbac3adcc22d920234f07d3166357d826691b598912fcbd59c3a9"
+    },
+    "components/Forms/SearchField.js": {
+      "match": true,
+      "installed": "7ac448f1539b04507e54dfb0cfe20895d3e8a2677dbde4810de894eb4bf8833b",
+      "source": "7ac448f1539b04507e54dfb0cfe20895d3e8a2677dbde4810de894eb4bf8833b"
+    },
+    "components/Forms/NumberField.js": {
+      "match": true,
+      "installed": "dc22c87674dee1e56e2b083af23f41c2b797f5a5e7f221513580e074b9796f00",
+      "source": "dc22c87674dee1e56e2b083af23f41c2b797f5a5e7f221513580e074b9796f00"
+    }
+  },
+  "verification": {
+    "all_source_and_installed_hashes_match": true,
+    "installed_package_json_version": "0.1.0-alpha.0",
+    "new_capabilities": [
+      "column alignment (SlTableAlign, columnAlignment, SlTableColumn.align, default center)",
+      "editable cells (cellEditRules, onCellEditCommit, column editor)",
+      "column reordering (columnReorderable, columnOrder, defaultColumnOrder, onColumnOrderChange)",
+      "compact NumberField default size",
+      "new locale strings for cell editing and column reordering"
+    ],
+    "enabled_in_web": [],
+    "not_enabled_in_web": [
+      "table cell editing",
+      "table column reordering",
+      "columnAlignment override (ResourceTable keeps explicit start/end per column)"
+    ]
+  }
+}

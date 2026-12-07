@@ -106,6 +106,7 @@ export function HelpTooltip({ label, children }: { label: string; children: Reac
       }}
       content={<span className="help-tooltip-content">{children}</span>}
       placement="top"
+      className="help-tooltip-surface"
     >
       <SlIconButton
         ref={triggerRef}

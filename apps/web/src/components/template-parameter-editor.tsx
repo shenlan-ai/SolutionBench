@@ -1,6 +1,8 @@
 import { ContentDisclosure } from "./content-disclosure";
-import { Checkbox, Input, Textarea } from "./shenlan-controls";
-import { useRef, useState } from "react";
+import { Checkbox, Textarea } from "./shenlan-controls";
+import { SlNumberField } from "@shenlan/ui";
+import { useEffect, useRef, useState } from "react";
+import { Trash2 } from "lucide-react";
 import { t } from "../i18n";
 import { Button, Field, InlineError, formatError } from "../ui";
 import { AdvancedJSON } from "../workbench";
@@ -9,7 +11,8 @@ import { LibrarySelect } from "./library-controls";
 import { SolutionInstanceNameDefinition } from "./solution-instance-name";
 import { ConfigurationEditor } from "./configuration-editor";
 import { validateEditorFields } from "../configurationEditing";
-import { EditableFieldList, InlineFieldName } from "./editable-field-list";
+import { InlineFieldName } from "./editable-field-list";
+import { ListAddButton, ListDragHandle, useListReorder } from "./editable-list-controls";
 
 export function TemplateParameterEditor({ value, onChange, onRename }: {
   value: ParameterEditorState;
@@ -18,6 +21,9 @@ export function TemplateParameterEditor({ value, onChange, onRename }: {
 }) {
   const [error, setError] = useState("");
   const container = useRef<HTMLElement>(null);
+  const list = useRef<HTMLDivElement>(null);
+  const [draftKey, setDraftKey] = useState<string | null>(null);
+  const dropIndex = useListReorder(list, reorder);
   function update(row: ParameterDraft, patch: Partial<ParameterDraft>) {
     onChange({ ...value, rows: value.rows.map(item => item.key === row.key ? { ...item, ...patch } : item) });
   }
@@ -40,11 +46,21 @@ export function TemplateParameterEditor({ value, onChange, onRename }: {
     rows.splice(to, 0, row);
     onChange({ ...value, rows });
   }
+  function addParameter() {
+    const name = uniqueParameterName();
+    const row = parameterDraft({ name, description: "", type: "string", required: false });
+    setDraftKey(row.key);
+    onChange({ ...value, rows: [...value.rows, row] });
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      list.current
+        ?.querySelector<HTMLElement>(`[data-key="${row.key}"] input`)
+        ?.focus({ preventScroll: true });
+    }));
+  }
   return <section ref={container} className="template-parameter-editor" aria-label={t("模板参数编辑器")}>
     <SolutionInstanceNameDefinition />
     <div className="configuration-workspace">
     <div className="configuration-mode-bar"><div className="configuration-mode-row">
-      <strong>{t("参数定义")}</strong>
       <Button type="button" variant="quiet" onClick={() => {
         try { validateEditorFields(container.current); onChange(toggleParameterMode(value)); setError(""); }
         catch (reason) { setError(formatError(reason)); }
@@ -62,6 +78,7 @@ export function TemplateParameterEditor({ value, onChange, onRename }: {
             let referenceName = row.referenceName;
             try { onRename(referenceName, next); referenceName = next; setError(""); }
             catch { setError(t("Manifest JSON 无效，请修正后检查参数引用。")); }
+            setDraftKey(current => current === row.key ? null : current);
             update(row, { name: next, referenceName });
           }} />,
           value: <div className="field-list-summary-line parameter-summary">
@@ -75,7 +92,7 @@ export function TemplateParameterEditor({ value, onChange, onRename }: {
           details: <div className="parameter-editor-body" data-parameter-editor={row.name}>
             <div className="form-grid">
               <Field label={t("参数类型")} width="compact"><LibrarySelect ariaLabel={t("参数类型")} value={row.type} onChange={type => update(row, { type: type as ParameterDraft["type"] })} options={parameterTypes.map(type => ({ value: type, label: type }))} /></Field>
-              <Field label={t("参数说明")} wide><Textarea value={row.description} onChange={event => update(row, { description: event.target.value })} /></Field>
+              <Field label={t("参数说明")} width="long"><Textarea value={row.description} onChange={event => update(row, { description: event.target.value })} /></Field>
             </div>
             <div className="parameter-editor-flags">{flag(row, "required", t("必填参数"))}{flag(row, "advanced", t("高级参数"))}{flag(row, "hasDefault", t("设置默认值"))}</div>
             {row.hasDefault && (row.type === "object" || row.type === "string-list") ? <ConfigurationEditor label={t("默认值")} value={row.defaultText} onChange={defaultText => update(row, { defaultText })} root={row.type === "string-list" ? "array" : "object"} definition={row.type === "string-list" ? { item: { type: "string", fixed: true } } : {}} /> : row.hasDefault ? <Field label={t("默认值")} hint={row.type === "string" ? t("字符串直接输入，留空表示空字符串。") : t("按参数类型输入 JSON；0、false、空列表和空对象都会保留。") }>
@@ -85,16 +102,60 @@ export function TemplateParameterEditor({ value, onChange, onRename }: {
             <ContentDisclosure className="parameter-constraints" headingLevel={5} title={<>{t("更多约束")}</>}>
               <div className="form-grid">
                 <Field label={t("枚举选项")} hint={t("仅字符串；每行一个选项，留空表示不限制。") } wide><Textarea value={row.optionsText} onChange={event => update(row, { optionsText: event.target.value })} /></Field>
-                <Field label={t("最小值")} hint={t("仅数值类型")}><Input inputMode="decimal" value={row.minimum} onChange={event => update(row, { minimum: event.target.value })} /></Field>
-                <Field label={t("最大值")} hint={t("仅数值类型")}><Input inputMode="decimal" value={row.maximum} onChange={event => update(row, { maximum: event.target.value })} /></Field>
-                <Field label={t("最小项数")} hint={t("仅字符串列表")}><Input inputMode="numeric" value={row.minItems} onChange={event => update(row, { minItems: event.target.value })} /></Field>
+                <OptionalConstraintField key={`${row.key}:minimum`} label={t("最小值")} description={t("仅数值类型")} value={row.minimum} onChange={minimum => update(row, { minimum })} />
+                <OptionalConstraintField key={`${row.key}:maximum`} label={t("最大值")} description={t("仅数值类型")} value={row.maximum} onChange={maximum => update(row, { maximum })} />
+                <OptionalConstraintField key={`${row.key}:min-items`} label={t("最小项数")} description={t("仅字符串列表")} value={row.minItems} minValue={0} integer onChange={minItems => update(row, { minItems })} />
               </div>
             </ContentDisclosure>
           </div>
-        }))
-      ]} addLabel={t("添加参数")} onAdd={() => { const name = uniqueParameterName(); const row = parameterDraft({ name, description: "", type: "string", required: false }); onChange({ ...value, rows: [...value.rows, row] }); }} onReorder={reorder} />
+        </ContentDisclosure>)}
+        <ListAddButton label={t("添加参数")} onAdd={addParameter} />
+      </div>
     </>}
     </div>
     </div>
   </section>;
+}
+
+function OptionalConstraintField({
+  label,
+  description,
+  value,
+  onChange,
+  minValue,
+  integer = false
+}: {
+  label: string;
+  description: string;
+  value: string;
+  onChange: (value: string) => void;
+  minValue?: number;
+  integer?: boolean;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  const numericValue = value.trim() && Number.isFinite(Number(value)) ? Number(value) : undefined;
+
+  useEffect(() => {
+    const input = inputRef.current;
+    if (!input) return;
+    const handleInput = () => {
+      if (!input.value.trim()) onChange("");
+    };
+    input.addEventListener("input", handleInput);
+    return () => input.removeEventListener("input", handleInput);
+  }, [onChange]);
+
+  return (
+    <SlNumberField
+      ref={inputRef}
+      className="field-size-compact"
+      label={label}
+      description={description}
+      {...(numericValue !== undefined ? { defaultValue: numericValue } : {})}
+      {...(minValue !== undefined ? { minValue } : {})}
+      step={integer ? 1 : 0.01}
+      formatOptions={integer ? { maximumFractionDigits: 0 } : { maximumFractionDigits: 12 }}
+      onValueChange={nextValue => onChange(String(nextValue))}
+    />
+  );
 }

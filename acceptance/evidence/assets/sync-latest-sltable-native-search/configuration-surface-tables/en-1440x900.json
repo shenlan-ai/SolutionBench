@@ -1,0 +1,456 @@
+{
+  "language": "en",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "routeCount": 26,
+  "configurationRootSelector": "[data-configuration-editor],.parameter-form-list,.template-metric-list,.metric-variable-mappings,[data-configuration-object-fields=\"bubble\"],[data-configuration-array-fields=\"bubble\"],.editable-field-list",
+  "checkpointCount": 46,
+  "totalRoots": 98,
+  "totalBubbles": 297,
+  "checkpoints": [
+    {
+      "route": "/overview",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/tasks",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/tasks/new",
+      "step": "01 Basic information",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/tasks/new",
+      "step": "02 Data contract",
+      "rootCount": 23,
+      "bubbleCount": 88,
+      "roots": [
+        "configuration-editor:Complete Task data contract",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.input_schema",
+        "array-fields:array-fields",
+        "editable-field-list:Complete Task data contract.input_schema.required",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.input_schema.properties",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.input_schema.properties.text",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.output_schema",
+        "array-fields:array-fields",
+        "editable-field-list:Complete Task data contract.output_schema.required",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.output_schema.properties",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.output_schema.properties.output",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.reference_schema",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.asset_schema"
+      ]
+    },
+    {
+      "route": "/tasks/text-classification",
+      "step": "01 Basic information",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/tasks/text-classification",
+      "step": "02 Data contract",
+      "rootCount": 23,
+      "bubbleCount": 90,
+      "roots": [
+        "configuration-editor:Complete Task data contract",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.input_schema",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.input_schema.properties",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.input_schema.properties.text",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.output_schema",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.output_schema.properties",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.output_schema.properties.output",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.reference_schema",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.reference_schema.properties",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.reference_schema.properties.output",
+        "object-fields:object-fields",
+        "editable-field-list:Complete Task data contract.asset_schema"
+      ]
+    },
+    {
+      "route": "/solution-templates",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solution-templates/new",
+      "step": "01 Basic information",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solution-templates/new",
+      "step": "02 Template parameters",
+      "rootCount": 1,
+      "bubbleCount": 1,
+      "roots": [
+        "parameter-form-list:Parameter definition"
+      ]
+    },
+    {
+      "route": "/solution-templates/new",
+      "step": "03 Advanced settings",
+      "rootCount": 17,
+      "bubbleCount": 97,
+      "roots": [
+        "configuration-editor:Template manifest",
+        "object-fields:object-fields",
+        "editable-field-list:Template manifest",
+        "object-fields:object-fields",
+        "editable-field-list:Template manifest.task",
+        "object-fields:object-fields",
+        "editable-field-list:Template manifest.mapping",
+        "object-fields:object-fields",
+        "editable-field-list:Template manifest.mapping.input",
+        "object-fields:object-fields",
+        "editable-field-list:Template manifest.mapping.output",
+        "object-fields:object-fields",
+        "editable-field-list:Template manifest.config",
+        "object-fields:object-fields",
+        "editable-field-list:Template manifest.config.request",
+        "object-fields:object-fields",
+        "editable-field-list:Template manifest.config.response"
+      ]
+    },
+    {
+      "route": "/solution-templates/import",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solution-templates/openai-compatible-chat%401",
+      "step": "01 Basic information",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solution-templates/openai-compatible-chat%401",
+      "step": "02 Template parameters",
+      "rootCount": 1,
+      "bubbleCount": 2,
+      "roots": [
+        "parameter-form-list:Parameter definition"
+      ]
+    },
+    {
+      "route": "/solution-templates/openai-compatible-chat%401",
+      "step": "03 Advanced settings",
+      "rootCount": 3,
+      "bubbleCount": 12,
+      "roots": [
+        "configuration-editor:Template manifest",
+        "object-fields:object-fields",
+        "editable-field-list:Template manifest"
+      ]
+    },
+    {
+      "route": "/evaluation-templates",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/evaluation-templates/new",
+      "step": "01 Basic information",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/evaluation-templates/new",
+      "step": "02 Metric configuration",
+      "rootCount": 2,
+      "bubbleCount": 3,
+      "roots": [
+        "template-metric-list:Metric configuration",
+        "editable-field-list:Formula variables"
+      ]
+    },
+    {
+      "route": "/evaluation-templates/new",
+      "step": "03 Advanced settings",
+      "rootCount": 9,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:Template parameters",
+        "array-fields:array-fields",
+        "editable-field-list:Template parameters",
+        "configuration-editor:Required input fields",
+        "array-fields:array-fields",
+        "editable-field-list:Required input fields",
+        "configuration-editor:Required reference fields",
+        "array-fields:array-fields",
+        "editable-field-list:Required reference fields"
+      ]
+    },
+    {
+      "route": "/evaluation-templates/import",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/evaluation-templates/classification-evaluation%401",
+      "step": "01 Basic information",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/evaluation-templates/classification-evaluation%401",
+      "step": "02 Metric configuration",
+      "rootCount": 1,
+      "bubbleCount": 1,
+      "roots": [
+        "template-metric-list:Metric configuration"
+      ]
+    },
+    {
+      "route": "/evaluation-templates/classification-evaluation%401",
+      "step": "03 Advanced settings",
+      "rootCount": 9,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:Template parameters",
+        "array-fields:array-fields",
+        "editable-field-list:Template parameters",
+        "configuration-editor:Required input fields",
+        "array-fields:array-fields",
+        "editable-field-list:Required input fields",
+        "configuration-editor:Required reference fields",
+        "array-fields:array-fields",
+        "editable-field-list:Required reference fields"
+      ]
+    },
+    {
+      "route": "/datasets",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/datasets/new",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/datasets/data-1",
+      "step": "single",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:Dataset information"
+      ]
+    },
+    {
+      "route": "/solutions",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solutions/new",
+      "step": "01 Basic information",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solutions/new",
+      "step": "02 Solution parameters",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solutions/sol-1",
+      "step": "01 Basic information",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/solutions/sol-1",
+      "step": "02 Solution parameters",
+      "rootCount": 3,
+      "bubbleCount": 3,
+      "roots": [
+        "configuration-editor:Full solution parameters JSON",
+        "object-fields:object-fields",
+        "editable-field-list:Additional parameters"
+      ]
+    },
+    {
+      "route": "/plans",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "01 Experiment context",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "02 Candidate solutions",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "03 Evaluation method",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "04 Execution settings",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "05 Plan summary",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "01 Basic information",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:Basic information"
+      ]
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "02 Task and data",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:Task and data"
+      ]
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "03 Candidate solutions",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:Candidate solutions"
+      ]
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "04 Evaluation method",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:Evaluation method"
+      ]
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "05 Execution settings",
+      "rootCount": 1,
+      "bubbleCount": 0,
+      "roots": [
+        "configuration-editor:Execution settings"
+      ]
+    },
+    {
+      "route": "/runs",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/runs/run-1",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/schedules",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/schedules/new",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    },
+    {
+      "route": "/schedules/schedule-1",
+      "step": "single",
+      "rootCount": 0,
+      "bubbleCount": 0,
+      "roots": []
+    }
+  ],
+  "violations": [],
+  "mismatches": [],
+  "missingCounts": [],
+  "overflowViolations": [],
+  "nestedTablePages": []
+}

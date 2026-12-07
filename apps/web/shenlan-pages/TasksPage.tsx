@@ -1,8 +1,7 @@
 import { useResourceEditing } from "../useResourceEditing";
 import { ResourceEditorWorkspace } from "../components/resource-editor-workspace";
-import { ContentDisclosure } from "../components/content-disclosure";
 import { HelpTooltip } from "../components/help-tooltip";
-import { Input, Sheet, SheetContent, SheetHeader, SheetTitle } from "../components/shenlan-controls";
+import { Input } from "../components/shenlan-controls";
 import { useResourceDetail } from "../useResourceDetail";
 import { ResourceDetailState } from "../components/resource-detail-state";
 import { useMutation } from "@tanstack/react-query";
@@ -21,6 +20,7 @@ import { taskKindLabel } from "../labels";
 import type { Task } from "../types";
 import {
   Button,
+  DefinitionGrid,
   Field,
   formatError,
   InlineError,
@@ -31,6 +31,7 @@ import {
   HeaderCount,
   PageHeader,
   SelectionActionBar,
+  TableCatalog,
   WorkbenchSection
 } from "../workbench";
 import { ConfigurationEditor } from "../components/configuration-editor";
@@ -53,17 +54,14 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
     plans,
     invalidateTasks
   } = useWorkspaceData();
-  const [creating, setCreating] = useState(false);
   const editor = useResourceEditing(selectedId);
-  const [selectedTask, setSelectedTask] = useState<(typeof tasks)[number]>();
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
 
   const routedTask = useResourceDetail("task", selectedId, tasks, api.task);
-  const activeTask = selectedTask?.id === selectedId ? selectedTask : routedTask.data;
+  const activeTask = routedTask.data;
   const draftGuard = useTaskDraftGuard(Boolean(selectedId), activeTask?.name);
   const closeTask = () => {
     if (editor.saving) return;
-    setSelectedTask(undefined);
     if (selectedId) void navigate({ to: "/tasks" });
   };
   const selectedTasks = tasks.filter((task) => selectedKeys.has(task.id));
@@ -71,6 +69,43 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
   const openTask = (task: Task) => {
     void navigate({ to: "/tasks/$taskId", params: { taskId: task.id } });
   };
+
+  if (selectedId) {
+    if (!activeTask) {
+      return <div className="page-stack">
+        <PageHeader title={t("编辑 Task")} />
+        <ResourceDetailState state={routedTask} onClose={closeTask} />
+      </div>;
+    }
+    return <>
+      <ResourceEditorWorkspace
+        key={activeTask.id}
+        title={t("编辑 Task")}
+        name={activeTask.name}
+        version={activeTask.version}
+        saving={editor.saving}
+        actions={<DeleteResourceAction resource={{ kind: "tasks", id: activeTask.id }} name={activeTask.name} onDeleted={() => { draftGuard.setDirty(false); closeTask(); }} />}
+        contextLabel={t("关联资源")}
+        context={<TaskRelatedResources task={activeTask} />}
+      >
+        <TaskForm
+          key={activeTask.id}
+          initialTask={activeTask}
+          onCancel={closeTask}
+          onPendingChange={editor.setSaving}
+          onDirtyChange={draftGuard.setDirty}
+          onSaveReady={draftGuard.registerSave}
+          onSavedBeforeLeave={invalidateTasks}
+          onCreated={task => {
+            invalidateTasks();
+            if (editor.current.current !== selectedId) return;
+            void navigate({ to: "/tasks/$taskId", params: { taskId: task.id } });
+          }}
+        />
+      </ResourceEditorWorkspace>
+      {draftGuard.dialog}
+    </>;
+  }
 
   return (
     <div className="page-stack">
@@ -85,14 +120,14 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
           </HeaderCount>
         }
         actions={
-          <Button variant="primary" onClick={() => setCreating(true)}>
+          <Button variant="primary" onClick={() => void navigate({ to: "/tasks/new" })}>
             <Plus size={15} />
             {t("新建 Task")}
           </Button>
         }
       />
 
-      <WorkbenchSection title={t("数据契约")}>
+      <TableCatalog label={t("数据契约")}>
         <SelectionActionBar visible={selectedTasks.length > 0}>
             <span>{t("已选择 {count} 项", { count: selectedTasks.length })}</span>
             <div className="selection-bar-actions">
@@ -111,15 +146,15 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
         {taskPageLoading ? (
           <LoadingState text={t("正在加载 Task")} />
         ) : tasks.length === 0 ? (
-          <TaskEmpty onCreate={() => setCreating(true)} />
+          <TaskEmpty onCreate={() => void navigate({ to: "/tasks/new" })} />
         ) : (
-          <div className="resource-table-shell">
-            <ResourceTable
+          <ResourceTable
               items={tasks}
               rowKey={(task) => task.id}
               onOpen={openTask}
               selectedKeys={selectedKeys}
               onSelectedKeysChange={setSelectedKeys}
+              title={t("数据契约")}
               selectAllLabel={t("选择当前页全部 Task")}
               selectRowLabel={(task) => t("选择 Task {name}", { name: task.name })}
               openRowLabel={(task) => t("编辑 {name}", { name: task.name })}
@@ -142,7 +177,7 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
                     <span>
                       <span className="resource-cell-primary">{task.name}</span>
                       <span className="resource-cell-secondary">
-                        {taskKindLabel(task.kind)} · v{task.version}
+                        {taskKindLabel(task.kind) === task.name ? "" : `${taskKindLabel(task.kind)} · `}v{task.version}
                       </span>
                     </span>
                   )
@@ -150,28 +185,24 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "input",
                   header: t("输入字段"),
-                  align: "right",
                   sortValue: task => fieldCount(task.input_schema),
                   cell: (task) => fieldCount(task.input_schema)
                 },
                 {
                   id: "output",
                   header: t("输出字段"),
-                  align: "right",
                   sortValue: task => fieldCount(task.output_schema),
                   cell: (task) => fieldCount(task.output_schema)
                 },
                 {
                   id: "reference",
                   header: t("参考字段"),
-                  align: "right",
                   sortValue: task => fieldCount(task.reference_schema),
                   cell: (task) => fieldCount(task.reference_schema)
                 },
                 {
                   id: "solutions",
                   header: t("Solution"),
-                  align: "right",
                   sortValue: task =>
                     solutions.filter((solution) => solution.task_id === task.id).length,
                   cell: (task) =>
@@ -180,59 +211,39 @@ export function TasksPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "plans",
                   header: t("BenchmarkPlan"),
-                  align: "right",
                   sortValue: task =>
                     plans.filter((plan) => plan.task_id === task.id).length,
                   cell: (task) =>
                     plans.filter((plan) => plan.task_id === task.id).length
                 }
               ]}
-            />
-          </div>
-        )}
-      </WorkbenchSection>
-
-      <Sheet
-        open={Boolean(selectedId)}
-        onOpenChange={(open) => {
-          if (!open) closeTask();
-        }}
-      >
-        <SheetContent side="right" className="workbench-sheet detail-drawer-wide" closeDisabled={editor.saving}>
-          <SheetHeader><SheetTitle>{activeTask ? t("编辑 Task") : t("资源详情")}</SheetTitle></SheetHeader>
-          {activeTask ? <>
-            <ResourceEditorWorkspace key={activeTask.id} name={activeTask.name} version={activeTask.version} saving={editor.saving}
-              actions={<DeleteResourceAction resource={{ kind: "tasks", id: activeTask.id }} name={activeTask.name} onDeleted={() => { draftGuard.setDirty(false); closeTask(); }} />}
-              contextLabel={t("关联资源")} context={<TaskRelatedResources task={activeTask} />}>
-              <TaskForm key={activeTask.id} initialTask={activeTask} existingIDs={tasks.map(task => task.id)} onCancel={closeTask} onPendingChange={editor.setSaving} onDirtyChange={draftGuard.setDirty} onSaveReady={draftGuard.registerSave} onSavedBeforeLeave={invalidateTasks} onCreated={task => {
-                invalidateTasks();
-                if (editor.current.current !== selectedId) return;
-                setSelectedTask(task);
-                void navigate({ to: "/tasks/$taskId", params: { taskId: task.id } });
-              }} />
-            </ResourceEditorWorkspace>
-          </> : <ResourceDetailState state={routedTask} onClose={closeTask} />}
-          {draftGuard.dialog}
-        </SheetContent>
-      </Sheet>
-
-      <Sheet open={creating} onOpenChange={setCreating}>
-        <SheetContent side="right" className="workbench-sheet">
-          <SheetHeader>
-            <SheetTitle help={t("固化数据契约。评测方法与指标变量在 BenchmarkPlan 中绑定。")}>{t("新建 Task")}</SheetTitle>
-          </SheetHeader>
-          <TaskForm
-            onCreated={(task) => {
-              setCreating(false);
-              invalidateTasks();
-              setSelectedTask(task);
-              void navigate({ to: "/tasks/$taskId", params: { taskId: task.id } });
-            }}
           />
-        </SheetContent>
-      </Sheet>
+        )}
+      </TableCatalog>
     </div>
   );
+}
+
+export function TaskCreatePage() {
+  useI18n();
+  const navigate = useNavigate();
+  const { invalidateTasks } = useWorkspaceData();
+  const [saving, setSaving] = useState(false);
+  return <ResourceEditorWorkspace
+    title={t("新建 Task")}
+    name={t("Task 数据契约")}
+    help={t("固化数据契约。评测方法与指标变量在 BenchmarkPlan 中绑定。")}
+    saving={saving}
+  >
+    <TaskForm
+      onCancel={() => void navigate({ to: "/tasks" })}
+      onPendingChange={setSaving}
+      onCreated={task => {
+        invalidateTasks();
+        void navigate({ to: "/tasks/$taskId", params: { taskId: task.id } });
+      }}
+    />
+  </ResourceEditorWorkspace>;
 }
 
 function TaskRelatedResources({ task }: { task: ReturnType<typeof useWorkspaceData>["tasks"][number] }) {
@@ -246,42 +257,28 @@ function TaskRelatedResources({ task }: { task: ReturnType<typeof useWorkspaceDa
         title={t("关联资源")}
         description={t("只有同一 TaskRevision 的资源可以被新的 Plan 引用。")}
       >
-        <dl className="detail-ledger">
-          <div>
-            <dt>{t("Solution")}</dt>
-            <dd>{boundSolutions.length}</dd>
-          </div>
-          <div>
-            <dt>{t("BenchmarkPlan")}</dt>
-            <dd>{boundPlans.length}</dd>
-          </div>
-          <div>
-            <dt>{t("运行记录")}</dt>
-            <dd>{boundRuns.length}</dd>
-          </div>
-        </dl>
+        <DefinitionGrid
+          columns={3}
+          values={{
+            [t("Solution")]: boundSolutions.length,
+            [t("BenchmarkPlan")]: boundPlans.length,
+            [t("运行记录")]: boundRuns.length
+          }}
+        />
       </WorkbenchSection>
     </>
   );
 }
 
-function TaskForm({ onCreated, initialTask, existingIDs = [], onCancel, onPendingChange, onDirtyChange, onSaveReady, onSavedBeforeLeave }: {
+function TaskForm({ onCreated, initialTask, onCancel, onPendingChange, onDirtyChange, onSaveReady, onSavedBeforeLeave }: {
   onCreated: (task: Task) => void;
   initialTask?: Task;
-  existingIDs?: string[];
   onCancel?: () => void;
   onPendingChange?: (pending: boolean) => void;
   onDirtyChange?: (dirty: boolean) => void;
   onSaveReady?: (save: (() => Promise<void>) | undefined) => void;
   onSavedBeforeLeave?: () => void;
 }) {
-  const [id, setID] = useState(() => {
-    if (!initialTask) return "";
-    let next = `${initialTask.id}-revision`;
-    let suffix = 2;
-    while (existingIDs.includes(next)) next = `${initialTask.id}-revision-${suffix++}`;
-    return next;
-  });
   const [name, setName] = useState(initialTask?.name ?? "");
   const [version, setVersion] = useState(initialTask?.version ?? "1");
   const [kind, setKind] = useState(initialTask?.kind ?? "ocr");
@@ -294,7 +291,7 @@ function TaskForm({ onCreated, initialTask, existingIDs = [], onCancel, onPendin
   ));
   const [error, setError] = useState("");
   const savingBeforeLeave = useRef(false);
-  const snapshot = editorDraftSnapshot([id, name, version, kind, labels, advanced]);
+  const snapshot = editorDraftSnapshot([name, version, kind, labels, advanced]);
   const [initialSnapshot] = useState(snapshot);
   const dirty = snapshot !== initialSnapshot;
   useLayoutEffect(() => {
@@ -303,12 +300,11 @@ function TaskForm({ onCreated, initialTask, existingIDs = [], onCancel, onPendin
   }, [onDirtyChange, snapshot, initialSnapshot]);
   const create = useMutation({
     mutationFn: () => {
-      if (!id.trim() || !name.trim() || !version.trim()) throw new Error(t("请填写名称和版本。"));
-      if (initialTask && id.trim() === initialTask.id) throw new Error(t("Task 修订需要新的唯一 ID。"));
+      if (!name.trim() || !version.trim()) throw new Error(t("请填写名称和版本。"));
       validateEditorFields(editorRef.current);
       const payload = parseJSONObject(advanced);
       return api.createTask({
-        id, name, version, task_kind: kind, labels: splitList(labels),
+        name, version, task_kind: kind, labels: splitList(labels),
         input_schema: contractSchema(payload, "input_schema"),
         output_schema: contractSchema(payload, "output_schema"),
         reference_schema: contractSchema(payload, "reference_schema"),
@@ -337,9 +333,6 @@ function TaskForm({ onCreated, initialTask, existingIDs = [], onCancel, onPendin
   return (
     <EditorForm as="fieldset" steps={[{ key: "basics", label: t("基本信息") }, { key: "contract", label: t("数据契约") }]} ref={editorRef} className="sheet-form editor-form resource-edit-form" disabled={create.isPending}>
       <EditorSection name="basics" title={t("基本信息")}><div className="form-grid">
-        {!initialTask ? <Field label={t("唯一 ID")} hint={t("小写字母、数字与连字符")}>
-          <Input value={id} onChange={(event) => setID(event.target.value)} />
-        </Field> : null}
         <Field label={t("名称")} width="long">
           <Input value={name} onChange={(event) => setName(event.target.value)} />
         </Field>
@@ -361,20 +354,19 @@ function TaskForm({ onCreated, initialTask, existingIDs = [], onCancel, onPendin
           <Input value={labels} onChange={(event) => setLabels(event.target.value)} />
         </Field>
       </div>
-      {initialTask ? <ContentDisclosure className="business-advanced" title={<>{t("资源标识（高级）")}</>}><Field label={t("唯一 ID")} hint={t("通常保持自动生成的标识即可，关联资源请按名称选择。") }><Input value={id} onChange={event => setID(event.target.value)} /></Field></ContentDisclosure> : null}
       </EditorSection>
       <EditorSection name="contract" title={t("数据契约")} hint={t("定义每条数据有哪些输入、输出和标准答案字段。")}>
         <ConfigurationEditor label={t("完整 Task 数据契约")} hideHeading value={advanced} onChange={setAdvanced} definition={taskContractDefinition} />
       </EditorSection>
       {error ? <InlineError>{error}</InlineError> : null}
       <div className="sheet-actions">
-        <EditorSaveStatus value={[id, name, version, kind, labels, advanced]} pending={create.isPending} />
+        <EditorSaveStatus value={[name, version, kind, labels, advanced]} pending={create.isPending} />
         {onCancel ? <Button variant="ghost" disabled={create.isPending} onClick={onCancel}>{t("取消")}</Button> : null}
         <EditorStepActions />
           <EditorFinalAction><Button
           variant="primary"
           pending={create.isPending}
-          disabled={!id.trim() || !name.trim() || !version.trim() || create.isPending || Boolean(initialTask && !dirty)}
+          disabled={!name.trim() || !version.trim() || create.isPending || Boolean(initialTask && !dirty)}
           onClick={() => {
             if (initialTask && !dirty) return;
             try { validateEditorFields(editorRef.current); create.mutate(); }

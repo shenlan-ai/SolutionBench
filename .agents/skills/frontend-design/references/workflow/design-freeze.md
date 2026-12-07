@@ -40,7 +40,11 @@
 - State matrix coverage:
 - Responsive transformations:
 - Copy and number format:
-- Motion profile:
+- Motion profile / intensity / coverage:
+- Motion grammar and recipe mapping:
+- Motion tokens and easing:
+- Motion interruption and runtime reduced motion:
+- Motion performance budget and per-surface overrides:
 - Risk confirmations:
 - Approved design exceptions:
 ```
@@ -94,10 +98,13 @@ Surface transformations:
 
 ## 动效
 
-- 默认使用合同的 `functional` 行为。
-- `signature` 只列明确触发、对象、结果落定和 reduced-motion 行为。
-- 不为普通工作页新增页面入场编排。
-- 动效不能阻塞焦点和真实结果。
+- 记录合同 profile（`functional`、`fluent` 或 `expressive`）、intensity、surface coverage、grammar、tokens、recipes、打断、runtime reduced motion、性能预算和端面 overrides。`fluent` 是推荐 SaaS 默认，不是自动覆盖合同。
+- 逐项映射实际场景：页面前进/返回、壳层导航、Dialog/Drawer/Menu/Popover、列表增删排序、详情展开、Skeleton 到内容、Tabs、Accordion、提交、Toast、数字变化、拖动排序和侧栏/面板伸缩。不适用的 recipe 记录原因。
+- 每个 recipe 记录触发源、方向/空间锚点、进入和退出时长、easing、错峰上限、反向/取消行为、最终状态和焦点行为。
+- `signature_moments` 只列额外高光的明确触发、对象、真实结果落定、跳过路径、重复挂载和 reduced-motion 行为。
+- 动效不能阻塞焦点、输入、请求和真实结果。快速操作采用 `latest_action_wins` 或合同声明的等价策略。
+- 冻结性能目标：目标帧率、主转场长任务上限、掉帧预算、CLS 预算和低性能端降级方式。Fluent/expressive 缺少合同要求的转场即视为设计冻结不完整。
+- 验收计划必须安排真实播放、起始/中段/结束帧、实际时长/easing、打断、最终状态、运行时 reduced motion、长任务和布局稳定性证据；静态截图不足。
 
 ## 例外
 
@@ -119,6 +126,7 @@ Verification:
 - 冻结后实现必须遵守页面原型、token、组件配方、状态和响应式转换。
 - 冻结的交互态色对必须完整；不能先做默认态，再在 Apply 中临时为 hover 找文字颜色。
 - 冻结的整页文字色对必须完整；不能等到验收阶段才发现辅助文字、placeholder 或 disabled 文字不可读。
+- 冻结的动效 recipes、打断和性能预算必须完整；不能先做静态页面再在 Apply 中临时决定转场。
 - 实施需要实质偏离时，先更新 `design.md` 和 `verification-plan.md`，再继续代码。
 - 不接受“先按感觉做，最后统一美化”。
 - 不接受在 Apply 中引入未批准的第二个组件库、第二套图标、第二套字体或新页面骨架。

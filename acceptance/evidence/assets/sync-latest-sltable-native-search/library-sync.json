@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-11-17",
+  "component_library": {
+    "commit": "c21d1bb1c5af68a70184d127d2a9a00dbd98a52d",
+    "subject": "fix(ci): align browser checks with compact control contracts",
+    "source_path": "D:\\MyProject\\shenlan-ai\\shenlan-UI-library-c21d1bb-clean-20261117\\packages\\ui\\dist",
+    "installed_path": "D:\\MyProject\\shenlan-ai\\SolutionBench\\apps\\web\\node_modules\\@shenlan\\ui\\dist",
+    "build_command": "D:\\Devtools\\pnpm\\pnpm.cmd --dir D:\\MyProject\\shenlan-ai\\shenlan-UI-library-c21d1bb-clean-20261117 --filter @shenlan/ui run build",
+    "clean_worktree": true,
+    "parent_commit": "0013b90d7c0ed1dd5e063e42da0b12b895920e1a",
+    "previous_synced_commit": "d1e0529559d1a67ec904bed95ddbb9e28c4d2cec"
+  },
+  "sha256": {
+    "styles.css": "9a15ee0c9a055c71a065bc4be9f869be423cb85901726c516562cd94e5d44e2b",
+    "components/Data/Table.js": "90651550ec4121483c18471af290d2d21aa75dadbfb1ba4c2790b2c422086d4b",
+    "components/Forms/SearchField.js": "7ac448f1539b04507e54dfb0cfe20895d3e8a2677dbde4810de894eb4bf8833b",
+    "components/Forms/Field.js": "2faf714bcd35849548882551dd672973e41a24c5d151294c3d7b715fa4dd41fc",
+    "components/Workflow/FilterBar.js": "42071ce8b3c512f4ff25e77df2c48700d52f49067cb100370d3345e06a4affcb"
+  },
+  "verification": {
+    "all_source_and_installed_hashes_match": true,
+    "installed_matches_current_library_worktree": true,
+    "installed_table_uses_native_table_search": true,
+    "installed_table_uses_retired_search_form": false
+  }
+}

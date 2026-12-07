@@ -199,15 +199,20 @@ compact 密度可将 body/control/data 降为 13/20，将 page-title 降为 22/3
 
 ## 动效
 
-默认 `functional`：
+推荐 `fluent / balanced / all_surfaces`：
 
-- hover/focus/pressed：100-140ms。
-- 菜单、Tooltip、Tabs 指示器：140-180ms。
-- Drawer、Dialog、Popover：180-240ms。
-- 布局重排：180-260ms。
-- 普通工作页不做整页错峰入场。
+- feedback：`120ms`，用于 hover、focus、pressed 和选中反馈。
+- micro：`160ms`，用于 Tooltip、菜单、Tabs 指示器和局部状态。
+- overlay：`240ms`，用于 Popover、Dialog 和 Drawer。
+- page：`300ms`，用于页面/路由、共享上下文和较大层级转场。
+- stagger：`32ms`，只用于首次内容 reveal 的前 6-8 项，整体不超过约 `160ms`；筛选、刷新和 rerender 不重播。
+- enter easing：`cubic-bezier(0.22, 1, 0.36, 1)`；move：`cubic-bezier(0.2, 0, 0, 1)`；exit：`cubic-bezier(0.4, 0, 1, 1)`。
 
-`signature` 仅允许在登录、首次引导和真实里程碑中使用，每个流程最多一个重点时刻。reduced motion 下所有位移、缩放、错峰和数字插值直接落定。
+必须覆盖页面切换、稳定壳层、浮层从触发源进入、列表 FLIP、详情共享连续性、Skeleton 到内容、Tabs、提交结果、Toast 和侧栏伸缩。公共壳保持稳定，页面内容轻量衔接；快速操作 latest action wins。
+
+目标 60fps，主转场长任务不超过 `50ms`，掉帧预算不超过 `5%`，CLS 不超过 `0.1`。优先 transform/opacity 和 FLIP，不在每帧读取布局。
+
+`expressive` 可增加共享元素和有因果的品牌编排；`signature_moments` 仅用于真实里程碑，每个流程最多一个重点时刻。初始和运行时 reduced motion 下，所有位移、缩放、弹簧、错峰、共享元素和数字插值直接落定。
 
 ## 禁止
 

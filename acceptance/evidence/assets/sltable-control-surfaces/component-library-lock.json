@@ -1,0 +1,29 @@
+{
+  "package": "@shenlan/ui",
+  "version": "0.1.0-alpha.0",
+  "sourcePath": "D:\\MyProject\\shenlan-ai\\shenlan-UI-library-build-ccc3dba",
+  "sourceCommit": "ccc3dba3d36edbc8b7d310a748f9c1e39d4573d9",
+  "sourceCommitSubject": "feat(table): align query toolbar and debug controls",
+  "sourceWorktreeDirty": false,
+  "lockedDistFilesClean": true,
+  "consumerPath": "D:\\MyProject\\shenlan-ai\\SolutionBench\\apps\\web\\node_modules\\@shenlan\\ui",
+  "viteDependencyOptimizationForced": true,
+  "files": {
+    "styles.css": {
+      "sourceSha256": "FFD8EE1CABB02C0ECA8C01F8427C7B4752BA49A0FE4625639E16AC62ACDBC4F4",
+      "installedSha256": "FFD8EE1CABB02C0ECA8C01F8427C7B4752BA49A0FE4625639E16AC62ACDBC4F4",
+      "match": true
+    },
+    "components/Data/Table.js": {
+      "sourceSha256": "E0E317A6E72785E9D3888CEF414D3D692F876268BB2CEC413947D1C74A0A663F",
+      "installedSha256": "E0E317A6E72785E9D3888CEF414D3D692F876268BB2CEC413947D1C74A0A663F",
+      "match": true
+    },
+    "components/Workflow/FilterBar.js": {
+      "sourceSha256": "5B2022E03F09947151F9422F36B3AA78525D6A279ED15C276562BCC06355E34F",
+      "installedSha256": "5B2022E03F09947151F9422F36B3AA78525D6A279ED15C276562BCC06355E34F",
+      "match": true
+    }
+  },
+  "retiredTableOwnedActionsPresent": false
+}

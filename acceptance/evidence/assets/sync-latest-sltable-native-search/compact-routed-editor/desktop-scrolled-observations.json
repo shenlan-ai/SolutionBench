@@ -1,0 +1,104 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "scrollY": 46,
+    "toolbar": {
+      "x": 224,
+      "y": 0,
+      "width": 1056,
+      "height": 64,
+      "right": 1280,
+      "bottom": 64
+    },
+    "breadcrumb": {
+      "x": 256,
+      "y": 22.09375,
+      "width": 221.4375,
+      "height": 18.796875,
+      "right": 477.4375,
+      "bottom": 40.890625
+    },
+    "tabs": {
+      "x": 275.1875,
+      "y": 115.75,
+      "width": 953.625,
+      "height": 57.75,
+      "right": 1228.8125,
+      "bottom": 173.5
+    },
+    "sidePadding": "51.2px",
+    "pageOverflow": 0,
+    "activeTab": "配置"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "scrollY": 0,
+    "toolbar": {
+      "x": 224,
+      "y": 0,
+      "width": 1216,
+      "height": 64,
+      "right": 1440,
+      "bottom": 64
+    },
+    "breadcrumb": {
+      "x": 256,
+      "y": 22.09375,
+      "width": 221.4375,
+      "height": 18.796875,
+      "right": 477.4375,
+      "bottom": 40.890625
+    },
+    "tabs": {
+      "x": 281.59375,
+      "y": 161.75,
+      "width": 1100.8125,
+      "height": 57.75,
+      "right": 1382.40625,
+      "bottom": 219.5
+    },
+    "sidePadding": "57.6px",
+    "pageOverflow": 0,
+    "activeTab": "配置"
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "scrollY": 0,
+    "toolbar": {
+      "x": 224,
+      "y": 0,
+      "width": 1696,
+      "height": 64,
+      "right": 1920,
+      "bottom": 64
+    },
+    "breadcrumb": {
+      "x": 256,
+      "y": 22.09375,
+      "width": 221.4375,
+      "height": 18.796875,
+      "right": 477.4375,
+      "bottom": 40.890625
+    },
+    "tabs": {
+      "x": 412,
+      "y": 161.75,
+      "width": 1320,
+      "height": 57.75,
+      "right": 1732,
+      "bottom": 219.5
+    },
+    "sidePadding": "64px",
+    "pageOverflow": 0,
+    "activeTab": "配置"
+  }
+]

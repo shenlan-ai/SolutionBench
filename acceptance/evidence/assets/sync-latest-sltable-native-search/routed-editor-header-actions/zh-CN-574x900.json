@@ -1,0 +1,49 @@
+{
+  "language": "zh-CN",
+  "viewport": {
+    "width": 574,
+    "height": 900
+  },
+  "heading": "编辑评测计划",
+  "deleteLabel": "删除",
+  "layout": {
+    "direction": "row",
+    "overflow": 0
+  },
+  "headerBox": {
+    "x": 16,
+    "y": 83.14472198486328,
+    "width": 542,
+    "height": 36
+  },
+  "copyBox": {
+    "x": 16,
+    "y": 86.83222198486328,
+    "width": 450,
+    "height": 28.3125
+  },
+  "actionsBox": {
+    "x": 482,
+    "y": 83.14472198486328,
+    "width": 76,
+    "height": 32
+  },
+  "buttonBox": {
+    "x": 483,
+    "y": 84.14472198486328,
+    "width": 74,
+    "height": 30
+  },
+  "labelBox": {
+    "x": 519,
+    "y": 91.47284698486328,
+    "width": 26,
+    "height": 15.328125
+  },
+  "iconBox": {
+    "x": 495,
+    "y": 91.14472198486328,
+    "width": 16,
+    "height": 16
+  }
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "headers": [
+      "Formula variables",
+      "Runtime variable"
+    ],
+    "cellCounts": [
+      2,
+      2
+    ],
+    "maxTextLines": 1,
+    "nonNowrapCells": 0,
+    "centeredHeaders": true,
+    "centeredCells": true,
+    "rowAlignment": [
+      true,
+      true
+    ],
+    "lockCount": 0,
+    "documentOverflow": 0,
+    "tableOverflow": 0
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "headers": [
+      "Formula variables",
+      "Runtime variable"
+    ],
+    "cellCounts": [
+      2,
+      2
+    ],
+    "maxTextLines": 1,
+    "nonNowrapCells": 0,
+    "centeredHeaders": true,
+    "centeredCells": true,
+    "rowAlignment": [
+      true,
+      true
+    ],
+    "lockCount": 0,
+    "documentOverflow": 0,
+    "tableOverflow": 0
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "headers": [
+      "Formula variables",
+      "Runtime variable"
+    ],
+    "cellCounts": [
+      2,
+      2
+    ],
+    "maxTextLines": 1,
+    "nonNowrapCells": 0,
+    "centeredHeaders": true,
+    "centeredCells": true,
+    "rowAlignment": [
+      true,
+      true
+    ],
+    "lockCount": 0,
+    "documentOverflow": 0,
+    "tableOverflow": 0
+  }
+]

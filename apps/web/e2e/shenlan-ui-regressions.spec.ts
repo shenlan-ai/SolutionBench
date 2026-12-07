@@ -1,7 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
+import fs from "node:fs/promises";
 
 import { expectReadableText } from "./contrast";
 import { mockSchedulesAndRunCatalog, mockWorkspace } from "./fixtures";
+import { routedCatalogLink, routedEditor } from "./routed-editor";
 
 function contrastRatio(foreground: string, background: string) {
   const channels = (value: string) =>
@@ -60,15 +62,25 @@ test("switching directly to JSON commits the focused inline field", async ({ pag
   await mockWorkspace(page, true, { language: "zh-CN" });
   await page.goto("/evaluation-templates/classification-evaluation%401");
 
-  const dialog = page.getByRole("dialog");
-  await dialog.locator('[data-editor-target="metrics"] button').click();
-  const configuration = dialog.getByRole("region", { name: "完整指标定义", exact: true });
+  const editor = routedEditor(page);
+  await editor.locator('[data-editor-target="metrics"] button').click();
+  const configuration = editor.getByRole("region", { name: "完整指标定义", exact: true });
+  await configuration
+    .getByRole("button", { name: "编辑: 指标名称", exact: true })
+    .click();
   const metricName = configuration.getByRole("textbox", { name: "指标名称", exact: true });
   await metricName.fill("accuracy_draft");
   await expect(metricName).toBeFocused();
 
-  await configuration.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  const json = configuration.getByRole("textbox");
+  const jsonDisclosure = configuration.locator(".template-metric-json-disclosure");
+  await expect(jsonDisclosure).toHaveAttribute("data-state", "closed");
+  await configuration
+    .getByRole("button", { name: "高级指标定义（JSON）", exact: true })
+    .click();
+  const json = configuration.getByRole("textbox", {
+    name: "完整指标定义",
+    exact: true
+  });
   await expect.poll(async () => JSON.parse(await json.inputValue())[0].name).toBe("accuracy_draft");
 });
 
@@ -96,7 +108,7 @@ test("delete confirmation keeps the danger action recipe readable while pending"
     });
   });
   await page.goto("/plans/plan-1");
-  await page.getByRole("dialog").getByRole("button", { name: "删除", exact: true }).click();
+  await routedEditor(page).getByRole("button", { name: "删除", exact: true }).click();
 
   const confirm = page
     .getByRole("alertdialog")
@@ -141,42 +153,182 @@ test("delete confirmation keeps the danger action recipe readable while pending"
   await expect(page.getByRole("alertdialog")).toBeHidden();
 });
 
-for (const closeMode of ["escape", "button"] as const) {
-  test(`closing a routed drawer with ${closeMode} never strands focus on body`, async ({ page }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
-    await mockWorkspace(page, true, { language: "zh-CN" });
-    await page.goto("/solution-templates");
+test("routed editors keep the catalog breadcrumb and return through page navigation", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await mockWorkspace(page, true, { language: "zh-CN" });
+  await page.goto("/solution-templates");
 
-    await page.getByRole("button", { name: "编辑 OpenAI 兼容对话", exact: true }).click();
-    const drawer = page.getByRole("dialog");
-    await expect(drawer).toBeVisible();
-    if (closeMode === "escape") {
-      await page.keyboard.press("Escape");
-    } else {
-      await drawer.getByRole("button", { name: "关闭", exact: true }).click();
-    }
-    await expect(drawer).toBeHidden();
+  await page.getByRole("button", { name: "编辑 OpenAI 兼容对话", exact: true }).click();
+  const editor = routedEditor(page);
+  await expect(editor.getByRole("heading", { name: "编辑方案模板", exact: true })).toBeVisible();
+  await expect(routedCatalogLink(page, "solution-templates")).toHaveAttribute("href", "/solution-templates");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 
-    await expect
-      .poll(() =>
-        page.evaluate(() => {
-          const active = document.activeElement;
-          const restored =
-            active !== document.body &&
-            active instanceof HTMLElement &&
-            active.matches(
-              'main h1[data-page-heading], [aria-label="编辑 OpenAI 兼容对话"]'
-            );
-          if (restored) return "focus-restored";
-          if (!(active instanceof HTMLElement)) return `focus-${active?.nodeName ?? "none"}`;
-          return [
-            active.tagName,
-            active.getAttribute("aria-label"),
-            active.getAttribute("data-slot"),
-            active.textContent?.trim().slice(0, 80)
-          ].join("|");
-        })
-      )
-      .toBe("focus-restored");
+  await editor.getByRole("button", { name: "取消", exact: true }).click();
+  await expect(page).toHaveURL(/\/solution-templates$/);
+  await expect(page.locator(".resource-data-table")).toBeVisible();
+});
+
+test("compact routed editors keep spacing, breadcrumbs and edit-mode tabs reachable", async ({ page }) => {
+  await page.setViewportSize({ width: 712, height: 550 });
+  await mockWorkspace(page, true, { language: "zh-CN" });
+  await page.goto("/tasks/text-classification");
+
+  const editor = routedEditor(page);
+  const configurationTab = editor.getByRole("tab", { name: "配置", exact: true });
+  const relatedTab = editor.getByRole("tab", { name: "关联资源", exact: true });
+  const taskKind = editor
+    .locator(".sl-form-field")
+    .filter({ hasText: "任务类型" })
+    .first()
+    .locator('[data-slot="select-trigger"]');
+  const actions = editor.locator(".sheet-actions").first();
+  await expect(editor.getByRole("heading", { name: "编辑 Task", exact: true })).toBeVisible();
+  await expect(configurationTab).toBeVisible();
+  await expect(relatedTab).toBeVisible();
+  await expect(routedCatalogLink(page, "tasks")).toBeVisible();
+  await expect(taskKind).toBeVisible();
+  await expect(actions).toBeVisible();
+
+  const geometry = await page.evaluate(() => {
+    const workspace = document.querySelector<HTMLElement>(".workspace");
+    const toolbar = document.querySelector<HTMLElement>(".app-toolbar");
+    if (!workspace || !toolbar) throw new Error("Missing workbench shell");
+    const workspaceStyle = getComputedStyle(workspace);
+    return {
+      sidePadding: Number.parseFloat(workspaceStyle.paddingLeft),
+      toolbarTop: toolbar.getBoundingClientRect().top
+    };
   });
-}
+  expect(geometry.sidePadding).toBeGreaterThanOrEqual(24);
+  expect(Math.abs(geometry.toolbarTop)).toBeLessThanOrEqual(1);
+
+  const [actionsBox, taskKindBox] = await Promise.all([
+    actions.boundingBox(),
+    taskKind.boundingBox()
+  ]);
+  if (!actionsBox || !taskKindBox) throw new Error("Missing compact editor action geometry");
+  const overlapTop = Math.max(actionsBox.y, taskKindBox.y);
+  const overlapBottom = Math.min(
+    actionsBox.y + actionsBox.height,
+    taskKindBox.y + taskKindBox.height
+  );
+  expect(overlapBottom).toBeGreaterThan(overlapTop);
+
+  const hitTargets = await page.evaluate(
+    ({ left, width, top, bottom }) => {
+      const actionsElement = document.querySelector<HTMLElement>(".sheet-actions");
+      if (!actionsElement) throw new Error("Missing compact editor action bar");
+      const y = (top + bottom) / 2;
+      return [0.2, 0.35, 0.5].map(ratio => {
+        const x = left + width * ratio;
+        const target = document.elementFromPoint(x, y);
+        return {
+          x,
+          y,
+          insideActions:
+            target === actionsElement || Boolean(target && actionsElement.contains(target))
+        };
+      });
+    },
+    { left: actionsBox.x, width: actionsBox.width, top: overlapTop, bottom: overlapBottom }
+  );
+  expect(hitTargets.every(target => target.insideActions)).toBe(true);
+
+  const blockedPoint = hitTargets[1];
+  await page.mouse.click(blockedPoint.x, blockedPoint.y);
+  await expect(taskKind).not.toBeFocused();
+  await expect(page.getByRole("listbox")).toHaveCount(0);
+
+  await configurationTab.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(relatedTab).toBeFocused();
+  await expect(relatedTab).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("ArrowLeft");
+  await expect(configurationTab).toBeFocused();
+  await expect(configurationTab).toHaveAttribute("aria-selected", "true");
+
+  await page.evaluate(() => window.scrollTo(0, 300));
+  await expect.poll(() =>
+    page.evaluate(() => Math.abs(document.querySelector(".app-toolbar")?.getBoundingClientRect().top ?? Infinity))
+  ).toBeLessThanOrEqual(1);
+
+  const stickyTabs = await editor.locator(".resource-editor-tabs").evaluate(element => {
+    const box = element.getBoundingClientRect();
+    return {
+      top: box.top,
+      position: getComputedStyle(element).position
+    };
+  });
+  expect(stickyTabs.position).toBe("sticky");
+  expect(stickyTabs.top).toBeGreaterThanOrEqual(57);
+  expect(stickyTabs.top).toBeLessThanOrEqual(59);
+  await expect(configurationTab).toBeInViewport();
+  await expect(relatedTab).toBeInViewport();
+
+  await relatedTab.click();
+  await expect(relatedTab).toHaveAttribute("aria-selected", "true");
+  await expect.poll(() =>
+    page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)
+  ).toBe(true);
+});
+
+test("create and import routes render every authoring form as page content", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await mockWorkspace(page, true, { language: "zh-CN" });
+
+  const routes = [
+    { path: "/tasks/new", catalog: "tasks", heading: "新建任务" },
+    { path: "/datasets/new", catalog: "datasets", heading: "新建数据集" },
+    { path: "/solutions/new", catalog: "solutions", heading: "创建方案" },
+    { path: "/plans/new", catalog: "plans", heading: "新建评测计划" },
+    { path: "/schedules/new", catalog: "schedules", heading: "新建定时任务" },
+    {
+      path: "/solution-templates/new",
+      catalog: "solution-templates",
+      heading: "创建方案模板"
+    },
+    {
+      path: "/solution-templates/import",
+      catalog: "solution-templates",
+      heading: "导入方案模板"
+    },
+    {
+      path: "/evaluation-templates/new",
+      catalog: "evaluation-templates",
+      heading: "添加评测模板"
+    },
+    {
+      path: "/evaluation-templates/import",
+      catalog: "evaluation-templates",
+      heading: "导入评测模板"
+    }
+  ] as const;
+
+  for (const route of routes) {
+    await page.goto(route.path);
+    const editor = routedEditor(page);
+    await expect(
+      editor.getByRole("heading", { name: route.heading, exact: true })
+    ).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(routedCatalogLink(page, route.catalog)).toBeVisible();
+    const current = page
+      .getByRole("navigation", { name: "面包屑导航" })
+      .locator('strong[aria-current="page"]');
+    await expect(current).toHaveText(route.heading);
+    await expect.poll(() =>
+      page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)
+    ).toBe(true);
+    if (process.env.ROUTED_AUTHORING_ROUTE_EVIDENCE) {
+      await fs.mkdir(process.env.ROUTED_AUTHORING_ROUTE_EVIDENCE, {
+        recursive: true
+      });
+      const slug = route.path.replaceAll("/", "-").replace(/^-/, "");
+      await page.screenshot({
+        path: `${process.env.ROUTED_AUTHORING_ROUTE_EVIDENCE}/zh-CN-1440-${slug}.png`,
+        fullPage: true
+      });
+    }
+  }
+});

@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import fs from "node:fs/promises";
 
 import { mockSchedulesAndRunCatalog } from "./fixtures";
+import { routedEditor } from "./routed-editor";
 import {
   applyTableFilter,
   clearTableConditions,
@@ -16,7 +17,6 @@ const copy = {
     newSchedule: "新建定时任务",
     taskName: "任务名称",
     plan: "BenchmarkPlan",
-    choosePlan: "选择已保存的 Plan",
     save: "保存定时任务",
     nameRequired: "请填写任务名称。",
     planRequired: "请选择 BenchmarkPlan。",
@@ -40,6 +40,7 @@ const copy = {
     search: "搜索运行、Task 或评测计划",
     searchAccessible: "搜索运行",
     close: "关闭",
+    cancel: "取消",
     noMatch: "没有匹配的运行",
     createdDesc: "创建时间：最新在前",
     createdAsc: "创建时间：最早在前",
@@ -53,7 +54,6 @@ const copy = {
     newSchedule: "New scheduled task",
     taskName: "Task name",
     plan: "BenchmarkPlan",
-    choosePlan: "Choose a saved Plan",
     save: "Save scheduled task",
     nameRequired: "Enter a task name.",
     planRequired: "Choose a Benchmark Plan.",
@@ -77,6 +77,7 @@ const copy = {
     search: "Search Runs, Tasks, or Benchmark Plans",
     searchAccessible: "Search runs",
     close: "Close",
+    cancel: "Cancel",
     noMatch: "No matching runs",
     createdDesc: "Created: newest first",
     createdAsc: "Created: oldest first",
@@ -106,60 +107,111 @@ for (const language of ["zh-CN", "en"] as const) {
     await page.goto("/schedules");
     const catalogRows = page.locator(".resource-data-table tbody tr");
     await expect(catalogRows).toHaveCount(2);
-    await expect(page.getByRole("heading", { name: labels.scheduleCatalog })).toContainText(
-      labels.scheduleCatalog
-    );
+    await expect(
+      page.getByRole("region", { name: labels.scheduleCatalog, exact: true })
+    ).toBeVisible();
     await page.getByRole("button", { name: labels.newSchedule, exact: true }).first().click();
-    const dialog = page.getByRole("dialog");
-    await dialog.getByRole("button", { name: labels.save, exact: true }).click();
-    await expect(dialog.getByText(labels.nameRequired)).toBeVisible();
-    await expect(dialog.getByText(labels.planRequired)).toBeVisible();
-    await expect(dialog.getByLabel(labels.taskName, { exact: true })).toBeFocused();
+    const editor = routedEditor(page);
+    await editor.getByRole("button", { name: labels.save, exact: true }).click();
+    await expect(editor.getByText(labels.nameRequired)).toBeVisible();
+    await expect(editor.getByText(labels.planRequired)).toBeVisible();
+    await expect(editor.getByLabel(labels.taskName, { exact: true })).toBeFocused();
 
     const name = language === "en" ? "Nightly regression check" : "夜间回归检查";
-    await dialog.getByLabel(labels.taskName, { exact: true }).fill(name);
-    await dialog.getByRole("button", { name: labels.save, exact: true }).click();
-    await expect(dialog.getByText(labels.planRequired)).toBeVisible();
-    await expect(
-      dialog.getByRole("button", { name: new RegExp(labels.choosePlan) })
-    ).toBeFocused();
-    await dialog.getByRole("button", { name: new RegExp(labels.choosePlan) }).click();
+    await editor.getByLabel(labels.taskName, { exact: true }).fill(name);
+    await editor.getByRole("button", { name: labels.save, exact: true }).click();
+    await expect(editor.getByText(labels.planRequired)).toBeVisible();
+    const planCombo = editor
+      .locator('.library-combobox [data-slot="combobox-input"]')
+      .first();
+    await expect(planCombo).toBeFocused();
+    await editor
+      .locator('.library-combobox [data-slot="combobox-trigger"]')
+      .first()
+      .click();
     await page.getByRole("option", { name: new RegExp(labels.plan2) }).click();
-    await dialog.getByRole("button", { name: labels.save, exact: true }).click();
-    await expect(dialog).toContainText("schedule rejected by test");
-    await expect(dialog.getByLabel(labels.taskName, { exact: true })).toHaveValue(name);
-    await expect(dialog.getByRole("button", { name: labels.save, exact: true })).toBeEnabled();
-    await dialog.getByRole("button", { name: labels.save, exact: true }).click();
-    await expect(page).toHaveURL(/\/schedules\/schedule-3$/);
-    const createdDialog = page.getByRole("dialog", { name: labels.editSheet });
-    await expect(createdDialog).toContainText(name);
-    await expect(page.getByRole("dialog", { name: labels.newSchedule })).toBeHidden();
-    await expect.poll(() => dialogOpacity(createdDialog)).toBe(1);
+    await editor.getByRole("button", { name: labels.save, exact: true }).click();
+    await expect(editor).toContainText("schedule rejected by test");
+    await expect(editor.getByLabel(labels.taskName, { exact: true })).toHaveValue(name);
+    await expect(editor.getByRole("button", { name: labels.save, exact: true })).toBeEnabled();
+    await expect(page).toHaveURL(/\/schedules\/new$/);
+    await editor.getByRole("button", { name: labels.save, exact: true }).click();
+    await expect(page).toHaveURL(/\/schedules$/);
+    await expect(routedEditor(page)).toHaveCount(0);
+    await expect(catalogRows).toHaveCount(3);
+    await expect(catalogRows.filter({ hasText: name })).toHaveCount(1);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await saveEvidence(page, `schedule-editor-${language}.png`);
+    await saveEvidence(page, `schedule-save-created-${language}.png`);
+    await saveScheduleSaveEvidence(page, `create-${language}.json`, {
+      event: "create-success",
+      language,
+      route: new URL(page.url()).pathname,
+      editorCount: await routedEditor(page).count(),
+      rowCount: await catalogRows.count(),
+      createdName: name,
+      failedSaveStayedOnEditor: true
+    });
   });
 
   test(`schedule edit, run-now outcomes and disable ${language}`, async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await mockSchedulesAndRunCatalog(page, language);
+    let failUpdate = true;
+    await page.route("**/api/v1/regression-schedules/schedule-1", async (route) => {
+      if (route.request().method() === "PUT" && failUpdate) {
+        failUpdate = false;
+        return route.fulfill({
+          status: 422,
+          json: { error: { code: "invalid_regression_schedule", message: "schedule update rejected by test" } }
+        });
+      }
+      return route.fallback();
+    });
     await page.goto("/schedules");
     const rows = page.locator(".resource-data-table tbody tr");
     await expect(rows).toHaveCount(2);
     await page.getByRole("button", { name: `${labels.edit} 每日分类回归`, exact: true }).click();
-    const dialog = page.getByRole("dialog");
+    const editor = routedEditor(page);
     const editedName = language === "en" ? "Daily regression edited" : "每日回归已更新";
-    await dialog.getByLabel(labels.taskName, { exact: true }).fill(editedName);
+    await editor.getByLabel(labels.taskName, { exact: true }).fill(editedName);
+    const failedUpdateResponse = page.waitForResponse(
+      (response) =>
+        response.request().method() === "PUT" &&
+        new URL(response.url()).pathname === "/api/v1/regression-schedules/schedule-1"
+    );
+    await editor.getByRole("button", { name: labels.save, exact: true }).click();
+    expect((await failedUpdateResponse).status()).toBe(422);
+    await expect(editor).toContainText("schedule update rejected by test");
+    await expect(editor.getByLabel(labels.taskName, { exact: true })).toHaveValue(editedName);
+    await expect(page).toHaveURL(/\/schedules\/schedule-1$/);
+
     const updateResponse = page.waitForResponse(
       (response) =>
         response.request().method() === "PUT" &&
         new URL(response.url()).pathname === "/api/v1/regression-schedules/schedule-1"
     );
-    await dialog.getByRole("button", { name: labels.save, exact: true }).click();
+    await editor.getByRole("button", { name: labels.save, exact: true }).click();
     const update = await updateResponse;
     expect(update.request().postDataJSON()).toMatchObject({ plan_id: "plan-1", name: editedName });
-    await expect(dialog.getByRole("button", { name: labels.close, exact: true })).toBeEnabled();
-    await dialog.getByRole("button", { name: labels.close, exact: true }).click();
     await expect(page).toHaveURL(/\/schedules$/);
+    await expect(routedEditor(page)).toHaveCount(0);
+    await expect(rows.filter({ hasText: editedName })).toHaveCount(1);
+    await saveEvidence(page, `schedule-save-updated-${language}.png`);
+
+    await page.getByRole("button", { name: `${labels.edit} ${editedName}`, exact: true }).click();
+    const reopenedEditor = routedEditor(page);
+    await expect(reopenedEditor.getByRole("button", { name: labels.cancel, exact: true })).toBeEnabled();
+    await reopenedEditor.getByRole("button", { name: labels.cancel, exact: true }).click();
+    await expect(page).toHaveURL(/\/schedules$/);
+    await saveScheduleSaveEvidence(page, `update-${language}.json`, {
+      event: "update-success",
+      language,
+      route: new URL(page.url()).pathname,
+      editorCount: await routedEditor(page).count(),
+      updatedName: editedName,
+      pendingClearedAfterReturn: true
+    });
 
     const reusedRequest = page.waitForRequest(
       (request) =>
@@ -168,22 +220,16 @@ for (const language of ["zh-CN", "en"] as const) {
     );
     await page.getByRole("button", { name: runActionName(language, editedName), exact: true }).click();
     expect(new URL((await reusedRequest).url()).searchParams.get("force")).toBe("true");
-    await expect(page.getByRole("status")).toContainText(labels.reused);
+    await expect(page.getByRole("status").filter({ hasText: labels.reused })).toContainText(labels.reused);
 
     await page.getByRole("button", { name: runActionName(language, "每周质量检查"), exact: true }).click();
-    await expect(page.getByRole("status")).toContainText(labels.created);
+    await expect(page.getByRole("status").filter({ hasText: labels.created })).toContainText(labels.created);
     await page.getByRole("button", { name: `${labels.disable} 每周质量检查`, exact: true }).click();
-    await expect(page.getByRole("status")).toContainText(labels.disabled);
+    await expect(page.getByRole("status").filter({ hasText: labels.disabled })).toContainText(labels.disabled);
     await expect(rows.filter({ hasText: "每周质量检查" })).toContainText(labels.runDisabled);
     await expect(page.getByRole("button", { name: runActionName(language, "每周质量检查"), exact: true })).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await saveEvidence(page, `schedule-actions-${language}.png`);
-
-    await page.getByRole("button", { name: `${labels.edit} 每周质量检查`, exact: true }).click();
-    const escapeDialog = page.getByRole("dialog");
-    await escapeDialog.getByRole("button", { name: labels.close, exact: true }).focus();
-    await page.keyboard.press("Escape");
-    await expect(page).toHaveURL(/\/schedules$/);
   });
 
   for (const width of [1280, 1440, 1920]) {
@@ -245,13 +291,10 @@ for (const language of ["zh-CN", "en"] as const) {
       });
       const durationSort = durationHeader.locator('[data-slot="table-sort"]');
       await durationSort.click();
-      const durationDirection = await durationHeader.getAttribute("aria-sort");
-      await expectPlanOrder(
-        page,
-        durationDirection === "ascending"
-          ? [labels.plan1, labels.plan2, labels.unavailable, labels.noPlan]
-          : [labels.unavailable, labels.plan2, labels.plan1, labels.noPlan]
-      );
+      await expectPlanOrderForSort(page, durationHeader, {
+        ascending: [labels.plan1, labels.plan2, labels.unavailable, labels.noPlan],
+        descending: [labels.unavailable, labels.plan2, labels.plan1, labels.noPlan]
+      });
 
       await expect(page.locator(".resource-data-table thead")).toContainText(
         language === "en" ? /Benchmark plan/i : "评测计划"
@@ -270,18 +313,6 @@ function runActionName(language: "zh-CN" | "en", scheduleName: string) {
   return language === "zh-CN" ? `立即运行 ${scheduleName}` : `Run ${scheduleName} now`;
 }
 
-async function dialogOpacity(dialog: import("@playwright/test").Locator) {
-  return dialog.evaluate((element) => {
-    let node: HTMLElement | null = element as HTMLElement;
-    let opacity = 1;
-    while (node) {
-      opacity *= Number.parseFloat(getComputedStyle(node).opacity);
-      node = node.parentElement;
-    }
-    return Number(opacity.toFixed(2));
-  });
-}
-
 async function expectPlanOrder(
   page: import("@playwright/test").Page,
   expected: readonly string[]
@@ -290,8 +321,52 @@ async function expectPlanOrder(
   await expect.poll(async () => plans.allTextContents()).toEqual([...expected]);
 }
 
+async function expectPlanOrderForSort(
+  page: import("@playwright/test").Page,
+  header: import("@playwright/test").Locator,
+  expectedByDirection: Partial<
+    Record<"ascending" | "descending" | "none", readonly string[]>
+  >
+) {
+  const plans = page.locator(".resource-data-table tbody tr td:nth-child(8)");
+  await expect
+    .poll(async () => {
+      const direction = await header.getAttribute("aria-sort");
+      const current = await plans.allTextContents();
+      const expected = direction
+        ? expectedByDirection[direction as keyof typeof expectedByDirection]
+        : undefined;
+      const matches =
+        expected &&
+        expected.length === current.length &&
+        expected.every((label, index) => current[index] === label);
+      return matches ? direction : `${direction ?? "missing"}: ${current.join(" | ")}`;
+    })
+    .toMatch(/^(ascending|descending|none)$/);
+}
+
 async function saveEvidence(page: import("@playwright/test").Page, name: string) {
   const output = "../../acceptance/evidence/assets/schedules-and-run-sorting";
   await fs.mkdir(output, { recursive: true });
   await page.screenshot({ path: `${output}/${name}`, fullPage: true });
+}
+
+async function saveScheduleSaveEvidence(
+  page: import("@playwright/test").Page,
+  name: string,
+  data: Record<string, unknown>
+) {
+  const output = "../../acceptance/evidence/assets/sync-latest-sltable-native-search/schedule-save-return";
+  await fs.mkdir(output, { recursive: true });
+  await fs.writeFile(
+    `${output}/${name}`,
+    JSON.stringify(
+      {
+        viewport: page.viewportSize(),
+        ...data
+      },
+      null,
+      2
+    )
+  );
 }

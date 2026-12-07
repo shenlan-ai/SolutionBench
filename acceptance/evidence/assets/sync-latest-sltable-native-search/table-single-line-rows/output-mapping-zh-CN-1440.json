@@ -1,0 +1,25 @@
+{
+  "language": "zh-CN",
+  "width": 1440,
+  "tableCaption": "完整输出映射",
+  "externalHeadingCount": 0,
+  "externalHelpTriggerCount": 0,
+  "singleLineRows": {
+    "cells": 1,
+    "nonNowrapCells": 0,
+    "rowMetrics": [
+      {
+        "gridCenters": [
+          609,
+          609,
+          609
+        ],
+        "height": 60,
+        "valueCenters": [
+          609,
+          609
+        ]
+      }
+    ]
+  }
+}

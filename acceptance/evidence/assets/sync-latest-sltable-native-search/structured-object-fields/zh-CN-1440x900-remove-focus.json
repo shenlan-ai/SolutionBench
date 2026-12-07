@@ -1,0 +1,53 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "removeEvidence": {
+    "accessibleName": "移除 response_format.format",
+    "title": "移除 response_format.format",
+    "iconOnly": "true",
+    "variant": "ghost",
+    "labelPresent": false,
+    "iconPresent": true,
+    "iconRect": {
+      "x": 1343.40625,
+      "y": 443,
+      "width": 14,
+      "height": 14,
+      "top": 443,
+      "right": 1357.40625,
+      "bottom": 457,
+      "left": 1343.40625
+    },
+    "controlRect": {
+      "x": 1335.40625,
+      "y": 435,
+      "width": 30,
+      "height": 30,
+      "top": 435,
+      "right": 1365.40625,
+      "bottom": 465,
+      "left": 1335.40625
+    },
+    "rootRect": {
+      "x": 1334.40625,
+      "y": 434,
+      "width": 32,
+      "height": 32,
+      "top": 434,
+      "right": 1366.40625,
+      "bottom": 466,
+      "left": 1334.40625
+    },
+    "background": "rgba(0, 0, 0, 0)"
+  },
+  "focusEvidence": {
+    "rootBorderWidth": "1px",
+    "rootBorderColor": "oklab(0.795997 0.00003623 0.0000159559)",
+    "controlOutlineStyle": "none",
+    "controlOutlineWidth": "3px",
+    "controlOutlineOffset": "0px",
+    "focusVisible": "true"
+  }
+}

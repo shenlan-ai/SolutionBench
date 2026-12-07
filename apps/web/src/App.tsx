@@ -25,7 +25,7 @@ function ShenlanRoot({ children }: { children: React.ReactNode }) {
       locale={language === "en" ? "en-US" : "zh-CN"}
       className="shenlan-provider"
     >
-      {children}
+      <AlertProvider>{children}</AlertProvider>
     </SlProvider>
   );
 }

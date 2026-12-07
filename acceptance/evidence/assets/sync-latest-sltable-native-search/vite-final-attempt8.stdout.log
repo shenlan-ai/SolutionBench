@@ -1,0 +1,21 @@
+06:15:24 [vite] (client) Forced re-optimization of dependencies
+
+  VITE v7.3.6  ready in 383 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+  ➜  press h + enter to show help
+07:00:20 [vite] (client) hmr update /src/styles.css
+07:00:20 [vite] (client) hmr update /src/styles.css
+07:00:26 [vite] (client) hmr update /src/styles.css
+07:01:23 [vite] (client) hmr update /src/styles.css
+07:02:14 [vite] (client) hmr update /src/styles.css
+07:02:35 [vite] (client) hmr update /src/styles.css
+07:02:55 [vite] (client) hmr update /src/styles.css
+07:03:58 [vite] (client) hmr update /src/styles.css
+07:04:20 [vite] (client) hmr update /src/styles.css
+07:05:10 [vite] (client) hmr update /src/styles.css
+07:05:50 [vite] (client) hmr update /src/styles.css
+undefined
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command "vite" not found
+
+Did you mean "pnpm exec vite"?

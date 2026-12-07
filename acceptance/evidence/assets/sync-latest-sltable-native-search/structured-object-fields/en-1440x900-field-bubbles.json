@@ -1,0 +1,98 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "evidence": {
+    "surface": "bubble",
+    "bubbleCount": 1,
+    "bubbles": [
+      {
+        "name": "response_format.format",
+        "value": {
+          "x": 297.59375,
+          "y": 492.5,
+          "width": 1068.8125,
+          "height": 68,
+          "top": 492.5,
+          "right": 1366.40625,
+          "bottom": 560.5,
+          "left": 297.59375
+        },
+        "detail": null,
+        "control": {
+          "x": 590.578125,
+          "y": 493.5,
+          "width": 766.8125,
+          "height": 34,
+          "top": 493.5,
+          "right": 1357.390625,
+          "bottom": 527.5,
+          "left": 590.578125
+        }
+      }
+    ],
+    "violations": [],
+    "root": {
+      "x": 281.59375,
+      "y": 424.5,
+      "width": 1100.8125,
+      "height": 192,
+      "top": 424.5,
+      "right": 1382.40625,
+      "bottom": 616.5,
+      "left": 281.59375
+    },
+    "pageOverflow": 0
+  },
+  "removeAction": {
+    "accessibleName": "Remove response_format.format",
+    "title": "Remove response_format.format",
+    "iconOnly": "true",
+    "variant": "ghost",
+    "labelPresent": false,
+    "iconPresent": true,
+    "iconRect": {
+      "x": 1343.40625,
+      "y": 443,
+      "width": 14,
+      "height": 14,
+      "top": 443,
+      "right": 1357.40625,
+      "bottom": 457,
+      "left": 1343.40625
+    },
+    "controlRect": {
+      "x": 1335.40625,
+      "y": 435,
+      "width": 30,
+      "height": 30,
+      "top": 435,
+      "right": 1365.40625,
+      "bottom": 465,
+      "left": 1335.40625
+    },
+    "rootRect": {
+      "x": 1334.40625,
+      "y": 434,
+      "width": 32,
+      "height": 32,
+      "top": 434,
+      "right": 1366.40625,
+      "bottom": 466,
+      "left": 1334.40625
+    },
+    "background": "rgba(0, 0, 0, 0)"
+  },
+  "removeFocus": {
+    "rootBorderWidth": "1px",
+    "rootBorderColor": "oklab(0.859083 0.0000391006 0.0000172257)",
+    "controlOutlineStyle": "none",
+    "controlOutlineWidth": "3px",
+    "controlOutlineOffset": "0px",
+    "focusVisible": "true"
+  },
+  "responseFormat": {
+    "format": true
+  }
+}

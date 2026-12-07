@@ -1,0 +1,23 @@
+{
+  "language": "zh-CN",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "copyLabel": "复制评测方法 1",
+  "deleteLabel": "移除评测方法 1",
+  "copyBox": {
+    "x": 1315.40625,
+    "y": 572.2999877929688,
+    "width": 30,
+    "height": 30
+  },
+  "deleteBox": {
+    "x": 1351.40625,
+    "y": 572.2999877929688,
+    "width": 30,
+    "height": 30
+  },
+  "overflow": 0,
+  "copyText": ""
+}

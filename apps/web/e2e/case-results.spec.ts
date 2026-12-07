@@ -38,7 +38,11 @@ for (const { language, width } of [{ language: "zh-CN", width: 1440 }, { languag
     await expect(table).not.toContainText("internal-case-id-hidden");
     await expect(table.getByRole("columnheader")).toHaveText(language === "en" ? ["No.", "Status", "Output or error", "Latency"] : ["序号", "状态", "输出或错误", "延迟"]);
     await expect(table).toContainText("0 ms");
-    expect(await table.locator("th, td").evaluateAll(cells => cells.every(cell => getComputedStyle(cell).textAlign === "center"))).toBe(true);
+    expect(
+      await table.locator("th, td").evaluateAll(cells => [
+        ...new Set(cells.map(cell => getComputedStyle(cell).textAlign))
+      ])
+    ).toEqual(["left"]);
     const scrollContainer = table.locator('[data-slot="table-scroller"]');
     await expect(scrollContainer).toHaveCSS("overflow-x", "auto");
     expect(await table.locator("th").evaluateAll(cells => cells.every(cell => cell.getBoundingClientRect().width >= 70))).toBe(true);
@@ -80,7 +84,8 @@ for (const { language, width } of [{ language: "zh-CN", width: 1440 }, { languag
     await expect(table.locator("tbody tr")).toHaveCount(1);
     await clearTableConditions(table, labels);
     await searchTable(table, labels, "no matching case result");
-    await expect(page.getByText(language === "en" ? "No matching case results" : "没有符合条件的个案结果", { exact: true })).toBeVisible();
+    const noResults = page.getByText(language === "en" ? "No matching case results" : "没有符合条件的个案结果", { exact: true });
+    await expect(noResults).toBeVisible();
     listState = "error";
     await page.reload();
     await casesTab.click();

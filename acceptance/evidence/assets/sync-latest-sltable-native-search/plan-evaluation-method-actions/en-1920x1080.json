@@ -1,0 +1,23 @@
+{
+  "language": "en",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "copyLabel": "Duplicate evaluation method 1",
+  "deleteLabel": "Remove evaluation method 1",
+  "copyBox": {
+    "x": 1665,
+    "y": 572.95068359375,
+    "width": 30,
+    "height": 30
+  },
+  "deleteBox": {
+    "x": 1701,
+    "y": 572.95068359375,
+    "width": 30,
+    "height": 30
+  },
+  "overflow": 0,
+  "copyText": ""
+}

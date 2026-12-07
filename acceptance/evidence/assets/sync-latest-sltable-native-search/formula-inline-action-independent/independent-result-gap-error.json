@@ -1,0 +1,39 @@
+{
+  "browser": {
+    "version": "153.0.8010.12"
+  },
+  "errors": [],
+  "contrast": {
+    "errorPrompt": {
+      "title": {
+        "text": "错误",
+        "color": "rgb(159, 52, 44)",
+        "effectiveBg": "rgb(251, 233, 231)",
+        "ratio": 5.97,
+        "fontSize": "13px",
+        "fontWeight": "620"
+      },
+      "description": {
+        "text": "Expected property name or '}' in JSON at position 2 (line 1 column 3)",
+        "color": "rgb(159, 52, 44)",
+        "effectiveBg": "rgb(251, 233, 231)",
+        "ratio": 5.97,
+        "fontSize": "13px",
+        "fontWeight": "400"
+      },
+      "alertBg": "rgb(251, 233, 231)",
+      "alertColor": "rgb(159, 52, 44)",
+      "alertRect": {
+        "x": 71.921875,
+        "y": 575.015625,
+        "width": 672,
+        "height": 94.6875
+      },
+      "overflowX": 0
+    }
+  },
+  "dialog": {
+    "errorText": "错误\nExpected property name or '}' in JSON at position 2 (line 1 column 3)",
+    "pageOverflowX": 0
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "browser": "Chromium",
+  "states": {
+    "disabledAfterExit": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderStyle": "none",
+      "borderWidth": 0,
+      "disabled": true,
+      "hover": false,
+      "hovered": false,
+      "pressed": false,
+      "visualBackground": "rgba(0, 0, 0, 0)",
+      "visualColor": "color(srgb 0.135294 0.135294 0.135294)"
+    },
+    "disabledHover": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderStyle": "none",
+      "borderWidth": 0,
+      "disabled": true,
+      "hover": true,
+      "hovered": false,
+      "pressed": false,
+      "visualBackground": "rgba(0, 0, 0, 0)",
+      "visualColor": "color(srgb 0.135294 0.135294 0.135294)"
+    },
+    "disabledRest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderStyle": "none",
+      "borderWidth": 0,
+      "disabled": true,
+      "hover": false,
+      "hovered": false,
+      "pressed": false,
+      "visualBackground": "rgba(0, 0, 0, 0)",
+      "visualColor": "color(srgb 0.135294 0.135294 0.135294)"
+    },
+    "enabledHover": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderStyle": "none",
+      "borderWidth": 0,
+      "disabled": false,
+      "hover": true,
+      "hovered": true,
+      "pressed": false,
+      "visualBackground": "rgb(245, 245, 245)",
+      "visualColor": "rgb(10, 10, 10)"
+    },
+    "enabledRest": {
+      "background": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderStyle": "none",
+      "borderWidth": 0,
+      "disabled": false,
+      "hover": false,
+      "hovered": false,
+      "pressed": false,
+      "visualBackground": "rgba(0, 0, 0, 0)",
+      "visualColor": "rgb(10, 10, 10)"
+    }
+  },
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  }
+}

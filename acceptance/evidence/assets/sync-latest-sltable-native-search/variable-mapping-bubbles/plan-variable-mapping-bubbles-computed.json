@@ -1,0 +1,56 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "count": 2,
+    "tableCount": 0,
+    "bubbleStructure": [
+      true,
+      true
+    ],
+    "widths": [
+      919.625,
+      919.625
+    ],
+    "lockCount": 0,
+    "documentOverflow": 0
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "count": 2,
+    "tableCount": 0,
+    "bubbleStructure": [
+      true,
+      true
+    ],
+    "widths": [
+      1066.8125,
+      1066.8125
+    ],
+    "lockCount": 0,
+    "documentOverflow": 0
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "count": 2,
+    "tableCount": 0,
+    "bubbleStructure": [
+      true,
+      true
+    ],
+    "widths": [
+      1286,
+      1286
+    ],
+    "lockCount": 0,
+    "documentOverflow": 0
+  }
+]

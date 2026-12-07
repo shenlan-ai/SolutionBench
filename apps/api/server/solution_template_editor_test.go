@@ -3,6 +3,7 @@ package server
 import (
 	"net/http"
 	"reflect"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -64,4 +65,33 @@ func TestEditableSolutionTemplateRevisions(t *testing.T) {
 		t.Fatal("old definition changed")
 	}
 	getJSON(t, base+"/solution-templates/editable-template?version=4", http.StatusNotFound)
+}
+
+func TestSolutionTemplateAPIGeneratesMissingID(t *testing.T) {
+	t.Parallel()
+	api := newTestAPI(t)
+	defer api.server.Close()
+	base := api.server.URL + "/api/v1"
+	body := map[string]any{
+		"version": "1", "name": "Generated template",
+		"manifest": map[string]any{
+			"api_version": "solutionbench/v1", "kind": "Solution", "name": "{{name}}", "version": "1",
+			"provider": "http", "task": map[string]any{"id": "placeholder", "version": "1"},
+			"mapping": map[string]any{
+				"version": "solutionbench/mapping/v1",
+				"input":   map[string]any{"input": "$.case.input"},
+				"output":  map[string]any{"output": "$.response.output"},
+			},
+			"config": map[string]any{"url": "https://example.test"},
+		},
+	}
+	created := postJSON(t, base+"/solution-templates", body, http.StatusCreated)
+	id, _ := created["id"].(string)
+	if !regexp.MustCompile(`^template-[0-9]+$`).MatchString(id) {
+		t.Fatalf("generated ID = %q", id)
+	}
+	fetched := getJSON(t, base+"/solution-templates/"+id+"?version=1", http.StatusOK)
+	if fetched["id"] != id || fetched["name"] != "Generated template" {
+		t.Fatalf("generated template = %#v", fetched)
+	}
 }

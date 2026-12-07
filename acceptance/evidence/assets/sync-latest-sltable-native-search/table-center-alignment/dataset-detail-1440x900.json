@@ -1,0 +1,19 @@
+{
+  "browser": "Chromium",
+  "route": "/datasets/dataset_1497d052-2967-45a8-b038-8637f7793574",
+  "tableCount": 1,
+  "observations": [
+    {
+      "caption": "Dataset version cases",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 6,
+      "dataCells": 18
+    }
+  ],
+  "documentOverflow": 0
+}

@@ -8,7 +8,8 @@ import {
   type SlBadgeProps,
   type SlCheckboxProps,
   type SlSheetProps,
-  type SlTabItem
+  type SlTabItem,
+  useSlFieldContext
 } from "@shenlan/ui";
 import {
   Children,
@@ -151,6 +152,7 @@ export const Input = forwardRef<HTMLInputElement, CompatInputProps>(function Inp
 ) {
   const inputRef = useRef<HTMLInputElement>(null);
   const fieldLabel = useFieldLabel();
+  const field = useSlFieldContext();
   const invalid = ariaInvalid === true || ariaInvalid === "true";
   useImperativeHandle(forwardedRef, () => inputRef.current as HTMLInputElement);
   const accessibleLabel =
@@ -165,6 +167,8 @@ export const Input = forwardRef<HTMLInputElement, CompatInputProps>(function Inp
     const node = inputRef.current;
     if (!node) return;
     node.setAttribute("aria-label", accessibleLabel);
+    if (field?.labelId) node.setAttribute("aria-labelledby", field.labelId);
+    else node.removeAttribute("aria-labelledby");
     node.required = Boolean(required);
     if (inputMode) node.inputMode = inputMode;
     if (min !== undefined) node.min = String(min);
@@ -181,6 +185,7 @@ export const Input = forwardRef<HTMLInputElement, CompatInputProps>(function Inp
     accessibleLabel,
     dataEditorError,
     dataRequiredMessage,
+    field?.labelId,
     inputMode,
     invalid,
     max,
@@ -200,14 +205,20 @@ export const Input = forwardRef<HTMLInputElement, CompatInputProps>(function Inp
       {...(defaultValue !== undefined ? { defaultValue: String(defaultValue) } : {})}
       {...(placeholder !== undefined ? { placeholder } : {})}
       {...(type !== undefined ? { type: normalizeInputType(type) } : {})}
-      required={false}
-      disabled={Boolean(disabled)}
+      required={Boolean(required || field?.required)}
+      disabled={Boolean(disabled || field?.disabled)}
       readOnly={Boolean(readOnly)}
-      invalid={false}
+      invalid={Boolean(invalid || field?.invalid)}
       autoFocus={autoFocus}
       {...(name !== undefined ? { name } : {})}
-      {...(id !== undefined ? { inputId: id } : {})}
-      {...(ariaDescribedBy !== undefined ? { "aria-describedby": ariaDescribedBy } : {})}
+      inputId={field?.controlId ?? id}
+      {...((ariaDescribedBy || field?.descriptionId || field?.errorId)
+        ? {
+            "aria-describedby": [ariaDescribedBy, field?.descriptionId, field?.errorId]
+              .filter(Boolean)
+              .join(" ")
+          }
+        : {})}
       onValueChange={next => {
         const target =
           inputRef.current ??
@@ -282,6 +293,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, CompatTextareaProps>(
   ) {
     const textareaRef = useRef<HTMLTextAreaElement>(null);
     const fieldLabel = useFieldLabel();
+    const field = useSlFieldContext();
     const invalid = ariaInvalid === true || ariaInvalid === "true";
     useImperativeHandle(forwardedRef, () => textareaRef.current as HTMLTextAreaElement);
     const accessibleLabel =
@@ -295,6 +307,8 @@ export const Textarea = forwardRef<HTMLTextAreaElement, CompatTextareaProps>(
       const node = textareaRef.current;
       if (!node) return;
       node.setAttribute("aria-label", accessibleLabel);
+      if (field?.labelId) node.setAttribute("aria-labelledby", field.labelId);
+      else node.removeAttribute("aria-labelledby");
       node.required = Boolean(required);
       node.wrap = wrap;
       if (spellCheck !== undefined) {
@@ -308,6 +322,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, CompatTextareaProps>(
       accessibleLabel,
       autoFocus,
       dataEditorError,
+      field?.labelId,
       invalid,
       required,
       spellCheck,
@@ -324,13 +339,19 @@ export const Textarea = forwardRef<HTMLTextAreaElement, CompatTextareaProps>(
         {...(defaultValue !== undefined ? { defaultValue: String(defaultValue) } : {})}
         {...(placeholder !== undefined ? { placeholder } : {})}
         rows={rows}
-        required={false}
-        disabled={Boolean(disabled)}
+        required={Boolean(required || field?.required)}
+        disabled={Boolean(disabled || field?.disabled)}
         readOnly={Boolean(readOnly)}
-        invalid={false}
+        invalid={Boolean(invalid || field?.invalid)}
         {...(name !== undefined ? { name } : {})}
-        {...(id !== undefined ? { inputId: id } : {})}
-        {...(ariaDescribedBy !== undefined ? { "aria-describedby": ariaDescribedBy } : {})}
+        inputId={field?.controlId ?? id}
+        {...((ariaDescribedBy || field?.descriptionId || field?.errorId)
+          ? {
+              "aria-describedby": [ariaDescribedBy, field?.descriptionId, field?.errorId]
+                .filter(Boolean)
+                .join(" ")
+            }
+          : {})}
         onValueChange={next => {
           const target =
             textareaRef.current ??
@@ -579,12 +600,10 @@ export function Sheet({
           label: returnFocus.getAttribute("aria-label")
         }
       : captured;
-    const fallbackStartedAt = performance.now();
     return restoreFocusAfterOverlay({
       target: target?.element ?? null,
       overlay: () => null,
-      fallback: () =>
-        resolveSheetReturnFocus(target, performance.now() - fallbackStartedAt >= 1_000),
+      fallback: () => resolveSheetReturnFocus(target),
       stableFrames: 60,
       maxFrames: 120,
       guardMs: 1000

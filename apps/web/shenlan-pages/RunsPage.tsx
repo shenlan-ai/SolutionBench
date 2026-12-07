@@ -19,7 +19,7 @@ import { solutionDisplayName } from "../labels";
 import { ResultsWorkspace } from "../ResultsWorkspace";
 import type { Run, RunStatus } from "../types";
 import { Button, formatDate, LoadingState, StatusBadge } from "../ui";
-import { HeaderCount, PageHeader, SelectionActionBar, WorkbenchSection } from "../workbench";
+import { HeaderCount, PageHeader, SelectionActionBar, TableCatalog } from "../workbench";
 import { useWorkspaceData } from "../WorkspaceContext";
 import { executionDuration, executionSuccessRate, runDuration } from "../runStatistics";
 import {
@@ -101,7 +101,7 @@ export function RunsPage({ selectedId }: { selectedId?: string }) {
           </Button>
         }
       />
-      <WorkbenchSection title={t("运行记录")}>
+      <TableCatalog label={t("运行记录")} className="run-records-table">
         <SelectionActionBar visible={selectedRuns.length > 0}>
             <span>{t("已选择 {count} 项", { count: selectedRuns.length })}</span>
             <div className="selection-bar-actions">
@@ -123,13 +123,13 @@ export function RunsPage({ selectedId }: { selectedId?: string }) {
             </div>
           </div>
         ) : (
-          <div className="resource-table-shell run-records-table">
-            <ResourceTable
+          <ResourceTable
               items={runs}
               rowKey={(run) => run.id}
               onOpen={openRun}
               selectedKeys={selectedKeys}
               onSelectedKeysChange={setSelectedKeys}
+              title={t("运行记录")}
               selectAllLabel={t("选择全部运行")}
               selectRowLabel={(run) => t("选择运行 {name}", { name: run.id })}
               openRowLabel={(run) =>
@@ -185,14 +185,12 @@ export function RunsPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "success-rate",
                   header: t("执行成功率"),
-                  headerHelp: t("系统统计：成功个案数 ÷ 已完成个案数，与回答正确率和自定义指标无关；重试后最终成功计为成功，待处理个案不计入分母。"),
                   sortValue: run => run.summary.execution?.success_rate ?? null,
                   cell: (run) => executionSuccessRate(run.summary.execution?.success_rate)
                 },
                 {
                   id: "latency-mean",
                   header: t("平均调用耗时"),
-                  headerHelp: t("已完成个案调用耗时的平均值，包含失败，不包含排队时间。"),
                   sortValue: run => run.summary.execution?.latency_mean_ms ?? null,
                   cell: (run) => executionDuration(run.summary.execution?.latency_mean_ms)
                 },
@@ -205,7 +203,6 @@ export function RunsPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "duration",
                   header: t("运行耗时"),
-                  headerHelp: t("本次运行开始到结束的时间，包含执行期间等待和指标计算，不包含开始前排队；运行未结束时暂不显示。"),
                   sortValue: run => runDurationSortValue(run),
                   cell: (run) => runDuration(run)
                 },
@@ -235,22 +232,19 @@ export function RunsPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "status",
                   header: t("运行状态"),
-                  headerHelp: t("运行状态描述执行流程。已完成不代表所有调用成功；调用结果以执行成功率和成功/失败数为准。"),
                   sortValue: run => run.status,
                   cell: (run) => <StatusBadge status={run.status} />
                 },
                 {
                   id: "created",
                   header: t("创建时间"),
-                  align: "right",
                   sortValue: run => run.created_at,
                   cell: (run) => formatDate(run.created_at)
                 }
               ]}
-            />
-          </div>
+          />
         )}
-      </WorkbenchSection>
+      </TableCatalog>
 
       <Sheet
         open={Boolean(selectedId ?? params.runId)}

@@ -1,0 +1,32 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollY": 600,
+  "scrollHeight": 2064,
+  "railBefore": {
+    "x": 0,
+    "y": 0,
+    "width": 224,
+    "height": 900
+  },
+  "railAfter": {
+    "x": 0,
+    "y": 0,
+    "width": 224,
+    "height": 900
+  },
+  "headingBefore": {
+    "x": 281.59375,
+    "y": 109.24314880371094,
+    "width": 128,
+    "height": 37.75
+  },
+  "headingAfter": {
+    "x": 281.59375,
+    "y": -493.509521484375,
+    "width": 128,
+    "height": 37.75
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "openai-compatible-chat",
+  "name": "OpenAI Compatible Chat",
+  "version": "3",
+  "parameters": [
+    {
+      "name": "name",
+      "description": "Solution instance name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "endpoint",
+      "description": "Endpoint",
+      "type": "string",
+      "required": true,
+      "advanced": false,
+      "default": "https://api.example/v1"
+    },
+    {
+      "name": "temperature",
+      "description": "Sampling",
+      "type": "number",
+      "required": false,
+      "advanced": true,
+      "default": 0
+    }
+  ],
+  "manifest": {
+    "provider": "openai-compatible",
+    "name": "{{name}}",
+    "config": {
+      "base_url": "{{endpoint}}",
+      "temperature": "{{temperature}}"
+    }
+  }
+}

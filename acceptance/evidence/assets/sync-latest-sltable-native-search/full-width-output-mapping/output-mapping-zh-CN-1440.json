@@ -1,0 +1,32 @@
+{
+  "language": "zh-CN",
+  "width": 1440,
+  "tableCaption": "完整输出映射",
+  "externalHeadingCount": 0,
+  "externalHelpTriggerCount": 0,
+  "singleLineRows": {
+    "cells": 4,
+    "headers": [
+      "任务输出字段",
+      "响应路径或表达式",
+      "字段缺失时省略",
+      "操作"
+    ],
+    "nonNowrapCells": 0,
+    "rowMetrics": [
+      {
+        "cellCount": 4,
+        "height": 60
+      }
+    ]
+  },
+  "fullRowWidth": {
+    "formGrid": 1100.8125,
+    "mapping": 1100.8125,
+    "table": 1100.8125,
+    "scalar": 448,
+    "scalarBottom": 573.7850341796875,
+    "mappingTop": 591.7850341796875,
+    "parentClass": "parameter-grid"
+  }
+}

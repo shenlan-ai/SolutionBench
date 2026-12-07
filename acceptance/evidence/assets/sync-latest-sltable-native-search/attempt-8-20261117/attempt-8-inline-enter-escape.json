@@ -1,0 +1,31 @@
+{
+  "errors": [],
+  "afterEnter": {
+    "inputCount": 0,
+    "buttons": [
+      {
+        "label": "编辑: 字段名称",
+        "rect": {
+          "x": 858.859375,
+          "y": 729.765625,
+          "width": 30,
+          "height": 30,
+          "top": 729.765625,
+          "right": 888.859375,
+          "bottom": 759.765625,
+          "left": 858.859375
+        }
+      }
+    ],
+    "text": "字段名称label_enter",
+    "active": {
+      "tag": "BUTTON",
+      "label": "编辑: 字段名称",
+      "text": ""
+    }
+  },
+  "afterEscape": {
+    "inputCount": 0,
+    "text": "字段名称label_enter"
+  }
+}

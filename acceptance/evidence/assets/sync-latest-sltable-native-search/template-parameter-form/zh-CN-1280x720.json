@@ -1,0 +1,101 @@
+{
+  "language": "zh-CN",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "bubbleCount": 2,
+  "defaultOpen": true,
+  "independentCollapse": true,
+  "draftRestored": true,
+  "duplicateNameInvalid": true,
+  "addAutoFocus": true,
+  "keyboardReorder": true,
+  "deleteAddedParameter": true,
+  "outerTableCount": 0,
+  "overflow": 0,
+  "contrast": {
+    "open": 6.385487353255615,
+    "collapsed": 6.385487353255615
+  },
+  "pointerFocus": {
+    "modality": "pointer",
+    "activeTag": "BUTTON",
+    "activeClass": "_button_vrq0u_70",
+    "focusVisible": false,
+    "focusVisibleData": false,
+    "outlineWidth": "3px",
+    "outlineStyle": "none",
+    "boxShadow": "none",
+    "decorated": true
+  },
+  "keyboardFocus": {
+    "modality": "keyboard",
+    "activeTag": "BUTTON",
+    "activeClass": "_button_vrq0u_70",
+    "focusVisible": true,
+    "focusVisibleData": true,
+    "outlineWidth": "3px",
+    "outlineStyle": "none",
+    "boxShadow": "none",
+    "decorated": true
+  },
+  "expanded": {
+    "builtin": {
+      "state": "open",
+      "title": "name方案实例名称必填",
+      "borderTopWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px",
+      "borderLeftWidth": "1px",
+      "borderColor": "rgb(229, 229, 229)",
+      "borderRadius": "10px",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px",
+      "headingBorderBottomWidth": "1px",
+      "bodyHidden": false
+    },
+    "base": {
+      "state": "open",
+      "title": "参数名称temperature",
+      "borderTopWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px",
+      "borderLeftWidth": "1px",
+      "borderColor": "rgb(229, 229, 229)",
+      "borderRadius": "10px",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px",
+      "headingBorderBottomWidth": "1px",
+      "bodyHidden": false
+    },
+    "temperature": {
+      "state": "open",
+      "title": "参数名称base_url",
+      "borderTopWidth": "1px",
+      "borderRightWidth": "1px",
+      "borderBottomWidth": "1px",
+      "borderLeftWidth": "1px",
+      "borderColor": "rgb(229, 229, 229)",
+      "borderRadius": "10px",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px",
+      "headingBorderBottomWidth": "1px",
+      "bodyHidden": false
+    }
+  },
+  "collapsed": {
+    "state": "closed",
+    "title": "参数名称base_url",
+    "borderTopWidth": "1px",
+    "borderRightWidth": "1px",
+    "borderBottomWidth": "1px",
+    "borderLeftWidth": "1px",
+    "borderColor": "rgb(229, 229, 229)",
+    "borderRadius": "10px",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px",
+    "headingBorderBottomWidth": "0px",
+    "bodyHidden": true
+  }
+}

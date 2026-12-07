@@ -3,10 +3,22 @@ import { expect, type Locator } from "@playwright/test";
 export async function expectReadableText(root: Locator) {
   const entries = await root.evaluate((element) => {
     type Color = [number, number, number, number];
+    const canvas = document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) throw new Error("Canvas color parsing is unavailable");
+
     const parse = (value: string): Color => {
-      const channels = value.match(/[\d.]+/g)?.map(Number);
-      if (!channels || channels.length < 3) throw new Error(`Unsupported color: ${value}`);
-      return [channels[0], channels[1], channels[2], channels[3] ?? 1];
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = value;
+      context.fillRect(0, 0, 1, 1);
+      const channels = context.getImageData(0, 0, 1, 1).data;
+      return [channels[0], channels[1], channels[2], channels[3] / 255];
+    };
+    const withOpacity = (color: Color, opacity: number): Color => {
+      const alpha = color[3] * opacity;
+      return alpha ? [color[0], color[1], color[2], alpha] : [0, 0, 0, 0];
     };
     const over = (front: Color, back: Color): Color => {
       const alpha = front[3] + back[3] * (1 - front[3]);
@@ -22,20 +34,47 @@ export async function expectReadableText(root: Locator) {
       .reduce((sum, channel, index) => sum + channel * [0.2126, 0.7152, 0.0722][index], 0);
 
     const inspect = (node: Element, text: string, color: string) => {
-      let foreground = parse(color);
-      let background: Color = [0, 0, 0, 0];
+      const layers: { color: Color; opacity: number }[] = [];
+      let opacity = 1;
       for (let ancestor: Element | null = node; ancestor; ancestor = ancestor.parentElement) {
         const style = getComputedStyle(ancestor);
-        const layer = parse(style.backgroundColor);
-        foreground = over(foreground, layer);
-        background = over(background, layer);
-        foreground[3] *= Number(style.opacity);
-        background[3] *= Number(style.opacity);
+        const layerOpacity = Number(style.opacity);
+        layers.push({ color: parse(style.backgroundColor), opacity: layerOpacity });
+        opacity *= layerOpacity;
       }
-      foreground = over(foreground, [255, 255, 255, 1]);
-      background = over(background, [255, 255, 255, 1]);
+      const textRects = [...node.getClientRects()];
+      let background: Color = [255, 255, 255, 1];
+      for (const layer of layers.reverse()) {
+        background = over(withOpacity(layer.color, layer.opacity), background);
+      }
+      const selectionIndicator = node
+        .closest('[data-slot="sidebar-item"][aria-current="page"]')
+        ?.closest('[data-slot="sidebar-nav"]')
+        ?.querySelector<HTMLElement>(
+          '[data-slot="sidebar-selection-indicator"][data-visible="true"]'
+        );
+      const indicatorRect = selectionIndicator?.getBoundingClientRect();
+      if (
+        selectionIndicator &&
+        indicatorRect &&
+        textRects.some(
+          rect =>
+            Math.min(rect.right, indicatorRect.right) > Math.max(rect.left, indicatorRect.left) &&
+            Math.min(rect.bottom, indicatorRect.bottom) > Math.max(rect.top, indicatorRect.top)
+        )
+      ) {
+        const indicatorStyle = getComputedStyle(selectionIndicator);
+        background = over(
+          withOpacity(
+            parse(indicatorStyle.backgroundColor),
+            Number(indicatorStyle.opacity)
+          ),
+          background
+        );
+      }
+      const foreground = over(withOpacity(parse(color), opacity), background);
       const front = luminance(foreground), back = luminance(background);
-      const rects = [...node.getClientRects()].map(rect => ({
+      const rects = textRects.map(rect => ({
         width: rect.width,
         height: rect.height,
         top: rect.top,

@@ -2,6 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { mockWorkspace } from "./fixtures";
+import { routedCatalogLink, routedEditor } from "./routed-editor";
 import {
   clearTableConditions,
   clearTableSearch,
@@ -49,16 +50,26 @@ const summaryRow = (page: Page, name: string) => rows(page).filter({ has: page.l
 
 for (const language of ["zh-CN", "en"] as const) {
   for (const width of [1280, 1440, 1920]) {
-    test(`catalog layout, keyboard and tooltip ${language} ${width}`, async ({ page }) => {
+    test(`catalog layout and keyboard ${language} ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       if (width === 1280) await page.emulateMedia({ reducedMotion: "reduce" });
       const state = await setup(page, language);
       const en = language === "en";
       const labels = tableLabels[language];
       await page.goto("/datasets");
-      const heading = page.getByRole("heading", { name: en ? "Dataset catalog" : "数据集目录", exact: true });
+      const catalogRegion = page.getByRole("region", {
+        name: en ? "Dataset catalog" : "数据集目录",
+        exact: true
+      });
+      const pageHeading = page.getByRole("heading", {
+        level: 1,
+        name: en ? "Datasets and versions" : "数据集与版本",
+        exact: true
+      });
       const dataTable = page.locator(".dataset-catalog .resource-data-table");
-      await expect(heading).toBeVisible();
+      await expect(catalogRegion).toBeVisible();
+      await expect(pageHeading).toBeVisible();
+      await expect(catalogRegion.locator("h2")).toHaveCount(0);
       await expect(rows(page)).toHaveCount(4);
       await expect(summaryRow(page, "分类回归集").locator(".dataset-catalog-count")).toHaveText("12");
       const search = await searchTable(dataTable, labels, "  iNVOICE ");
@@ -84,19 +95,11 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.locator(".dataset-catalog").evaluate(section => {
         section.setAttribute("data-row-replays", "0");
       });
-      const help = page.getByRole("button", { name: en ? "Help: Latest version" : "帮助：最新版本", exact: true });
+      await expect(page.locator('[data-slot="table-head"] .help-tooltip-trigger')).toHaveCount(0);
       await openTableSearch(dataTable, labels);
-      await help.focus();
-      await expect(help).toBeFocused();
-      const helpCard = page.getByRole("tooltip");
-      await expect(helpCard).toContainText(en ? "highest version number" : "版本号最大");
       await expect(page.locator(".dataset-catalog")).toHaveAttribute("data-row-replays", "0");
-      await page.screenshot({ path: `${evidence}/tooltip-${language}-${width}.png` });
-      await page.keyboard.press("Escape");
-      await expect(help).toBeFocused();
-      await expect(helpCard).toBeHidden();
       const style = await page.locator(".dataset-catalog").evaluate(section => {
-        const heading = section.querySelector("h2")!;
+        const heading = section.ownerDocument.querySelector("h1")!;
         const input = section.querySelector("input[type=search]")!;
         const th = section.querySelector("th.dataset-catalog-name")!;
         const td = section.querySelector("td.dataset-catalog-name")!;
@@ -105,19 +108,29 @@ for (const language of ["zh-CN", "en"] as const) {
         return {
           heading: css(heading), header: css(th), cell: css(td), searchWidth: input.closest('[data-slot="table-search"]')!.getBoundingClientRect().width,
           tableWidth: section.querySelector("table")!.getBoundingClientRect().width,
-          question: { icon: icon.getBoundingClientRect().width, target: icon.closest("button")!.getBoundingClientRect().width },
+          headerHelpCount: section.querySelectorAll('[data-slot="table-head"] .help-tooltip-trigger').length,
           overflow: document.documentElement.scrollWidth > innerWidth,
-          centered: [...section.querySelectorAll("th,td")].every(el => getComputedStyle(el).textAlign === "center"),
+          alignments: [...section.querySelectorAll("th,td")].map(el => ({
+            align: getComputedStyle(el).textAlign,
+            column: el.getAttribute("data-column-id"),
+            tag: el.tagName
+          })),
           namesUnclipped: [...section.querySelectorAll<HTMLElement>(".resource-cell-primary")].every(el => el.scrollWidth <= el.clientWidth + 1 && el.scrollHeight <= el.clientHeight + 1),
           animations: [...section.querySelectorAll("tbody tr")].map(el => getComputedStyle(el).animationName)
         };
       });
       expect(style.heading.size).toBeGreaterThan(style.cell.size);
-      expect(style.header.size).toBeGreaterThanOrEqual(style.cell.size);
+      expect(style.header.size).toBeGreaterThanOrEqual(12);
+      expect(style.header.size).toBeLessThanOrEqual(style.cell.size);
       expect(style.searchWidth).toBeLessThanOrEqual(380);
       expect(style.searchWidth).toBeLessThan(style.tableWidth * .6);
-      expect(style.question).toEqual({ icon: 14, target: 24 });
-      expect(style.centered).toBe(true);
+      expect(style.headerHelpCount).toBe(0);
+      expect(
+        style.alignments
+          .filter(alignment => alignment.column !== null)
+          .every(alignment => alignment.align !== "center"),
+        JSON.stringify(style.alignments)
+      ).toBe(true);
       expect(style.namesUnclipped).toBe(true);
       expect(style.overflow).toBe(false);
       if (width === 1280) expect(style.animations.every(name => name === "none")).toBe(true);
@@ -216,13 +229,16 @@ test("selection and export survive search, empty results and editor navigation",
   const open = summaryRow(page, "OCR Production").getByRole("button", { name: /编辑 OCR Production/ });
   await open.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await expect(page.getByRole("dialog").getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
-  await expect.poll(() => page.getByRole("dialog").evaluate(dialog => dialog.contains(document.activeElement))).toBe(true);
-  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/\/datasets\/data-2$/);
+  const editor = routedEditor(page);
+  await expect(editor.getByRole("heading", { name: "编辑数据集", exact: true })).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(search).toHaveValue("invoice");
+  await expect(editor.getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
+  await routedCatalogLink(page, "datasets").click();
+  await expect(page).toHaveURL(/\/datasets$/);
   await expect(rows(page)).toHaveCount(1);
+  const restoredSearch = await openTableSearch(dataTable, labels);
+  await expect(restoredSearch).toHaveValue("invoice");
   await expect(page.getByText("已选择 2 项", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "清除选择" }).click();
   await expect(page.locator(".selection-bar")).toHaveCount(0);
@@ -280,13 +296,14 @@ test("mock creation refreshes catalog summaries without a page reload", async ({
   });
   await page.goto("/datasets");
   await page.getByRole("button", { name: "新建数据集", exact: true }).click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByRole("textbox", { name: "名称", exact: true }).fill("新建回归数据集");
-  await dialog.getByRole("button", { name: "创建数据集", exact: true }).click();
-  await expect(page.getByRole("dialog")).toHaveCount(1);
-  await expect(dialog.getByRole("textbox", { name: "名称", exact: true })).toHaveValue("新建回归数据集");
-  await expect(dialog.getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
-  await page.keyboard.press("Escape");
+  const editor = routedEditor(page);
+  await editor.getByRole("textbox", { name: "名称", exact: true }).fill("新建回归数据集");
+  await editor.getByRole("button", { name: "创建数据集", exact: true }).click();
+  await expect(page).toHaveURL(/\/datasets\/new-data$/);
+  await expect(editor.getByRole("textbox", { name: "名称", exact: true })).toHaveValue("新建回归数据集");
+  await expect(editor.getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
+  await editor.getByRole("button", { name: "取消", exact: true }).click();
+  await expect(page).toHaveURL(/\/datasets$/);
   await expect(summaryRow(page, "新建回归数据集").locator(".dataset-catalog-version")).toHaveText("暂无版本");
   expect(state.writes).toEqual(["POST /api/v1/datasets"]);
   expect(state.errors).toEqual([]);
@@ -301,12 +318,12 @@ test("mock save updates the searchable dataset and preserves the version summary
   });
   await page.goto("/datasets");
   await summaryRow(page, "分类回归集").locator(".resource-name-button").click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByRole("textbox", { name: "名称", exact: true }).fill("已保存检索名称");
-  await dialog.getByRole("button", { name: "保存数据集", exact: true }).click();
-  await expect(dialog.getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
-  await dialog.getByRole("button", { name: "关闭", exact: true }).click();
-  await expect(dialog).toHaveCount(0);
+  const editor = routedEditor(page);
+  await editor.getByRole("textbox", { name: "名称", exact: true }).fill("已保存检索名称");
+  await editor.getByRole("button", { name: "保存数据集", exact: true }).click();
+  await expect(editor.getByRole("button", { name: "保存数据集", exact: true })).toBeDisabled();
+  await editor.getByRole("button", { name: "取消", exact: true }).click();
+  await expect(page).toHaveURL(/\/datasets$/);
   await searchTable(
     page.locator(".dataset-catalog .resource-data-table"),
     tableLabels["zh-CN"],
@@ -332,13 +349,14 @@ test("mock import invalidates the catalog and shows the newly confirmed version 
   await page.goto("/datasets");
   await expect(summaryRow(page, "分类回归集").locator(".dataset-catalog-count")).toHaveText("12");
   await summaryRow(page, "分类回归集").locator(".resource-name-button").click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByRole("tab", { name: "数据版本", exact: true }).click();
-  await dialog.getByLabel("数据文件", { exact: true }).setInputFiles({ name: "review.csv", mimeType: "text/csv", buffer: Buffer.from("id,text\none,hello\n") });
-  await dialog.getByRole("button", { name: "上传并预览", exact: true }).click();
-  await dialog.getByRole("button", { name: "确认并生成版本", exact: true }).click();
-  await expect(dialog.locator(".detail-ledger")).toContainText("v2");
-  await page.keyboard.press("Escape");
+  const editor = routedEditor(page);
+  await editor.getByRole("tab", { name: "数据版本", exact: true }).click();
+  await editor.locator('[data-slot="file-upload-input"]').setInputFiles({ name: "review.csv", mimeType: "text/csv", buffer: Buffer.from("id,text\none,hello\n") });
+  await editor.getByRole("button", { name: "上传并预览", exact: true }).click();
+  await editor.getByRole("button", { name: "确认并生成版本", exact: true }).click();
+  await expect(editor.locator('[data-slot="description-list"]')).toContainText("v2");
+  await routedCatalogLink(page, "datasets").click();
+  await expect(page).toHaveURL(/\/datasets$/);
   await expect(summaryRow(page, "分类回归集").locator(".dataset-catalog-version")).toHaveText("v2");
   await expect(summaryRow(page, "分类回归集").locator(".dataset-catalog-count")).toHaveText("1");
   expect(state.writes).toEqual(["POST /api/v1/datasets/data-1/imports", "POST /api/v1/import-sessions/import-test/confirm"]);

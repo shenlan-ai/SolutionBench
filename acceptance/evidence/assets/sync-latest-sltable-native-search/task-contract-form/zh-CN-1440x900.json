@@ -1,0 +1,88 @@
+{
+  "language": "zh-CN",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "bubbleSnapshot": [
+    {
+      "key": "input_schema",
+      "state": "open",
+      "left": 281.59375,
+      "width": 1100.8125,
+      "top": 383.25,
+      "title": "输入契约"
+    },
+    {
+      "key": "output_schema",
+      "state": "open",
+      "left": 281.59375,
+      "width": 1100.8125,
+      "top": 933.09375,
+      "title": "输出契约"
+    },
+    {
+      "key": "reference_schema",
+      "state": "closed",
+      "left": 281.59375,
+      "width": 1100.8125,
+      "top": 1482.9375,
+      "title": "参考输出结构"
+    },
+    {
+      "key": "asset_schema",
+      "state": "closed",
+      "left": 281.59375,
+      "width": 1100.8125,
+      "top": 1563.9375,
+      "title": "资源附件结构"
+    }
+  ],
+  "contractWidth": 1100.8125,
+  "audit": {
+    "rootCount": 3,
+    "bubbleCount": 16,
+    "roots": [
+      {
+        "classes": "configuration-editor",
+        "kinds": [
+          "configuration-editor"
+        ],
+        "label": "完整任务数据契约",
+        "bubbleCount": 7,
+        "directBubbleCount": 0,
+        "expectedItemCount": null,
+        "requiresItemCount": false,
+        "violations": []
+      },
+      {
+        "classes": "task-contract-editor",
+        "kinds": [
+          "task-contract"
+        ],
+        "label": "task-contract",
+        "bubbleCount": 7,
+        "directBubbleCount": 4,
+        "expectedItemCount": 4,
+        "requiresItemCount": true,
+        "violations": []
+      },
+      {
+        "classes": "editable-field-list task-schema-field-list",
+        "kinds": [
+          "editable-field-list"
+        ],
+        "label": "完整任务数据契约.input_schema.properties",
+        "bubbleCount": 2,
+        "directBubbleCount": 2,
+        "expectedItemCount": 2,
+        "requiresItemCount": true,
+        "violations": []
+      }
+    ],
+    "mismatches": [],
+    "missingCounts": [],
+    "violations": []
+  },
+  "overflow": 0
+}

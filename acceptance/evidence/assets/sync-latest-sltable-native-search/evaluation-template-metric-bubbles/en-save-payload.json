@@ -1,0 +1,57 @@
+{
+  "id": "classification-evaluation",
+  "name": "分类评测",
+  "version": "2",
+  "description": "Compare labels",
+  "method_kind": "deterministic",
+  "reference_policy": "required",
+  "metrics": [
+    {
+      "name": "accuracy_rate",
+      "version": "1",
+      "description": "Accuracy rate",
+      "direction": "higher",
+      "scope": "aggregate",
+      "calculation": {
+        "engine": "metric-formula/v3",
+        "expression": "sum([output_label])",
+        "variables": [
+          {
+            "name": "answer_label",
+            "description": "Answer label"
+          },
+          {
+            "name": "output_label",
+            "description": "输出标签"
+          }
+        ],
+        "missing": "skip"
+      }
+    },
+    {
+      "name": "macro_precision",
+      "version": "1",
+      "description": "宏平均精确率",
+      "direction": "higher",
+      "scope": "aggregate",
+      "calculation": {
+        "engine": "metric-formula/v3",
+        "expression": "rate(equal([answer_label], [output_label]))",
+        "variables": [
+          {
+            "name": "answer_label",
+            "description": "答案标签"
+          },
+          {
+            "name": "output_label",
+            "description": "输出标签"
+          }
+        ],
+        "missing": "skip"
+      }
+    }
+  ],
+  "parameters": [],
+  "required_input_paths": [],
+  "required_reference_paths": []
+}

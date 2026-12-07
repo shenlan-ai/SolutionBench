@@ -5,7 +5,7 @@
 ## Change 范围
 
 - 一个可观察目标对应一个 change。UI、API、数据和发布共同完成目标时使用一个 full-stack change。
-- Proposal 和 tasks 必须记录精确 change ID 及目标 feature 分支；一个 feature 分支只能对应一个主 change。
+- Proposal 和 tasks 必须记录精确 change ID、计划中的 delivery commit subject 和验证方式。一个 `feature/<workstream>` 分支可以顺序承载多个 change，但每个 change 必须使用独立 delivery commit。
 - 纯视觉且行为不变时可以 `skip_specs: true`，但仍要保留 proposal、design、tasks、验收计划和证据。
 - UI change 必须列出受影响 Surface ID。共用壳、共用组件、全局样式或布局 token 变化默认包含全部受支持端面。
 
@@ -38,7 +38,7 @@
 - 实际交互组件族的 default、hover、focus、pressed、selected、disabled 和 pending 前景/背景 token 对，以及透明或最差背景处理。
 - 默认、加载、空、错误、禁用、权限、dirty、submitting 和恢复状态。
 - 关键操作、风险确认和状态文案。
-- 动效 profile、打断、焦点、滚动和 reduced motion。
+- 动效 profile、intensity、coverage、grammar、tokens、recipes、空间方向、打断、焦点、滚动、性能预算、端面降级和 reduced motion。
 - 风险操作确认对象、影响范围、不可逆后果和恢复路径。
 - 兼容、性能、可访问性和回滚考虑。
 - `Design Freeze`，格式和必填项读取 [设计冻结](design-freeze.md)。
@@ -52,13 +52,14 @@
 1. 校验设计合同并冻结页面原型、共用结构、组件、主题、token、状态和文案。
 2. 完成目标端面与关键业务状态。
 3. 适配其他受影响端面。
-4. 完成交互、风险确认和动效。
+4. 完成交互、风险确认、动效 recipes、打断、性能降级和 reduced motion。
 5. 运行聚焦自测并整理验收交接。
 
 不要在 tasks 中预先写最终验收结论。独立验收 task 由 `$frontend-acceptance` 追加。
 
-## 分支边界
+## Change-Commit 边界
 
-- 正常分支只能是 `feature/<change-id>`，hotfix 只能是 `feature/hotfix-<change-id>`。
-- 独立验收通过前保持 change active；通过后只能先在绑定的 feature 分支归档。
-- 归档和 canonical specs 随同一 feature PR 合入 `dev`，后续晋级不得修改 OpenSpec。
+- 正常分支使用 `feature/<workstream>`，hotfix 使用 `feature/hotfix-<workstream>`；分支名不承载 change ID，也不限制分支生命周期内交付的 change 数量。
+- 当前 worktree 在 Apply 时只能选中一个 active primary change。独立验收通过前保持 change active；通过后在 feature 工作流分支归档。
+- 归档、canonical specs、实现、`verification-plan.md` 和 `verification.md` 必须进入同一个 change delivery commit。commit 标题包含 `[<change-id>]`，正文包含唯一 `OpenSpec-Change:`、`OpenSpec-Archive:`、`Verification: passed` 和 `Tested-Tree:`。
+- feature-to-`dev` PR 可以包含多个完整 delivery commit。普通晋级不得修改 OpenSpec。

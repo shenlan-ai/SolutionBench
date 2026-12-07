@@ -1,0 +1,19 @@
+{
+  "route": "/solution-templates",
+  "httpStatus": 200,
+  "snapshot": {
+    "title": "Solution templates · SolutionBench",
+    "url": "http://127.0.0.1:4187/solution-templates",
+    "bodyText": "Skip to main content\nM\nSolutionBench\nOverview\nSolution templates\nEvaluation templates\nDatasets\nTasks\nSolutions\nBenchmark plans\nScheduled tasks\nRuns\nLocal workbench\nSolution templates\nData loaded\nZH\nRefresh\nSolution templates\n4 immutable template revisions\nImport templates\nCreate template\nTemplate catalog\nTemplate catalog\n\t\nName\n\t\nExecution\n\t\nSource\n\t\nParameter count\n\t\nVersion\n\n\n\t\nHTTP JSON\n\tHTTP execution\t\nBuilt-in\n\t12\tv2\n\n\t\nOpenAI Compatible Chat\n\tOpenAI compatible\t\nBuilt-in\n\t15\tv4\n\n\t\nOpenAI Compatible Chat\n\tOpenAI compatible\t\nBuilt-in\n\t14\tv3\n\n\t\nIsolated Python Code\n\tPython execution\t\nBuilt-in\n\t13\tv3",
+    "headings": [
+      "Solution templates"
+    ],
+    "rootChildren": 1,
+    "hasApplicationShell": true,
+    "horizontalOverflow": 0
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "badResponses": []
+}

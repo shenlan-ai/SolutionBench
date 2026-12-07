@@ -3,16 +3,13 @@ import { HelpTooltip } from "../components/help-tooltip";
 import {
   Badge,
   Input,
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
   Textarea
 } from "../components/shenlan-controls";
 import { useResourceDetail } from "../useResourceDetail";
 import { ResourceDetailState } from "../components/resource-detail-state";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
+import { SlFileUpload, SlNumberField, type SlTableQuery } from "@shenlan/ui";
 import { Download, FileUp, Plus, RefreshCw, Rows3 } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -20,7 +17,10 @@ import { api } from "../api";
 import { DeleteResourceAction } from "../components/resource-deletion";
 import { DatasetEditor } from "../components/resource-editors";
 import { useResourceEditing } from "../useResourceEditing";
-import { FilePicker, LibrarySelect } from "../components/library-controls";
+import {
+  LibraryComboBox,
+  LibrarySelect
+} from "../components/library-controls";
 import {
   ResourceTable,
   type ResourceTableColumn
@@ -30,6 +30,7 @@ import { datasetVersionStatusLabel } from "../labels";
 import type { CaseRecord, Dataset, DatasetVersion, ImportSession } from "../types";
 import {
   Button,
+  DefinitionGrid,
   EmptyState,
   Field,
   formatCell,
@@ -39,7 +40,13 @@ import {
   InlineError,
   LoadingState
 } from "../ui";
-import { HeaderCount, PageHeader, SelectionActionBar, WorkbenchSection } from "../workbench";
+import {
+  HeaderCount,
+  PageHeader,
+  SelectionActionBar,
+  TableCatalog,
+  WorkbenchSection
+} from "../workbench";
 import { useWorkspaceData } from "../WorkspaceContext";
 import { useDatasetCatalogSummaries, type DatasetCatalogSummary } from "../dataset-catalog";
 
@@ -51,22 +58,24 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
   const params = useParams({ strict: false }) as { datasetId?: string };
   const { datasets, datasetsLoading, invalidateDatasets } = useWorkspaceData();
   const queryClient = useQueryClient();
-  const [selectedDataset, setSelectedDataset] = useState<Dataset>();
   const [editorRevision, setEditorRevision] = useState(0);
+  const [savedDataset, setSavedDataset] = useState<Dataset | null>(null);
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
-  const [creating, setCreating] = useState(false);
-  const [datasetName, setDatasetName] = useState("");
-  const [description, setDescription] = useState("");
-  const [error, setError] = useState("");
+  const [catalogQuery, setCatalogQuery] = useState<SlTableQuery>({
+    search: "",
+    filters: [],
+    sorting: null,
+    page: 1,
+    pageSize: 10
+  });
   const detailID = selectedId ?? params.datasetId;
   const catalogSummaries = useDatasetCatalogSummaries(datasets);
   const editor = useResourceEditing(detailID);
-  const routedDataset = useResourceDetail("dataset", selectedId ?? params.datasetId, datasets, api.dataset);
-  const activeDataset = selectedDataset?.id === detailID ? selectedDataset : routedDataset.data;
+  const routedDataset = useResourceDetail("dataset", detailID, datasets, api.dataset);
+  const activeDataset = savedDataset?.id === detailID ? savedDataset : routedDataset.data;
   const closeDataset = () => {
     if (editor.saving) return;
-    setSelectedDataset(undefined);
-    if (selectedId ?? params.datasetId) void navigate({ to: "/datasets" });
+    if (detailID) void navigate({ to: "/datasets" });
   };
   const selectedDatasets = datasets.filter((dataset) => selectedKeys.has(dataset.id));
   const openDataset = (dataset: Dataset) => {
@@ -78,19 +87,39 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
     queryFn: () => api.datasetVersions(activeDataset!.id),
     enabled: Boolean(activeDataset)
   });
-  const createDataset = useMutation({
-    mutationFn: () => api.createDataset({ name: datasetName, description }),
-    onSuccess: (dataset) => {
-      setDatasetName("");
-      setDescription("");
-      setCreating(false);
-      setError("");
-      invalidateDatasets();
-      setSelectedDataset(dataset);
-      void navigate({ to: "/datasets/$datasetId", params: { datasetId: dataset.id } });
-    },
-    onError: (reason) => setError(formatError(reason))
-  });
+
+  if (detailID) {
+    if (!activeDataset) {
+      return <div className="page-stack">
+        <PageHeader title={t("编辑数据集")} />
+        <ResourceDetailState state={routedDataset} onClose={closeDataset} />
+      </div>;
+    }
+    return <ResourceEditorWorkspace
+      key={activeDataset.id}
+      title={t("编辑数据集")}
+      name={activeDataset.name}
+      help={activeDataset.description || t("未提供说明")}
+      saving={editor.saving}
+      actions={<DeleteResourceAction resource={{ kind: "datasets", id: activeDataset.id }} name={activeDataset.name} onDeleted={closeDataset} />}
+      contextLabel={t("数据版本")}
+      context={<DatasetDetail dataset={activeDataset} versions={versions.data?.items ?? []} versionsLoading={versions.isLoading} versionsFetching={versions.isFetching} onRefresh={versions.refetch} queryClient={queryClient} onChanged={invalidateDatasets} />}
+    >
+      <DatasetEditor
+        key={`${activeDataset.id}:${editorRevision}`}
+        dataset={activeDataset}
+        onSaving={editor.setSaving}
+        onCancel={closeDataset}
+        onSaved={dataset => {
+          if (editor.current.current !== detailID) return;
+          setSavedDataset(dataset);
+          setEditorRevision(revision => revision + 1);
+          invalidateDatasets();
+          void navigate({ to: "/datasets/$datasetId", params: { datasetId: dataset.id } });
+        }}
+      />
+    </ResourceEditorWorkspace>;
+  }
 
   return (
     <div className="page-stack">
@@ -105,14 +134,14 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
           </HeaderCount>
         }
         actions={
-          <Button variant="primary" onClick={() => setCreating(true)}>
+          <Button variant="primary" onClick={() => void navigate({ to: "/datasets/new" })}>
             <Plus size={15} />
             {t("新建数据集")}
           </Button>
         }
       />
 
-      <WorkbenchSection title={t("数据集目录")} className="dataset-catalog">
+      <TableCatalog label={t("数据集目录")} className="dataset-catalog">
         <SelectionActionBar visible={selectedDatasets.length > 0}>
             <span>{t("已选择 {count} 项", { count: selectedDatasets.length })}</span>
             <div className="selection-bar-actions">
@@ -130,13 +159,15 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
         ) : datasets.length === 0 ? (
           <EmptyState text={t("还没有数据集")} compact />
         ) : (
-          <div className="resource-table-shell">
-            <ResourceTable
+          <ResourceTable
               items={datasets}
               rowKey={(dataset) => dataset.id}
               onOpen={openDataset}
               selectedKeys={selectedKeys}
               onSelectedKeysChange={setSelectedKeys}
+              query={catalogQuery}
+              onQueryChange={setCatalogQuery}
+              title={t("数据集目录")}
               selectAllLabel={t("选择全部数据集")}
               selectRowLabel={(dataset) =>
                 t("选择数据集 {name}", { name: dataset.name })
@@ -164,7 +195,6 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "latest-version",
                   header: t("最新版本"),
-                  headerHelp: t("显示版本号最大的已发布版本；没有版本时显示暂无版本。"),
                   className: "dataset-catalog-version",
                   sortValue: dataset => catalogSummaries.get(dataset.id)?.version?.version ?? -1,
                   mobileCell: dataset => {
@@ -177,7 +207,6 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
                   id: "case-count",
                   header: t("用例数"),
                   className: "dataset-catalog-count",
-                  headerHelp: t("仅统计最新版本的 Case，不累加历史版本。"),
                   sortValue: dataset => catalogSummaries.get(dataset.id)?.version?.case_count ?? -1,
                   cell: (dataset) => {
                     const summary = catalogSummaries.get(dataset.id);
@@ -194,70 +223,65 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
                   cell: dataset => formatDate(dataset.created_at)
                 }
               ]}
-            />
-          </div>
+          />
         )}
-      </WorkbenchSection>
-
-      <Sheet
-        open={Boolean(detailID)}
-        onOpenChange={(open) => {
-          if (!open) closeDataset();
-        }}
-      >
-        <SheetContent side="right" className="workbench-sheet detail-drawer-wide" closeDisabled={editor.saving}>
-          <SheetHeader><SheetTitle>{activeDataset ? t("编辑数据集") : t("资源详情")}</SheetTitle></SheetHeader>
-          {activeDataset ? <>
-            <ResourceEditorWorkspace key={activeDataset.id} name={activeDataset.name} help={activeDataset.description || t("未提供说明")} saving={editor.saving}
-              actions={<DeleteResourceAction resource={{ kind: "datasets", id: activeDataset.id }} name={activeDataset.name} onDeleted={closeDataset} />}
-              contextLabel={t("数据版本")} context={<DatasetDetail dataset={activeDataset} versions={versions.data?.items ?? []} versionsLoading={versions.isLoading} versionsFetching={versions.isFetching} onRefresh={versions.refetch} queryClient={queryClient} onChanged={invalidateDatasets} />}>
-              <DatasetEditor key={`${activeDataset.id}:${editorRevision}`} dataset={activeDataset} onSaving={editor.setSaving} onCancel={closeDataset} onSaved={dataset => {
-                if (editor.current.current !== detailID) return;
-                setSelectedDataset(dataset); setEditorRevision(revision => revision + 1); invalidateDatasets();
-              }} />
-            </ResourceEditorWorkspace>
-          </> : <ResourceDetailState state={routedDataset} onClose={closeDataset} />}
-        </SheetContent>
-      </Sheet>
-
-      <Sheet open={creating} onOpenChange={setCreating}>
-        <SheetContent side="right" className="workbench-sheet workbench-sheet-compact">
-          <SheetHeader>
-            <SheetTitle help={t("Dataset 稳定身份与数据版本分开管理，便于跨 Task 复用。")}>{t("新建 Dataset")}</SheetTitle>
-          </SheetHeader>
-          <div className="sheet-form editor-form">
-            <Field label={t("名称")} width="long">
-              <Input
-                value={datasetName}
-                placeholder={t("例如：OCR 生产回归集")}
-                onChange={(event) => setDatasetName(event.target.value)}
-              />
-            </Field>
-            <Field label={t("说明")} wide>
-              <Textarea
-                value={description}
-                placeholder={t("数据来源、业务范围与维护人")}
-                onChange={(event) => setDescription(event.target.value)}
-              />
-            </Field>
-            {error ? <InlineError>{error}</InlineError> : null}
-            <div className="sheet-actions">
-              
-              <div className="help-heading editor-final-action"><Button
-                variant="primary"
-                pending={createDataset.isPending}
-                disabled={!datasetName.trim() || createDataset.isPending}
-                onClick={() => createDataset.mutate()}
-              >
-                <Plus size={15} />
-                {t("创建 Dataset")}
-              </Button><HelpTooltip label={t("保存说明")}>{t("创建后可以立即导入第一个版本。")}</HelpTooltip></div>
-            </div>
-          </div>
-        </SheetContent>
-      </Sheet>
+      </TableCatalog>
     </div>
   );
+}
+
+export function DatasetCreatePage() {
+  useI18n();
+  const navigate = useNavigate();
+  const { invalidateDatasets } = useWorkspaceData();
+  const [datasetName, setDatasetName] = useState("");
+  const [description, setDescription] = useState("");
+  const [error, setError] = useState("");
+  const createDataset = useMutation({
+    mutationFn: () => api.createDataset({ name: datasetName, description }),
+    onSuccess: (dataset) => {
+      invalidateDatasets();
+      void navigate({ to: "/datasets/$datasetId", params: { datasetId: dataset.id } });
+    },
+    onError: (reason) => setError(formatError(reason))
+  });
+
+  return <ResourceEditorWorkspace
+    title={t("新建数据集")}
+    name={t("Dataset")}
+    help={t("Dataset 稳定身份与数据版本分开管理，便于跨 Task 复用。")}
+    saving={createDataset.isPending}
+    actions={<Button variant="ghost" disabled={createDataset.isPending} onClick={() => void navigate({ to: "/datasets" })}>{t("取消")}</Button>}
+  >
+    <div className="sheet-form editor-form">
+      <Field label={t("名称")} width="long">
+        <Input
+          value={datasetName}
+          placeholder={t("例如：OCR 生产回归集")}
+          onChange={(event) => setDatasetName(event.target.value)}
+        />
+      </Field>
+      <Field label={t("说明")} wide>
+        <Textarea
+          value={description}
+          placeholder={t("数据来源、业务范围与维护人")}
+          onChange={(event) => setDescription(event.target.value)}
+        />
+      </Field>
+      {error ? <InlineError>{error}</InlineError> : null}
+      <div className="sheet-actions">
+        <div className="help-heading editor-final-action"><Button
+          variant="primary"
+          pending={createDataset.isPending}
+          disabled={!datasetName.trim() || createDataset.isPending}
+          onClick={() => createDataset.mutate()}
+        >
+          <Plus size={15} />
+          {t("创建 Dataset")}
+        </Button><HelpTooltip label={t("保存说明")}>{t("创建后可以立即导入第一个版本。")}</HelpTooltip></div>
+      </div>
+    </div>
+  </ResourceEditorWorkspace>;
 }
 
 function CatalogVersion({ summary, name }: { summary?: DatasetCatalogSummary; name: string }) {
@@ -380,16 +404,31 @@ function DatasetDetail({
         }
       >
         <div className="import-toolbar">
-          <FilePicker
-            ariaLabel={t("数据文件")}
+          <SlFileUpload
+            label={t("数据文件")}
             accept=".csv,.json,.jsonl,.parquet"
-            selectedNames={file ? [file.name] : []}
-            onFilesChange={(files) => {
+            maxFiles={1}
+            value={
+              file
+                ? [
+                    {
+                      id: `dataset-file-${file.name}-${file.lastModified}`,
+                      name: file.name,
+                      size: file.size,
+                      type: file.type,
+                      lastModified: file.lastModified,
+                      status: "queued"
+                    }
+                  ]
+                : []
+            }
+            onSelectFiles={(files) => {
               const next = files[0];
               setFile(next);
               const inferred = next ? inferFormat(next.name) : undefined;
               if (inferred) setFormat(inferred);
             }}
+            onRemoveIntent={() => setFile(undefined)}
           />
           <LibrarySelect
             ariaLabel={t("文件格式")}
@@ -427,16 +466,12 @@ function DatasetDetail({
               onChange={(event) => setReferenceFields(event.target.value)}
             />
           </Field>
-          <Field label={t("保留天数")}>
-            <Input
-              type="number"
-              min={0}
-              value={retentionDays}
-              onChange={(event) =>
-                setRetentionDays(Math.max(0, Number(event.target.value)))
-              }
-            />
-          </Field>
+          <SlNumberField
+            label={t("保留天数")}
+            minValue={0}
+            value={retentionDays}
+            onValueChange={(value) => setRetentionDays(Math.max(0, value))}
+          />
         </div>
         <Field label={t("敏感字段")} hint={t("使用逗号分隔")}>
           <Input
@@ -460,8 +495,9 @@ function DatasetDetail({
         description={t("已有运行继续引用原版本，新的导入不会覆盖历史数据。")}
         action={
           <div className="inline-actions">
-            <LibrarySelect
-              ariaLabel={t("数据集版本")}
+            <LibraryComboBox
+              className="dataset-version-combobox"
+              label={t("数据集版本")}
               value={activeVersion?.id ?? ""}
               onChange={setSelectedVersionID}
               placeholder={t("选择版本")}
@@ -476,12 +512,12 @@ function DatasetDetail({
             <Button
               variant="quiet"
               aria-label={t("刷新数据版本")}
+              title={t("刷新数据版本")}
               pending={versionsFetching}
               disabled={versionsLoading || versionsFetching}
               onClick={onRefresh}
-            >
-              <RefreshCw size={14} />
-            </Button>
+              iconStart={<RefreshCw size={14} aria-hidden="true" />}
+            />
           </div>
         }
       >
@@ -550,24 +586,15 @@ function ImportReview({
 
 function VersionLedger({ version }: { version: DatasetVersion }) {
   return (
-    <dl className="detail-ledger">
-      <div>
-        <dt>{t("版本")}</dt>
-        <dd>v{version.version}</dd>
-      </div>
-      <div>
-        <dt>{t("Cases")}</dt>
-        <dd>{version.case_count}</dd>
-      </div>
-      <div>
-        <dt>{t("状态")}</dt>
-        <dd>{datasetVersionStatusLabel(version.status)}</dd>
-      </div>
-      <div>
-        <dt>{t("确认时间")}</dt>
-        <dd>{formatDate(version.confirmed_at ?? version.created_at)}</dd>
-      </div>
-    </dl>
+    <DefinitionGrid
+      columns={2}
+      values={{
+        [t("版本")]: `v${version.version}`,
+        [t("Cases")]: version.case_count,
+        [t("状态")]: datasetVersionStatusLabel(version.status),
+        [t("确认时间")]: formatDate(version.confirmed_at ?? version.created_at)
+      }}
+    />
   );
 }
 
@@ -605,11 +632,12 @@ function CaseTable({ cases, loading }: { cases: CaseRecord[]; loading: boolean }
       cell: item => formatCell(item.slices)
     }
   ];
-  return <div className="data-table-wrap dataset-cases-table">
+  return <div className="dataset-cases-table">
     <ResourceTable
       items={cases}
       columns={columns}
       rowKey={item => item.id}
+      title={t("数据版本 Cases")}
       selectAllLabel={t("数据版本 Cases")}
       selectRowLabel={item => `${t("Case")} ${item.external_id}`}
       searchText={item => [
@@ -642,11 +670,12 @@ function DataPreview({ rows }: { rows: Array<Record<string, unknown>> }) {
       cell: row => formatCell(row.values[column])
     })
   );
-  return <div className="data-table-wrap dataset-preview-table">
+  return <div className="dataset-preview-table">
     <ResourceTable
       items={previewRows}
       columns={columns}
       rowKey={row => row.id}
+      title={t("导入预览")}
       selectAllLabel={t("导入预览")}
       selectRowLabel={row => t("预览第 {row} 行", { row: row.id.slice(8) })}
       searchText={row => serializedSearchValue(row.values)}

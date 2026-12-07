@@ -2,6 +2,7 @@ package server
 
 import (
 	"net/http"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -122,6 +123,49 @@ func TestTypedTemplateLibrary(t *testing.T) {
 	errorBody := migration["error"].(map[string]any)
 	if errorBody["code"] != "migration_required" {
 		t.Fatalf("legacy template response = %#v", migration)
+	}
+}
+
+func TestEvaluationTemplateAPIGeneratesMissingID(t *testing.T) {
+	t.Parallel()
+
+	api := newTestAPI(t)
+	defer api.server.Close()
+	base := api.server.URL + "/api/v1"
+
+	create := func(id any, version string) map[string]any {
+		body := map[string]any{
+			"version":     version,
+			"name":        "Generated evaluation",
+			"method_kind": "deterministic",
+			"metrics": []map[string]any{
+				{"name": "accuracy", "version": "1", "direction": "higher", "scope": "aggregate"},
+			},
+		}
+		if id != nil {
+			body["id"] = id
+		}
+		return postJSON(t, base+"/evaluation-templates", body, http.StatusCreated)
+	}
+
+	generated := create(nil, "1")
+	id, _ := generated["id"].(string)
+	if !regexp.MustCompile(`^eval-template-[0-9]+$`).MatchString(id) {
+		t.Fatalf("generated evaluation template ID = %q", id)
+	}
+	fetched := getJSON(t, base+"/evaluation-templates/"+id+"?version=1", http.StatusOK)
+	if fetched["id"] != id || fetched["name"] != "Generated evaluation" {
+		t.Fatalf("generated evaluation template = %#v", fetched)
+	}
+
+	blank := create("   ", "1")
+	if blankID, _ := blank["id"].(string); !regexp.MustCompile(`^eval-template-[0-9]+$`).MatchString(blankID) {
+		t.Fatalf("blank evaluation template ID = %q", blankID)
+	}
+
+	revision := create(id, "2")
+	if revision["id"] != id {
+		t.Fatalf("evaluation template revision ID = %#v, want %q", revision["id"], id)
 	}
 }
 

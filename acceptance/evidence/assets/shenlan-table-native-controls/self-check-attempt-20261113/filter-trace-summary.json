@@ -1,0 +1,1089 @@
+{
+  "output": "D:\\MyProject\\shenlan-ai\\SolutionBench\\acceptance\\evidence\\assets\\shenlan-table-native-controls\\self-check-attempt-20261113\\filter-trace-summary.json",
+  "eventCount": 6633,
+  "topEvents": [
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161719397,
+      "durationMs": 62.501,
+      "args": {}
+    },
+    {
+      "name": "EventHandler::handleMouseReleaseEvent",
+      "category": "blink",
+      "startUs": 690161719412,
+      "durationMs": 62.402,
+      "args": {}
+    },
+    {
+      "name": "EventDispatch",
+      "category": "devtools.timeline",
+      "startUs": 690161720505,
+      "durationMs": 59.758,
+      "args": {
+        "data": {
+          "type": "click"
+        }
+      }
+    },
+    {
+      "name": "v8.callFunction",
+      "category": "v8",
+      "startUs": 690161720572,
+      "durationMs": 59.672,
+      "args": {}
+    },
+    {
+      "name": "v8.callFunction",
+      "category": "v8",
+      "startUs": 690161721335,
+      "durationMs": 58.442,
+      "args": {}
+    },
+    {
+      "name": "FunctionCall",
+      "category": "devtools.timeline",
+      "startUs": 690161721335,
+      "durationMs": 58.432,
+      "args": {
+        "data": {
+          "columnNumber": 138636,
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197",
+          "functionName": "",
+          "isolate": "8598230551618217781",
+          "lineNumber": 8,
+          "sampleTraceId": 3805858122380227,
+          "scriptId": "5",
+          "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js"
+        }
+      }
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161781910,
+      "durationMs": 41.669,
+      "args": {}
+    },
+    {
+      "name": "ProxyMain::BeginMainFrame",
+      "category": "cc,benchmark",
+      "startUs": 690161781911,
+      "durationMs": 41.63,
+      "args": {
+        "begin_frame_id": 82,
+        "main_frame_pipeline": {
+          "main_frame_id": 16982376453309150000,
+          "step": "BEGIN_MAIN_FRAME"
+        }
+      }
+    },
+    {
+      "name": "WebFrameWidgetImpl::UpdateLifecycle",
+      "category": "blink",
+      "startUs": 690161782667,
+      "durationMs": 40.383,
+      "args": {}
+    },
+    {
+      "name": "LocalFrameView::RunPaintLifecyclePhase",
+      "category": "blink,benchmark",
+      "startUs": 690161784014,
+      "durationMs": 39.033,
+      "args": {}
+    },
+    {
+      "name": "Blink.Paint.UpdateTime",
+      "category": "blink",
+      "startUs": 690161784014,
+      "durationMs": 38.563,
+      "args": {
+        "preFCP": false
+      }
+    },
+    {
+      "name": "Paint",
+      "category": "devtools.timeline",
+      "startUs": 690161784945,
+      "durationMs": 28.567,
+      "args": {
+        "data": {
+          "clip": [
+            0,
+            0,
+            1440,
+            0,
+            1440,
+            900,
+            0,
+            900
+          ],
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197",
+          "layerId": 0,
+          "nodeId": 2,
+          "nodeName": "#document"
+        }
+      }
+    },
+    {
+      "name": "Paint",
+      "category": "devtools.timeline",
+      "startUs": 690161785041,
+      "durationMs": 28.345,
+      "args": {
+        "data": {
+          "clip": [
+            -8388608,
+            -8388608,
+            8388607,
+            -8388608,
+            8388607,
+            8388607,
+            -8388608,
+            8388607
+          ],
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197",
+          "layerId": 0,
+          "nodeId": 64,
+          "nodeName": "SECTION class='workbench-section workbench-section-plain workbench-motion-section'"
+        }
+      }
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161698982,
+      "durationMs": 20.412,
+      "args": {}
+    },
+    {
+      "name": "EventHandler::handleMousePressEvent",
+      "category": "blink",
+      "startUs": 690161701438,
+      "durationMs": 17.912,
+      "args": {}
+    },
+    {
+      "name": "Document::UpdateStyleAndLayout",
+      "category": "blink",
+      "startUs": 690161764968,
+      "durationMs": 13.204,
+      "args": {}
+    },
+    {
+      "name": "Blink.ForcedStyleAndLayout.UpdateTime",
+      "category": "blink",
+      "startUs": 690161764970,
+      "durationMs": 13.202,
+      "args": {
+        "preFCP": false
+      }
+    },
+    {
+      "name": "LocalFrameView::UpdateStyleAndLayout",
+      "category": "blink",
+      "startUs": 690161764971,
+      "durationMs": 13.2,
+      "args": {}
+    },
+    {
+      "name": "PaintImage",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161800277,
+      "durationMs": 12.728,
+      "args": {
+        "data": {
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197",
+          "height": 44,
+          "isCSS": true,
+          "nodeId": 65,
+          "nodeName": "DIV class='_surface_n8shz_1 _root_snrk5_1 _sm_snrk5_120 _iconButton_jmmcf_1 _iconButton_mdy25_312'",
+          "srcHeight": 42,
+          "srcWidth": 42,
+          "width": 44,
+          "x": 1006.40625,
+          "y": 72.390625
+        }
+      }
+    },
+    {
+      "name": "Document::UpdateStyleAndLayout",
+      "category": "blink",
+      "startUs": 690161742122,
+      "durationMs": 12.037,
+      "args": {}
+    },
+    {
+      "name": "Blink.ForcedStyleAndLayout.UpdateTime",
+      "category": "blink",
+      "startUs": 690161742125,
+      "durationMs": 12.034,
+      "args": {
+        "preFCP": false
+      }
+    },
+    {
+      "name": "LocalFrameView::UpdateStyleAndLayout",
+      "category": "blink",
+      "startUs": 690161742125,
+      "durationMs": 12.033,
+      "args": {}
+    },
+    {
+      "name": "EventDispatch",
+      "category": "devtools.timeline",
+      "startUs": 690161701524,
+      "durationMs": 11.623,
+      "args": {
+        "data": {
+          "type": "pointerdown"
+        }
+      }
+    },
+    {
+      "name": "Blink.Style.UpdateTime",
+      "category": "blink",
+      "startUs": 690161764973,
+      "durationMs": 10.792,
+      "args": {
+        "preFCP": false
+      }
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "category": "blink,devtools.timeline",
+      "startUs": 690161764992,
+      "durationMs": 10.771,
+      "args": {
+        "beginData": {
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197"
+        },
+        "elementCount": 657
+      }
+    },
+    {
+      "name": "Document::updateStyle",
+      "category": "blink,blink_style",
+      "startUs": 690161764995,
+      "durationMs": 10.764,
+      "args": {
+        "counters": {
+          "baseStylesUsed": 0,
+          "customPropertiesApplied": 0,
+          "elementsStyled": 564,
+          "independentInheritedStylesPropagated": 82,
+          "matchedPropertyApply": 0,
+          "matchedPropertyCacheAdded": 239,
+          "matchedPropertyCacheHit": 402,
+          "pseudoElementsStyled": 93,
+          "rulesFastRejected": 164233,
+          "rulesMatched": 12852,
+          "rulesRejected": 63728,
+          "stylesAnimated": 13,
+          "stylesChanged": 619,
+          "stylesUnchanged": 27
+        },
+        "resolverAccessCount": 657
+      }
+    },
+    {
+      "name": "Document::recalcStyle",
+      "category": "blink,blink_style",
+      "startUs": 690161764997,
+      "durationMs": 10.754,
+      "args": {}
+    },
+    {
+      "name": "Blink.Layout.UpdateTime",
+      "category": "blink",
+      "startUs": 690161743616,
+      "durationMs": 10.528,
+      "args": {
+        "preFCP": false
+      }
+    },
+    {
+      "name": "LocalFrameView::layout",
+      "category": "blink,benchmark",
+      "startUs": 690161743618,
+      "durationMs": 10.515,
+      "args": {
+        "endData": {
+          "layoutRoots": [
+            {
+              "depth": 1,
+              "nodeId": 2,
+              "nodeName": "#document",
+              "quads": [
+                [
+                  0,
+                  0,
+                  1440,
+                  0,
+                  1440,
+                  900,
+                  0,
+                  900
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Layout",
+      "category": "devtools.timeline",
+      "startUs": 690161743621,
+      "durationMs": 10.511,
+      "args": {
+        "beginData": {
+          "dirtyObjects": 35,
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197",
+          "partialLayout": false,
+          "totalObjects": 773
+        }
+      }
+    },
+    {
+      "name": "v8.callFunction",
+      "category": "v8",
+      "startUs": 690161701590,
+      "durationMs": 9.886,
+      "args": {}
+    },
+    {
+      "name": "FunctionCall",
+      "category": "devtools.timeline",
+      "startUs": 690161701591,
+      "durationMs": 9.877,
+      "args": {
+        "data": {
+          "columnNumber": 22,
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197",
+          "functionName": "listener",
+          "isolate": "8598230551618217781",
+          "lineNumber": 7995,
+          "sampleTraceId": 3805858122380286,
+          "scriptId": "6",
+          "url": ""
+        }
+      }
+    },
+    {
+      "name": "LocalFrameView::performLayout",
+      "category": "blink,benchmark,rail,disabled-by-default-blink.debug.layout",
+      "startUs": 690161744299,
+      "durationMs": 9.833,
+      "args": {
+        "contentsHeightBeforeLayout": 1167.9375
+      }
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161826364,
+      "durationMs": 9.806,
+      "args": {}
+    },
+    {
+      "name": "ProxyMain::BeginMainFrame",
+      "category": "cc,benchmark",
+      "startUs": 690161826365,
+      "durationMs": 9.797,
+      "args": {
+        "begin_frame_id": 88,
+        "main_frame_pipeline": {
+          "main_frame_id": 16982376453309150000,
+          "step": "BEGIN_MAIN_FRAME"
+        }
+      }
+    },
+    {
+      "name": "Document::UpdateStyleAndLayout",
+      "category": "blink",
+      "startUs": 690161701640,
+      "durationMs": 9.396,
+      "args": {}
+    },
+    {
+      "name": "Blink.ForcedStyleAndLayout.UpdateTime",
+      "category": "blink",
+      "startUs": 690161701641,
+      "durationMs": 9.394,
+      "args": {
+        "preFCP": false
+      }
+    },
+    {
+      "name": "LocalFrameView::UpdateStyleAndLayout",
+      "category": "blink",
+      "startUs": 690161701641,
+      "durationMs": 9.393,
+      "args": {}
+    },
+    {
+      "name": "Blink.Style.UpdateTime",
+      "category": "blink",
+      "startUs": 690161701641,
+      "durationMs": 9.385,
+      "args": {
+        "preFCP": false
+      }
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "category": "blink,devtools.timeline",
+      "startUs": 690161701642,
+      "durationMs": 9.382,
+      "args": {
+        "beginData": {
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197"
+        },
+        "elementCount": 713
+      }
+    },
+    {
+      "name": "Document::updateStyle",
+      "category": "blink,blink_style",
+      "startUs": 690161701644,
+      "durationMs": 9.376,
+      "args": {
+        "counters": {
+          "baseStylesUsed": 0,
+          "customPropertiesApplied": 0,
+          "elementsStyled": 623,
+          "independentInheritedStylesPropagated": 0,
+          "matchedPropertyApply": 0,
+          "matchedPropertyCacheAdded": 143,
+          "matchedPropertyCacheHit": 555,
+          "pseudoElementsStyled": 90,
+          "rulesFastRejected": 177348,
+          "rulesMatched": 13630,
+          "rulesRejected": 67020,
+          "stylesAnimated": 13,
+          "stylesChanged": 584,
+          "stylesUnchanged": 39
+        },
+        "resolverAccessCount": 713
+      }
+    },
+    {
+      "name": "Document::recalcStyle",
+      "category": "blink,blink_style",
+      "startUs": 690161701645,
+      "durationMs": 9.365,
+      "args": {}
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690162343956,
+      "durationMs": 8.961,
+      "args": {}
+    },
+    {
+      "name": "WebFrameWidgetImpl::BeginMainFrame",
+      "category": "blink",
+      "startUs": 690161826375,
+      "durationMs": 8.287,
+      "args": {
+        "frameTime": 690161809090
+      }
+    },
+    {
+      "name": "EventHandler::handleMouseMoveEvent",
+      "category": "blink",
+      "startUs": 690161826381,
+      "durationMs": 8.044,
+      "args": {}
+    },
+    {
+      "name": "LayoutView::HitTest",
+      "category": "blink",
+      "startUs": 690161826388,
+      "durationMs": 8.017,
+      "args": {}
+    },
+    {
+      "name": "LocalFrameView::RunStyleAndLayoutLifecyclePhases",
+      "category": "blink,benchmark",
+      "startUs": 690161826389,
+      "durationMs": 7.349,
+      "args": {}
+    },
+    {
+      "name": "LocalFrameView::UpdateStyleAndLayout",
+      "category": "blink",
+      "startUs": 690161826390,
+      "durationMs": 7.344,
+      "args": {}
+    },
+    {
+      "name": "Blink.Layout.UpdateTime",
+      "category": "blink",
+      "startUs": 690161827514,
+      "durationMs": 6.205,
+      "args": {
+        "preFCP": false
+      }
+    },
+    {
+      "name": "LocalFrameView::layout",
+      "category": "blink,benchmark",
+      "startUs": 690161827521,
+      "durationMs": 6.19,
+      "args": {
+        "endData": {
+          "layoutRoots": [
+            {
+              "depth": 1,
+              "nodeId": 2,
+              "nodeName": "#document",
+              "quads": [
+                [
+                  0,
+                  0,
+                  1440,
+                  0,
+                  1440,
+                  900,
+                  0,
+                  900
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Layout",
+      "category": "devtools.timeline",
+      "startUs": 690161827522,
+      "durationMs": 6.188,
+      "args": {
+        "beginData": {
+          "dirtyObjects": 864,
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197",
+          "partialLayout": false,
+          "totalObjects": 870
+        }
+      }
+    },
+    {
+      "name": "LocalFrameView::performLayout",
+      "category": "blink,benchmark,rail,disabled-by-default-blink.debug.layout",
+      "startUs": 690161827540,
+      "durationMs": 6.17,
+      "args": {
+        "contentsHeightBeforeLayout": 1167.9375
+      }
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161841661,
+      "durationMs": 5.487,
+      "args": {}
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161825355,
+      "durationMs": 5.223,
+      "args": {}
+    },
+    {
+      "name": "LayoutView::HitTest",
+      "category": "blink",
+      "startUs": 690161713256,
+      "durationMs": 5.093,
+      "args": {}
+    },
+    {
+      "name": "LocalFrameView::RunStyleAndLayoutLifecyclePhases",
+      "category": "blink,benchmark",
+      "startUs": 690161713258,
+      "durationMs": 4.912,
+      "args": {}
+    },
+    {
+      "name": "LocalFrameView::UpdateStyleAndLayout",
+      "category": "blink",
+      "startUs": 690161713258,
+      "durationMs": 4.908,
+      "args": {}
+    },
+    {
+      "name": "Blink.Style.UpdateTime",
+      "category": "blink",
+      "startUs": 690161713260,
+      "durationMs": 4.904,
+      "args": {
+        "preFCP": false
+      }
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "category": "blink,devtools.timeline",
+      "startUs": 690161713261,
+      "durationMs": 4.902,
+      "args": {
+        "beginData": {
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197"
+        },
+        "elementCount": 527
+      }
+    },
+    {
+      "name": "Document::updateStyle",
+      "category": "blink,blink_style",
+      "startUs": 690161713268,
+      "durationMs": 4.891,
+      "args": {
+        "counters": {
+          "baseStylesUsed": 0,
+          "customPropertiesApplied": 0,
+          "elementsStyled": 453,
+          "independentInheritedStylesPropagated": 0,
+          "matchedPropertyApply": 0,
+          "matchedPropertyCacheAdded": 7,
+          "matchedPropertyCacheHit": 518,
+          "pseudoElementsStyled": 74,
+          "rulesFastRejected": 142319,
+          "rulesMatched": 10565,
+          "rulesRejected": 59948,
+          "stylesAnimated": 1,
+          "stylesChanged": 422,
+          "stylesUnchanged": 31
+        },
+        "resolverAccessCount": 527
+      }
+    },
+    {
+      "name": "Document::recalcStyle",
+      "category": "blink,blink_style",
+      "startUs": 690161713269,
+      "durationMs": 4.884,
+      "args": {}
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161700270,
+      "durationMs": 4.37,
+      "args": {}
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161668872,
+      "durationMs": 3.947,
+      "args": {}
+    },
+    {
+      "name": "InlineNode::ShapeTextIncludingFirstLine",
+      "category": "blink",
+      "startUs": 690161749889,
+      "durationMs": 2.957,
+      "args": {}
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161785522,
+      "durationMs": 2.883,
+      "args": {}
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161677544,
+      "durationMs": 2.874,
+      "args": {}
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161788407,
+      "durationMs": 2.69,
+      "args": {}
+    },
+    {
+      "name": "ProxyMain::BeginMainFrame",
+      "category": "cc,benchmark",
+      "startUs": 690161677729,
+      "durationMs": 2.684,
+      "args": {
+        "begin_frame_id": 80,
+        "main_frame_pipeline": {
+          "main_frame_id": 16982376453309150000,
+          "step": "BEGIN_MAIN_FRAME"
+        }
+      }
+    },
+    {
+      "name": "Blink.Layout.UpdateTime",
+      "category": "blink",
+      "startUs": 690161775766,
+      "durationMs": 2.393,
+      "args": {
+        "preFCP": false
+      }
+    },
+    {
+      "name": "LocalFrameView::layout",
+      "category": "blink,benchmark",
+      "startUs": 690161775769,
+      "durationMs": 2.383,
+      "args": {
+        "endData": {
+          "layoutRoots": [
+            {
+              "depth": 1,
+              "nodeId": 2,
+              "nodeName": "#document",
+              "quads": [
+                [
+                  0,
+                  0,
+                  1440,
+                  0,
+                  1440,
+                  900,
+                  0,
+                  900
+                ]
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Layout",
+      "category": "devtools.timeline",
+      "startUs": 690161775770,
+      "durationMs": 2.381,
+      "args": {
+        "beginData": {
+          "dirtyObjects": 39,
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197",
+          "partialLayout": false,
+          "totalObjects": 870
+        }
+      }
+    },
+    {
+      "name": "LocalFrameView::performLayout",
+      "category": "blink,benchmark,rail,disabled-by-default-blink.debug.layout",
+      "startUs": 690161775797,
+      "durationMs": 2.353,
+      "args": {
+        "contentsHeightBeforeLayout": 1167.9375
+      }
+    },
+    {
+      "name": "EventHandler::handleMouseMoveEvent",
+      "category": "blink",
+      "startUs": 690161699002,
+      "durationMs": 2.294,
+      "args": {}
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161847688,
+      "durationMs": 1.901,
+      "args": {}
+    },
+    {
+      "name": "RunTask",
+      "category": "disabled-by-default-devtools.timeline",
+      "startUs": 690161665018,
+      "durationMs": 1.7,
+      "args": {}
+    },
+    {
+      "name": "Blink.Style.UpdateTime",
+      "category": "blink",
+      "startUs": 690161742128,
+      "durationMs": 1.487,
+      "args": {
+        "preFCP": false
+      }
+    },
+    {
+      "name": "WebFrameWidgetImpl::BeginMainFrame",
+      "category": "blink",
+      "startUs": 690161677874,
+      "durationMs": 1.471,
+      "args": {
+        "frameTime": 690161675762
+      }
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "category": "blink,devtools.timeline",
+      "startUs": 690161742151,
+      "durationMs": 1.462,
+      "args": {
+        "beginData": {
+          "frame": "8AEF10FEEA98F722D8A1A0EE5C826197"
+        },
+        "elementCount": 42
+      }
+    },
+    {
+      "name": "Scheduler::BeginFrame",
+      "category": "cc,benchmark",
+      "startUs": 690161676239,
+      "durationMs": 1.458,
+      "args": {
+        "args": {
+          "animate_only": false,
+          "deadline_us": 690161692428,
+          "frame_time_us": 690161675762,
+          "frames_throttled_since_last": 0,
+          "has_possible_deadlines": false,
+          "interval_us": 16666,
+          "on_critical_path": true,
+          "sequence_number": 80,
+          "source_id": 0,
+          "subtype": "MISSED",
+          "type": "BeginFrameArgs",
+          "unthrottled_interval_us": 16666
+        }
+      }
+    },
+    {
+      "name": "Document::updateStyle",
+      "category": "blink,blink_style",
+      "startUs": 690161742155,
+      "durationMs": 1.45,
+      "args": {
+        "counters": {
+          "baseStylesUsed": 0,
+          "customPropertiesApplied": 0,
+          "elementsStyled": 35,
+          "independentInheritedStylesPropagated": 0,
+          "matchedPropertyApply": 0,
+          "matchedPropertyCacheAdded": 35,
+          "matchedPropertyCacheHit": 6,
+          "pseudoElementsStyled": 7,
+          "rulesFastRejected": 13639,
+          "rulesMatched": 636,
+          "rulesRejected": 3332,
+          "stylesAnimated": 0,
+          "stylesChanged": 33,
+          "stylesUnchanged": 2
+        },
+        "resolverAccessCount": 42
+      }
+    }
+  ],
+  "totals": [
+    {
+      "name": "RunTask",
+      "count": 765,
+      "durationMs": 206.1829999999992
+    },
+    {
+      "name": "v8.callFunction",
+      "count": 123,
+      "durationMs": 141.7339999999999
+    },
+    {
+      "name": "FunctionCall",
+      "count": 88,
+      "durationMs": 79.29
+    },
+    {
+      "name": "EventDispatch",
+      "count": 37,
+      "durationMs": 75.89000000000003
+    },
+    {
+      "name": "EventHandler::handleMouseReleaseEvent",
+      "count": 1,
+      "durationMs": 62.402
+    },
+    {
+      "name": "Paint",
+      "count": 56,
+      "durationMs": 60.19600000000002
+    },
+    {
+      "name": "ProxyMain::BeginMainFrame",
+      "count": 6,
+      "durationMs": 56.39300000000001
+    },
+    {
+      "name": "LocalFrameView::UpdateStyleAndLayout",
+      "count": 161,
+      "durationMs": 50.711999999999705
+    },
+    {
+      "name": "WebFrameWidgetImpl::UpdateLifecycle",
+      "count": 6,
+      "durationMs": 43.39900000000001
+    },
+    {
+      "name": "LocalFrameView::RunPaintLifecyclePhase",
+      "count": 6,
+      "durationMs": 41.899
+    },
+    {
+      "name": "Blink.Paint.UpdateTime",
+      "count": 6,
+      "durationMs": 40.91300000000001
+    },
+    {
+      "name": "Document::UpdateStyleAndLayout",
+      "count": 317,
+      "durationMs": 37.612000000000066
+    },
+    {
+      "name": "Blink.ForcedStyleAndLayout.UpdateTime",
+      "count": 285,
+      "durationMs": 37.3739999999995
+    },
+    {
+      "name": "Blink.Style.UpdateTime",
+      "count": 26,
+      "durationMs": 31.421000000000003
+    },
+    {
+      "name": "UpdateLayoutTree",
+      "count": 26,
+      "durationMs": 31.329999999999995
+    },
+    {
+      "name": "Document::updateStyle",
+      "count": 26,
+      "durationMs": 30.163999999999994
+    },
+    {
+      "name": "Document::recalcStyle",
+      "count": 26,
+      "durationMs": 29.762999999999995
+    },
+    {
+      "name": "Blink.Layout.UpdateTime",
+      "count": 14,
+      "durationMs": 19.516000000000005
+    },
+    {
+      "name": "LocalFrameView::layout",
+      "count": 14,
+      "durationMs": 19.439999999999998
+    },
+    {
+      "name": "Layout",
+      "count": 14,
+      "durationMs": 19.427999999999994
+    },
+    {
+      "name": "LocalFrameView::performLayout",
+      "count": 14,
+      "durationMs": 18.53900000000001
+    },
+    {
+      "name": "EventHandler::handleMousePressEvent",
+      "count": 1,
+      "durationMs": 17.912
+    },
+    {
+      "name": "LayoutView::HitTest",
+      "count": 12,
+      "durationMs": 14.891000000000002
+    },
+    {
+      "name": "RasterizerTaskImpl::RunOnWorkerThread",
+      "count": 91,
+      "durationMs": 14.168
+    },
+    {
+      "name": "LocalFrameView::RunStyleAndLayoutLifecyclePhases",
+      "count": 21,
+      "durationMs": 13.653
+    },
+    {
+      "name": "RasterTask",
+      "count": 91,
+      "durationMs": 13.140999999999998
+    },
+    {
+      "name": "ZeroCopyRasterBuffer::Playback",
+      "count": 91,
+      "durationMs": 12.975000000000005
+    },
+    {
+      "name": "PaintImage",
+      "count": 25,
+      "durationMs": 12.805000000000005
+    },
+    {
+      "name": "InlineNode::ShapeTextIncludingFirstLine",
+      "count": 149,
+      "durationMs": 11.369999999999974
+    },
+    {
+      "name": "WebFrameWidgetImpl::BeginMainFrame",
+      "count": 6,
+      "durationMs": 11.307000000000002
+    },
+    {
+      "name": "EventHandler::handleMouseMoveEvent",
+      "count": 4,
+      "durationMs": 11.259000000000002
+    },
+    {
+      "name": "DisplayItemList::Raster",
+      "count": 91,
+      "durationMs": 7.001999999999993
+    },
+    {
+      "name": "V8.GC_SCAVENGER_BACKGROUND_SCAVENGE_PARALLEL",
+      "count": 7,
+      "durationMs": 4.771
+    },
+    {
+      "name": "AsyncTask Run",
+      "count": 7,
+      "durationMs": 3.1539999999999995
+    },
+    {
+      "name": "Scheduler::BeginFrame",
+      "count": 16,
+      "durationMs": 2.3319999999999994
+    },
+    {
+      "name": "DecodeFont",
+      "count": 2,
+      "durationMs": 2.201
+    },
+    {
+      "name": "MessagePort::Accept",
+      "count": 3,
+      "durationMs": 2.165
+    },
+    {
+      "name": "Blink.Animate.UpdateTime",
+      "count": 6,
+      "durationMs": 2.1029999999999998
+    },
+    {
+      "name": "PageAnimator::serviceScriptedAnimations",
+      "count": 6,
+      "durationMs": 2.0860000000000003
+    },
+    {
+      "name": "TileManager::AssignGpuMemoryToTiles",
+      "count": 7,
+      "durationMs": 2.01
+    }
+  ]
+}

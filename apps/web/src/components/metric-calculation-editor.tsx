@@ -775,6 +775,8 @@ export function TemplateMetricFields({
 }) {
   const metrics = objectItems(value);
   const keys = useFieldListKeys(metrics.length);
+  const list = useRef<HTMLDivElement>(null);
+  const [draftIndex, setDraftIndex] = useState<number | null>(null);
   const uniqueMetricName = () => {
     const exists = (name: string) =>
       metrics.some((metric) => metric.name === name);
@@ -784,7 +786,7 @@ export function TemplateMetricFields({
       if (!exists(name)) return name;
     }
   };
-  const reorder = (from: number, to: number) => {
+  const dropIndex = useListReorder(list, (from, to) => {
     const next = [...metrics];
     const [metric] = next.splice(from, 1);
     next.splice(to, 0, metric);

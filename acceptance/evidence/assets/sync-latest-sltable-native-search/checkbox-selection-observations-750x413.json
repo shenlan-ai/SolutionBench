@@ -1,0 +1,134 @@
+{
+  "browser": "Chromium",
+  "keyboard": [
+    {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderWidths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "boxShadow": "none",
+      "cellCenterDelta": 0.0078125,
+      "controlToIndicatorCenterDelta": {
+        "x": 0,
+        "y": 0.0078125
+      },
+      "indicatorCount": 1,
+      "indicatorHeight": 16.796875,
+      "indicatorWidth": 16.796875,
+      "focusVisible": false,
+      "state": "idle"
+    },
+    {
+      "backgroundColor": "rgb(245, 245, 245)",
+      "borderWidths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "boxShadow": "none",
+      "cellCenterDelta": 0.0078125,
+      "controlToIndicatorCenterDelta": {
+        "x": 0,
+        "y": 0.0078125
+      },
+      "indicatorCount": 1,
+      "indicatorHeight": 16.796875,
+      "indicatorWidth": 16.796875,
+      "focusVisible": true,
+      "state": "idle"
+    }
+  ],
+  "route": "/tasks",
+  "selected": [
+    {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderWidths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "boxShadow": "none",
+      "cellCenterDelta": 0.0078125,
+      "controlToIndicatorCenterDelta": {
+        "x": 0,
+        "y": 0.0078125
+      },
+      "indicatorCount": 1,
+      "indicatorHeight": 16.796875,
+      "indicatorWidth": 16.796875,
+      "focusVisible": false,
+      "state": "idle"
+    },
+    {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderWidths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "boxShadow": "none",
+      "cellCenterDelta": 0.0078125,
+      "controlToIndicatorCenterDelta": {
+        "x": 0,
+        "y": 0.0078125
+      },
+      "indicatorCount": 1,
+      "indicatorHeight": 16.796875,
+      "indicatorWidth": 16.796875,
+      "focusVisible": false,
+      "state": "idle"
+    }
+  ],
+  "unselected": [
+    {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderWidths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "boxShadow": "none",
+      "cellCenterDelta": 0.0078125,
+      "controlToIndicatorCenterDelta": {
+        "x": 0,
+        "y": 0.0078125
+      },
+      "indicatorCount": 1,
+      "indicatorHeight": 16.796875,
+      "indicatorWidth": 16.796875,
+      "focusVisible": false,
+      "state": "idle"
+    },
+    {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderWidths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "boxShadow": "none",
+      "cellCenterDelta": 0.0078125,
+      "controlToIndicatorCenterDelta": {
+        "x": 0,
+        "y": 0.0078125
+      },
+      "indicatorCount": 1,
+      "indicatorHeight": 16.796875,
+      "indicatorWidth": 16.796875,
+      "focusVisible": false,
+      "state": "idle"
+    }
+  ],
+  "viewport": {
+    "width": 750,
+    "height": 413
+  }
+}

@@ -1,0 +1,288 @@
+{
+  "language": "en",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "routeCount": 26,
+  "checkpointCount": 46,
+  "checkpoints": [
+    {
+      "route": "/overview",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/tasks",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/tasks/new",
+      "step": "01 Basic information",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/tasks/new",
+      "step": "02 Data contract",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/tasks/text-classification",
+      "step": "01 Basic information",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/tasks/text-classification",
+      "step": "02 Data contract",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/solution-templates",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/solution-templates/new",
+      "step": "01 Basic information",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/solution-templates/new",
+      "step": "02 Template parameters",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/solution-templates/new",
+      "step": "03 Advanced settings",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/solution-templates/import",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/solution-templates/openai-compatible-chat%401",
+      "step": "01 Basic information",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/solution-templates/openai-compatible-chat%401",
+      "step": "02 Template parameters",
+      "rows": 2,
+      "violations": []
+    },
+    {
+      "route": "/solution-templates/openai-compatible-chat%401",
+      "step": "03 Advanced settings",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/evaluation-templates",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/evaluation-templates/new",
+      "step": "01 Basic information",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/evaluation-templates/new",
+      "step": "02 Metric configuration",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/evaluation-templates/new",
+      "step": "03 Advanced settings",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/evaluation-templates/import",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/evaluation-templates/classification-evaluation%401",
+      "step": "01 Basic information",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/evaluation-templates/classification-evaluation%401",
+      "step": "02 Metric configuration",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/evaluation-templates/classification-evaluation%401",
+      "step": "03 Advanced settings",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/datasets",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/datasets/new",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/datasets/data-1",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/solutions",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/solutions/new",
+      "step": "01 Basic information",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/solutions/new",
+      "step": "02 Solution parameters",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/solutions/sol-1",
+      "step": "01 Basic information",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/solutions/sol-1",
+      "step": "02 Solution parameters",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/plans",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "01 Experiment context",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "02 Candidate solutions",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "03 Evaluation method",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "04 Execution settings",
+      "rows": 2,
+      "violations": []
+    },
+    {
+      "route": "/plans/new",
+      "step": "05 Plan summary",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "01 Basic information",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "02 Task and data",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "03 Candidate solutions",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "04 Evaluation method",
+      "rows": 1,
+      "violations": []
+    },
+    {
+      "route": "/plans/plan-1",
+      "step": "05 Execution settings",
+      "rows": 2,
+      "violations": []
+    },
+    {
+      "route": "/runs",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/runs/run-1",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/schedules",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    },
+    {
+      "route": "/schedules/new",
+      "step": "single",
+      "rows": 2,
+      "violations": []
+    },
+    {
+      "route": "/schedules/schedule-1",
+      "step": "single",
+      "rows": 0,
+      "violations": []
+    }
+  ],
+  "violations": []
+}

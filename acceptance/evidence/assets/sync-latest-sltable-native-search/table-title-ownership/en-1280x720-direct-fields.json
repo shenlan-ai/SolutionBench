@@ -1,0 +1,90 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "evidence": {
+    "direct": "direct",
+    "nestedTable": false,
+    "nestedSearch": false,
+    "nestedFilter": false,
+    "root": {
+      "x": 275.1875,
+      "y": 531.5,
+      "width": 953.625,
+      "height": 94,
+      "top": 531.5,
+      "right": 1228.8125,
+      "bottom": 625.5,
+      "left": 275.1875
+    },
+    "rows": [
+      {
+        "key": "response_format.format",
+        "name": "Field nameformat",
+        "type": "Boolean",
+        "control": {
+          "x": 578.40625,
+          "y": 533.5,
+          "width": 88,
+          "height": 34,
+          "top": 533.5,
+          "right": 666.40625,
+          "bottom": 567.5,
+          "left": 578.40625
+        }
+      }
+    ],
+    "pageOverflow": 0
+  },
+  "removeAction": {
+    "accessibleName": "Remove response_format.format",
+    "title": "Remove response_format.format",
+    "iconOnly": "true",
+    "variant": "ghost",
+    "labelPresent": false,
+    "iconPresent": true,
+    "iconRect": {
+      "x": 1205.796875,
+      "y": 543.5,
+      "width": 14,
+      "height": 14,
+      "top": 543.5,
+      "right": 1219.796875,
+      "bottom": 557.5,
+      "left": 1205.796875
+    },
+    "controlRect": {
+      "x": 1197.796875,
+      "y": 535.5,
+      "width": 30,
+      "height": 30,
+      "top": 535.5,
+      "right": 1227.796875,
+      "bottom": 565.5,
+      "left": 1197.796875
+    },
+    "rootRect": {
+      "x": 1196.796875,
+      "y": 534.5,
+      "width": 32,
+      "height": 32,
+      "top": 534.5,
+      "right": 1228.796875,
+      "bottom": 566.5,
+      "left": 1196.796875
+    },
+    "background": "rgba(0, 0, 0, 0)"
+  },
+  "removeFocus": {
+    "rootBorderWidth": "1px",
+    "rootBorderColor": "oklab(0.795686 0.0000362159 0.0000159496)",
+    "controlOutlineStyle": "none",
+    "controlOutlineWidth": "3px",
+    "controlOutlineOffset": "0px",
+    "focusVisible": "true"
+  },
+  "responseFormat": {
+    "format": true
+  }
+}

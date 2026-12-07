@@ -5,7 +5,7 @@
 ## 开始
 
 1. 读取 AGENTS.md、项目设计合同、Design Freeze、change、verification-plan、被测 revision/diff 和运行说明。
-2. 核对 change ID、当前 feature branch、source branch 和 `dev`/`test`/`main` active-change 状态；绑定不成立时直接判 `blocked`。
+2. 核对 change ID、当前 feature 工作流分支、source branch、worktree 中选中的 active primary change、同一分支已有的归档 change 和 `dev`/`test`/`main` active-change 状态；Change-Commit 绑定不成立时直接判 `blocked`。
 3. 确认每个受影响 Surface ID 的入口、平台、视口、方向、安全区和输入方式。
 4. 确认设计合同 `status: ready`、版本与 verification-plan 一致，Design Freeze 包含页面原型、组件映射、状态、响应式和例外。
 5. 检查子代理收到的账号、fixture、环境、启动方式和证据目录。
@@ -20,6 +20,8 @@ Surface ID -> 页面/控件变体 -> 状态 -> 平台/视口 -> 证据
 
 ## 执行顺序
 
+按风险从高到低执行。相同配方、主题且无局部覆盖的重复实例可以共享代表证据；不同 Surface、局部覆盖、权限、数据分支或输入方式必须单独覆盖。互不依赖且不共享浏览器 profile、数据库或证据目录的检查可以并行。
+
 1. 合同版本、页面原型和 Design Freeze 是否与实现一致。
 2. 每个端面先做整页文字盘点，检查正文、次要文字、placeholder、帮助、错误、caption、标签、表头、元数据、空态、Toast、浮层、disabled 和 readonly 的实际前景与有效背景；所有可见常规文字至少 `4.5:1`。
 3. 每个端面的整页布局、页面级与局部滚动、浮层视口边界、导航、应用壳工具控件、工具栏、表格、抽屉、弹窗、固定栏和 44px 触控目标。
@@ -32,8 +34,9 @@ Surface ID -> 页面/控件变体 -> 状态 -> 平台/视口 -> 证据
 10. 表单自动聚焦、鼠标、真实键盘、输入、校验、失焦、错误+聚焦、复合控件手柄名称和弹层关闭后的焦点归还。
 11. 搜索、筛选、详情、保存、删除、失败恢复和风险确认。
 12. 复杂工作区的步骤、模式、列表、保存和草稿状态。
-13. 加载交接、菜单/浮层/层级转换、核心提交、motion profile 和 reduced motion。
-14. 落定后的字体、边界、业务值、遮罩、文案和可操作性。
+13. 加载交接、页面前进/返回、壳层切换、菜单/浮层/详情、列表重排、核心提交、motion recipes、打断、性能和 reduced motion。
+14. 采样实际转场时长、easing、帧率、长任务、掉帧和 CLS；执行快速反向、重复操作和旧请求晚到。
+15. 落定后的字体、边界、业务值、遮罩、文案和可操作性。
 
 ## 修复规则
 

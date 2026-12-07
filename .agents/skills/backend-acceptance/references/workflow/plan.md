@@ -6,7 +6,7 @@
 
 - `AGENTS.md`。
 - 当前 OpenSpec change。
-- change ID、目标 feature/source branch、`dev`/`test`/`main` active-change 状态。
+- change ID、当前 feature 工作流/source branch、worktree active-change 状态、同一分支已有归档 change，以及 `dev`/`test`/`main` active-change 状态。
 - proposal、specs 和 design。
 - 运行、数据库、队列和外部依赖说明。
 - 项目验收模板。
@@ -71,9 +71,9 @@
 
 只追加一次。由验收 Skill 负责，不由设计 Skill 重复添加。
 
-## Change-Branch Binding
+## Change-Commit Binding
 
-在 `verification-plan.md` 记录精确 change ID、预期分支、当前/source branch、feature 分支 active primary change 数，以及 `dev`、`test`、`main` 的 active-change 数。归档只能在独立验收 `passed` 后发生于绑定 feature 分支；普通 feature 在 feature-to-`dev` 前归档，hotfix 在 `main` PR 前归档。
+在 `verification-plan.md` 记录精确 change ID、当前 feature 工作流/source branch、worktree 中选中的 active primary change 数、同一分支已有归档 change，以及 `dev`、`test`、`main` 的 active-change 数。归档只能在独立验收 `passed` 后发生于当前 feature 工作流分支，并紧接着创建唯一 delivery commit；普通 feature 在 feature-to-`dev` 前完成，hotfix 在 `main` PR 前完成。
 
 任一项无法读取或不符合 AGENTS.md 时，最终结果只能是 `blocked`。
 

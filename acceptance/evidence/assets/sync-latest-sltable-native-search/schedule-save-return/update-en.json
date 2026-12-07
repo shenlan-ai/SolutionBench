@@ -1,0 +1,12 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "event": "update-success",
+  "language": "en",
+  "route": "/schedules",
+  "editorCount": 0,
+  "updatedName": "Daily regression edited",
+  "pendingClearedAfterReturn": true
+}

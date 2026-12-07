@@ -1,0 +1,133 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.resource-data-table').locator('tbody tr').first().locator('input[type="checkbox"]')
+    - locator resolved to <input title="" tabindex="0" type="checkbox" aria-label="选择任务 GPT 训练截止日期核查" data-react-aria-pressable="true"/>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <td headers="sl-table-_r_2a_-select-all" class="_checkCell_1dk2a_305 resource-select-column">…</td> intercepts pointer events
+  - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    14 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <td headers="sl-table-_r_2a_-select-all" class="_checkCell_1dk2a_305 resource-select-column">…</td> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+
+    at inspectNativeInteractions (D:\MyProject\shenlan-ai\SolutionBench\acceptance\evidence\assets\sync-latest-sltable-native-search\attempt-9-20261117\attempt-9-live-audit.mjs:460:23)
+    at async file:///D:/MyProject/shenlan-ai/SolutionBench/acceptance/evidence/assets/sync-latest-sltable-native-search/attempt-9-20261117/attempt-9-live-audit.mjs:79:36 {
+  log: [
+    `  - waiting for locator('.resource-data-table').locator('tbody tr').first().locator('input[type="checkbox"]')`,
+    '    - locator resolved to <input title="" tabindex="0" type="checkbox" aria-label="选择任务 GPT 训练截止日期核查" data-react-aria-pressable="true"/>',
+    '  - attempting click action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events',
+    '  - retrying click action',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <td headers="sl-table-_r_2a_-select-all" class="_checkCell_1dk2a_305 resource-select-column">…</td> intercepts pointer events',
+    '  - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    14 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms',
+    '       - waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <td headers="sl-table-_r_2a_-select-all" class="_checkCell_1dk2a_305 resource-select-column">…</td> intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms',
+    '       - waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms',
+    '       - waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms',
+    '    - waiting for element to be visible, enabled and stable',
+    '    - element is visible, enabled and stable',
+    '    - scrolling into view if needed',
+    '    - done scrolling',
+    '    - <span aria-hidden="true" class="_choiceBox_1awft_981" data-slot="checkbox-indicator"></span> intercepts pointer events',
+    '  - retrying click action',
+    '    - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.21.0
+EXIT_CODE=1
+EXIT_CODE=0

@@ -47,13 +47,20 @@ description: 为 API、服务、CLI、库、Worker、数据管道、持久化和
 
 - `Baseline` 不是 `ready` 时停止，先加载 `$project-onboarding`。
 - 没有 OpenSpec change 时不得修改产品代码、配置或部署文件。
-- 创建 change 时记录精确 change ID；Apply 前确认当前分支精确为 `feature/<change-id>` 或 `feature/hotfix-<change-id>`，且只有一个 active primary change。分支不匹配时报告 `blocked`。
+- 创建 change 时记录精确 change ID 和计划中的 delivery commit subject；Apply 前确认当前分支是合法的 `feature/*` 工作流分支，且当前 worktree 只选中一个 active primary change。分支已有其他归档 change 不构成阻塞。
 - 不把内部实现步骤写成行为规格。
 - 不静默改变公开接口、数据结构或兼容语义。
 - 任何数据库连接、session 或事务都必须有明确所有者、有限超时和所有退出路径的释放规则；不得长期借出、累计未归还连接或使用无限等待连接池。
 - 与 UI 共享的行为放在一个 full-stack change 中。
 - 验收 Skill 负责 `verification-plan.md` 和最终独立验收 task。
 - 最终结论只能由 `$backend-acceptance` 和独立 Subagent 写入。
+
+## 执行效率
+
+- 选择满足规格的最小连贯接口、数据和实现改动；优先复用现有服务边界、错误模型、事务模式、连接生命周期、测试和工具。
+- 一次确认直接调用者、消费者、数据边界和测试入口后停止扩大探索；只有新证据改变风险或方案时才重新打开上下文。
+- 对不确定的 API、查询或框架行为先做最小可执行验证，再完成最终实现，不并行保留多套尝试代码。
+- 先通过编译和最聚焦的失败路径，再补齐权限、事务、幂等、迁移、连接释放和回归；不为低风险局部改动制造无关测试框架或全量重构。
 
 ## 工作流程
 
@@ -69,7 +76,7 @@ description: 为 API、服务、CLI、库、Worker、数据管道、持久化和
 
 ### Apply
 
-1. 读取 [后端 Apply](references/workflow/apply.md) 和本次涉及的领域文件，并先通过 Change-Branch Binding 预检。
+1. 读取 [后端 Apply](references/workflow/apply.md) 和本次涉及的领域文件，并先通过 Change-Commit Binding 预检。
 2. 按设计建立接口和数据契约，再实现逻辑。
 3. 覆盖验证、错误码、事务、数据库连接释放、幂等、超时和失败恢复。
 4. 处理兼容和数据迁移，不使用不可回滚的隐式变化。

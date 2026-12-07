@@ -1,3 +1,10 @@
+let generatedIDSuffix = 0;
+
+function snowflakeLikeID(): string {
+  generatedIDSuffix = (generatedIDSuffix + 1) % 4096;
+  return `${Date.now()}${String(generatedIDSuffix).padStart(4, "0")}`;
+}
+
 export const task = {
   id: "text-classification",
   name: "文本分类",
@@ -376,15 +383,48 @@ export async function mockWorkspace(
       if (options.taskDelayMs) {
         await new Promise((resolve) => setTimeout(resolve, options.taskDelayMs));
       }
-      return json({ items: [task] });
+      if (route.request().method() === "POST") {
+        const definition = route.request().postDataJSON();
+        const id =
+          typeof definition.id === "string" && definition.id.trim()
+            ? definition.id
+            : `task-${snowflakeLikeID()}`;
+        const created = {
+          ...definition,
+          id,
+          kind: definition.task_kind,
+          labels: definition.labels ?? [],
+          created_at: "2026-09-26T00:00:00Z",
+          schema_version: 2
+        };
+        tasks.push(created);
+        return json(created, 201);
+      }
+      return json({ items: tasks });
+    }
+    const taskMatch = path.match(/\/tasks\/([^/]+)$/);
+    if (taskMatch) {
+      const id = decodeURIComponent(taskMatch[1]);
+      const found = tasks.find((item) => item.id === id);
+      return found ? json(found) : json({ error: { message: "task not found" } }, 404);
     }
     if (path.endsWith("/solution-templates")) {
       if (route.request().method() === "POST") {
         const definition = route.request().postDataJSON();
-        if (solutionTemplates.some((item) => item.id === definition.id && item.version === definition.version)) {
+        const id =
+          typeof definition.id === "string" && definition.id.trim()
+            ? definition.id
+            : `template-${snowflakeLikeID()}`;
+        const created = {
+          ...definition,
+          id,
+          source: "user",
+          content_hash: "sha256:created",
+          created_at: "2026-09-26T00:00:00Z"
+        };
+        if (solutionTemplates.some((item) => item.id === created.id && item.version === created.version)) {
           return json({ error: { message: "duplicate template revision" } }, 409);
         }
-        const created = { ...definition, source: "user", content_hash: "sha256:created", created_at: "2026-09-26T00:00:00Z" };
         solutionTemplates.push(created);
         return json(created, 201);
       }
@@ -393,15 +433,20 @@ export async function mockWorkspace(
     if (path.endsWith("/evaluation-templates")) {
       if (route.request().method() === "POST") {
         const definition = route.request().postDataJSON();
+        const id =
+          typeof definition.id === "string" && definition.id.trim()
+            ? definition.id
+            : `eval-template-${snowflakeLikeID()}`;
         if (
           evaluationTemplates.some(
-            (item) => item.id === definition.id && item.version === definition.version
+            (item) => item.id === id && item.version === definition.version
           )
         ) {
           return json({ error: { message: "duplicate template revision" } }, 409);
         }
         const created = {
           ...definition,
+          id,
           source: "user",
           content_hash: "sha256:created-evaluation",
           created_at: "2026-09-26T00:00:00Z"

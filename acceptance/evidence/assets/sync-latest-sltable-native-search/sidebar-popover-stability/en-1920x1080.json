@@ -1,0 +1,277 @@
+{
+  "language": "en",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "triggerLabel": "Notification policy",
+  "selectedLabel": "After every execution",
+  "keyboardSelectedLabel": "On execution failure",
+  "before": {
+    "scrollY": 420,
+    "scrollHeight": 2064,
+    "htmlOverflow": "",
+    "bodyOverflow": "",
+    "rail": {
+      "x": 0,
+      "y": 0,
+      "width": 224,
+      "height": 1080,
+      "top": 0,
+      "bottom": 1080
+    },
+    "header": {
+      "x": 1,
+      "y": 1,
+      "width": 222,
+      "height": 57,
+      "top": 1,
+      "bottom": 58
+    },
+    "firstItem": {
+      "x": 9,
+      "y": 66,
+      "width": 206,
+      "height": 36,
+      "top": 66,
+      "bottom": 102
+    },
+    "toolbar": {
+      "x": 224,
+      "y": -0.1756591796875,
+      "width": 1696,
+      "height": 64,
+      "top": -0.1756591796875,
+      "bottom": 63.8243408203125
+    }
+  },
+  "open": {
+    "scrollY": 420,
+    "scrollHeight": 2064,
+    "htmlOverflow": "",
+    "bodyOverflow": "",
+    "rail": {
+      "x": 0,
+      "y": 0,
+      "width": 224,
+      "height": 1080,
+      "top": 0,
+      "bottom": 1080
+    },
+    "header": {
+      "x": 1,
+      "y": 1,
+      "width": 222,
+      "height": 57,
+      "top": 1,
+      "bottom": 58
+    },
+    "firstItem": {
+      "x": 9,
+      "y": 66,
+      "width": 206,
+      "height": 36,
+      "top": 66,
+      "bottom": 102
+    },
+    "toolbar": {
+      "x": 224,
+      "y": 0.998382568359375,
+      "width": 1696,
+      "height": 64,
+      "top": 0.998382568359375,
+      "bottom": 64.99838256835938
+    }
+  },
+  "closed": {
+    "scrollY": 420,
+    "scrollHeight": 2064,
+    "htmlOverflow": "",
+    "bodyOverflow": "",
+    "rail": {
+      "x": 0,
+      "y": 0,
+      "width": 224,
+      "height": 1080,
+      "top": 0,
+      "bottom": 1080
+    },
+    "header": {
+      "x": 1,
+      "y": 1,
+      "width": 222,
+      "height": 57,
+      "top": 1,
+      "bottom": 58
+    },
+    "firstItem": {
+      "x": 9,
+      "y": 66,
+      "width": 206,
+      "height": 36,
+      "top": 66,
+      "bottom": 102
+    },
+    "toolbar": {
+      "x": 224,
+      "y": 0.158172607421875,
+      "width": 1696,
+      "height": 64,
+      "top": 0.158172607421875,
+      "bottom": 64.15817260742188
+    }
+  },
+  "triggerClosed": {
+    "scrollY": 420,
+    "scrollHeight": 2064,
+    "htmlOverflow": "",
+    "bodyOverflow": "",
+    "rail": {
+      "x": 0,
+      "y": 0,
+      "width": 224,
+      "height": 1080,
+      "top": 0,
+      "bottom": 1080
+    },
+    "header": {
+      "x": 1,
+      "y": 1,
+      "width": 222,
+      "height": 57,
+      "top": 1,
+      "bottom": 58
+    },
+    "firstItem": {
+      "x": 9,
+      "y": 66,
+      "width": 206,
+      "height": 36,
+      "top": 66,
+      "bottom": 102
+    },
+    "toolbar": {
+      "x": 224,
+      "y": 0,
+      "width": 1696,
+      "height": 64,
+      "top": 0,
+      "bottom": 64
+    }
+  },
+  "outsideClosed": {
+    "scrollY": 420,
+    "scrollHeight": 2064,
+    "htmlOverflow": "",
+    "bodyOverflow": "",
+    "rail": {
+      "x": 0,
+      "y": 0,
+      "width": 224,
+      "height": 1080,
+      "top": 0,
+      "bottom": 1080
+    },
+    "header": {
+      "x": 1,
+      "y": 1,
+      "width": 222,
+      "height": 57,
+      "top": 1,
+      "bottom": 58
+    },
+    "firstItem": {
+      "x": 9,
+      "y": 66,
+      "width": 206,
+      "height": 36,
+      "top": 66,
+      "bottom": 102
+    },
+    "toolbar": {
+      "x": 224,
+      "y": 0,
+      "width": 1696,
+      "height": 64,
+      "top": 0,
+      "bottom": 64
+    }
+  },
+  "keyboardSelected": {
+    "scrollY": 420,
+    "scrollHeight": 2064,
+    "htmlOverflow": "",
+    "bodyOverflow": "",
+    "rail": {
+      "x": 0,
+      "y": 0,
+      "width": 224,
+      "height": 1080,
+      "top": 0,
+      "bottom": 1080
+    },
+    "header": {
+      "x": 1,
+      "y": 1,
+      "width": 222,
+      "height": 57,
+      "top": 1,
+      "bottom": 58
+    },
+    "firstItem": {
+      "x": 9,
+      "y": 66,
+      "width": 206,
+      "height": 36,
+      "top": 66,
+      "bottom": 102
+    },
+    "toolbar": {
+      "x": 224,
+      "y": 0,
+      "width": 1696,
+      "height": 64,
+      "top": 0,
+      "bottom": 64
+    }
+  },
+  "selected": {
+    "scrollY": 420,
+    "scrollHeight": 2064,
+    "htmlOverflow": "",
+    "bodyOverflow": "",
+    "rail": {
+      "x": 0,
+      "y": 0,
+      "width": 224,
+      "height": 1080,
+      "top": 0,
+      "bottom": 1080
+    },
+    "header": {
+      "x": 1,
+      "y": 1,
+      "width": 222,
+      "height": 57,
+      "top": 1,
+      "bottom": 58
+    },
+    "firstItem": {
+      "x": 9,
+      "y": 66,
+      "width": 206,
+      "height": 36,
+      "top": 66,
+      "bottom": 102
+    },
+    "toolbar": {
+      "x": 224,
+      "y": 0,
+      "width": 1696,
+      "height": 64,
+      "top": 0,
+      "bottom": 64
+    }
+  },
+  "pageOverflow": 0
+}

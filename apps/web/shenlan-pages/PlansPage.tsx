@@ -4,11 +4,7 @@ import { EditorForm, EditorSection, EditorStepActions, EditorFinalAction } from 
 import { HelpTooltip } from "../components/help-tooltip";
 import {
   Badge,
-  Input,
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle
+  Input
 } from "../components/shenlan-controls";
 import { validateEditorFields } from "../configurationEditing";
 import { ConfigurationEditor } from "../components/configuration-editor";
@@ -21,7 +17,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useParams } from "@tanstack/react-router";
 import {
   ArrowRight,
-  Check,
   Download,
   FlaskConical,
   ListChecks,
@@ -31,10 +26,11 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { api } from "../api";
+import { useAlerts } from "../alerts";
 import { DeleteResourceAction } from "../components/resource-deletion";
 import { PlanEditor } from "../components/resource-editors";
 import { useResourceEditing } from "../useResourceEditing";
-import { LibrarySelect } from "../components/library-controls";
+import { LibraryComboBox } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
 import { t, useI18n } from "../i18n";
 import { metricLabel, taskName } from "../labels";
@@ -48,6 +44,7 @@ import type {
 } from "../types";
 import {
   Button,
+  DefinitionGrid,
   EmptyState,
   Field,
   formatDate,
@@ -62,6 +59,7 @@ import {
   ParameterFields,
   SelectionActionBar,
   SelectionCard,
+  TableCatalog,
   WorkbenchSection,
   missingRequiredParameters
 } from "../workbench";
@@ -75,29 +73,52 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
     plansLoading,
     tasks,
     tasksLoading,
-    datasets,
-    datasetsLoading,
-    solutions,
-    solutionsLoading,
     invalidatePlanning
   } = useWorkspaceData();
-  const [builderOpen, setBuilderOpen] = useState(false);
   const editor = useResourceEditing(selectedId);
-  const [selectedPlan, setSelectedPlan] = useState<BenchmarkPlan>();
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
   const selectedPlans = plans.filter((plan) => selectedKeys.has(plan.id));
-  const planningLoading =
-    plansLoading || tasksLoading || datasetsLoading || solutionsLoading;
+  const planningLoading = plansLoading || tasksLoading;
   const routedPlan = useResourceDetail("plan", selectedId, plans, api.plan);
-  const activePlan = selectedPlan?.id === selectedId ? selectedPlan : routedPlan.data;
+  const activePlan = routedPlan.data;
   const closePlan = () => {
     if (editor.saving) return;
-    setSelectedPlan(undefined);
     if (selectedId) void navigate({ to: "/plans" });
   };
   const openPlan = (plan: BenchmarkPlan) => {
     void navigate({ to: "/plans/$planId", params: { planId: plan.id } });
   };
+
+  if (selectedId) {
+    if (!activePlan) {
+      return <div className="page-stack">
+        <PageHeader title={t("编辑评测计划")} />
+        <ResourceDetailState state={routedPlan} onClose={closePlan} />
+      </div>;
+    }
+    return <ResourceEditorWorkspace
+      key={activePlan.id}
+      title={t("编辑评测计划")}
+      name={activePlan.name}
+      version={activePlan.version}
+      saving={editor.saving}
+      actions={<DeleteResourceAction resource={{ kind: "plans", id: activePlan.id }} name={activePlan.name} onDeleted={closePlan} />}
+      contextLabel={t("执行与结果")}
+      context={<PlanDetail planIdOverride={activePlan.id} embedded />}
+    >
+      <PlanEditor
+        key={activePlan.id}
+        plan={activePlan}
+        onSaving={editor.setSaving}
+        onCancel={closePlan}
+        onSaved={plan => {
+          if (editor.current.current !== selectedId) return;
+          invalidatePlanning();
+          void navigate({ to: "/plans/$planId", params: { planId: plan.id } });
+        }}
+      />
+    </ResourceEditorWorkspace>;
+  }
 
   return (
     <div className="page-stack">
@@ -115,7 +136,7 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
           <Button
             variant="primary"
             disabled={planningLoading}
-            onClick={() => setBuilderOpen(true)}
+            onClick={() => void navigate({ to: "/plans/new" })}
           >
             <Plus size={15} />
             {t("新建 Plan")}
@@ -123,7 +144,7 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
         }
       />
 
-      <WorkbenchSection title={t("实验计划")}>
+      <TableCatalog label={t("实验计划")}>
         {planningLoading ? (
           <LoadingState text={t("正在加载 Plan")} />
         ) : plans.length === 0 ? (
@@ -134,7 +155,7 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
             <div>
               <div className="help-heading"><strong>{t("还没有 BenchmarkPlan")}</strong><HelpTooltip label={t("新建 Plan")}>{t("组合 Task、数据、Solutions 和评测方法，创建第一条实验计划。")}</HelpTooltip></div>
             </div>
-            <Button variant="primary" onClick={() => setBuilderOpen(true)}>
+            <Button variant="primary" onClick={() => void navigate({ to: "/plans/new" })}>
               {t("新建 Plan")}
             </Button>
           </div>
@@ -158,13 +179,13 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
                   </Button>
                 </div>
             </SelectionActionBar>
-            <div className="resource-table-shell">
-              <ResourceTable
+            <ResourceTable
                 items={plans}
                 rowKey={(plan) => plan.id}
                 onOpen={openPlan}
                 selectedKeys={selectedKeys}
                 onSelectedKeysChange={setSelectedKeys}
+                title={t("实验计划")}
                 selectAllLabel={t("选择全部 Plan")}
                 selectRowLabel={(plan) =>
                   t("选择 Plan {name}", { name: plan.name })
@@ -205,7 +226,6 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
                   {
                     id: "solutions",
                     header: t("Solutions"),
-                    align: "right",
                     sortValue: plan =>
                       (plan.solution_revisions ?? []).length ||
                       plan.candidate_solution_ids.length,
@@ -216,68 +236,50 @@ export function PlansPage({ selectedId }: { selectedId?: string } = {}) {
                   {
                     id: "evaluations",
                     header: t("评测绑定"),
-                    align: "right",
                     sortValue: plan => plan.evaluation_bindings?.length ?? 0,
                     cell: (plan) => plan.evaluation_bindings?.length ?? 0
                   },
                   {
                     id: "created",
                     header: t("固定时间"),
-                    align: "right",
                     sortValue: plan => plan.created_at,
                     cell: (plan) => formatDate(plan.created_at)
                   }
                 ]}
-              />
-            </div>
+            />
           </>
         )}
-      </WorkbenchSection>
-
-      <Sheet
-        open={Boolean(selectedId)}
-        onOpenChange={(open) => {
-          if (!open) closePlan();
-        }}
-      >
-        <SheetContent side="right" className="workbench-sheet detail-drawer-wide" closeDisabled={editor.saving}>
-          <SheetHeader><SheetTitle>{activePlan ? t("编辑评测计划") : t("资源详情")}</SheetTitle></SheetHeader>
-          {activePlan ? <>
-            <ResourceEditorWorkspace key={activePlan.id} name={activePlan.name} version={activePlan.version} saving={editor.saving}
-              actions={<DeleteResourceAction resource={{ kind: "plans", id: activePlan.id }} name={activePlan.name} onDeleted={closePlan} />}
-              contextLabel={t("执行与结果")} context={<PlanDetail planIdOverride={activePlan.id} embedded />}>
-              <PlanEditor key={activePlan.id} plan={activePlan} onSaving={editor.setSaving} onCancel={closePlan} onSaved={plan => {
-                if (editor.current.current !== selectedId) return;
-                setSelectedPlan(plan); invalidatePlanning();
-                void navigate({ to: "/plans/$planId", params: { planId: plan.id } });
-              }} />
-            </ResourceEditorWorkspace>
-          </> : <ResourceDetailState state={routedPlan} onClose={closePlan} />}
-        </SheetContent>
-      </Sheet>
-
-      <Sheet open={builderOpen} onOpenChange={setBuilderOpen}>
-        <SheetContent side="right" className="workbench-sheet detail-drawer-wide">
-          <SheetHeader>
-            <SheetTitle help={t("选择 Task、数据版本、Solutions 和评测方法，保存为不可变组合。") }>{t("新建 BenchmarkPlan")}</SheetTitle>
-          </SheetHeader>
-          <div className="detail-drawer-body">
-            <PlanBuilder
-              tasks={tasks}
-              datasets={datasets}
-              solutions={solutions}
-              onCreated={(plan) => {
-                setBuilderOpen(false);
-                invalidatePlanning();
-                setSelectedPlan(plan);
-                void navigate({ to: "/plans/$planId", params: { planId: plan.id } });
-              }}
-            />
-          </div>
-        </SheetContent>
-      </Sheet>
+      </TableCatalog>
     </div>
   );
+}
+
+export function PlanCreatePage() {
+  useI18n();
+  const navigate = useNavigate();
+  const { tasks, tasksLoading, datasets, datasetsLoading, solutions, solutionsLoading, invalidatePlanning } = useWorkspaceData();
+  const [saving, setSaving] = useState(false);
+  const loading = tasksLoading || datasetsLoading || solutionsLoading;
+  return <ResourceEditorWorkspace
+    title={t("新建 BenchmarkPlan")}
+    name={t("BenchmarkPlan")}
+    help={t("选择 Task、数据版本、Solutions 和评测方法，保存为不可变组合。")}
+    saving={saving}
+  >
+    {loading
+      ? <LoadingState text={t("正在加载 Plan 依赖")} />
+      : <PlanBuilder
+        tasks={tasks}
+        datasets={datasets}
+        solutions={solutions}
+        onPendingChange={setSaving}
+        onCancel={() => void navigate({ to: "/plans" })}
+        onCreated={(plan) => {
+          invalidatePlanning();
+          void navigate({ to: "/plans/$planId", params: { planId: plan.id } });
+        }}
+      />}
+  </ResourceEditorWorkspace>;
 }
 
 function PlanDetail({
@@ -290,6 +292,7 @@ function PlanDetail({
   const params = useParams({ strict: false }) as { planId?: string };
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { notify } = useAlerts();
   const { plans, tasks, solutions, invalidatePlanning } = useWorkspaceData();
   const detail = useResourceDetail("plan", planIdOverride ?? params.planId, plans, api.plan);
   const plan = detail.data;
@@ -310,19 +313,23 @@ function PlanDetail({
   const execute = useMutation({
     mutationFn: () => api.executePlan(plan!.id),
     onSuccess: () => {
+      notify({
+        tone: "success",
+        title: t("执行请求已接受"),
+        description: t("Plan 执行已排入工作队列；状态将在运行目录更新。")
+      });
       void queryClient.invalidateQueries({ queryKey: ["plan-executions", plan?.id] });
       void queryClient.invalidateQueries({ queryKey: ["runs"] });
       invalidatePlanning();
+    },
+    onError: (error) => {
+      notify({
+        tone: "danger",
+        title: t("Plan 执行失败"),
+        description: formatError(error)
+      });
     }
   });
-
-  useEffect(() => {
-    if (!execute.isSuccess) return;
-    const frame = requestAnimationFrame(() => {
-      document.querySelector(".run-execution-arrival")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-    return () => cancelAnimationFrame(frame);
-  }, [execute.isSuccess]);
 
   if (!plan) {
     return <ResourceDetailState state={detail} onClose={() => void navigate({ to: "/plans" })} />;
@@ -364,8 +371,6 @@ function PlanDetail({
           )
         }
       /> : null}
-      {execute.error ? <InlineError>{formatError(execute.error)}</InlineError> : null}
-      {execute.isSuccess ? <div className="run-execution-arrival" role="status" aria-live="polite"><span className="run-arrival-mark"><Check size={17} /></span><div><strong>{t("执行请求已接受")}</strong><p>{t("Plan 执行已排入工作队列；状态将在运行目录更新。")}</p></div></div> : null}
       {availability.error ? <InlineError>{formatError(availability.error)}</InlineError> : null}
       {availability.data && !availability.data.executable ? <div className="plan-deleted-resource-notice" role="status">
         <div className="help-heading"><strong>{t("此计划引用了已删除的评测要素，无法再次执行。")}</strong><HelpTooltip label={t("此计划引用了已删除的评测要素，无法再次执行。")}>{t("已有运行、结果和报告仍可查看。请重新选择有效要素创建计划。")}</HelpTooltip></div>
@@ -391,34 +396,17 @@ function PlanDetail({
         title={t("冻结快照")}
         motionOrder={0}
       >
-          <dl className="detail-ledger">
-            <div>
-              <dt>{t("TaskRevision")}</dt>
-              <dd>
-                {task?.name ?? t("未知 Task")} · v{plan.task_version}
-              </dd>
-            </div>
-            <div>
-              <dt>{t("DatasetVersion")}</dt>
-              <dd>{plan.dataset_version_id ? t("已固定") : t("未提供")}</dd>
-            </div>
-            <div>
-              <dt>{t("Solutions")}</dt>
-              <dd>{boundSolutions.length}</dd>
-            </div>
-            <div>
-              <dt>{t("重复次数")}</dt>
-              <dd>{plan.repetitions}</dd>
-            </div>
-          </dl>
-          <div className="snapshot-ledger">
-            <span>{t("随机种子")}</span>
-            <strong>{plan.random_seed}</strong>
-            <span>{t("并发度")}</span>
-            <strong>{plan.execution_policy.concurrency ?? t("默认")}</strong>
-            <span>{t("超时")}</span>
-            <strong>{plan.execution_policy.request_timeout_ms ?? t("默认")}</strong>
-          </div>
+          <DefinitionGrid
+            values={{
+              [t("TaskRevision")]: `${task?.name ?? t("未知 Task")} · v${plan.task_version}`,
+              [t("DatasetVersion")]: plan.dataset_version_id ? t("已固定") : t("未提供"),
+              [t("Solutions")]: boundSolutions.length,
+              [t("重复次数")]: plan.repetitions,
+              [t("随机种子")]: plan.random_seed,
+              [t("并发度")]: plan.execution_policy.concurrency ?? t("默认"),
+              [t("超时")]: plan.execution_policy.request_timeout_ms ?? t("默认")
+            }}
+          />
         </WorkbenchSection>
 
         <WorkbenchSection
@@ -518,11 +506,15 @@ function PlanBuilder({
   tasks,
   datasets,
   solutions,
+  onPendingChange,
+  onCancel,
   onCreated
 }: {
   tasks: ReturnType<typeof useWorkspaceData>["tasks"];
   datasets: ReturnType<typeof useWorkspaceData>["datasets"];
   solutions: ReturnType<typeof useWorkspaceData>["solutions"];
+  onPendingChange: (pending: boolean) => void;
+  onCancel: () => void;
   onCreated: (plan: BenchmarkPlan) => void;
 }) {
   const evaluations = useQuery({
@@ -617,6 +609,8 @@ function PlanBuilder({
         execution_policy: execution.execution_policy
       });
     },
+    onMutate: () => onPendingChange(true),
+    onSettled: () => onPendingChange(false),
     onSuccess: onCreated,
     onError: (reason) => setError(formatError(reason))
   });
@@ -648,57 +642,52 @@ function PlanBuilder({
                   onChange={(event) => setName(event.target.value)}
                 />
               </Field>
-              <Field label={t("Task")}>
-                <LibrarySelect
-                  ariaLabel={t("Task")}
-                  value={taskId}
-                  onChange={(nextValue) => {
-                    setTaskID(nextValue);
-                    setSolutionIds([]);
-                    setSolutionSelectionTouched(false);
-                  }}
-                  placeholder={t("选择 Task")}
-                  options={[
-                    { value: "", label: t("选择 Task") },
-                    ...tasks.map((item) => ({
-                      value: item.id,
-                      label: `${item.name} · v${item.version}`,
-                      textValue: item.name
-                    }))
-                  ]}
-                />
-              </Field>
-              <Field label={t("Dataset")}>
-                <LibrarySelect
-                  ariaLabel={t("Dataset")}
-                  value={datasetId}
-                  onChange={setDatasetID}
-                  placeholder={t("选择 Dataset")}
-                  options={[
-                    { value: "", label: t("选择 Dataset") },
-                    ...datasets.map((dataset) => ({
-                      value: dataset.id,
-                      label: dataset.name,
-                      textValue: dataset.name
-                    }))
-                  ]}
-                />
-              </Field>
-              <Field label={t("DatasetVersion")} width="compact">
-                <LibrarySelect
-                  ariaLabel={t("DatasetVersion")}
-                  value={versionId}
-                  onChange={setVersionID}
-                  placeholder={t("选择版本")}
-                  options={[
-                    { value: "", label: t("选择版本") },
-                    ...(versions.data?.items ?? []).map((version) => ({
-                      value: version.id,
-                      label: `v${version.version} · ${version.case_count} ${t("Case")}`
-                    }))
-                  ]}
-                />
-              </Field>
+              <LibraryComboBox
+                label={t("Task")}
+                value={taskId}
+                onChange={(nextValue) => {
+                  setTaskID(nextValue);
+                  setSolutionIds([]);
+                  setSolutionSelectionTouched(false);
+                }}
+                placeholder={t("选择 Task")}
+                options={[
+                  { value: "", label: t("选择 Task") },
+                  ...tasks.map((item) => ({
+                    value: item.id,
+                    label: `${item.name} · v${item.version}`,
+                    textValue: item.name
+                  }))
+                ]}
+              />
+              <LibraryComboBox
+                label={t("Dataset")}
+                value={datasetId}
+                onChange={setDatasetID}
+                placeholder={t("选择 Dataset")}
+                options={[
+                  { value: "", label: t("选择 Dataset") },
+                  ...datasets.map((dataset) => ({
+                    value: dataset.id,
+                    label: dataset.name,
+                    textValue: dataset.name
+                  }))
+                ]}
+              />
+              <LibraryComboBox
+                className="field-size-compact"
+                label={t("DatasetVersion")}
+                value={versionId}
+                onChange={setVersionID}
+                placeholder={t("选择版本")}
+                options={[
+                  { value: "", label: t("选择版本") },
+                  ...(versions.data?.items ?? []).map((version) => ({
+                    value: version.id,
+                    label: `v${version.version} · ${version.case_count} ${t("Case")}`
+                  }))
+                ]}
+              />
             </div>
           </EditorSection>
 
@@ -848,6 +837,7 @@ function PlanBuilder({
           {error ? <InlineError>{error}</InlineError> : null}
         </aside></EditorSection>
         <div className="sheet-actions plan-builder-actions">
+          <Button variant="ghost" disabled={create.isPending} onClick={onCancel}>{t("取消")}</Button>
           <EditorStepActions /><EditorFinalAction><Button
             variant="primary"
             pending={create.isPending}

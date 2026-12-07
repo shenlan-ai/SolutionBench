@@ -1,0 +1,98 @@
+{
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "evidence": {
+    "surface": "bubble",
+    "bubbleCount": 1,
+    "bubbles": [
+      {
+        "name": "response_format.format",
+        "value": {
+          "x": 291.1875,
+          "y": 402.5,
+          "width": 921.625,
+          "height": 68,
+          "top": 402.5,
+          "right": 1212.8125,
+          "bottom": 470.5,
+          "left": 291.1875
+        },
+        "detail": null,
+        "control": {
+          "x": 546.015625,
+          "y": 403.5,
+          "width": 657.78125,
+          "height": 34,
+          "top": 403.5,
+          "right": 1203.796875,
+          "bottom": 437.5,
+          "left": 546.015625
+        }
+      }
+    ],
+    "violations": [],
+    "root": {
+      "x": 275.1875,
+      "y": 334.5,
+      "width": 953.625,
+      "height": 192,
+      "top": 334.5,
+      "right": 1228.8125,
+      "bottom": 526.5,
+      "left": 275.1875
+    },
+    "pageOverflow": 0
+  },
+  "removeAction": {
+    "accessibleName": "Remove response_format.format",
+    "title": "Remove response_format.format",
+    "iconOnly": "true",
+    "variant": "ghost",
+    "labelPresent": false,
+    "iconPresent": true,
+    "iconRect": {
+      "x": 1189.8125,
+      "y": 353,
+      "width": 14,
+      "height": 14,
+      "top": 353,
+      "right": 1203.8125,
+      "bottom": 367,
+      "left": 1189.8125
+    },
+    "controlRect": {
+      "x": 1181.8125,
+      "y": 345,
+      "width": 30,
+      "height": 30,
+      "top": 345,
+      "right": 1211.8125,
+      "bottom": 375,
+      "left": 1181.8125
+    },
+    "rootRect": {
+      "x": 1180.8125,
+      "y": 344,
+      "width": 32,
+      "height": 32,
+      "top": 344,
+      "right": 1212.8125,
+      "bottom": 376,
+      "left": 1180.8125
+    },
+    "background": "rgba(0, 0, 0, 0)"
+  },
+  "removeFocus": {
+    "rootBorderWidth": "1px",
+    "rootBorderColor": "oklab(0.795631 0.0000362134 0.0000159485)",
+    "controlOutlineStyle": "none",
+    "controlOutlineWidth": "3px",
+    "controlOutlineOffset": "0px",
+    "focusVisible": "true"
+  },
+  "responseFormat": {
+    "format": true
+  }
+}

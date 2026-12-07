@@ -1,0 +1,493 @@
+{
+  "browser": "Chromium",
+  "collapsed": {
+    "root": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "borderVisible": false,
+      "boxShadow": "none",
+      "centerX": 1604,
+      "centerY": 190.5,
+      "height": 30,
+      "inputModality": "keyboard",
+      "outlineColor": "rgb(10, 10, 10)",
+      "outlineStyle": "none",
+      "outlineVisible": false,
+      "outlineWidth": "3px",
+      "width": 30
+    },
+    "trigger": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "color(srgb 0.817569 0.817569 0.817569)",
+      "borderVisible": true,
+      "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+      "centerX": 1604,
+      "centerY": 190.5,
+      "height": 28,
+      "inputModality": "keyboard",
+      "outlineColor": "rgb(10, 10, 10)",
+      "outlineStyle": "none",
+      "outlineVisible": false,
+      "outlineWidth": "3px",
+      "width": 28
+    },
+    "centered": true
+  },
+  "documentGeometry": {
+    "clientWidth": 1920,
+    "scrollWidth": 1920
+  },
+  "filterDisabled": {
+    "addCount": 1,
+    "applyCount": 1,
+    "clearCount": 1,
+    "fieldTriggerCount": 1,
+    "filterBarCount": 1,
+    "operatorTriggerCount": 1,
+    "projectSelectorMatchedElements": [],
+    "projectSelectorMatches": 0,
+    "removeCount": 1,
+    "resetCount": 1,
+    "valueInput": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderRadius": 0,
+      "borderStyle": "none",
+      "borderWidth": 0,
+      "boxShadow": "none",
+      "color": "rgb(10, 10, 10)",
+      "minHeight": "auto",
+      "paddingLeft": "0px",
+      "disabled": true
+    },
+    "valueSelectSurface": null,
+    "valueSelectTriggerCount": 0,
+    "valueSelectTriggerVisible": false,
+    "valueSurface": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(95, 95, 95)",
+      "borderRadius": 8,
+      "borderStyle": "solid",
+      "borderWidth": 1,
+      "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+      "color": "rgb(10, 10, 10)",
+      "minHeight": "34px",
+      "paddingLeft": "6px"
+    }
+  },
+  "filterEditing": {
+    "addCount": 1,
+    "applyCount": 1,
+    "clearCount": 1,
+    "fieldTriggerCount": 1,
+    "filterBarCount": 1,
+    "operatorTriggerCount": 1,
+    "projectSelectorMatchedElements": [],
+    "projectSelectorMatches": 0,
+    "removeCount": 1,
+    "resetCount": 1,
+    "valueInput": null,
+    "valueSelectSurface": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "color(srgb 0.817569 0.817569 0.817569)",
+      "borderRadius": 8,
+      "borderStyle": "solid",
+      "borderWidth": 1,
+      "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+      "color": "rgb(10, 10, 10)",
+      "minHeight": "34px",
+      "paddingLeft": "6px"
+    },
+    "valueSelectTriggerCount": 1,
+    "valueSelectTriggerVisible": true,
+    "valueSurface": null
+  },
+  "headerGeometry": {
+    "headerBox": {
+      "x": 449,
+      "y": 215,
+      "width": 239.34375,
+      "height": 38.390625
+    },
+    "headerEdges": {
+      "bottom": 253.390625,
+      "left": 449,
+      "right": 688.34375,
+      "top": 215
+    },
+    "headerHeight": 38.390625,
+    "headerWidth": 239.34375,
+    "sortBox": {
+      "x": 461,
+      "y": 217.6875,
+      "width": 73,
+      "height": 32
+    },
+    "sortEdges": {
+      "bottom": 249.6875,
+      "left": 461,
+      "right": 534,
+      "top": 217.6875
+    },
+    "sortHeight": 32,
+    "sortInsideHeader": true,
+    "sortWidth": 73
+  },
+  "keyboardState": {
+    "root": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(82, 82, 82)",
+      "borderVisible": true,
+      "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset, rgba(10, 10, 10, 0.07) 0px 2px 8px 0px, rgba(255, 255, 255, 0.52) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.06) 0px -1px 0px 0px inset",
+      "centerX": 1475,
+      "centerY": 190.5,
+      "height": 30,
+      "inputModality": "keyboard",
+      "outlineColor": "rgb(10, 10, 10)",
+      "outlineStyle": "none",
+      "outlineVisible": false,
+      "outlineWidth": "3px",
+      "width": 288
+    },
+    "input": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderVisible": false,
+      "boxShadow": "none",
+      "centerX": 1434,
+      "centerY": 191.5,
+      "height": 30,
+      "inputModality": "keyboard",
+      "outlineColor": "rgb(10, 10, 10)",
+      "outlineStyle": "none",
+      "outlineVisible": false,
+      "outlineWidth": "3px",
+      "width": 192
+    }
+  },
+  "pointerState": {
+    "root": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(115, 115, 115)",
+      "borderVisible": true,
+      "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset, rgba(10, 10, 10, 0.07) 0px 2px 8px 0px, rgba(255, 255, 255, 0.52) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.06) 0px -1px 0px 0px inset",
+      "centerX": 1475,
+      "centerY": 190.5,
+      "height": 30,
+      "inputModality": "pointer",
+      "outlineColor": "rgb(10, 10, 10)",
+      "outlineStyle": "none",
+      "outlineVisible": false,
+      "outlineWidth": "3px",
+      "width": 288
+    },
+    "input": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(10, 10, 10)",
+      "borderVisible": false,
+      "boxShadow": "none",
+      "centerX": 1456,
+      "centerY": 191.5,
+      "height": 30,
+      "inputModality": "pointer",
+      "outlineColor": "rgb(10, 10, 10)",
+      "outlineStyle": "none",
+      "outlineVisible": false,
+      "outlineWidth": "3px",
+      "width": 236
+    }
+  },
+  "reducedMotion": {
+    "animationDuration": "1e-05s",
+    "transitionDuration": "1e-05s"
+  },
+  "route": "/tasks",
+  "selectionGeometry": [
+    {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderWidths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "boxShadow": "none",
+      "cellCenterDelta": 0.0078125,
+      "controlToIndicatorCenterDelta": {
+        "x": 0,
+        "y": 0.0078125
+      },
+      "indicatorCount": 1,
+      "indicatorHeight": 16.796875,
+      "indicatorWidth": 16.796875,
+      "focusVisible": false,
+      "state": "idle"
+    },
+    {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderWidths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "boxShadow": "none",
+      "cellCenterDelta": 0.0078125,
+      "controlToIndicatorCenterDelta": {
+        "x": 0,
+        "y": 0.0078125
+      },
+      "indicatorCount": 1,
+      "indicatorHeight": 16.796875,
+      "indicatorWidth": 16.796875,
+      "focusVisible": false,
+      "state": "idle"
+    }
+  ],
+  "sortGeometry": [
+    {
+      "icon": {
+        "bottom": 240.171875,
+        "centerY": 233.671875,
+        "height": 13,
+        "left": 508,
+        "right": 521,
+        "top": 227.171875,
+        "width": 13
+      },
+      "label": {
+        "bottom": 241.34375,
+        "centerY": 233.6796875,
+        "height": 15.328125,
+        "left": 474,
+        "right": 521,
+        "top": 226.015625,
+        "width": 47,
+        "alignItems": "center",
+        "display": "flex",
+        "gap": 8
+      },
+      "svgCount": 1,
+      "surface": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      },
+      "text": {
+        "bottom": 241.015625,
+        "centerY": 233.015625,
+        "height": 16,
+        "left": 474,
+        "right": 500,
+        "top": 225.015625,
+        "width": 26
+      }
+    },
+    {
+      "icon": {
+        "bottom": 240.171875,
+        "centerY": 233.671875,
+        "height": 13,
+        "left": 865.5625,
+        "right": 878.5625,
+        "top": 227.171875,
+        "width": 13
+      },
+      "label": {
+        "bottom": 241.34375,
+        "centerY": 233.6796875,
+        "height": 15.328125,
+        "left": 805.5625,
+        "right": 878.5625,
+        "top": 226.015625,
+        "width": 73,
+        "alignItems": "center",
+        "display": "flex",
+        "gap": 8
+      },
+      "svgCount": 1,
+      "surface": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      },
+      "text": {
+        "bottom": 241.015625,
+        "centerY": 233.015625,
+        "height": 16,
+        "left": 805.5625,
+        "right": 857.5625,
+        "top": 225.015625,
+        "width": 52
+      }
+    },
+    {
+      "icon": {
+        "bottom": 240.171875,
+        "centerY": 233.671875,
+        "height": 13,
+        "left": 1080.78125,
+        "right": 1093.78125,
+        "top": 227.171875,
+        "width": 13
+      },
+      "label": {
+        "bottom": 241.34375,
+        "centerY": 233.6796875,
+        "height": 15.328125,
+        "left": 1020.78125,
+        "right": 1093.78125,
+        "top": 226.015625,
+        "width": 73,
+        "alignItems": "center",
+        "display": "flex",
+        "gap": 8
+      },
+      "svgCount": 1,
+      "surface": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      },
+      "text": {
+        "bottom": 241.015625,
+        "centerY": 233.015625,
+        "height": 16,
+        "left": 1020.78125,
+        "right": 1072.78125,
+        "top": 225.015625,
+        "width": 52
+      }
+    },
+    {
+      "icon": {
+        "bottom": 240.171875,
+        "centerY": 233.671875,
+        "height": 13,
+        "left": 1296,
+        "right": 1309,
+        "top": 227.171875,
+        "width": 13
+      },
+      "label": {
+        "bottom": 241.34375,
+        "centerY": 233.6796875,
+        "height": 15.328125,
+        "left": 1236,
+        "right": 1309,
+        "top": 226.015625,
+        "width": 73,
+        "alignItems": "center",
+        "display": "flex",
+        "gap": 8
+      },
+      "svgCount": 1,
+      "surface": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      },
+      "text": {
+        "bottom": 241.015625,
+        "centerY": 233.015625,
+        "height": 16,
+        "left": 1236,
+        "right": 1288,
+        "top": 225.015625,
+        "width": 52
+      }
+    },
+    {
+      "icon": {
+        "bottom": 240.171875,
+        "centerY": 233.671875,
+        "height": 13,
+        "left": 1465.71875,
+        "right": 1478.71875,
+        "top": 227.171875,
+        "width": 13
+      },
+      "label": {
+        "bottom": 241.34375,
+        "centerY": 233.6796875,
+        "height": 15.328125,
+        "left": 1431.71875,
+        "right": 1478.71875,
+        "top": 226.015625,
+        "width": 47,
+        "alignItems": "center",
+        "display": "flex",
+        "gap": 8
+      },
+      "svgCount": 1,
+      "surface": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      },
+      "text": {
+        "bottom": 241.015625,
+        "centerY": 233.015625,
+        "height": 16,
+        "left": 1431.71875,
+        "right": 1457.71875,
+        "top": 225.015625,
+        "width": 26
+      }
+    },
+    {
+      "icon": {
+        "bottom": 240.171875,
+        "centerY": 233.671875,
+        "height": 13,
+        "left": 1681,
+        "right": 1694,
+        "top": 227.171875,
+        "width": 13
+      },
+      "label": {
+        "bottom": 241.34375,
+        "centerY": 233.6796875,
+        "height": 15.328125,
+        "left": 1621,
+        "right": 1694,
+        "top": 226.015625,
+        "width": 73,
+        "alignItems": "center",
+        "display": "flex",
+        "gap": 8
+      },
+      "svgCount": 1,
+      "surface": {
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      },
+      "text": {
+        "bottom": 241.015625,
+        "centerY": 233.015625,
+        "height": 16,
+        "left": 1621,
+        "right": 1673,
+        "top": 225.015625,
+        "width": 52
+      }
+    }
+  ],
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  }
+}

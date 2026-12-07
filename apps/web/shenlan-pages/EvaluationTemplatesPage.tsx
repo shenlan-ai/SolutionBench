@@ -2,38 +2,38 @@ import { useResourceEditing } from "../useResourceEditing";
 import { ResourceEditorWorkspace } from "../components/resource-editor-workspace";
 import { ResourceDetailState } from "../components/resource-detail-state";
 import { useTemplateDetail } from "../useResourceDetail";
-import { ContentDisclosure } from "../components/content-disclosure";
 import { HelpTooltip } from "../components/help-tooltip";
 import {
   Badge,
   Input,
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
   Textarea
 } from "../components/shenlan-controls";
 import { TemplateMetricFields, defaultCalculation } from "../components/metric-calculation-editor";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
+import { SlFileUpload } from "@shenlan/ui";
 import { Download, Plus, Upload } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
 import { api } from "../api";
 import { DeleteResourceAction } from "../components/resource-deletion";
 import { ConfigurationEditor } from "../components/configuration-editor";
+import { ContentDisclosure } from "../components/content-disclosure";
 import { EditorSection, EditorSaveStatus, EditorForm, EditorStepActions, EditorFinalAction } from "../components/editor-section";
 import { editorDraftSnapshot } from "../editor-draft";
-import { humanReviewDefinition, metricsDefinition, parameterListDefinition, pluginDefinition, schemaFieldPaths } from "../resourceConfiguration";
+import { humanReviewDefinition, parameterListDefinition, pluginDefinition, schemaFieldPaths } from "../resourceConfiguration";
 import { useWorkspaceData } from "../WorkspaceContext";
 import { editorFieldHasError, validateEditorFields } from "../configurationEditing";
-import {
-  FilePicker,
-  LibrarySelect
-} from "../components/library-controls";
+import { LibrarySelect } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
+import {
+  fileSelectionItems,
+  mergeFileSelection,
+  removeFileSelection
+} from "../lib/file-selection";
 import { t, useI18n } from "../i18n";
 import { localizedTemplateValue } from "../labels";
+import { templateCalculation } from "../metricVariables";
 import type {
   EvaluationMetricDefinition,
   EvaluationTemplate,
@@ -49,10 +49,11 @@ import {
   parseJSONObject
 } from "../ui";
 import {
+  AdvancedJSON,
   HeaderCount,
   PageHeader,
   SelectionActionBar,
-  WorkbenchSection
+  TableCatalog
 } from "../workbench";
 
 const methodKinds: EvaluationTemplate["method_kind"][] = [
@@ -69,17 +70,13 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
     queryKey: ["evaluation-templates"],
     queryFn: () => api.evaluationTemplates()
   });
-  const [adding, setAdding] = useState(false);
-  const [importing, setImporting] = useState(false);
   const editor = useResourceEditing(selectedId);
-  const [selectedTemplate, setSelectedTemplate] = useState<EvaluationTemplate>();
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
   const items = useMemo(() => templates.data?.items ?? [], [templates.data]);
   const routedTemplate = useTemplateDetail("evaluation-template", selectedId, items, api.evaluationTemplate, templates.isLoading);
-  const activeTemplate = selectedTemplate && templateKey(selectedTemplate) === selectedId ? selectedTemplate : routedTemplate.data;
+  const activeTemplate = routedTemplate.data;
   const closeTemplate = () => {
     if (editor.saving) return;
-    setSelectedTemplate(undefined);
     if (selectedId) void navigate({ to: "/evaluation-templates" });
   };
   const selectedTemplates = items.filter((template) =>
@@ -91,6 +88,36 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
       params: { templateId: templateKey(template) }
     });
   };
+
+  if (selectedId) {
+    if (!activeTemplate) {
+      return <div className="page-stack">
+        <PageHeader title={t("编辑评测模板")} />
+        <ResourceDetailState state={routedTemplate} onClose={closeTemplate} />
+      </div>;
+    }
+    return <ResourceEditorWorkspace
+      key={templateKey(activeTemplate)}
+      title={t("编辑评测模板")}
+      name={localizedTemplateValue(activeTemplate.name, activeTemplate.source, "未提供说明")}
+      version={activeTemplate.version}
+      help={localizedTemplateValue(activeTemplate.description, activeTemplate.source, "这个模板没有提供说明。")}
+      saving={editor.saving}
+      actions={<><Button variant="quiet" onClick={() => downloadEvaluationTemplates([activeTemplate])}><Download size={15} />{t("导出 JSON")}</Button><DeleteResourceAction resource={{ kind: "evaluation-templates", id: activeTemplate.id, version: activeTemplate.version }} name={activeTemplate.name} onDeleted={closeTemplate} /></>}
+    >
+      <CreateEvaluationTemplateForm
+        key={templateKey(activeTemplate)}
+        initialTemplate={activeTemplate}
+        existing={items}
+        onCancel={closeTemplate}
+        onPendingChange={editor.setSaving}
+        onCreated={template => {
+          if (editor.current.current !== selectedId) return;
+          void navigate({ to: "/evaluation-templates/$templateId", params: { templateId: templateKey(template) } });
+        }}
+      />
+    </ResourceEditorWorkspace>;
+  }
 
   return (
     <div className="page-stack">
@@ -106,11 +133,11 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
         }
         actions={
           <>
-            <Button variant="quiet" onClick={() => setImporting(true)}>
+            <Button variant="quiet" onClick={() => void navigate({ to: "/evaluation-templates/import" })}>
               <Upload size={15} />
               {t("导入模板")}
             </Button>
-            <Button variant="primary" onClick={() => setAdding(true)}>
+            <Button variant="primary" onClick={() => void navigate({ to: "/evaluation-templates/new" })}>
               <Plus size={15} />
               {t("添加评测模板")}
             </Button>
@@ -118,7 +145,7 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
         }
       />
 
-      <WorkbenchSection title={t("评测方法")}>
+      <TableCatalog label={t("评测方法")}>
         <SelectionActionBar visible={selectedTemplates.length > 0}>
             <span>{t("已选择 {count} 项", { count: selectedTemplates.length })}</span>
             <div className="selection-bar-actions">
@@ -143,13 +170,13 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
         ) : items.length === 0 ? (
           <EmptyState text={t("没有匹配的评测模板")} compact />
         ) : (
-          <div className="resource-table-shell">
-            <ResourceTable
+          <ResourceTable
               items={items}
               rowKey={templateKey}
               onOpen={openTemplate}
               selectedKeys={selectedKeys}
               onSelectedKeysChange={setSelectedKeys}
+              title={t("评测方法")}
               selectAllLabel={t("选择当前页全部评测模板")}
               selectRowLabel={(template) =>
                 t("选择评测模板 {name}", { name: template.name })
@@ -209,7 +236,6 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
                 {
                   id: "metrics",
                   header: t("指标数量"),
-                  align: "right",
                   sortValue: template => template.metrics.length,
                   cell: (template) => template.metrics.length
                 },
@@ -229,77 +255,70 @@ export function EvaluationTemplatesPage({ selectedId }: { selectedId?: string })
                 {
                   id: "revision",
                   header: t("版本"),
-                  align: "right",
                   sortValue: template => Number(template.version),
                   cell: (template) => `v${template.version}`
                 }
               ]}
-            />
-          </div>
+          />
         )}
-      </WorkbenchSection>
-
-      <Sheet
-        open={Boolean(selectedId)}
-        onOpenChange={(open) => {
-          if (!open) closeTemplate();
-        }}
-      >
-        <SheetContent side="right" className="workbench-sheet" closeDisabled={editor.saving}>
-          <SheetHeader><SheetTitle>{activeTemplate ? t("编辑评测模板") : t("资源详情")}</SheetTitle></SheetHeader>
-          {activeTemplate ? <>
-            <ResourceEditorWorkspace key={templateKey(activeTemplate)} name={localizedTemplateValue(activeTemplate.name, activeTemplate.source, "未提供说明")} version={activeTemplate.version} help={localizedTemplateValue(activeTemplate.description, activeTemplate.source, "这个模板没有提供说明。")} saving={editor.saving}
-              actions={<><Button variant="quiet" onClick={() => downloadEvaluationTemplates([activeTemplate])}><Download size={15} />{t("导出 JSON")}</Button><DeleteResourceAction resource={{ kind: "evaluation-templates", id: activeTemplate.id, version: activeTemplate.version }} name={activeTemplate.name} onDeleted={closeTemplate} /></>}>
-              <CreateEvaluationTemplateForm key={templateKey(activeTemplate)} initialTemplate={activeTemplate} existing={items} onCancel={closeTemplate} onPendingChange={editor.setSaving} onCreated={template => {
-                if (editor.current.current !== selectedId) return;
-                setSelectedTemplate(template);
-                void navigate({ to: "/evaluation-templates/$templateId", params: { templateId: templateKey(template) } });
-              }} />
-            </ResourceEditorWorkspace>
-          </> : <ResourceDetailState state={routedTemplate} onClose={closeTemplate} />}
-        </SheetContent>
-      </Sheet>
-
-      <Sheet open={adding} onOpenChange={setAdding}>
-        <SheetContent side="right" className="workbench-sheet">
-          <SheetHeader>
-            <SheetTitle help={t("模板定义评测方法、参数、参考字段要求和产出指标。")}>{t("添加 EvaluationTemplate")}</SheetTitle>
-          </SheetHeader>
-          <CreateEvaluationTemplateForm
-            onCreated={(template) => {
-              setAdding(false);
-              setSelectedTemplate(template);
-              void navigate({
-                to: "/evaluation-templates/$templateId",
-                params: { templateId: templateKey(template) }
-              });
-            }}
-          />
-        </SheetContent>
-      </Sheet>
-      <Sheet open={importing} onOpenChange={setImporting}>
-        <SheetContent side="right" className="workbench-sheet">
-          <SheetHeader>
-            <SheetTitle help={t("从 JSON 文件创建模板版本。") }>{t("导入评测模板")}</SheetTitle>
-          </SheetHeader>
-          <ImportEvaluationTemplatesForm
-            existing={items}
-            onImported={(created) => {
-              setImporting(false);
-              const latest = created.at(-1);
-              setSelectedTemplate(latest);
-              if (latest) {
-                void navigate({
-                  to: "/evaluation-templates/$templateId",
-                  params: { templateId: templateKey(latest) }
-                });
-              }
-            }}
-          />
-        </SheetContent>
-      </Sheet>
+      </TableCatalog>
     </div>
   );
+}
+
+export function EvaluationTemplateCreatePage() {
+  const navigate = useNavigate();
+  const [saving, setSaving] = useState(false);
+  return <ResourceEditorWorkspace
+    title={t("添加评测模板")}
+    name={t("EvaluationTemplate")}
+    help={t("模板定义评测方法、参数、参考字段要求和产出指标。")}
+    saving={saving}
+  >
+    <CreateEvaluationTemplateForm
+      onPendingChange={setSaving}
+      onCancel={() => void navigate({ to: "/evaluation-templates" })}
+      onCreated={(template) => {
+        void navigate({
+          to: "/evaluation-templates/$templateId",
+          params: { templateId: templateKey(template) }
+        });
+      }}
+    />
+  </ResourceEditorWorkspace>;
+}
+
+export function EvaluationTemplateImportPage() {
+  const navigate = useNavigate();
+  const templates = useQuery({
+    queryKey: ["evaluation-templates"],
+    queryFn: () => api.evaluationTemplates()
+  });
+  const [saving, setSaving] = useState(false);
+  return <ResourceEditorWorkspace
+    title={t("导入评测模板")}
+    name={t("EvaluationTemplate")}
+    help={t("从 JSON 文件创建模板版本。")}
+    saving={saving}
+  >
+    {templates.isLoading
+      ? <LoadingState text={t("正在加载评测模板")} />
+      : <ImportEvaluationTemplatesForm
+        existing={templates.data?.items ?? []}
+        onPendingChange={setSaving}
+        onImported={(created) => {
+          const latest = created.at(-1);
+          if (latest) {
+            void navigate({
+              to: "/evaluation-templates/$templateId",
+              params: { templateId: templateKey(latest) }
+            });
+          } else {
+            void navigate({ to: "/evaluation-templates" });
+          }
+        }}
+      />}
+  </ResourceEditorWorkspace>;
 }
 
 export function EvaluationTemplateDetailPage() {
@@ -320,7 +339,7 @@ function CreateEvaluationTemplateForm({
   const inputPaths = [...new Set(tasks.flatMap(task => schemaFieldPaths(task.input_schema)))];
   const referencePaths = [...new Set(tasks.flatMap(task => schemaFieldPaths(task.reference_schema)))];
   const queryClient = useQueryClient();
-  const [id, setID] = useState(initialTemplate?.id ?? "");
+  const id = initialTemplate?.id ?? "";
   const [name, setName] = useState(initialTemplate?.name ?? "");
   const [version, setVersion] = useState(() => {
     if (!initialTemplate) return "1";
@@ -337,10 +356,20 @@ function CreateEvaluationTemplateForm({
   const [referencePolicy, setReferencePolicy] =
     useState<EvaluationTemplate["reference_policy"]>(initialTemplate?.reference_policy ?? "none");
   const editorRef = useRef<HTMLFieldSetElement>(null);
-  const [metricsJSON, setMetricsJSON] = useState(JSON.stringify(initialTemplate?.metrics ?? [
-    { name: "latency_ms_average", version: "1", direction: "lower", unit: "ms", scope: "aggregate", calculation: defaultCalculation() }
-  ], null, 2));
+  const [metricsJSON, setMetricsJSON] = useState(() => JSON.stringify(
+    (initialTemplate?.metrics ?? [
+      { name: "latency_ms_average", version: "1", direction: "lower", unit: "ms", scope: "aggregate", calculation: defaultCalculation() }
+    ]).map(metric => metric.calculation
+      ? { ...metric, calculation: templateCalculation(metric.calculation) }
+      : metric),
+    null,
+    2
+  ));
   const [parametersJSON, setParametersJSON] = useState(JSON.stringify(initialTemplate?.parameters ?? [], null, 2));
+  const parameterCatalog = useMemo(() => parseTemplateParameterCatalog(parametersJSON), [parametersJSON]);
+  let parsedMetrics: unknown[] | undefined;
+  let metricsParseError = "";
+  try { parsedMetrics = parseJSONArray(metricsJSON); } catch (reason) { metricsParseError = formatError(reason); }
   const [requiredInputJSON, setRequiredInputJSON] = useState(JSON.stringify(initialTemplate?.required_input_paths ?? [], null, 2));
   const [requiredReferenceJSON, setRequiredReferenceJSON] = useState(JSON.stringify(initialTemplate?.required_reference_paths ?? [], null, 2));
   const [pluginJSON, setPluginJSON] = useState(JSON.stringify(initialTemplate?.plugin ?? {}, null, 2));
@@ -353,9 +382,9 @@ function CreateEvaluationTemplateForm({
     mutationFn: () => {
       validateEditorFields(editorRef.current);
       if (initialTemplate && !dirty) throw new Error(t("请先修改模板配置后再保存新版本。"));
-      if (initialTemplate && id.trim() === initialTemplate.id && version.trim() === initialTemplate.version) throw new Error(t("请使用新的模板版本或唯一 ID。"));
+      if (initialTemplate && version.trim() === initialTemplate.version) throw new Error(t("请使用新的模板版本。"));
       return api.createEvaluationTemplate({
-        id,
+        ...(initialTemplate ? { id: initialTemplate.id } : {}),
         name,
         version,
         description,
@@ -384,9 +413,6 @@ function CreateEvaluationTemplateForm({
   return (
     <EditorForm as="fieldset" steps={[{ key: "basics", label: t("基本信息") }, { key: "metrics", label: t("指标配置") }, { key: "advanced", label: t("高级设置") }]} ref={editorRef} className="sheet-form editor-form resource-edit-form" disabled={create.isPending}>
       <EditorSection name="basics" title={t("基本信息")}><div className="form-grid">
-        {!initialTemplate ? <Field label={t("唯一 ID")}>
-          <Input value={id} onChange={(event) => setID(event.target.value)} />
-        </Field> : null}
         <Field label={t("名称")} width="long">
           <Input value={name} onChange={(event) => setName(event.target.value)} />
         </Field>
@@ -428,11 +454,35 @@ function CreateEvaluationTemplateForm({
           />
         </Field>
       </div>
-      {initialTemplate ? <ContentDisclosure className="business-advanced" title={<>{t("资源标识（高级）")}</>}><Field label={t("唯一 ID")} hint={t("通常保持自动生成的标识即可，关联资源请按名称选择。") }><Input value={id} onChange={event => setID(event.target.value)} /></Field></ContentDisclosure> : null}
       </EditorSection>
-      <EditorSection name="metrics" title={t("指标配置")}>
-      <ConfigurationEditor label={t("完整指标定义")} hideHeading hint={t("每个指标只需一条公式，字段与汇总在公式内完成；计划中可覆盖默认值。")} renderVisual={methodKind === "deterministic" || methodKind === "performance-cost" ? value => <TemplateMetricFields value={value} onChange={next => setMetricsJSON(JSON.stringify(next, null, 2))} /> : undefined} value={metricsJSON} onChange={setMetricsJSON} root="array" definition={metricsDefinition} />
+      <EditorSection name="metrics" title={t("指标配置")} hint={t("每个指标气泡可独立展开；完整 JSON 仅在高级区覆盖。")}>
+        <section className="template-metric-configuration" aria-label={t("完整指标定义")}>
+          {parsedMetrics ? (
+            <TemplateMetricFields
+              value={parsedMetrics}
+              tasks={tasks}
+              parameters={parameterCatalog}
+              onChange={next => setMetricsJSON(JSON.stringify(next, null, 2))}
+            />
+          ) : (
+            <InlineError>{metricsParseError}</InlineError>
+          )}
+          <ContentDisclosure
+            className="template-metric-json-disclosure"
+            headingLevel={4}
+            title={<>{t("高级指标定义（JSON）")}</>}
+            validate={false}
+          >
+            <AdvancedJSON
+              label={t("完整指标定义")}
+              hint={t("直接编辑完整指标数组；有效数组会立即同步到上方气泡表单。")}
+              value={metricsJSON}
+              onChange={setMetricsJSON}
+            />
+          </ContentDisclosure>
+        </section>
       </EditorSection>
+
       <EditorSection name="advanced" title={t("参数与字段要求（高级）")}>
 <div className="editor-advanced-body">
       <ConfigurationEditor label={t("模板参数")} hint={t("Plan 中可以覆盖的参数定义。")} value={parametersJSON} onChange={setParametersJSON} root="array" definition={parameterListDefinition} />
@@ -452,7 +502,6 @@ function CreateEvaluationTemplateForm({
           variant="primary"
           pending={create.isPending}
           disabled={
-            !id.trim() ||
             !name.trim() ||
             !version.trim() ||
             (Boolean(initialTemplate) && !dirty) ||
@@ -473,14 +522,16 @@ function CreateEvaluationTemplateForm({
 
 function ImportEvaluationTemplatesForm({
   existing,
+  onPendingChange,
   onImported
 }: {
   existing: EvaluationTemplate[];
+  onPendingChange: (pending: boolean) => void;
   onImported: (created: EvaluationTemplate[]) => void;
 }) {
   const queryClient = useQueryClient();
   const [definitions, setDefinitions] = useState<EvaluationTemplate[]>([]);
-  const [filenames, setFilenames] = useState<string[]>([]);
+  const [files, setFiles] = useState<File[]>([]);
   const [error, setError] = useState("");
   const duplicates = definitions.filter((definition) =>
     existing.some(
@@ -496,6 +547,8 @@ function ImportEvaluationTemplatesForm({
       }
       return created;
     },
+    onMutate: () => onPendingChange(true),
+    onSettled: () => onPendingChange(false),
     onSuccess: async (created) => {
       await queryClient.invalidateQueries({ queryKey: ["evaluation-templates"] });
       onImported(created);
@@ -505,7 +558,6 @@ function ImportEvaluationTemplatesForm({
 
   async function readFiles(selected: File[]) {
     setDefinitions([]);
-    setFilenames(selected.map((file) => file.name));
     setError("");
     if (selected.length === 0) return;
     try {
@@ -520,21 +572,32 @@ function ImportEvaluationTemplatesForm({
 
   return (
     <div className="sheet-form editor-form">
-      <FilePicker
+      <SlFileUpload
         label={t("模板 JSON 文件")}
-        hint={t("支持 JSON 对象或数组，可选择多个文件。")}
-        ariaLabel={t("模板 JSON 文件")}
+        description={t("支持 JSON 对象或数组，可选择多个文件。")}
         accept=".json,application/json"
         multiple
-        selectedNames={filenames}
-        showValue={false}
-        onFilesChange={(files) => void readFiles(files)}
+        value={fileSelectionItems(files, "evaluation-template")}
+        onSelectFiles={(selected, detail) => {
+          const next = mergeFileSelection(
+            files,
+            selected,
+            detail,
+            "evaluation-template"
+          );
+          setFiles(next);
+          void readFiles(next);
+        }}
+        onRemoveIntent={(itemId) => {
+          const next = removeFileSelection(
+            files,
+            itemId,
+            "evaluation-template"
+          );
+          setFiles(next);
+          void readFiles(next);
+        }}
       />
-      {filenames.length > 0 ? (
-        <p className="template-manifest-note">
-          {t("已选择：{names}", { names: filenames.join(", ") })}
-        </p>
-      ) : null}
       {definitions.length > 0 ? (
         <div className="template-import-preview">
           <strong>{t("待导入 {count} 个模板版本", { count: definitions.length })}</strong>
@@ -586,6 +649,19 @@ function parseJSONArray(value: string) {
   const parsed = JSON.parse(value) as unknown;
   if (!Array.isArray(parsed)) throw new Error(t("必须是 JSON Array"));
   return parsed;
+}
+
+function parseTemplateParameterCatalog(value: string): Record<string, unknown> {
+  try {
+    return Object.fromEntries(parseJSONArray(value).flatMap(item => {
+      if (!item || typeof item !== "object" || Array.isArray(item)) return [];
+      const parameter = item as Record<string, unknown>;
+      const name = typeof parameter.name === "string" ? parameter.name.trim() : "";
+      return name ? [[name, parameter.default]] : [];
+    }));
+  } catch {
+    return {};
+  }
 }
 
 function templateKey(template: Pick<EvaluationTemplate, "id" | "version">) {

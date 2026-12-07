@@ -20,31 +20,32 @@ T = TypeVar("T", bound="SolutionTemplateCreate")
 class SolutionTemplateCreate:
     """
     Attributes:
-        id (str):
         version (str):
         name (str):
         manifest (SolutionTemplateCreateManifest):
+        id (str | Unset): Optional explicit identity. When omitted or blank, the server generates a lowercase kebab-case
+            template ID.
         description (str | Unset):
         parameters (list[TemplateParameter] | Unset):
         source (SolutionTemplateCreateSource | Unset):
     """
 
-    id: str
     version: str
     name: str
     manifest: SolutionTemplateCreateManifest
+    id: str | Unset = UNSET
     description: str | Unset = UNSET
     parameters: list[TemplateParameter] | Unset = UNSET
     source: SolutionTemplateCreateSource | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
-
         version = self.version
 
         name = self.name
 
         manifest = self.manifest.to_dict()
+
+        id = self.id
 
         description = self.description
 
@@ -63,12 +64,13 @@ class SolutionTemplateCreate:
 
         field_dict.update(
             {
-                "id": id,
                 "version": version,
                 "name": name,
                 "manifest": manifest,
             }
         )
+        if id is not UNSET:
+            field_dict["id"] = id
         if description is not UNSET:
             field_dict["description"] = description
         if parameters is not UNSET:
@@ -84,13 +86,13 @@ class SolutionTemplateCreate:
         from ..models.template_parameter import TemplateParameter  # noqa: PLC0415
 
         d = dict(src_dict)
-        id = d.pop("id")
-
         version = d.pop("version")
 
         name = d.pop("name")
 
         manifest = SolutionTemplateCreateManifest.from_dict(d.pop("manifest"))
+
+        id = d.pop("id", UNSET)
 
         description = d.pop("description", UNSET)
 
@@ -111,10 +113,10 @@ class SolutionTemplateCreate:
             source = SolutionTemplateCreateSource(_source)
 
         solution_template_create = cls(
-            id=id,
             version=version,
             name=name,
             manifest=manifest,
+            id=id,
             description=description,
             parameters=parameters,
             source=source,

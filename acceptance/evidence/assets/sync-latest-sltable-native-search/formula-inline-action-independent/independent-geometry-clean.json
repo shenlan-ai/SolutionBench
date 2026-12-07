@@ -1,0 +1,310 @@
+{
+  "browser": {
+    "version": "153.0.8010.12"
+  },
+  "errors": [],
+  "viewports": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "surface": {
+        "top": 336.125,
+        "bottom": 384.21875,
+        "left": 287.1875,
+        "right": 1216.8125,
+        "width": 929.625,
+        "height": 48.09375,
+        "centerY": 360.171875
+      },
+      "formula": {
+        "top": 336.125,
+        "bottom": 384.21875,
+        "left": 287.1875,
+        "right": 1216.8125,
+        "width": 929.625,
+        "height": 48.09375,
+        "centerY": 360.171875,
+        "paddingRight": "52px",
+        "contentRight": 635.59375
+      },
+      "button": {
+        "top": 344.171875,
+        "bottom": 376.171875,
+        "left": 1176.8125,
+        "right": 1208.8125,
+        "width": 32,
+        "height": 32,
+        "centerY": 360.171875,
+        "borderRadius": "50%",
+        "control": {
+          "top": 345.171875,
+          "bottom": 377.171875,
+          "left": 1177.8125,
+          "right": 1207.8125,
+          "width": 30,
+          "height": 32,
+          "centerY": 361.171875
+        }
+      },
+      "icon": {
+        "top": 354.171875,
+        "bottom": 368.171875,
+        "left": 1185.8125,
+        "right": 1199.8125,
+        "width": 14,
+        "height": 14,
+        "centerY": 361.171875
+      },
+      "heading": {
+        "top": 313.734375,
+        "bottom": 336.125,
+        "left": 287.1875,
+        "right": 1216.8125,
+        "width": 929.625,
+        "height": 22.390625,
+        "centerY": 324.9296875
+      },
+      "mappings": {
+        "top": 400.21875,
+        "bottom": 609.609375,
+        "left": 287.1875,
+        "right": 1216.8125,
+        "width": 929.625,
+        "height": 209.390625,
+        "centerY": 504.9140625
+      },
+      "checks": {
+        "buttonInsideSurface": true,
+        "rightGap": 8,
+        "centerDelta": 0,
+        "textButtonGap": 541.2188,
+        "textOverlapsButton": false,
+        "surfaceMatchesFormulaRight": true,
+        "mappingsBelowFormula": true,
+        "docOverflowX": 0,
+        "surfaceOverflowX": 0,
+        "buttonInHeading": false,
+        "buttonParentClass": "metric-formula-surface",
+        "controlAriaLabel": "试算公式",
+        "controlTitle": "试算公式",
+        "controlDataSlot": "button-control",
+        "wrapDataSlot": "button",
+        "iconSize": {
+          "w": 14,
+          "h": 14
+        },
+        "buttonSize": {
+          "w": 32,
+          "h": 32
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": {
+        "top": 426.125,
+        "bottom": 474.21875,
+        "left": 293.59375,
+        "right": 1370.40625,
+        "width": 1076.8125,
+        "height": 48.09375,
+        "centerY": 450.171875
+      },
+      "formula": {
+        "top": 426.125,
+        "bottom": 474.21875,
+        "left": 293.59375,
+        "right": 1370.40625,
+        "width": 1076.8125,
+        "height": 48.09375,
+        "centerY": 450.171875,
+        "paddingRight": "52px",
+        "contentRight": 642
+      },
+      "button": {
+        "top": 434.171875,
+        "bottom": 466.171875,
+        "left": 1330.40625,
+        "right": 1362.40625,
+        "width": 32,
+        "height": 32,
+        "centerY": 450.171875,
+        "borderRadius": "50%",
+        "control": {
+          "top": 435.171875,
+          "bottom": 467.171875,
+          "left": 1331.40625,
+          "right": 1361.40625,
+          "width": 30,
+          "height": 32,
+          "centerY": 451.171875
+        }
+      },
+      "icon": {
+        "top": 444.171875,
+        "bottom": 458.171875,
+        "left": 1339.40625,
+        "right": 1353.40625,
+        "width": 14,
+        "height": 14,
+        "centerY": 451.171875
+      },
+      "heading": {
+        "top": 403.734375,
+        "bottom": 426.125,
+        "left": 293.59375,
+        "right": 1370.40625,
+        "width": 1076.8125,
+        "height": 22.390625,
+        "centerY": 414.9296875
+      },
+      "mappings": {
+        "top": 490.21875,
+        "bottom": 699.609375,
+        "left": 293.59375,
+        "right": 1370.40625,
+        "width": 1076.8125,
+        "height": 209.390625,
+        "centerY": 594.9140625
+      },
+      "checks": {
+        "buttonInsideSurface": true,
+        "rightGap": 8,
+        "centerDelta": 0,
+        "textButtonGap": 688.4063,
+        "textOverlapsButton": false,
+        "surfaceMatchesFormulaRight": true,
+        "mappingsBelowFormula": true,
+        "docOverflowX": 0,
+        "surfaceOverflowX": 0,
+        "buttonInHeading": false,
+        "buttonParentClass": "metric-formula-surface",
+        "controlAriaLabel": "试算公式",
+        "controlTitle": "试算公式",
+        "controlDataSlot": "button-control",
+        "wrapDataSlot": "button",
+        "iconSize": {
+          "w": 14,
+          "h": 14
+        },
+        "buttonSize": {
+          "w": 32,
+          "h": 32
+        }
+      }
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "surface": {
+        "top": 516.125,
+        "bottom": 564.21875,
+        "left": 424,
+        "right": 1720,
+        "width": 1296,
+        "height": 48.09375,
+        "centerY": 540.171875
+      },
+      "formula": {
+        "top": 516.125,
+        "bottom": 564.21875,
+        "left": 424,
+        "right": 1720,
+        "width": 1296,
+        "height": 48.09375,
+        "centerY": 540.171875,
+        "paddingRight": "52px",
+        "contentRight": 772.40625
+      },
+      "button": {
+        "top": 524.171875,
+        "bottom": 556.171875,
+        "left": 1680,
+        "right": 1712,
+        "width": 32,
+        "height": 32,
+        "centerY": 540.171875,
+        "borderRadius": "50%",
+        "control": {
+          "top": 525.171875,
+          "bottom": 557.171875,
+          "left": 1681,
+          "right": 1711,
+          "width": 30,
+          "height": 32,
+          "centerY": 541.171875
+        }
+      },
+      "icon": {
+        "top": 534.171875,
+        "bottom": 548.171875,
+        "left": 1689,
+        "right": 1703,
+        "width": 14,
+        "height": 14,
+        "centerY": 541.171875
+      },
+      "heading": {
+        "top": 493.734375,
+        "bottom": 516.125,
+        "left": 424,
+        "right": 1720,
+        "width": 1296,
+        "height": 22.390625,
+        "centerY": 504.9296875
+      },
+      "mappings": {
+        "top": 580.21875,
+        "bottom": 789.609375,
+        "left": 424,
+        "right": 1720,
+        "width": 1296,
+        "height": 209.390625,
+        "centerY": 684.9140625
+      },
+      "checks": {
+        "buttonInsideSurface": true,
+        "rightGap": 8,
+        "centerDelta": 0,
+        "textButtonGap": 907.5938,
+        "textOverlapsButton": false,
+        "surfaceMatchesFormulaRight": true,
+        "mappingsBelowFormula": true,
+        "docOverflowX": 0,
+        "surfaceOverflowX": 0,
+        "buttonInHeading": false,
+        "buttonParentClass": "metric-formula-surface",
+        "controlAriaLabel": "试算公式",
+        "controlTitle": "试算公式",
+        "controlDataSlot": "button-control",
+        "wrapDataSlot": "button",
+        "iconSize": {
+          "w": 14,
+          "h": 14
+        },
+        "buttonSize": {
+          "w": 32,
+          "h": 32
+        }
+      }
+    }
+  ],
+  "a11y": {
+    "formulaLabel": "模板公式",
+    "formulaTag": "CODE",
+    "mappingLabel": "变量映射",
+    "surfaceContainsWrap": true,
+    "headingContainsWrap": false,
+    "controlAriaLabel": "试算公式",
+    "controlTitle": "试算公式",
+    "wrapClass": "_surface_n8shz_1 _root_vrq0u_1 _ghost_vrq0u_223 motion-button metric-tryout-trigger icon-button",
+    "svgCount": 1
+  }
+}
