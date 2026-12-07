@@ -1,0 +1,443 @@
+import { ContentDisclosure } from "./components/content-disclosure";
+import { RunExecutionStatistics } from "./components/run-execution-statistics";
+import { HelpTooltip } from "./components/help-tooltip";
+import { ResourceTable, type ResourceTableColumn } from "./components/resource-table";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "./components/ui/sheet";
+import { ReviewWorkspace } from "./ReviewWorkspace";
+import { downloadReport } from "./transport";
+import { t } from "@/i18n";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  AlertTriangle,
+  Download,
+  RefreshCw,
+  Square
+} from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+
+import { api } from "./api";
+import {
+  metricLabel,
+  datasetVersionLabel,
+  solutionDisplayName,
+  taskName
+} from "./labels";
+import {
+  Tabs,
+  TabsContent,
+  TabsContents,
+  TabsList,
+  TabsTrigger
+} from "./components/animate-ui/components/animate/tabs";
+import {
+  Progress,
+  ProgressLabel,
+  ProgressTrack
+} from "./components/animate-ui/components/base/progress";
+import { ScrollArea } from "./components/ui/scroll-area";
+import type {
+  CaseResult,
+  CaseRecord,
+  Dataset,
+  Run,
+  Solution,
+  Task
+} from "./types";
+import { useRunEvents } from "./useRunEvents";
+import {
+  Button,
+  EmptyState,
+  formatDate,
+  formatError,
+  InlineError,
+  LoadingState,
+  MetricCard,
+  OutputSummary,
+  PanelTitle,
+  StatusBadge
+} from "./ui";
+
+export function ResultsWorkspace({
+  runs,
+  tasks,
+  datasets,
+  solutions,
+  selectedRunId,
+  onSelectRun,
+  embedded = false
+}: {
+  runs: Run[];
+  tasks: Task[];
+  datasets: Dataset[];
+  solutions: Solution[];
+  selectedRunId?: string;
+  onSelectRun: (runId: string) => void;
+  embedded?: boolean;
+}) {
+  const queryClient = useQueryClient();
+  const [caseFilter, setCaseFilter] = useState<"all" | "failed">("all");
+  const [resultSelection, setResultSelection] = useState<{ id: string; opener: HTMLElement | null; open: boolean } | null>(null);
+  const selectedResultId = resultSelection?.id ?? "";
+  const [error, setError] = useState("");
+  const run = useQuery({
+    queryKey: ["run", selectedRunId],
+    queryFn: () => api.run(selectedRunId!),
+    enabled: Boolean(selectedRunId),
+    refetchInterval: (query) => query.state.data && ["succeeded", "failed", "cancelled"].includes(query.state.data.status) ? false : 3000
+  });
+  const datasetVersion = useQuery({
+    queryKey: ["dataset-version", run.data?.dataset_version_id],
+    queryFn: () => api.datasetVersion(run.data!.dataset_version_id),
+    enabled: Boolean(run.data?.dataset_version_id),
+    staleTime: 30_000
+  });
+  const versionLabel = run.data
+    ? datasetVersionLabel(
+        datasets,
+        datasetVersion.data ? [{ datasetID: datasetVersion.data.dataset_id, items: [datasetVersion.data] }] : [],
+        run.data.dataset_version_id
+      )
+    : t("数据版本");
+  const results = useInfiniteQuery({
+    queryKey: ["run-results", selectedRunId, caseFilter],
+    initialPageParam: "",
+    queryFn: ({ pageParam }) => api.runResultsPage(selectedRunId!, pageParam, caseFilter === "failed" ? "failed" : ""),
+    getNextPageParam: (page) => page.next_cursor || undefined,
+    enabled: Boolean(selectedRunId)
+  });
+  const resultItems = useMemo(() => results.data?.pages.flatMap((page) => page.items) ?? [], [results.data]);
+  const resultDetail = useQuery({
+    queryKey: ["run-result-detail", selectedRunId, selectedResultId],
+    queryFn: () => api.runResultDetail(selectedRunId!, selectedResultId),
+    enabled: Boolean(selectedRunId && resultSelection?.open)
+  });
+  const reviews = useQuery({
+    queryKey: ["reviews", selectedRunId],
+    queryFn: () => api.reviews(selectedRunId!),
+    enabled: Boolean(selectedRunId)
+  });
+  const hasReviews = (reviews.data?.items?.length ?? 0) > 0;
+  const cancel = useMutation({
+    mutationFn: api.cancelRun,
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["runs"] });
+      void queryClient.invalidateQueries({ queryKey: ["run", selectedRunId] });
+    },
+    onError: (reason) => setError(formatError(reason))
+  });
+  useRunEvents(selectedRunId);
+  useEffect(() => {
+    setResultSelection(null);
+  }, [selectedRunId, caseFilter]);
+
+  const reportActions = run.data ? (
+    <div className="report-actions">
+      <a className="quiet-button" href="#" onClick={(event) => { event.preventDefault(); void downloadReport(run.data!.id, "html").catch((error: unknown) => setError(formatError(error))); }}>
+        <Download size={15} />
+        HTML
+      </a>
+      <a className="quiet-button" href="#" onClick={(event) => { event.preventDefault(); void downloadReport(run.data!.id, "csv").catch((error: unknown) => setError(formatError(error))); }}>
+        <Download size={15} />
+        CSV
+      </a>
+      <a className="quiet-button" href="#" onClick={(event) => { event.preventDefault(); void downloadReport(run.data!.id, "json").catch((error: unknown) => setError(formatError(error))); }}>
+        <Download size={15} />
+        JSON
+      </a>
+      {(run.data.status === "queued" || run.data.status === "running") && (
+        <Button variant="danger" onClick={() => cancel.mutate(run.data.id)}>
+          <Square size={14} />
+          {t("取消")}</Button>
+      )}
+    </div>
+  ) : null;
+
+  return (
+    <div className={embedded ? "results-layout embedded-results" : "results-layout"}>
+      <section className="panel panel-narrow">
+        <PanelTitle
+          title={t("运行")}
+          detail={t("{count} 条", { count: runs.length })}
+          action={
+            <Button
+              variant="quiet"
+              className="icon-button"
+              title={t("刷新运行")}
+              onClick={() => void queryClient.invalidateQueries({ queryKey: ["runs"] })}
+            >
+              <RefreshCw size={15} />
+            </Button>
+          }
+        />
+        <ScrollArea className="run-selector-scroll">
+          <div className="select-list run-selector">
+            {runs.map((item) => (
+              <button
+                key={item.id}
+                className={item.id === selectedRunId ? "selected" : ""}
+                onClick={() => onSelectRun(item.id)}
+              >
+                <StatusBadge status={item.status} />
+                <span>
+                  <strong>{solutionDisplayName(solutions, item.solution_id, tasks)}</strong>
+                  <small>
+                    {taskName(tasks, item.task_id)} · {item.completed_cases}/{item.total_cases} {t("用例")}</small>
+                  <small>{formatDate(item.created_at)}</small>
+                </span>
+              </button>
+            ))}
+            {runs.length === 0 && <EmptyState text={t("还没有运行记录")} compact />}
+          </div>
+        </ScrollArea>
+      </section>
+
+      <section className="panel results-main">
+        {embedded ? (
+          <div className="results-toolbar">
+            {reportActions}
+          </div>
+        ) : (
+          <PanelTitle
+            title={run.data ? solutionDisplayName(solutions, run.data.solution_id, tasks) : t("运行结果")}
+            detail={run.data ? "" : t("选择一个运行")}
+            action={reportActions}
+          />
+        )}
+        {error && <InlineError>{error}</InlineError>}
+        {run.isLoading ? (
+          <LoadingState text={t("正在加载运行详情")} />
+        ) : run.data ? (
+          <Tabs defaultValue="summary" className="results-tabs">
+            <TabsList className="tabs">
+              <TabsTrigger value="summary">{t("摘要")}</TabsTrigger>
+              <TabsTrigger value="cases">{t("个案结果")}</TabsTrigger>
+              {hasReviews && <TabsTrigger value="review">{t("EvaluationTemplate 评审")}</TabsTrigger>}
+            </TabsList>
+            <TabsContents>
+            <TabsContent value="summary" className="tab-content">
+              <RunHeader
+                run={run.data}
+                tasks={tasks}
+                solutions={solutions}
+                versionLabel={versionLabel}
+              />
+              <RunExecutionStatistics run={run.data} />
+              <div className="metric-grid metric-grid-wide">
+                {run.data.summary.metrics.map((metric) => (
+                  <MetricCard key={`${metric.name}@${metric.version}`} metric={metric} />
+                ))}
+              </div>
+              {run.data.summary.computations?.length ? <section className="metric-definitions result-computations"><h3>{t("有效计算与覆盖")}</h3>{run.data.summary.computations.map(item => <ContentDisclosure validate={false} className="business-advanced" key={`${item.binding_name}:${item.name}`} title={<>{metricLabel(item.name)} · {t("参与 {evaluated}/{total}，跳过 {skipped}，错误 {errors}", { evaluated: item.evaluated, total: item.total, skipped: item.skipped, errors: item.error_count })}</>}><pre className="metric-preview">{JSON.stringify(item.calculation, null, 2)}</pre>{item.errors?.map((error, index) => <p className="workbench-field-error" role="alert" key={index}>{error}</p>)}</ContentDisclosure>)}</section> : null}
+              {run.data.failed_cases > 0 && (
+                <div className="failure-banner-row"><button className="failure-banner" onClick={() => setCaseFilter("failed")}>
+                  <AlertTriangle size={16} />
+                  <span>
+                    <strong>{run.data.failed_cases} {t("个失败用例")}</strong>
+                  </span>
+                </button><HelpTooltip label={t("失败用例")}>{t("进入个案结果查看错误类别和原始输出")}</HelpTooltip></div>
+              )}
+            </TabsContent>
+            <TabsContent value="cases" className="tab-content">
+              <div className="result-filter">
+                  <Button variant={caseFilter === "all" ? "quiet" : "ghost"}
+                    aria-pressed={caseFilter === "all"}
+                    onClick={() => setCaseFilter("all")}
+                  >
+                    {t("全部")} <span className="case-filter-count">{run.data.total_cases}</span>
+                  </Button>
+                  <Button variant={caseFilter === "failed" ? "quiet" : "ghost"}
+                    aria-pressed={caseFilter === "failed"}
+                    onClick={() => setCaseFilter("failed")}
+                  >
+                    {t("失败")} <span className="case-filter-count">{run.data.failed_cases}</span>
+                  </Button>
+              </div>
+              {results.isPending ? <LoadingState text={t("正在加载")} /> : results.isError && resultItems.length === 0 ? <InlineError>{formatError(results.error)}</InlineError> : <ResultTable
+                results={resultItems}
+                onSelect={(id, trigger) => {
+                  setResultSelection({ id, opener: trigger ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null), open: true });
+                }}
+              />}
+              {results.isFetchNextPageError && <InlineError>{formatError(results.error)}</InlineError>}
+              {results.hasNextPage && (
+                <Button variant="quiet" pending={results.isFetchingNextPage} disabled={results.isFetchingNextPage} onClick={() => void results.fetchNextPage()}>
+                  {results.isFetchingNextPage ? t("正在加载") : t("加载更多")}
+                </Button>
+              )}
+            </TabsContent>
+            {hasReviews && (
+              <TabsContent value="review" className="tab-content">
+                <ReviewWorkspace
+                  runId={run.data.id}
+                  sessions={reviews.data?.items ?? []}
+                  onChanged={() => {
+                    void queryClient.invalidateQueries({ queryKey: ["reviews", selectedRunId] });
+                  }}
+                />
+              </TabsContent>
+            )}
+            </TabsContents>
+          </Tabs>
+        ) : (
+          <EmptyState text={t("选择运行后查看指标、个案和评审结果")} />
+        )}
+      </section>
+      <Sheet open={Boolean(resultSelection?.open)} onOpenChange={(open) => {
+        if (!open) {
+          setResultSelection((selection) => selection ? { ...selection, open: false } : null);
+        }
+      }}>
+        <SheetContent className="detail-drawer case-detail-drawer">
+          <SheetHeader>
+            <SheetTitle>{resultDetail.data?.case.external_id || t("Case 详情")}</SheetTitle>
+          </SheetHeader>
+          <CaseEvidencePanel returnFocus={resultSelection?.opener ?? null}>
+            {resultDetail.isPending ? <LoadingState text={t("正在加载个案证据")} /> : resultDetail.isError ? <InlineError>{formatError(resultDetail.error)}</InlineError> : resultDetail.data ? (
+              <CaseResultDetail result={resultDetail.data.result} caseRecord={resultDetail.data.case} />
+            ) : null}
+          </CaseEvidencePanel>
+        </SheetContent>
+      </Sheet>
+    </div>
+  );
+}
+
+function RunHeader({
+  run,
+  tasks,
+  solutions,
+  versionLabel
+}: {
+  run: Run;
+  tasks: Task[];
+  solutions: Solution[];
+  versionLabel: string;
+}) {
+  const percent = run.total_cases > 0 ? Math.round((run.completed_cases / run.total_cases) * 100) : 0;
+  return (
+    <>
+      <div className="run-compact-header">
+        <span className="help-heading"><StatusBadge status={run.status} /><HelpTooltip label={t("运行状态")}>{t("运行状态描述执行流程。已完成不代表所有调用成功；调用结果以执行成功率和成功/失败数为准。")}</HelpTooltip></span>
+        <span>
+          <strong>{taskName(tasks, run.task_id)}</strong>
+          <small>
+            {solutionDisplayName(solutions, run.solution_id, tasks)} · {versionLabel} ·{" "}
+            <time className="metadata-time">{formatDate(run.created_at)}</time>
+          </small>
+        </span>
+      </div>
+      <Progress value={percent} className="animated-progress run-completion-progress" aria-label={t("完成进度")}>
+        <div className="run-progress-summary">
+          <span className="help-heading"><ProgressLabel>{t("完成进度")}</ProgressLabel><HelpTooltip label={t("完成进度")}>{t("已完成个案数 ÷ 计划个案总数，包含成功和失败；100% 仅表示全部个案已处理，不代表调用成功或答案正确。")}</HelpTooltip></span>
+          <strong>{percent}%</strong>
+        </div>
+        <ProgressTrack className="progress-track" />
+      </Progress>
+    </>
+  );
+}
+
+function CaseEvidencePanel({ children, returnFocus }: { children: ReactNode; returnFocus: HTMLElement | null }) {
+  const content = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    // This panel mounts inside the portal, after the drawer actually opens.
+    const frame = requestAnimationFrame(() => content.current?.closest('[role="dialog"]')?.querySelector<HTMLButtonElement>(".drawer-close")?.focus({ preventScroll: true }));
+    return () => {
+      cancelAnimationFrame(frame);
+      requestAnimationFrame(() => requestAnimationFrame(() => { if (returnFocus?.isConnected) returnFocus.focus({ preventScroll: true }); }));
+    };
+  }, [returnFocus]);
+  return <div ref={content} className="case-evidence-panel">{children}</div>;
+}
+
+function ResultTable({
+  results,
+  onSelect
+}: {
+  results: CaseResult[];
+  onSelect: (resultId: string, trigger?: HTMLElement) => void;
+}) {
+  if (results.length === 0) return <EmptyState text={t("没有符合条件的个案结果")} compact />;
+  const rows = results.map((result, index) => ({ ...result, position: index + 1 }));
+  const columns: ResourceTableColumn<(typeof rows)[number]>[] = [
+    { id: "position", header: t("序号"), primary: true, className: "case-position-column", cell: (result) => <span className="case-result-position">{result.position}</span> },
+    { id: "status", header: t("状态"), className: "case-status-column", cell: (result) => <StatusBadge status={result.status} /> },
+    { id: "output", header: t("输出或错误"), className: "case-output-column", cell: (result) => (
+      <div className="case-output-preview" title={result.error?.message || JSON.stringify(result.normalized_output ?? {})}>
+        <OutputSummary result={result} />
+      </div>
+    ) },
+    { id: "latency", header: t("延迟"), className: "case-latency-column", cell: (result) => <span className="case-latency">{result.latency_ms} ms</span> }
+  ];
+  if (results.some((result) => audioMetadataSummary(result.normalized_output) !== "—")) {
+    columns.push({ id: "audio", header: t("音频元数据"), cell: (result) => audioMetadataSummary(result.normalized_output) });
+  }
+  return (
+    <div className="case-results-table">
+      <ResourceTable
+        items={rows}
+        columns={columns}
+        rowKey={(result) => result.id}
+        onOpen={(result, trigger) => onSelect(result.id, trigger)}
+        selectAllLabel={t("个案结果")}
+        selectRowLabel={(result) => `${t("Case")} ${result.position}`}
+        openRowLabel={(result) => `${t("Case 详情")} ${result.position}`}
+      />
+    </div>
+  );
+}
+
+function audioMetadataSummary(output?: Record<string, unknown>) {
+  if (!output) return "—";
+  const values = [
+    output.duration_seconds !== undefined ? `${output.duration_seconds}s` : "",
+    output.sample_rate !== undefined ? `${output.sample_rate} Hz` : "",
+    typeof output.mime_type === "string" ? output.mime_type : ""
+  ].filter(Boolean);
+  return values.length > 0 ? values.join(" · ") : "—";
+}
+
+function CaseResultDetail({
+  result,
+  caseRecord
+}: {
+  result: CaseResult;
+  caseRecord: CaseRecord;
+}) {
+  return (
+    <section className="case-detail">
+      <div className="case-evidence-meta">
+        <StatusBadge status={result.status} />
+        <time dateTime={result.created_at}>{formatDate(result.created_at)}</time>
+        <span>{t("延迟")} {result.latency_ms} ms</span>
+      </div>
+      {result.error && (
+        <div className="validation-errors">
+          <strong>
+            {result.error.class} · {result.error.code}
+          </strong>
+          <p>{result.error.message}</p>
+        </div>
+      )}
+      <div className="detail-pair-grid">
+        <div>
+          <h3>{t("原始输入")}</h3>
+          <pre tabIndex={0} aria-label={t("原始输入")}>{JSON.stringify(caseRecord.input ?? {}, null, 2)}</pre>
+        </div>
+        <div>
+          <h3>{t("参考数据")}</h3>
+          <pre tabIndex={0} aria-label={t("参考数据")}>{JSON.stringify(caseRecord.reference_output ?? {}, null, 2)}</pre>
+        </div>
+        <div>
+          <h3>{t("标准化输出")}</h3>
+          <pre tabIndex={0} aria-label={t("标准化输出")}>{JSON.stringify(result.normalized_output ?? {}, null, 2)}</pre>
+        </div>
+        <div>
+          <h3>{t("原始输出")}</h3>
+          <pre tabIndex={0} aria-label={t("原始输出")}>{JSON.stringify(result.raw_output ?? {}, null, 2)}</pre>
+        </div>
+      </div>
+    </section>
+  );
+}
+
