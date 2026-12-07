@@ -38,7 +38,6 @@ export function SolutionOutputMapping({ value, onChange, schema }: { value: unkn
     <EditableFieldList label={t("完整输出映射")} nameLabel={t("任务输出字段")} rows={[
       ...entries.map(([path, expression], index) => ({
         id: keys.ids[index],
-        summaryLabel: path,
         name: <LibrarySelect ariaLabel={t("任务输出字段")} value={path} options={options.some(option => option.value === path) ? options.filter(option => option.value === path || !entries.some(([old]) => old === option.value)) : [...available, { value: path, label: path }]} onChange={next => update(index, [next, expression])} />,
         value: typeof expression === "string" ? <div className="field-list-mapping-value"><Input aria-label={t("服务响应路径或映射表达式")} value={expression.replace(/\s*\|\s*optional\s*$/, "")} onChange={event => update(index, [path, event.target.value + (/\|\s*optional\s*$/.test(expression) ? " | optional" : "")])} /><Checkbox className="parameter-editor-flag" aria-label={t("字段缺失时省略")} checked={/\|\s*optional\s*$/.test(expression)} onCheckedChange={selected => update(index, [path, expression.replace(/\s*\|\s*optional\s*$/, "") + (selected ? " | optional" : "")])}><span>{t("字段缺失时省略")}</span></Checkbox></div> : t("对象"),
         details: typeof expression === "string" ? undefined : <StructuredValueEditor value={expression} onChange={value => update(index, [path, value])} />,

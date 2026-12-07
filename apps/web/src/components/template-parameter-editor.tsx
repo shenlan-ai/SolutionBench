@@ -57,19 +57,13 @@ export function TemplateParameterEditor({ value, onChange, onRename }: {
       <EditableFieldList label={t("模板参数编辑器")} nameLabel={t("参数名称")} className="parameter-editor-list" rows={[
         ...value.rows.map(row => ({
           id: row.key,
-          summaryLabel: row.name,
           name: <InlineFieldName value={row.name} label={t("参数名称")} validate={name => name === "name" || value.rows.some(item => item.key !== row.key && item.name === name) ? t("字段名不能为空、重复或使用内置保留名称。") : ""} onCommit={next => {
             let referenceName = row.referenceName;
             try { onRename(referenceName, next); referenceName = next; setError(""); }
             catch { setError(t("Manifest JSON 无效，请修正后检查参数引用。")); }
             update(row, { name: next, referenceName });
           }} />,
-          value: <div className="field-list-summary-line parameter-summary">
-            <span>{row.type}</span>
-            <span>{row.required ? t("必填") : t("可选")}</span>
-            <span>{row.hasDefault ? `${t("默认值")} · ${row.defaultText || t("空值")}` : t("无默认值")}</span>
-            {row.advanced ? <span>{t("高级参数")}</span> : null}
-          </div>,
+          value: <span className="field-list-preview">{row.type}{row.hasDefault ? ` · ${row.defaultText}` : ""}</span>,
           reorderLabel: t("拖动调整 {name}", { name: row.name }),
           removeLabel: t("删除参数"), onRemove: () => onChange({ ...value, rows: value.rows.filter(item => item.key !== row.key) }),
           details: <div className="parameter-editor-body" data-parameter-editor={row.name}>

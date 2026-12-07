@@ -176,7 +176,6 @@ export function ObjectFieldList({ value, onChange, definition, path, depth = 0, 
     const editor = <StructuredValueEditor value={item} definition={descriptor} path={name} depth={depth + 1} onChange={next => update(key, next)} />;
     return {
       id: rowID(key),
-      summaryLabel: label,
       name: fields[key] ? <div className="help-heading"><span className="configuration-label">{label}</span>{descriptor.hint ? <HelpTooltip label={label}>{t(descriptor.hint)}</HelpTooltip> : null}</div> : <InlineFieldName value={key} validate={next => (next !== key && Object.hasOwn(value, next)) || reservedNames.includes(next) ? t("字段名不能为空、重复或使用内置保留名称。") : ""} onCommit={next => {
         setIDs({ ...ids, [next]: rowID(key) }); onChange(Object.fromEntries(entries.map(([name, item]) => [name === key ? next : name, item])));
       }} />,
@@ -214,7 +213,6 @@ function ArrayFields({ value, onChange, definition, path, depth }: {
     const editor = <StructuredValueEditor value={item} path={name} definition={descriptor} depth={depth + 1} onChange={change} />;
     return {
       id: keys.ids[index],
-      summaryLabel: t("第 {index} 项", { index: index + 1 }),
       name: <span>{t("第 {index} 项", { index: index + 1 })}</span>,
       value: <>{!descriptor.fixed ? <LibrarySelect ariaLabel={t("{name}的值类型", { name })} value={kind} onChange={next => { setType(next as ValueKind); change(emptyValue(next as ValueKind)); }} options={kinds.map(kind => ({ value: kind, label: kindLabel(kind) }))} /> : null}{complex ? <span className="field-list-preview">{t("{count} 项", { count: kind === "array" ? (item as unknown[]).length : Object.keys(item as object).length })}</span> : editor}</>,
       details: complex ? editor : undefined,

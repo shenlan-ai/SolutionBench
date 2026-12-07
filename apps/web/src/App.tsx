@@ -1,18 +1,17 @@
+import { RouterProvider } from "@tanstack/react-router";
 import { SlProvider } from "@shenlan/ui";
+import { useState } from "react";
 
-import { AppShell } from "./AppShell";
-import type { MountRemote } from "./host/garfish-runtime";
 import { I18nProvider, useI18n } from "./i18n";
-import { HostNavigationProvider } from "./shared/microfrontend/HostNavigationProvider";
+import { createAppRouter, type AppRouter } from "./router";
 
-export default function App({ mountRemote }: { mountRemote?: MountRemote } = {}) {
+export default function App({ router }: { router?: AppRouter }) {
+  const [ownedRouter] = useState(() => router ?? createAppRouter());
   return (
     <I18nProvider>
-      <HostNavigationProvider>
-        <ShenlanRoot>
-          <AppShell mountRemote={mountRemote} />
-        </ShenlanRoot>
-      </HostNavigationProvider>
+      <ShenlanRoot>
+        <RouterProvider router={ownedRouter} />
+      </ShenlanRoot>
     </I18nProvider>
   );
 }

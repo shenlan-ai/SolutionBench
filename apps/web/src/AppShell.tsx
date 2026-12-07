@@ -1,4 +1,5 @@
-import { useQueryClient } from "@tanstack/react-query";
+import { HelpTooltip } from "./components/help-tooltip";
+import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { SlIconButton, SlTooltip } from "@shenlan/ui";
 import {
   BarChart3,
@@ -15,58 +16,55 @@ import {
   PanelLeftOpen,
   PlayCircle,
   RefreshCw,
-  Workflow,
-  X
+  X,
+  Workflow
 } from "lucide-react";
 import { MotionConfig } from "motion/react";
 import { useEffect, useState, type ReactNode } from "react";
 
-import { restoreDeferredSheetFocus } from "./components/shenlan-controls";
-import type { MountRemote } from "./host/garfish-runtime";
-import { RemoteOutlet, type RemoteOutletStatus } from "./host/RemoteOutlet";
-import { t, useI18n } from "./i18n";
-import {
-  HostDraftGuard,
-  HostLink,
-  useHostNavigation
-} from "./shared/microfrontend/HostNavigationProvider";
-import { resolveSidebarRoute } from "./shared/microfrontend/routes";
-import { SIDEBAR_APPS } from "./shared/microfrontend/sidebar-apps";
-import type { SidebarAppId } from "./shared/microfrontend/types";
 import { Button } from "./ui";
+import { restoreDeferredSheetFocus } from "./components/shenlan-controls";
+import { t, useI18n } from "./i18n";
+import { WorkspaceProvider, useWorkspaceData } from "./WorkspaceContext";
 
-const navigationIcons: Record<SidebarAppId, ReactNode> = {
-  overview: <BarChart3 size={16} />,
-  "solution-templates": <FileCode2 size={16} />,
-  "evaluation-templates": <Gauge size={16} />,
-  datasets: <Database size={16} />,
-  tasks: <Boxes size={16} />,
-  solutions: <FlaskConical size={16} />,
-  plans: <ListChecks size={16} />,
-  schedules: <CalendarClock size={16} />,
-  runs: <PlayCircle size={16} />
-};
+type ShellLink =
+  | "/overview"
+  | "/tasks"
+  | "/solution-templates"
+  | "/evaluation-templates"
+  | "/datasets"
+  | "/solutions"
+  | "/plans"
+  | "/schedules"
+  | "/runs";
 
-export function AppShell({ mountRemote }: { mountRemote?: MountRemote } = {}) {
+const navigation: Array<{ to: ShellLink; label: string; icon: ReactNode }> = [
+  { to: "/overview", label: "总览", icon: <BarChart3 size={16} /> },
+  { to: "/solution-templates", label: "Solution 模板", icon: <FileCode2 size={16} /> },
+  { to: "/evaluation-templates", label: "评测模板", icon: <Gauge size={16} /> },
+  { to: "/datasets", label: "数据集", icon: <Database size={16} /> },
+  { to: "/tasks", label: "Task", icon: <Boxes size={16} /> },
+  { to: "/solutions", label: "Solution", icon: <FlaskConical size={16} /> },
+  { to: "/plans", label: "BenchmarkPlan", icon: <ListChecks size={16} /> },
+  { to: "/schedules", label: "定时任务", icon: <CalendarClock size={16} /> },
+  { to: "/runs", label: "运行结果", icon: <PlayCircle size={16} /> }
+];
+
+export function AppShell() {
   return (
-    <MotionConfig reducedMotion="user">
-      <AppLayout mountRemote={mountRemote} />
-      <HostDraftGuard />
-    </MotionConfig>
+    <WorkspaceProvider>
+      <MotionConfig reducedMotion="user">
+        <AppLayout />
+      </MotionConfig>
+    </WorkspaceProvider>
   );
 }
 
-function AppLayout({ mountRemote }: { mountRemote?: MountRemote }) {
-  const { pathname } = useHostNavigation();
+function AppLayout() {
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const { workspaceError, workspaceLoading, invalidateWorkspace } = useWorkspaceData();
   const { language, setLanguage } = useI18n();
-  const queryClient = useQueryClient();
-  const activeApp = resolveSidebarRoute(pathname).app;
-  const activePath = activeApp.routePrefix;
-  const [retryToken, setRetryToken] = useState(0);
-  const [remoteStatus, setRemoteStatus] = useState<RemoteOutletStatus>(() => ({
-    state: "loading",
-    appId: activeApp.appId
-  }));
+  const activePath = activeNavigationPath(pathname);
   const [navigationOpen, setNavigationOpen] = useState(false);
   const [railCollapsed, setRailCollapsed] = useState(() => {
     try {
@@ -94,16 +92,6 @@ function AppLayout({ mountRemote }: { mountRemote?: MountRemote }) {
     document.title = `${breadcrumb(pathname)} · SolutionBench`;
   }, [language, pathname]);
 
-  const refresh = () => {
-    void queryClient.invalidateQueries();
-    setRetryToken((value) => value + 1);
-  };
-
-  const displayedStatus: RemoteOutletStatus =
-    remoteStatus.appId === activeApp.appId
-      ? remoteStatus
-      : { state: "loading", appId: activeApp.appId };
-
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -118,125 +106,129 @@ function AppLayout({ mountRemote }: { mountRemote?: MountRemote }) {
           />
         ) : null}
         <aside className={navigationOpen ? "app-rail app-rail-open" : "app-rail"}>
-          <div className="rail-header">
-            <HostLink to="/overview" className="brand-lockup" aria-label={t("SolutionBench 总览")}>
-              <span className="brand-glyph"><Workflow size={18} strokeWidth={2.25} /></span>
-              <span>
-                <strong>SolutionBench</strong>
-              </span>
-            </HostLink>
-            <SlIconButton
-              label={t("关闭导航")}
-              tooltip={t("关闭导航")}
-              size="sm"
-              className="rail-close"
-              onPress={() => setNavigationOpen(false)}
-            >
-              <X size={19} />
-            </SlIconButton>
-            <SlIconButton
-              label={railCollapsed ? t("展开导航") : t("收起导航")}
-              tooltip={railCollapsed ? t("展开导航") : t("收起导航")}
-              size="sm"
-              className="rail-collapse-toggle"
-              aria-expanded={!railCollapsed}
-              onPress={toggleRail}
-            >
-              {railCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
-            </SlIconButton>
-          </div>
+        <div className="rail-header">
+          <Link to="/overview" className="brand-lockup" aria-label={t("SolutionBench 总览")}>
+            <span className="brand-glyph"><Workflow size={18} strokeWidth={2.25} /></span>
+            <span>
+              <strong>SolutionBench</strong>
+            </span>
+          </Link>
+          <SlIconButton
+            label={t("关闭导航")}
+            tooltip={t("关闭导航")}
+            size="sm"
+            className="rail-close"
+            onPress={() => setNavigationOpen(false)}
+          >
+            <X size={19} />
+          </SlIconButton>
+          <SlIconButton
+            label={railCollapsed ? t("展开导航") : t("收起导航")}
+            tooltip={railCollapsed ? t("展开导航") : t("收起导航")}
+            size="sm"
+            className="rail-collapse-toggle"
+            aria-expanded={!railCollapsed}
+            onPress={toggleRail}
+          >
+            {railCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
+          </SlIconButton>
+        </div>
 
-          <nav className="app-navigation" aria-label={t("主导航")}>
-            {SIDEBAR_APPS.map((app) => {
-              const link = (
-                <HostLink
-                  key={app.appId}
-                  to={app.routePrefix}
-                  className={activePath === app.routePrefix ? "nav-link nav-link-active" : "nav-link"}
-                  aria-label={t(app.label)}
-                  aria-current={activePath === app.routePrefix ? "page" : undefined}
-                  onClick={() => setNavigationOpen(false)}
-                >
-                  <span className="nav-link-icon" aria-hidden="true">{navigationIcons[app.appId]}</span>
-                  <span>{t(app.label)}</span>
-                </HostLink>
-              );
+        <nav className="app-navigation" aria-label={t("主导航")}>
+          {navigation.map((item) => {
+            const link = (
+              <Link
+                key={item.to}
+                to={item.to}
+                startTransition
+                className={activePath === item.to ? "nav-link nav-link-active" : "nav-link"}
+                aria-label={t(item.label)}
+                aria-current={activePath === item.to ? "page" : undefined}
+                onClick={() => setNavigationOpen(false)}
+              >
+                <span className="nav-link-icon" aria-hidden="true">{item.icon}</span>
+                <span>{t(item.label)}</span>
+              </Link>
+            );
 
-              return railCollapsed && !navigationOpen ? (
-                <SlTooltip key={app.appId} content={t(app.label)} placement="right" className="rail-tooltip">
-                  {link}
-                </SlTooltip>
-              ) : link;
-            })}
-          </nav>
+            return railCollapsed && !navigationOpen ? (
+              <SlTooltip key={item.to} content={t(item.label)} placement="right" className="rail-tooltip">
+                {link}
+              </SlTooltip>
+            ) : link;
+          })}
+        </nav>
+
         </aside>
 
         <div className="app-main">
           <header className="app-toolbar">
-            <SlIconButton
-              label={t("打开导航")}
-              tooltip={t("打开导航")}
-              size="sm"
-              className="navigation-toggle"
-              aria-expanded={navigationOpen}
-              onPress={() => setNavigationOpen(true)}
+          <SlIconButton
+            label={t("打开导航")}
+            tooltip={t("打开导航")}
+            size="sm"
+            className="navigation-toggle"
+            aria-expanded={navigationOpen}
+            onPress={() => setNavigationOpen(true)}
+          >
+            <Menu size={20} />
+          </SlIconButton>
+          <Link to="/overview" className="mobile-brand">
+            <span className="brand-glyph"><Workflow size={18} strokeWidth={2.5} /></span>
+            <strong>SolutionBench</strong>
+          </Link>
+          <div className="toolbar-breadcrumb">
+            <span>{t("本地工作台")}</span>
+            <strong>{breadcrumb(pathname)}</strong>
+          </div>
+          <div className="toolbar-actions">
+            <span className="connection-copy">
+              <span className={workspaceError ? "status-dot status-dot-error" : "status-dot"} />
+              {workspaceError
+                ? t("需要检查连接")
+                : workspaceLoading
+                  ? t("正在同步")
+                  : t("数据已加载")}
+            </span>
+            <Button
+              variant="quiet"
+              aria-label={t("切换语言")}
+              title={t("切换语言")}
+              onClick={() => setLanguage(language === "zh-CN" ? "en" : "zh-CN")}
             >
-              <Menu size={20} />
-            </SlIconButton>
-            <HostLink to="/overview" className="mobile-brand">
-              <span className="brand-glyph"><Workflow size={18} strokeWidth={2.5} /></span>
-              <strong>SolutionBench</strong>
-            </HostLink>
-            <div className="toolbar-breadcrumb">
-              <span>{t("本地工作台")}</span>
-              <strong>{breadcrumb(pathname)}</strong>
-            </div>
-            <div className="toolbar-actions">
-              <span className="connection-copy">
-                <span
-                  className={
-                    displayedStatus.state === "error"
-                      ? "status-dot status-dot-error"
-                      : "status-dot"
-                  }
-                />
-                {displayedStatus.state === "error"
-                  ? t("需要检查连接")
-                  : displayedStatus.state === "loading"
-                    ? t("正在加载")
-                    : t("数据已加载")}
-              </span>
-              <Button
-                variant="quiet"
-                aria-label={t("切换语言")}
-                title={t("切换语言")}
-                onClick={() => setLanguage(language === "zh-CN" ? "en" : "zh-CN")}
-              >
-                <Languages size={15} />
-                <span>{language === "zh-CN" ? "EN" : "ZH"}</span>
-              </Button>
-              <Button
-                variant="quiet"
-                aria-label={t("刷新全部数据")}
-                title={t("重新加载工作台资源")}
-                onClick={refresh}
-              >
-                <RefreshCw size={15} />
-                <span className="refresh-label">{t("刷新")}</span>
-              </Button>
-            </div>
+              <Languages size={15} />
+              <span>{language === "zh-CN" ? "EN" : "ZH"}</span>
+            </Button>
+            <Button variant="quiet" aria-label={t("刷新全部数据")} title={t("重新加载工作台资源")} onClick={invalidateWorkspace}>
+              <RefreshCw size={15} />
+              <span className="refresh-label">{t("刷新")}</span>
+            </Button>
+          </div>
           </header>
           <main id="main-content" className="workspace" tabIndex={-1}>
-            <RemoteOutlet
-              mountRemote={mountRemote}
-              retryToken={retryToken}
-              onStatusChange={setRemoteStatus}
-            />
+            {workspaceError && pathname !== "/overview" ? (
+              <div className="workspace-notice page-alert" role="alert">
+                <div className="help-heading"><strong>{t("平台 API 暂时不可用")}</strong><HelpTooltip label={t("平台 API 暂时不可用")}>{t("资源列表可能不完整。请启动本地 API 后刷新页面。")}</HelpTooltip></div>
+              </div>
+            ) : null}
+            <Outlet />
           </main>
         </div>
       </div>
     </>
   );
+}
+
+function activeNavigationPath(pathname: string): ShellLink {
+  if (pathname.startsWith("/tasks")) return "/tasks";
+  if (pathname.startsWith("/solution-templates")) return "/solution-templates";
+  if (pathname.startsWith("/evaluation-templates")) return "/evaluation-templates";
+  if (pathname.startsWith("/datasets")) return "/datasets";
+  if (pathname.startsWith("/solutions")) return "/solutions";
+  if (pathname.startsWith("/plans")) return "/plans";
+  if (pathname.startsWith("/schedules")) return "/schedules";
+  if (pathname.startsWith("/runs")) return "/runs";
+  return "/overview";
 }
 
 function breadcrumb(pathname: string) {

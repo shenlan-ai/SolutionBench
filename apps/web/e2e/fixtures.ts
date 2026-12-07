@@ -359,9 +359,6 @@ export async function mockWorkspace(
       created_at: "2026-09-26T00:00:00Z"
     }
   ];
-  const datasets = populated
-    ? [{ id: "data-1", name: "分类回归集", description: "文本分类样本", created_at: "2026-09-26T00:00:00Z" }]
-    : [];
   await page.route("**/api/v1/**", async (route) => {
     if (options.apiGate) await options.apiGate;
     const path = new URL(route.request().url()).pathname;
@@ -414,21 +411,8 @@ export async function mockWorkspace(
     if (populated) {
       const createdAt = "2026-09-26T00:00:00Z";
       if (path.endsWith("/datasets")) {
-        if (route.request().method() === "POST") {
-          const body = route.request().postDataJSON() as { name: string; description?: string };
-          const dataset = {
-            id: "data-created",
-            name: body.name,
-            description: body.description ?? "",
-            created_at: createdAt
-          };
-          datasets.push(dataset);
-          return json(dataset, 201);
-        }
-        return json({ items: datasets });
+        return json({ items: [{ id: "data-1", name: "分类回归集", description: "文本分类样本", created_at: createdAt }] });
       }
-      const dataset = datasets.find((item) => path.endsWith(`/datasets/${item.id}`));
-      if (dataset) return json(dataset);
       if (path.endsWith("/datasets/data-1/versions")) {
         return json({ items: [{ id: "version-1", dataset_id: "data-1", version: 1, case_count: 12, status: "confirmed", content_hash: "sha256:data", created_at: createdAt }] });
       }
@@ -489,3 +473,4 @@ export async function mockWorkspace(
     return json({ items: [] });
   });
 }
+

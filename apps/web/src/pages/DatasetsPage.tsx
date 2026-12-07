@@ -1,5 +1,5 @@
-import { ResourceEditorWorkspace } from "@/components/resource-editor-workspace";
-import { HelpTooltip } from "@/components/help-tooltip";
+import { ResourceEditorWorkspace } from "../components/resource-editor-workspace";
+import { HelpTooltip } from "../components/help-tooltip";
 import {
   Badge,
   Input,
@@ -8,31 +8,26 @@ import {
   SheetHeader,
   SheetTitle,
   Textarea
-} from "@/components/shenlan-controls";
-import { useResourceDetail } from "@/useResourceDetail";
-import { ResourceDetailState } from "@/components/resource-detail-state";
+} from "../components/shenlan-controls";
+import { useResourceDetail } from "../useResourceDetail";
+import { ResourceDetailState } from "../components/resource-detail-state";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  useAppNavigate,
-  useAppPathname,
-  useAppRouteParam
-} from "@/shared/microfrontend/navigation";
-import { normalizePathname } from "@/shared/microfrontend/routes";
+import { useNavigate, useParams } from "@tanstack/react-router";
 import { Download, FileUp, Plus, RefreshCw, Rows3 } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import { api } from "@/api";
-import { DeleteResourceAction } from "@/components/resource-deletion";
-import { DatasetEditor } from "@/components/resource-editors";
-import { useResourceEditing } from "@/useResourceEditing";
-import { FilePicker, LibrarySelect } from "@/components/library-controls";
+import { api } from "../api";
+import { DeleteResourceAction } from "../components/resource-deletion";
+import { DatasetEditor } from "../components/resource-editors";
+import { useResourceEditing } from "../useResourceEditing";
+import { FilePicker, LibrarySelect } from "../components/library-controls";
 import {
   ResourceTable,
   type ResourceTableColumn
-} from "@/components/resource-table";
-import { t, useI18n } from "@/i18n";
-import { datasetVersionStatusLabel } from "@/labels";
-import type { CaseRecord, Dataset, DatasetVersion, ImportSession } from "@/types";
+} from "../components/resource-table";
+import { t, useI18n } from "../i18n";
+import { datasetVersionStatusLabel } from "../labels";
+import type { CaseRecord, Dataset, DatasetVersion, ImportSession } from "../types";
 import {
   Button,
   EmptyState,
@@ -43,31 +38,30 @@ import {
   formatReferenceOutput,
   InlineError,
   LoadingState
-} from "@/ui";
-import { HeaderCount, PageHeader, SelectionActionBar, WorkbenchSection } from "@/workbench";
-import { useWorkspaceData } from "@/WorkspaceContext";
-import { useDatasetCatalogSummaries, type DatasetCatalogSummary } from "@/dataset-catalog";
+} from "../ui";
+import { HeaderCount, PageHeader, SelectionActionBar, WorkbenchSection } from "../workbench";
+import { useWorkspaceData } from "../WorkspaceContext";
+import { useDatasetCatalogSummaries, type DatasetCatalogSummary } from "../dataset-catalog";
 
 const supportedFormats = ["csv", "json", "jsonl", "parquet"];
 
 export function DatasetsPage({ selectedId }: { selectedId?: string }) {
   useI18n();
-  const navigate = useAppNavigate();
-  const pathname = useAppPathname();
-  const params = { datasetId: useAppRouteParam("datasetId") };
-  const { datasets, datasetsLoading, invalidateDatasets } = useWorkspaceData({ datasets: true });
+  const navigate = useNavigate();
+  const params = useParams({ strict: false }) as { datasetId?: string };
+  const { datasets, datasetsLoading, invalidateDatasets } = useWorkspaceData();
   const queryClient = useQueryClient();
   const [selectedDataset, setSelectedDataset] = useState<Dataset>();
   const [editorRevision, setEditorRevision] = useState(0);
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
+  const [creating, setCreating] = useState(false);
   const [datasetName, setDatasetName] = useState("");
   const [description, setDescription] = useState("");
   const [error, setError] = useState("");
-  const creating = normalizePathname(pathname) === "/datasets/new";
-  const detailID = creating ? undefined : selectedId ?? params.datasetId;
+  const detailID = selectedId ?? params.datasetId;
   const catalogSummaries = useDatasetCatalogSummaries(datasets);
   const editor = useResourceEditing(detailID);
-  const routedDataset = useResourceDetail("dataset", detailID, datasets, api.dataset);
+  const routedDataset = useResourceDetail("dataset", selectedId ?? params.datasetId, datasets, api.dataset);
   const activeDataset = selectedDataset?.id === detailID ? selectedDataset : routedDataset.data;
   const closeDataset = () => {
     if (editor.saving) return;
@@ -89,6 +83,7 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
     onSuccess: (dataset) => {
       setDatasetName("");
       setDescription("");
+      setCreating(false);
       setError("");
       invalidateDatasets();
       setSelectedDataset(dataset);
@@ -110,7 +105,7 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
           </HeaderCount>
         }
         actions={
-          <Button variant="primary" onClick={() => void navigate({ to: "/datasets/new" })}>
+          <Button variant="primary" onClick={() => setCreating(true)}>
             <Plus size={15} />
             {t("新建数据集")}
           </Button>
@@ -225,12 +220,7 @@ export function DatasetsPage({ selectedId }: { selectedId?: string }) {
         </SheetContent>
       </Sheet>
 
-      <Sheet
-        open={creating}
-        onOpenChange={(open) => {
-          if (!open) void navigate({ to: "/datasets" });
-        }}
-      >
+      <Sheet open={creating} onOpenChange={setCreating}>
         <SheetContent side="right" className="workbench-sheet workbench-sheet-compact">
           <SheetHeader>
             <SheetTitle help={t("Dataset 稳定身份与数据版本分开管理，便于跨 Task 复用。")}>{t("新建 Dataset")}</SheetTitle>

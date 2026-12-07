@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { mockWorkspace, task } from "./fixtures";
-import { openFieldBubble } from "./field-bubbles";
 import fs from "node:fs/promises";
+import { clearTableSearch, searchTable, tableLabels } from "./table-controls";
 
 test.use({ hasTouch: true, video: "on" });
 
@@ -25,34 +25,28 @@ for (const language of ["zh-CN", "en"] as const) {
       if (width === 320) await page.emulateMedia({ reducedMotion: "reduce" });
       await mockWorkspace(page, true, { language });
       const en = language === "en";
-      const writes: string[] = [];
-      page.on("request", request => {
-        if (
-          ["POST", "PUT", "DELETE"].includes(request.method()) &&
-          !new URL(request.url()).pathname.endsWith("/metrics/preview")
-        ) {
-          writes.push(`${request.method()} ${request.url()}`);
-        }
-      });
+      let writes = 0;
+      page.on("request", request => { if (["POST", "PUT", "DELETE"].includes(request.method())) writes++; });
       await page.route("**/api/v1/evaluation-templates**", route => route.fulfill({ json: { items: [{ id: "drag", version: "1", name: "Drag template", source: "user", method_kind: "deterministic", reference_policy: "none", metrics: ["first", "second"].map(name => ({ name, version: "1", direction: "higher", scope: "aggregate" })) }] } }));
       await page.goto("/evaluation-templates/drag%401");
       const drawer = page.getByRole("dialog");
       await expect(drawer.getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true })).toBeVisible();
       await drawer.locator('[data-editor-target="metrics"] button').click();
       const list = drawer.locator(".template-metric-list");
-      const bubbles = list.locator(":scope > .editable-field-stack > article");
-      const names = bubbles.locator(":scope > .editable-field-summary .field-list-name input");
-      const handles = bubbles.locator(":scope > .editable-field-summary .field-list-drag-handle button");
+      const names = list.locator(".field-list-name input"), handles = list.locator(".field-list-drag-handle button");
       await expect(list.locator(".field-list-draft")).toHaveCount(0);
       await list.getByRole("button", { name: en ? "Add metric" : "添加指标", exact: true }).click();
       await expect(names.last()).toBeFocused();
       await expect(names).toHaveCount(3);
       await expect(list.locator(".field-list-draft")).toHaveCount(1);
-      await expect(list.locator("table")).toHaveCount(0);
-      await expect(page.locator("table table")).toHaveCount(0);
+      const labels = tableLabels[language];
+      await searchTable(list, labels, "zzzz-no-saved-metric");
       await expect(names).toHaveCount(3);
-      expect(await list.locator(":scope > .field-list-add-bar").evaluate(bar => bar.getBoundingClientRect().top >= bar.previousElementSibling!.getBoundingClientRect().bottom)).toBe(true);
-      await handles.first().dragTo(bubbles.nth(1));
+      await expect(list.locator(".field-list-draft")).toHaveCount(1);
+      await clearTableSearch(list, labels);
+      await expect(names).toHaveCount(3);
+      expect(await list.locator(".field-list-add-bar").evaluate(bar => bar.getBoundingClientRect().top >= bar.previousElementSibling!.getBoundingClientRect().bottom)).toBe(true);
+      await handles.first().dragTo(list.locator(".field-list-row").nth(1));
       await expect(names.first()).toHaveValue("second");
       await expect(handles.nth(1)).toBeFocused();
       await handles.nth(1).press("Space"); await handles.nth(1).press("ArrowUp"); await handles.nth(1).press("Enter");
@@ -71,7 +65,7 @@ for (const language of ["zh-CN", "en"] as const) {
         await page.screenshot({ path: `${process.env.INLINE_FIELD_EVIDENCE}/${language}-${width}-sorting.png` });
       }
       await drawer.getByRole("button", { name: en ? "Cancel" : "取消", exact: true }).click();
-      expect(writes).toEqual([]);
+      expect(writes).toBe(0);
     });
   }
 
@@ -121,23 +115,13 @@ for (const language of ["zh-CN", "en"] as const) {
     const drawer = page.getByRole("dialog");
     await expect(drawer.getByRole("heading", { name: en ? "Edit solution template" : "编辑方案模板", exact: true })).toBeVisible();
     await drawer.locator('[data-editor-target="advanced"] button').click();
-    // The manifest object bubble owns the matrix list, so reveal the owner before
-    // exercising the nested list's own disclosure.
-    await openFieldBubble(drawer, "matrix", en);
     const path = en ? "Template manifest.matrix" : "模板清单.matrix";
     const outer = drawer.locator(`[data-field-list-label="${path}"]`);
-    const outerItems = outer.locator(":scope > .editable-field-stack > article");
-    const firstOuterItem = outerItems.first();
-    const inner = firstOuterItem.locator(`[data-field-list-label="${path}[0]"]`);
-    const outerToggle = firstOuterItem.locator(":scope > .editable-field-summary .field-list-expand button");
-    await expect(outerToggle).toHaveAttribute("aria-expanded", "false");
-    await outerToggle.click();
-    await expect(outerToggle).toHaveAttribute("aria-expanded", "true");
+    const inner = drawer.locator(`[data-field-list-label="${path}[0]"]`);
     await inner.locator(".field-list-drag-handle button").first().dragTo(inner.locator(".field-list-row").nth(1));
     await expect(inner.getByRole("textbox", { name: `${path}[0][0]`, exact: true })).toHaveValue("2");
-    await expect(outer.locator("table")).toHaveCount(0);
-    await expect(page.locator("table table")).toHaveCount(0);
-    await expect(outer.locator(":scope > .editable-field-stack > .field-list-row")).toHaveCount(2);
+    await expect(outer.locator(".field-list-expand")).toHaveCount(0);
+    await expect(outer.locator(".field-list-detail")).toHaveCount(2);
     const dragLabel = en ? "Drag to reorder" : "拖动调整";
     await outer
       .getByRole("button", { name: `${dragLabel} ${path}[0]`, exact: true })

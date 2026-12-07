@@ -1,13 +1,17 @@
+/* eslint-disable react-refresh/only-export-components */
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useCallback, useMemo } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  type ReactNode
+} from "react";
 
 import { api } from "./api";
 import type { BenchmarkPlan, Dataset, Run, Solution, Task } from "./types";
 
-export type WorkspaceResource = "tasks" | "datasets" | "solutions" | "plans" | "runs";
-export type WorkspaceScope = Partial<Record<WorkspaceResource, boolean>>;
-
-export type WorkspaceData = {
+type WorkspaceContextValue = {
   tasks: Task[];
   datasets: Dataset[];
   solutions: Solution[];
@@ -27,42 +31,18 @@ export type WorkspaceData = {
   invalidateWorkspace: () => void;
 };
 
-export function useWorkspaceData(scope: WorkspaceScope): WorkspaceData {
+const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
+
+export function WorkspaceProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
-  const tasksEnabled = scope.tasks === true;
-  const datasetsEnabled = scope.datasets === true;
-  const solutionsEnabled = scope.solutions === true;
-  const plansEnabled = scope.plans === true;
-  const runsEnabled = scope.runs === true;
-  const tasks = useQuery({
-    queryKey: ["tasks"],
-    queryFn: api.tasks,
-    enabled: tasksEnabled
-  });
-  const datasets = useQuery({
-    queryKey: ["datasets"],
-    queryFn: api.datasets,
-    enabled: datasetsEnabled
-  });
-  const solutions = useQuery({
-    queryKey: ["solutions"],
-    queryFn: api.solutions,
-    enabled: solutionsEnabled
-  });
-  const plans = useQuery({
-    queryKey: ["plans"],
-    queryFn: api.plans,
-    enabled: plansEnabled,
-    refetchInterval: false
-  });
+  const tasks = useQuery({ queryKey: ["tasks"], queryFn: api.tasks });
+  const datasets = useQuery({ queryKey: ["datasets"], queryFn: api.datasets });
+  const solutions = useQuery({ queryKey: ["solutions"], queryFn: api.solutions });
+  const plans = useQuery({ queryKey: ["plans"], queryFn: api.plans, refetchInterval: false });
   const runs = useQuery({
     queryKey: ["runs"],
     queryFn: api.runs,
-    enabled: runsEnabled,
-    refetchInterval: (query) =>
-      query.state.data?.items.some((run) => run.status === "queued" || run.status === "running")
-        ? 3000
-        : false
+    refetchInterval: (query) => query.state.data?.items.some((run) => run.status === "queued" || run.status === "running") ? 3000 : false
   });
   const invalidateTasks = useCallback(() => {
     void queryClient.invalidateQueries({ queryKey: ["tasks"] });
@@ -82,31 +62,22 @@ export function useWorkspaceData(scope: WorkspaceScope): WorkspaceData {
     void queryClient.invalidateQueries();
   }, [queryClient]);
   const taskItems = useMemo(() => tasks.data?.items ?? [], [tasks.data]);
-  const workspaceError =
-    (tasksEnabled ? tasks.error : undefined) ??
-    (datasetsEnabled ? datasets.error : undefined) ??
-    (solutionsEnabled ? solutions.error : undefined) ??
-    (plansEnabled ? plans.error : undefined) ??
-    (runsEnabled ? runs.error : undefined);
+  const workspaceError = tasks.error ?? datasets.error ?? solutions.error ?? plans.error ?? runs.error;
   const workspaceLoading =
-    (tasksEnabled && tasks.isLoading) ||
-    (datasetsEnabled && datasets.isLoading) ||
-    (solutionsEnabled && solutions.isLoading) ||
-    (plansEnabled && plans.isLoading) ||
-    (runsEnabled && runs.isLoading);
+    tasks.isLoading || datasets.isLoading || solutions.isLoading || plans.isLoading || runs.isLoading;
 
-  return useMemo<WorkspaceData>(
+  const value = useMemo<WorkspaceContextValue>(
     () => ({
       tasks: taskItems,
       datasets: datasets.data?.items ?? [],
       solutions: solutions.data?.items ?? [],
       plans: plans.data?.items ?? [],
       runs: runs.data?.items ?? [],
-      tasksLoading: tasksEnabled && tasks.isLoading,
-      datasetsLoading: datasetsEnabled && datasets.isLoading,
-      solutionsLoading: solutionsEnabled && solutions.isLoading,
-      plansLoading: plansEnabled && plans.isLoading,
-      runsLoading: runsEnabled && runs.isLoading,
+      tasksLoading: tasks.isLoading,
+      datasetsLoading: datasets.isLoading,
+      solutionsLoading: solutions.isLoading,
+      plansLoading: plans.isLoading,
+      runsLoading: runs.isLoading,
       workspaceError,
       workspaceLoading,
       invalidateTasks,
@@ -117,7 +88,6 @@ export function useWorkspaceData(scope: WorkspaceScope): WorkspaceData {
     }),
     [
       datasets.data,
-      datasetsEnabled,
       datasets.isLoading,
       invalidateDatasets,
       invalidatePlanning,
@@ -125,19 +95,25 @@ export function useWorkspaceData(scope: WorkspaceScope): WorkspaceData {
       invalidateTasks,
       invalidateWorkspace,
       plans.data,
-      plansEnabled,
       plans.isLoading,
       runs.data,
-      runsEnabled,
       runs.isLoading,
       solutions.data,
-      solutionsEnabled,
       solutions.isLoading,
       taskItems,
-      tasksEnabled,
       tasks.isLoading,
       workspaceError,
       workspaceLoading
     ]
   );
+
+  return <WorkspaceContext.Provider value={value}>{children}</WorkspaceContext.Provider>;
+}
+
+export function useWorkspaceData() {
+  const context = useContext(WorkspaceContext);
+  if (!context) {
+    throw new Error("useWorkspaceData must be used inside WorkspaceProvider");
+  }
+  return context;
 }

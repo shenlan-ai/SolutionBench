@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useAppNavigate, useAppRouteParam } from "@/shared/microfrontend/navigation";
+import { useNavigate, useParams } from "@tanstack/react-router";
 import { SlSwitch } from "@shenlan/ui";
 import { parseDate, parseTime, type CalendarDate, type Time } from "@internationalized/date";
 import {
@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
-import { api } from "@/api";
+import { api } from "../api";
 import {
   Badge,
   Input,
@@ -21,31 +21,31 @@ import {
   SheetDescription,
   SheetHeader,
   SheetTitle
-} from "@/components/shenlan-controls";
-import { LibrarySelect } from "@/components/library-controls";
-import { ResourceTable } from "@/components/resource-table";
-import { t, useI18n } from "@/i18n";
+} from "../components/shenlan-controls";
+import { LibrarySelect } from "../components/library-controls";
+import { ResourceTable } from "../components/resource-table";
+import { t, useI18n } from "../i18n";
 import {
   defaultScheduleWallTime,
   formatInTimeZone,
   scheduleInstant,
   scheduleWallTime,
   supportedTimeZones
-} from "@/scheduleEditing";
+} from "../scheduleEditing";
 import type {
   RegressionSchedule,
   RegressionScheduleInput,
   RegressionScheduleTriggerResult
-} from "@/types";
+} from "../types";
 import {
   Button,
   Field,
   InlineError,
   LoadingState,
   formatError
-} from "@/ui";
-import { HeaderCount, PageHeader, WorkbenchSection } from "@/workbench";
-import { useWorkspaceData } from "@/WorkspaceContext";
+} from "../ui";
+import { HeaderCount, PageHeader, WorkbenchSection } from "../workbench";
+import { useWorkspaceData } from "../WorkspaceContext";
 
 const CADENCES = ["hourly", "daily", "weekly"] as const;
 const NOTIFICATION_POLICIES = ["never", "failures", "regressions", "always"] as const;
@@ -59,10 +59,10 @@ type ScheduleActionNotice =
 
 export function SchedulesPage({ selectedId }: { selectedId?: string }) {
   const { language } = useI18n();
-  const params = { scheduleId: useAppRouteParam("scheduleId") };
-  const navigate = useAppNavigate();
+  const params = useParams({ strict: false }) as { scheduleId?: string };
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
-  const { plans, plansLoading } = useWorkspaceData({ plans: true });
+  const { plans, plansLoading } = useWorkspaceData();
   const [createOpen, setCreateOpen] = useState(false);
   const [editorPending, setEditorPending] = useState(false);
   const [notice, setNotice] = useState<ScheduleActionNotice>();
@@ -393,7 +393,7 @@ function ScheduleEditor({
   onSaved: (schedule: RegressionSchedule) => void | Promise<void>;
   onPendingChange: (pending: boolean) => void;
 }) {
-  const { plans } = useWorkspaceData({ plans: true });
+  const { plans } = useWorkspaceData();
   const form = useRef<HTMLFormElement>(null);
   const initialTimeZone =
     schedule?.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
@@ -796,3 +796,4 @@ function isCadence(value: string | undefined): value is Cadence {
 function isNotificationPolicy(value: string | undefined): value is NotificationPolicy {
   return NOTIFICATION_POLICIES.includes(value as NotificationPolicy);
 }
+
