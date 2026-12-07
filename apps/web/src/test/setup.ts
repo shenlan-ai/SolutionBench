@@ -69,4 +69,30 @@ Object.defineProperty(window, "scrollTo", {
   value: () => {}
 });
 
+// jsdom does not implement DocumentFragment.getElementById, while React Aria
+// portals expose a fragment as the root node. dom-accessibility-api expects
+// that DOM method when resolving aria-labelledby/aria-describedby references.
+if (
+  typeof DocumentFragment !== "undefined" &&
+  typeof DocumentFragment.prototype.getElementById !== "function"
+) {
+  Object.defineProperty(DocumentFragment.prototype, "getElementById", {
+    configurable: true,
+    writable: true,
+    value(this: DocumentFragment, id: string) {
+      return Array.from(this.querySelectorAll<HTMLElement>("[id]")).find(
+        element => element.id === id
+      ) ?? null;
+    }
+  });
+}
+// React Aria can expose a synthetic root while resolving overlay labels in
+// jsdom. Fall back to the owner document when that root cannot resolve IDs.
+const originalGetRootNode = Node.prototype.getRootNode;
+Node.prototype.getRootNode = function (options?: GetRootNodeOptions) {
+  const root = originalGetRootNode.call(this, options);
+  return typeof (root as { getElementById?: unknown }).getElementById === "function"
+    ? root
+    : this.ownerDocument ?? root;
+};
 afterEach(cleanup);

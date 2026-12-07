@@ -148,7 +148,7 @@ export function DatasetEditor({ dataset, ...props }: EditorProps<Dataset> & { da
 }
 
 export function SolutionTemplateEditor({ template, templates, ...props }: EditorProps<SolutionTemplate> & { template: SolutionTemplate; templates: SolutionTemplate[] }) {
-  const { tasks } = useWorkspaceData();
+  const { tasks } = useWorkspaceData({ tasks: true });
   const [id, setID] = useState(template.id);
   const [name, setName] = useState(template.name);
   const [version, setVersion] = useState(() => nextSolutionTemplateVersion(template.version, templates.filter((item) => item.id === template.id).map((item) => item.version)));

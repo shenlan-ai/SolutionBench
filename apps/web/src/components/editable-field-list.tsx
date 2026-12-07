@@ -9,6 +9,7 @@ import { ListAddButton, ListDragHandle, useListReorder } from "./editable-list-c
 
 export type EditableFieldRow = {
   id: string;
+  summaryLabel?: string;
   name: ReactNode;
   value: ReactNode;
   details?: ReactNode;
