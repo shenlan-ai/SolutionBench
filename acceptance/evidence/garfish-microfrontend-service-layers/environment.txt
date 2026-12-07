@@ -1,0 +1,10 @@
+recorded_at=2026-12-04T18:12:49.083Z
+os=Windows_NT 10.0.26200 x64
+node=v24.21.0
+browser=153.0.8010.12
+base_url=http://127.0.0.1:4187
+locale=zh-CN and en via the in-product language switch
+dpi=Playwright Desktop Chrome defaults (deviceScaleFactor=1)
+fixtures=mockWorkspace and mockSchedulesAndRunCatalog-compatible API route mocks
+viewports=1280x720,1440x900,1920x1080
+input=real Playwright mouse and keyboard events

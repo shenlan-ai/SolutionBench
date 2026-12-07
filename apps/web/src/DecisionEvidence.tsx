@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "@tanstack/react-router";
+import { useAppNavigate } from "./shared/microfrontend/navigation";
 import { api } from "./api";
 import { ResourceTable } from "./components/resource-table";
 import { t } from "./i18n";
@@ -21,8 +21,8 @@ function decisionMessage(message: string): string {
 }
 
 export function DecisionEvidence({ executionId }: { executionId?: string }) {
-  const navigate = useNavigate();
-  const { solutions, tasks } = useWorkspaceData();
+  const navigate = useAppNavigate();
+  const { solutions, tasks } = useWorkspaceData({ solutions: true, tasks: true });
   const query = useQuery({
     queryKey: ["execution-decision", executionId],
     queryFn: () => api.executionDecision(executionId!),

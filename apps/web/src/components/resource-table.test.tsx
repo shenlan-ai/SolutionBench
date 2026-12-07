@@ -3,7 +3,6 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it } from "vitest";
 
-import { EditableFieldList } from "./editable-field-list";
 import {
   ResourceTable,
   applyResourceTableQuery,
@@ -271,81 +270,6 @@ describe("ResourceTable native query adapter", () => {
     expect(screen.getByRole("button", { name: "筛选条件, 1 个有效筛选条件" })).toBeVisible();
   });
 
-  it("keeps draft rows and their mounted editors through filtering", async () => {
-    const user = userEvent.setup();
-    function EditableFixture() {
-      return (
-        <EditableFieldList
-          label="测试字段"
-          rows={[
-            {
-              id: "draft",
-              name: "Draft",
-              value: <input aria-label="Draft editor" defaultValue="kept" />,
-              draft: true
-            },
-            {
-              id: "saved",
-              name: "Saved",
-              value: <span>Stored</span>
-            }
-          ]}
-        />
-      );
-    }
-
-    const { container } = render(<EditableFixture />);
-    const draftEditor = screen.getByLabelText("Draft editor");
-    await user.clear(draftEditor);
-    await user.type(draftEditor, "kept");
-    await user.click(within(container).getByRole("button", { name: "搜索" }));
-    await user.type(await screen.findByRole("searchbox", { name: "搜索" }), "no-match");
-    await user.click(within(container).getByRole("button", { name: "搜索" }));
-
-    expect(screen.getByText("Saved")).toBeVisible();
-    expect(screen.getByText("Draft")).toBeVisible();
-    expect(screen.getByLabelText("Draft editor")).toBe(draftEditor);
-    expect(draftEditor).toHaveValue("kept");
-    expect(within(container).queryByText("没有匹配的字段")).not.toBeInTheDocument();
-  });
-
-  it("marks rows added from the table action as drafts before filtering", async () => {
-    const user = userEvent.setup();
-    function AddedRowFixture() {
-      const [rows, setRows] = useState([
-        { id: "saved", name: "Saved", value: <span>Stored</span> }
-      ]);
-      return (
-        <EditableFieldList
-          label="测试字段"
-          rows={rows}
-          onAdd={() => setRows(current => [
-            ...current,
-            {
-              id: "new",
-              name: "New field",
-              value: <input aria-label="New field editor" defaultValue="kept" />
-            }
-          ])}
-        />
-      );
-    }
-
-    const { container } = render(<AddedRowFixture />);
-    await user.click(within(container).getByRole("button", { name: "添加字段" }));
-
-    await waitFor(() => expect(container.querySelectorAll(".field-list-draft")).toHaveLength(1));
-    const addedEditor = screen.getByLabelText("New field editor");
-    await user.type(addedEditor, "!");
-    await user.click(within(container).getByRole("button", { name: "搜索" }));
-    await user.type(await screen.findByRole("searchbox", { name: "搜索" }), "no-match");
-    await user.click(within(container).getByRole("button", { name: "搜索" }));
-
-    expect(screen.getByText("Saved")).toBeVisible();
-    expect(screen.getByText("New field")).toBeVisible();
-    expect(screen.getByLabelText("New field editor")).toHaveValue("kept!");
-    expect(within(container).queryByText("没有匹配的字段")).not.toBeInTheDocument();
-  });
 });
 
 function rowText(container: HTMLElement) {

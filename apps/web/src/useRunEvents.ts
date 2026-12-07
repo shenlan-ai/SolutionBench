@@ -19,13 +19,15 @@ export function useRunEvents(runId?: string) {
     let retry = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const controller = new AbortController();
+    const isActive = () => !controller.signal.aborted;
     const connect = async () => {
-      if (controller.signal.aborted || terminal) return;
+      if (!isActive() || terminal) return;
       try {
         const response = await apiFetch(`/api/v1/runs/${encodeURIComponent(runId)}/events`, {
           signal: controller.signal,
           headers: { Accept: "text/event-stream", ...(cursor ? { "Last-Event-ID": String(cursor) } : {}) }
         });
+        if (!isActive()) return;
         if (!response.ok) {
           if (response.status === 401 || response.status === 403) {
             terminal = true;
@@ -37,6 +39,7 @@ export function useRunEvents(runId?: string) {
         if (!response.body) throw new Error("Event stream unavailable");
         setConnected(true);
         await consumeSSE(response.body, (event) => {
+          if (!isActive()) return false;
           let parsed: RunEvent;
           try { parsed = JSON.parse(event.data) as RunEvent; } catch { return; }
           if (!Number.isFinite(parsed.id) || parsed.id <= cursor) return;
@@ -54,14 +57,20 @@ export function useRunEvents(runId?: string) {
       } catch {
         // Abort cancels reconnect; transient failures use bounded exponential backoff.
       } finally {
-        if (!controller.signal.aborted) setConnected(false);
-        if (!controller.signal.aborted && !terminal) {
-          timer = setTimeout(() => void connect(), Math.min(30_000, 1000 * 2 ** retry++));
+        if (isActive()) setConnected(false);
+        if (isActive() && !terminal) {
+          timer = setTimeout(() => {
+            timer = undefined;
+            void connect();
+          }, Math.min(30_000, 1000 * 2 ** retry++));
         }
       }
     };
     void connect();
-    return () => { controller.abort(); clearTimeout(timer); };
+    return () => {
+      controller.abort();
+      if (timer) clearTimeout(timer);
+    };
   }, [runId, queryClient]);
   return { events, connected, error };
 }
