@@ -1,0 +1,89 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "heading": {
+      "top": 314.625,
+      "right": 1209,
+      "centerY": 330.625
+    },
+    "button": {
+      "width": 32,
+      "height": 32,
+      "right": 1209,
+      "centerY": 330.625,
+      "borderRadius": "50%"
+    },
+    "icon": {
+      "width": 14,
+      "height": 14
+    },
+    "formula": {
+      "bottom": 394.71875
+    },
+    "mappings": {
+      "top": 410.71875
+    },
+    "overflow": 0
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "heading": {
+      "top": 404.625,
+      "right": 1369,
+      "centerY": 420.625
+    },
+    "button": {
+      "width": 32,
+      "height": 32,
+      "right": 1369,
+      "centerY": 420.625,
+      "borderRadius": "50%"
+    },
+    "icon": {
+      "width": 14,
+      "height": 14
+    },
+    "formula": {
+      "bottom": 484.71875
+    },
+    "mappings": {
+      "top": 500.71875
+    },
+    "overflow": 0
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "heading": {
+      "top": 494.625,
+      "right": 1849,
+      "centerY": 510.625
+    },
+    "button": {
+      "width": 32,
+      "height": 32,
+      "right": 1849,
+      "centerY": 510.625,
+      "borderRadius": "50%"
+    },
+    "icon": {
+      "width": 14,
+      "height": 14
+    },
+    "formula": {
+      "bottom": 574.71875
+    },
+    "mappings": {
+      "top": 590.71875
+    },
+    "overflow": 0
+  }
+]

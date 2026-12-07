@@ -1,0 +1,102 @@
+{
+  "url": "http://127.0.0.1:5173/tasks/task-da7ff739-acda-47fc-82a7-fb3fac8b337e",
+  "writes": [
+    {
+      "name": "自动标识任务",
+      "version": "1",
+      "task_kind": "ocr",
+      "labels": [],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "output"
+        ],
+        "properties": {
+          "output": {
+            "type": "string"
+          }
+        }
+      },
+      "reference_schema": {},
+      "asset_schema": {}
+    },
+    {
+      "name": "自动标识任务 revision",
+      "version": "1",
+      "task_kind": "ocr",
+      "labels": [],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "text"
+        ],
+        "properties": {
+          "text": {
+            "type": "string"
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "output"
+        ],
+        "properties": {
+          "output": {
+            "type": "string"
+          }
+        }
+      },
+      "reference_schema": {},
+      "asset_schema": {}
+    }
+  ],
+  "evidence": {
+    "idInputs": 0,
+    "pageOverflow": false,
+    "restFocus": {
+      "inputModality": "keyboard",
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(10, 10, 10)",
+      "outlineOffset": "0px",
+      "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+      "borderColor": "color(srgb 0.817569 0.817569 0.817569)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "focusContrast": 19.79814571052481
+    },
+    "keyboardFocus": {
+      "inputModality": "keyboard",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "outlineColor": "rgb(23, 23, 23)",
+      "outlineOffset": "0px",
+      "boxShadow": "rgba(10, 10, 10, 0.008) 0px 0.125107px 0.250213px 0px, rgba(10, 10, 10, 0.008) 0px 0.37532px 1.00085px 0px, rgba(255, 255, 255, 0.098) 0px 0.125107px 0px 0px inset, rgba(10, 10, 10, 0.008) 0px -0.125107px 0px 0px inset",
+      "borderColor": "oklab(0.286502 0.0000130398 0.00000574021)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "focusContrast": 17.9278402530276
+    },
+    "pointerFocus": {
+      "inputModality": "pointer",
+      "outlineStyle": "none",
+      "outlineWidth": "3px",
+      "outlineColor": "rgb(10, 10, 10)",
+      "outlineOffset": "0px",
+      "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+      "borderColor": "color(srgb 0.817569 0.817569 0.817569)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "focusContrast": 19.79814571052481
+    }
+  }
+}

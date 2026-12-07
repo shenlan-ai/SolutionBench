@@ -36,6 +36,21 @@
 
 无法核验时说明缺失，不把未核验仓库当作达标来源。
 
+## 动效引擎
+
+动效引擎来自项目合同和实际技术栈。先使用平台原生 CSS/WAAPI、View Transition、平台导航或现有组件库能力；确实需要更复杂编排时再采用成熟引擎。动画库不替代基础组件库、焦点管理和状态结果。
+
+| 端面/栈 | 优先能力 | 说明 |
+| --- | --- | --- |
+| Web/PWA | CSS transition、WAAPI、View Transition API、项目现有引擎 | 提供不支持 View Transition 和低性能设备的回退 |
+| React | Motion、Animate UI 或项目现有引擎 | 只在需要布局动画、共享元素或复杂交互时引入；避免第二套动画体系 |
+| Vue | Motion for Vue `motion-v` 或项目现有引擎 | 与 Vue 组件生命周期和现有组件库集成，不默认引入 React 版本 |
+| Electron/Tauri | Web 引擎 | 系统标题栏、窗口控制和原生菜单保持系统行为 |
+| 原生移动 | 平台导航、Expo Reanimated、平台动画 API | 保留返回手势、安全区和系统 reduced motion |
+| 小程序/WebView | 宿主 transition、组件能力检测、项目现有引擎 | 不假定 DOM、View Transition 或任意 Web API 存在 |
+
+项目已有动画引擎且满足合同、性能和端面能力时沿用，不为追求“更丰富”再安装第二套。新增或切换动画方案仍要满足官方仓库门槛并记录版本。
+
 ## React
 
 | 方案 | 角色 | 选择依据 |
@@ -53,7 +68,7 @@ shadcn-vue 与 PrimeVue 4.x 按任务选择一个主库：
 - shadcn-vue 适合源码可定制和黑白视觉精修。
 - PrimeVue 适合复杂数据表、树、日期和业务表单；使用统一 token、unstyled 或 Tailwind 方案精修，不照搬默认彩色主题。
 
-入场与交互动效优先使用 Motion for Vue 的 `motion-v`。动画引擎不替代基础组件库。
+Vue 项目需要布局动画、共享元素或复杂编排时可使用 Motion for Vue 的 `motion-v`；若项目已有等价引擎或组件库原生转场，优先沿用。动画引擎不替代基础组件库、现实状态和焦点管理。
 
 ## 主题与图标
 

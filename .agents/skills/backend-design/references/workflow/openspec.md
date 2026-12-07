@@ -3,7 +3,7 @@
 ## Change 范围
 
 - 一个可观察目标对应一个 change。
-- Proposal 和 tasks 必须记录精确 change ID 及目标 feature 分支；一个 feature 分支只能对应一个主 change。
+- Proposal 和 tasks 必须记录精确 change ID、计划中的 delivery commit subject 和验证方式。一个 `feature/<workstream>` 分支可以顺序承载多个 change，但每个 change 必须使用独立 delivery commit。
 - UI、API、数据和部署共同完成该目标时使用一个 full-stack change。
 - 纯重构且行为不变时使用 `skip_specs: true`，不要编造需求。
 - 行为变化必须写 specs，不能只写 design 或 tasks。
@@ -62,8 +62,9 @@ The service SHALL create at most one task for a repeated request that carries th
 - 包含必要的聚焦测试，但不把测试过程写进行为 specs。
 - 不包含最终独立验收 task，由验收 Skill 追加。
 
-## 分支边界
+## Change-Commit 边界
 
-- 正常分支只能是 `feature/<change-id>`，hotfix 只能是 `feature/hotfix-<change-id>`。
-- 独立验收通过前保持 change active；通过后只能先在绑定的 feature 分支归档。
-- 归档和 canonical specs 随同一 feature PR 合入 `dev`，后续晋级不得修改 OpenSpec。
+- 正常分支使用 `feature/<workstream>`，hotfix 使用 `feature/hotfix-<workstream>`；分支名不承载 change ID，也不限制分支生命周期内交付的 change 数量。
+- 当前 worktree 在 Apply 时只能选中一个 active primary change。独立验收通过前保持 change active；通过后在 feature 工作流分支归档。
+- 归档、canonical specs、实现、`verification-plan.md` 和 `verification.md` 必须进入同一个 change delivery commit。commit 标题包含 `[<change-id>]`，正文包含唯一 `OpenSpec-Change:`、`OpenSpec-Archive:`、`Verification: passed` 和 `Tested-Tree:`。
+- feature-to-`dev` PR 可以包含多个完整 delivery commit。普通晋级不得修改 OpenSpec。

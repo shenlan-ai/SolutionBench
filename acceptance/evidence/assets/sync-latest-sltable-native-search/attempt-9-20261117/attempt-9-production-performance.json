@@ -1,0 +1,124 @@
+{
+  "baseURL": "http://127.0.0.1:4188",
+  "browser": "153.0.8010.12",
+  "generatedAt": "2026-11-16T23:25:58.165Z",
+  "route": "/tasks",
+  "samplingEnvironment": "production preview",
+  "thresholdMs": 50,
+  "viewportAudits": [
+    {
+      "trials": [
+        {
+          "cls": 0.00303,
+          "inputFocused": true,
+          "longTasks": [],
+          "maxLongTaskMs": 0,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 1
+        },
+        {
+          "cls": 0.003033,
+          "inputFocused": true,
+          "longTasks": [],
+          "maxLongTaskMs": 0,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 2
+        },
+        {
+          "cls": 0.003033,
+          "inputFocused": true,
+          "longTasks": [],
+          "maxLongTaskMs": 0,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 3
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "trials": [
+        {
+          "cls": 0.001914,
+          "inputFocused": true,
+          "longTasks": [],
+          "maxLongTaskMs": 0,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 1
+        },
+        {
+          "cls": 0.001913,
+          "inputFocused": true,
+          "longTasks": [],
+          "maxLongTaskMs": 0,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 2
+        },
+        {
+          "cls": 0.001914,
+          "inputFocused": true,
+          "longTasks": [],
+          "maxLongTaskMs": 0,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 3
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "trials": [
+        {
+          "cls": 0.000898,
+          "inputFocused": true,
+          "longTasks": [],
+          "maxLongTaskMs": 0,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 1
+        },
+        {
+          "cls": 0.000898,
+          "inputFocused": true,
+          "longTasks": [],
+          "maxLongTaskMs": 0,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 2
+        },
+        {
+          "cls": 0.000897,
+          "inputFocused": true,
+          "longTasks": [],
+          "maxLongTaskMs": 0,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 3
+        }
+      ],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  ]
+}

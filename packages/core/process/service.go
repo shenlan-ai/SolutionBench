@@ -52,6 +52,10 @@ func (service *Service) CreateSolutionTemplate(
 	ctx context.Context,
 	template model.SolutionTemplate,
 ) (model.SolutionTemplate, error) {
+	template.ID = strings.TrimSpace(template.ID)
+	if template.ID == "" {
+		template.ID = common.NewKebabID("template")
+	}
 	if _, reserved := builtinSolutionTemplate(template.ID, template.Version); reserved {
 		return model.SolutionTemplate{}, errors.New("built-in solution template IDs and versions are reserved")
 	}
@@ -142,6 +146,10 @@ func (service *Service) CreateEvaluationTemplate(
 	ctx context.Context,
 	template model.EvaluationTemplate,
 ) (model.EvaluationTemplate, error) {
+	template.ID = strings.TrimSpace(template.ID)
+	if template.ID == "" {
+		template.ID = common.NewKebabID("eval-template")
+	}
 	if _, reserved := builtinEvaluationTemplate(template.ID, template.Version); reserved {
 		return model.EvaluationTemplate{}, errors.New("built-in evaluation template IDs and versions are reserved")
 	}

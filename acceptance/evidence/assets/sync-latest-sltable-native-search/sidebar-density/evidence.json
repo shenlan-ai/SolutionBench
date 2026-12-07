@@ -1,0 +1,79 @@
+{
+  "capturedAt": "2026-11-19T10:29:28.852Z",
+  "baseURL": "http://127.0.0.1:5173",
+  "viewport": "1440x900",
+  "browser": "Microsoft Edge Chromium",
+  "route": "/solutions",
+  "expandedRows": [
+    {
+      "key": "/overview",
+      "top": 66,
+      "height": 36
+    },
+    {
+      "key": "/solution-templates",
+      "top": 106,
+      "height": 36
+    },
+    {
+      "key": "/evaluation-templates",
+      "top": 146,
+      "height": 36
+    },
+    {
+      "key": "/datasets",
+      "top": 186,
+      "height": 36
+    },
+    {
+      "key": "/tasks",
+      "top": 226,
+      "height": 36
+    },
+    {
+      "key": "/solutions",
+      "top": 266,
+      "height": 36
+    },
+    {
+      "key": "/plans",
+      "top": 306,
+      "height": 36
+    },
+    {
+      "key": "/schedules",
+      "top": 346,
+      "height": 36
+    },
+    {
+      "key": "/runs",
+      "top": 386,
+      "height": 36
+    }
+  ],
+  "gaps": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "selection": {
+    "top": 266,
+    "height": 36
+  },
+  "collapsedRailHeights": [
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44
+  ]
+}

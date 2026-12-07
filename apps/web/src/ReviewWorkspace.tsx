@@ -1,4 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { SlNumberField } from "@shenlan/ui";
 import { ClipboardCheck, Download } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { api } from "./api";
@@ -283,8 +284,7 @@ function ReviewTable({
               };
               if (options.length > 0) {
                 return (
-                  <label key={name}>
-                    <span>{name}</span>
+                  <Field key={name} label={name}>
                     <LibrarySelect
                       ariaLabel={name}
                       value={typeof value === "string" ? value : ""}
@@ -299,41 +299,35 @@ function ReviewTable({
                         }))
                       ]}
                     />
-                  </label>
+                  </Field>
                 );
               }
               if (schema.type === "boolean") {
                 return (
-                  <label key={name} className="checkbox-field">
-                    <Checkbox
-                      aria-label={name}
-                      checked={value === true}
-                      onCheckedChange={checked => change(checked === true)}
-                    />
+                  <Checkbox
+                    key={name}
+                    className="checkbox-field"
+                    aria-label={name}
+                    checked={value === true}
+                    onCheckedChange={checked => change(checked === true)}
+                  >
                     {name}
-                  </label>
+                  </Checkbox>
                 );
               }
               if (schema.type === "number" || schema.type === "integer") {
                 return (
-                  <label key={name}>
-                    <span>{name}</span>
-                    <Input
-                      aria-label={name}
-                      type="number"
-                      value={typeof value === "number" ? value : ""}
-                      onChange={event =>
-                        change(
-                          event.target.value === "" ? undefined : Number(event.target.value)
-                        )
-                      }
-                    />
-                  </label>
+                  <SlNumberField
+                    key={name}
+                    label={name}
+                    value={typeof value === "number" ? value : undefined}
+                    step={schema.type === "integer" ? 1 : 0.01}
+                    onValueChange={change}
+                  />
                 );
               }
               return (
-                <label key={name}>
-                  <span>{name}</span>
+                <Field key={name} label={name}>
                   <Input
                     aria-label={name}
                     value={
@@ -345,7 +339,7 @@ function ReviewTable({
                     }
                     onChange={event => change(event.target.value)}
                   />
-                </label>
+                </Field>
               );
             })}
             <Input
@@ -362,7 +356,6 @@ function ReviewTable({
       id: "actions",
       header: t("操作"),
       sortable: false,
-      align: "right",
       cell: item => (
         <ReviewRowActions
           runId={runId}
@@ -377,11 +370,12 @@ function ReviewTable({
   ];
 
   return (
-    <div className="review-table resource-table-shell">
+    <div className="review-table">
       <ResourceTable
         items={items}
         columns={columns}
         rowKey={item => item.id}
+        title={t("评审项")}
         selectAllLabel={t("评审项")}
         selectRowLabel={item => `${t("Case")} ${item.external_id}`}
         searchText={item => {

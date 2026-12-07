@@ -1,0 +1,255 @@
+{
+  "browser": {
+    "version": "153.0.8010.12"
+  },
+  "errors": [
+    "PROBE: locator.click: Error: strict mode violation: locator('.formula-tryout-dialog').getByRole('button', { name: '关闭', exact: true }) resolved to 2 elements:\n    1) <button tabindex=\"0\" type=\"button\" aria-busy=\"false\" data-state=\"idle\" data-shape=\"rounded\" class=\"_button_vrq0u_70\" data-interaction=\"press\" data-slot=\"button-control\" data-has-start-icon=\"false\" data-react-aria-pressable=\"true\">…</button> aka locator('button').filter({ hasText: '关闭' })\n    2) <button tabindex=\"0\" type=\"button\" aria-label=\"关闭\" data-state=\"idle\" data-shape=\"circle\" data-icon-only=\"true\" data-interaction=\"none\" class=\"_button_vrq0u_70\" data-slot=\"dialog-close\" data-has-start-icon=\"true\" data-react-aria-pressable=\"true\">…</button> aka getByLabel('关闭')\n\nCall log:\n\u001b[2m  - waiting for locator('.formula-tryout-dialog').getByRole('button', { name: '关闭', exact: true })\u001b[22m\n\n    at C:\\Users\\yaolan\\AppData\\Local\\Temp\\sb_independent_probe_zh2.mjs:143:65"
+  ],
+  "contrast": {
+    "formulaText": {
+      "label": "formula text",
+      "color": "rgb(23, 23, 23)",
+      "effectiveBg": "rgb(243, 243, 243)",
+      "ratio": 16.16,
+      "fontSize": "13px"
+    },
+    "mapping": {
+      "count": 78,
+      "header": {
+        "text": "公式变量",
+        "color": "color(srgb 0.135294 0.135294 0.135294)",
+        "parseFailed": true
+      },
+      "cell": {
+        "text": "answer.label",
+        "color": "rgb(10, 10, 10)",
+        "effectiveBg": "rgb(246, 246, 246)",
+        "ratio": 18.32,
+        "fontSize": "13px"
+      },
+      "variableName": null
+    },
+    "buttonDefault": {
+      "iconColor": "rgb(10, 10, 10)",
+      "controlColor": "rgb(10, 10, 10)",
+      "controlBg": "rgba(0, 0, 0, 0)",
+      "wrapBg": "rgba(0, 0, 0, 0)",
+      "wrapOpacity": "1",
+      "effectiveBg": "rgb(246, 246, 246)",
+      "ratio": 18.32,
+      "controlOutline": "none 0px rgb(10, 10, 10)",
+      "wrapOutline": "none 3px rgb(10, 10, 10)",
+      "contentOutline": "none 3px rgb(10, 10, 10)",
+      "wrapBoxShadow": "none",
+      "controlBoxShadow": "none",
+      "wrapFocusVisibleAttr": null,
+      "controlFocusVisibleAttr": null,
+      "wrapMatchesFocusVisible": false,
+      "controlMatchesFocusVisible": false,
+      "controlMatchesFocus": false,
+      "modality": "pointer",
+      "buttonRect": {
+        "w": 32,
+        "h": 32,
+        "left": 1330.40625,
+        "right": 1362.40625,
+        "top": 429.171875,
+        "bottom": 461.171875
+      },
+      "controlRect": {
+        "w": 30,
+        "h": 32
+      },
+      "svgRect": {
+        "w": 14,
+        "h": 14
+      }
+    },
+    "buttonHover": {
+      "iconColor": "rgb(10, 10, 10)",
+      "controlColor": "rgb(10, 10, 10)",
+      "controlBg": "rgba(0, 0, 0, 0)",
+      "wrapBg": "rgba(0, 0, 0, 0)",
+      "wrapOpacity": "1",
+      "effectiveBg": "rgb(246, 246, 246)",
+      "ratio": 18.32,
+      "controlOutline": "none 0px rgb(10, 10, 10)",
+      "wrapOutline": "none 3px rgb(10, 10, 10)",
+      "contentOutline": "none 3px rgb(10, 10, 10)",
+      "wrapBoxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset, rgba(10, 10, 10, 0.07) 0px 2px 8px 0px, rgba(255, 255, 255, 0.52) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.06) 0px -1px 0px 0px inset",
+      "controlBoxShadow": "none",
+      "wrapFocusVisibleAttr": null,
+      "controlFocusVisibleAttr": null,
+      "wrapMatchesFocusVisible": false,
+      "controlMatchesFocusVisible": false,
+      "controlMatchesFocus": false,
+      "modality": "pointer",
+      "buttonRect": {
+        "w": 32,
+        "h": 32,
+        "left": 1330.40625,
+        "right": 1362.40625,
+        "top": 429.171875,
+        "bottom": 461.171875
+      },
+      "controlRect": {
+        "w": 30,
+        "h": 32
+      },
+      "svgRect": {
+        "w": 14,
+        "h": 14
+      }
+    },
+    "buttonPressed": {
+      "iconColor": "rgb(10, 10, 10)",
+      "controlColor": "rgb(10, 10, 10)",
+      "controlBg": "rgba(0, 0, 0, 0)",
+      "wrapBg": "rgba(0, 0, 0, 0)",
+      "wrapOpacity": "1",
+      "effectiveBg": "rgb(246, 246, 246)",
+      "ratio": 18.32,
+      "controlOutline": "none 3px rgb(10, 10, 10)",
+      "wrapOutline": "none 3px rgb(10, 10, 10)",
+      "contentOutline": "none 3px rgb(10, 10, 10)",
+      "wrapBoxShadow": "rgba(10, 10, 10, 0.07) 0px 2px 8px 0px, rgba(255, 255, 255, 0.52) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.06) 0px -1px 0px 0px inset",
+      "controlBoxShadow": "none",
+      "wrapFocusVisibleAttr": null,
+      "controlFocusVisibleAttr": null,
+      "wrapMatchesFocusVisible": false,
+      "controlMatchesFocusVisible": false,
+      "controlMatchesFocus": true,
+      "modality": "pointer",
+      "buttonRect": {
+        "w": 32,
+        "h": 32,
+        "left": 1330.40625,
+        "right": 1362.40625,
+        "top": 429.171875,
+        "bottom": 461.171875
+      },
+      "controlRect": {
+        "w": 29.820068359375,
+        "h": 31.808013916015625
+      },
+      "svgRect": {
+        "w": 13.916015625,
+        "h": 13.915985107421875
+      }
+    },
+    "buttonKeyboardFocus": {
+      "iconColor": "rgb(10, 10, 10)",
+      "controlColor": "rgb(10, 10, 10)",
+      "controlBg": "color(srgb 0.0392157 0.0392157 0.0392157 / 0.1)",
+      "wrapBg": "rgba(0, 0, 0, 0)",
+      "wrapOpacity": "1",
+      "effectiveBg": "rgb(246, 246, 246)",
+      "ratio": 18.32,
+      "controlOutline": "none 3px rgb(10, 10, 10)",
+      "wrapOutline": "none 3px rgb(10, 10, 10)",
+      "contentOutline": "none 3px rgb(10, 10, 10)",
+      "wrapBoxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset, rgba(10, 10, 10, 0.07) 0px 2px 8px 0px, rgba(255, 255, 255, 0.52) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.06) 0px -1px 0px 0px inset",
+      "controlBoxShadow": "none",
+      "wrapFocusVisibleAttr": null,
+      "controlFocusVisibleAttr": "true",
+      "wrapMatchesFocusVisible": false,
+      "controlMatchesFocusVisible": true,
+      "controlMatchesFocus": true,
+      "modality": "keyboard",
+      "buttonRect": {
+        "w": 32,
+        "h": 32,
+        "left": 1330.40625,
+        "right": 1362.40625,
+        "top": 429.171875,
+        "bottom": 461.171875
+      },
+      "controlRect": {
+        "w": 30,
+        "h": 32
+      },
+      "svgRect": {
+        "w": 14,
+        "h": 14
+      }
+    }
+  },
+  "focus": {
+    "pointer": {
+      "activeIsControl": true,
+      "activeTag": "BUTTON",
+      "activeClass": "_button_vrq0u_70",
+      "modality": "pointer"
+    },
+    "afterEscapeReturn": {
+      "activeIsControl": true,
+      "activeTag": "BUTTON",
+      "activeClass": "_button_vrq0u_70"
+    },
+    "keyboard": {
+      "iconColor": "rgb(10, 10, 10)",
+      "controlColor": "rgb(10, 10, 10)",
+      "controlBg": "color(srgb 0.0392157 0.0392157 0.0392157 / 0.1)",
+      "wrapBg": "rgba(0, 0, 0, 0)",
+      "wrapOpacity": "1",
+      "effectiveBg": "rgb(246, 246, 246)",
+      "ratio": 18.32,
+      "controlOutline": "none 3px rgb(10, 10, 10)",
+      "wrapOutline": "none 3px rgb(10, 10, 10)",
+      "contentOutline": "none 3px rgb(10, 10, 10)",
+      "wrapBoxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset, rgba(10, 10, 10, 0.07) 0px 2px 8px 0px, rgba(255, 255, 255, 0.52) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.06) 0px -1px 0px 0px inset",
+      "controlBoxShadow": "none",
+      "wrapFocusVisibleAttr": null,
+      "controlFocusVisibleAttr": "true",
+      "wrapMatchesFocusVisible": false,
+      "controlMatchesFocusVisible": true,
+      "controlMatchesFocus": true,
+      "modality": "keyboard",
+      "buttonRect": {
+        "w": 32,
+        "h": 32,
+        "left": 1330.40625,
+        "right": 1362.40625,
+        "top": 429.171875,
+        "bottom": 461.171875
+      },
+      "controlRect": {
+        "w": 30,
+        "h": 32
+      },
+      "svgRect": {
+        "w": 14,
+        "h": 14
+      }
+    },
+    "tabNavigation": {
+      "afterShiftTab": {
+        "tag": "INPUT",
+        "cls": "",
+        "label": "准确率",
+        "text": ""
+      },
+      "afterTabBack": {
+        "activeIsControl": true,
+        "tag": "BUTTON",
+        "cls": "_button_vrq0u_70"
+      }
+    }
+  },
+  "dialog": {
+    "openedOnPointerClick": true,
+    "title": "试算公式",
+    "focusMovedIntoDialog": true,
+    "closedOnEscape": true,
+    "errorText": "错误\nExpected property name or '}' in JSON at position 2 (line 1 column 3)",
+    "errorBox": {
+      "x": 71.921875,
+      "y": 575.015625,
+      "width": 672,
+      "height": 94.6875
+    },
+    "errorInsideBody": true,
+    "errorOverflowX": 0,
+    "pageOverflowX": 0
+  }
+}

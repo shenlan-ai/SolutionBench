@@ -1,4 +1,3 @@
-import { HelpTooltip } from "./help-tooltip";
 import { Checkbox, Input } from "./shenlan-controls";
 import { t } from "../i18n";
 import { objectValue } from "../planEditing";
@@ -34,15 +33,24 @@ export function SolutionOutputMapping({ value, onChange, schema }: { value: unkn
   const update = (index: number, row: [string, unknown]) => onChange(nest(entries.map((old, current) => current === index ? row : old)));
   const available = options.filter(option => !entries.some(([path]) => path === option.value));
   return <section className="metric-definitions parameter-output-mapping">
-    <div className="help-heading"><strong>{t("完整输出映射")}</strong><HelpTooltip label={t("完整输出映射")}>{t("从任务中选择每个结果字段，再填写服务响应路径；空配置沿用单字段映射。可选字段缺失时省略，不补零。")}</HelpTooltip></div>
-    <EditableFieldList label={t("完整输出映射")} nameLabel={t("任务输出字段")} rows={[
+    <EditableFieldList
+      label={t("完整输出映射")}
+      nameLabel={t("任务输出字段")}
+      valueLabel={t("响应路径或表达式")}
+      flagLabel={t("字段缺失时省略")}
+      rows={[
       ...entries.map(([path, expression], index) => ({
         id: keys.ids[index],
+        nameText: path,
         name: <LibrarySelect ariaLabel={t("任务输出字段")} value={path} options={options.some(option => option.value === path) ? options.filter(option => option.value === path || !entries.some(([old]) => old === option.value)) : [...available, { value: path, label: path }]} onChange={next => update(index, [next, expression])} />,
-        value: typeof expression === "string" ? <div className="field-list-mapping-value"><Input aria-label={t("服务响应路径或映射表达式")} value={expression.replace(/\s*\|\s*optional\s*$/, "")} onChange={event => update(index, [path, event.target.value + (/\|\s*optional\s*$/.test(expression) ? " | optional" : "")])} /><Checkbox className="parameter-editor-flag" aria-label={t("字段缺失时省略")} checked={/\|\s*optional\s*$/.test(expression)} onCheckedChange={selected => update(index, [path, expression.replace(/\s*\|\s*optional\s*$/, "") + (selected ? " | optional" : "")])}><span>{t("字段缺失时省略")}</span></Checkbox></div> : t("对象"),
+        value: typeof expression === "string" ? <Input aria-label={t("服务响应路径或映射表达式")} value={expression.replace(/\s*\|\s*optional\s*$/, "")} onChange={event => update(index, [path, event.target.value + (/\|\s*optional\s*$/.test(expression) ? " | optional" : "")])} /> : t("对象"),
+        flag: typeof expression === "string" ? <Checkbox className="parameter-editor-flag" aria-label={t("字段缺失时省略")} checked={/\|\s*optional\s*$/.test(expression)} onCheckedChange={selected => update(index, [path, expression.replace(/\s*\|\s*optional\s*$/, "") + (selected ? " | optional" : "")])} /> : undefined,
         details: typeof expression === "string" ? undefined : <StructuredValueEditor value={expression} onChange={value => update(index, [path, value])} />,
         removeLabel: t("移除 {name}", { name: path }), onRemove: () => { keys.remove(index); onChange(nest(entries.filter((_, current) => current !== index))); }
       }))
-    ]} addLabel={t("添加输出映射")} onAdd={available.length ? () => { keys.append(); onChange(nest([...entries, [available[0].value, "$.response."]])); } : undefined} />
+      ]}
+      addLabel={t("添加输出映射")}
+      onAdd={available.length ? () => { keys.append(); onChange(nest([...entries, [available[0].value, "$.response."]])); } : undefined}
+    />
   </section>;
 }

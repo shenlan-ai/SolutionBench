@@ -1,0 +1,42 @@
+{
+  "scrollY": 261,
+  "toolbar": {
+    "x": 0,
+    "y": 0,
+    "width": 712,
+    "height": 58,
+    "right": 712,
+    "bottom": 58
+  },
+  "breadcrumb": {
+    "x": 72,
+    "y": 19.09375,
+    "width": 482.03125,
+    "height": 18.796875,
+    "right": 554.03125,
+    "bottom": 37.890625
+  },
+  "workspace": {
+    "x": 0,
+    "y": -203,
+    "width": 712,
+    "height": 791.890625,
+    "right": 712,
+    "bottom": 588.890625
+  },
+  "tabs": {
+    "x": 28.46875,
+    "y": 58,
+    "width": 655.0625,
+    "height": 57.75,
+    "right": 683.53125,
+    "bottom": 115.75
+  },
+  "workspacePaddingLeft": "28.48px",
+  "workspacePaddingRight": "28.48px",
+  "pageOverflow": 0,
+  "tabLabels": [
+    "Configuration",
+    "Related resources"
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "locale": "zh-CN",
+  "samples": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "selectedIndex": 3,
+      "selected": {
+        "background": "rgb(23, 23, 23)",
+        "border": "rgb(23, 23, 23)",
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "color": "rgb(255, 255, 255)",
+        "controlColor": "rgb(255, 255, 255)",
+        "numberColor": "rgb(255, 255, 255)",
+        "labelColor": "rgb(255, 255, 255)",
+        "chevronColor": "rgb(255, 255, 255)"
+      },
+      "unselected": {
+        "background": "rgb(255, 255, 255)",
+        "border": "rgb(53, 53, 53)",
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "color": "rgb(99, 99, 99)",
+        "controlColor": "rgb(241, 241, 241)",
+        "numberColor": "rgb(99, 99, 99)",
+        "labelColor": "rgb(241, 241, 241)",
+        "chevronColor": "rgb(241, 241, 241)"
+      },
+      "backgroundAfterHover": "rgb(23, 23, 23)"
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "selectedIndex": 3,
+      "selected": {
+        "background": "rgb(23, 23, 23)",
+        "border": "rgb(23, 23, 23)",
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "color": "rgb(255, 255, 255)",
+        "controlColor": "rgb(255, 255, 255)",
+        "numberColor": "rgb(255, 255, 255)",
+        "labelColor": "rgb(255, 255, 255)",
+        "chevronColor": "rgb(255, 255, 255)"
+      },
+      "unselected": {
+        "background": "rgb(255, 255, 255)",
+        "border": "rgb(23, 23, 23)",
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "color": "rgb(99, 99, 99)",
+        "controlColor": "rgb(255, 255, 255)",
+        "numberColor": "rgb(99, 99, 99)",
+        "labelColor": "rgb(255, 255, 255)",
+        "chevronColor": "rgb(255, 255, 255)"
+      },
+      "backgroundAfterHover": "rgb(23, 23, 23)"
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "selectedIndex": 3,
+      "selected": {
+        "background": "rgb(23, 23, 23)",
+        "border": "rgb(23, 23, 23)",
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "color": "rgb(255, 255, 255)",
+        "controlColor": "rgb(255, 255, 255)",
+        "numberColor": "rgb(255, 255, 255)",
+        "labelColor": "rgb(255, 255, 255)",
+        "chevronColor": "rgb(255, 255, 255)"
+      },
+      "unselected": {
+        "background": "rgb(255, 255, 255)",
+        "border": "rgb(124, 124, 124)",
+        "borderStyle": "solid",
+        "borderWidth": "1px",
+        "color": "rgb(99, 99, 99)",
+        "controlColor": "rgb(210, 210, 210)",
+        "numberColor": "rgb(99, 99, 99)",
+        "labelColor": "rgb(210, 210, 210)",
+        "chevronColor": "rgb(210, 210, 210)"
+      },
+      "backgroundAfterHover": "rgb(23, 23, 23)"
+    }
+  ]
+}

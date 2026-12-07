@@ -1,0 +1,92 @@
+{
+  "browser": "Chromium live API",
+  "geometry": [
+    {
+      "centerDelta": 0.65625,
+      "iconCount": 1,
+      "iconGap": 8,
+      "iconRightOfText": true,
+      "labelDisplay": "flex",
+      "surface": {
+        "borderWidth": 1,
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      }
+    },
+    {
+      "centerDelta": 0.65625,
+      "iconCount": 1,
+      "iconGap": 8,
+      "iconRightOfText": true,
+      "labelDisplay": "flex",
+      "surface": {
+        "borderWidth": 1,
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      }
+    },
+    {
+      "centerDelta": 0.65625,
+      "iconCount": 1,
+      "iconGap": 8,
+      "iconRightOfText": true,
+      "labelDisplay": "flex",
+      "surface": {
+        "borderWidth": 1,
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      }
+    },
+    {
+      "centerDelta": 0.65625,
+      "iconCount": 1,
+      "iconGap": 8,
+      "iconRightOfText": true,
+      "labelDisplay": "flex",
+      "surface": {
+        "borderWidth": 1,
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      }
+    },
+    {
+      "centerDelta": 0.65625,
+      "iconCount": 1,
+      "iconGap": 8,
+      "iconRightOfText": true,
+      "labelDisplay": "flex",
+      "surface": {
+        "borderWidth": 1,
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      }
+    },
+    {
+      "centerDelta": 0.65625,
+      "iconCount": 1,
+      "iconGap": 8,
+      "iconRightOfText": true,
+      "labelDisplay": "flex",
+      "surface": {
+        "borderWidth": 1,
+        "borderRadius": 8,
+        "borderStyle": "solid",
+        "color": "color(srgb 0.135294 0.135294 0.135294)"
+      }
+    }
+  ],
+  "documentGeometry": {
+    "clientWidth": 750,
+    "scrollWidth": 750
+  },
+  "route": "/tasks",
+  "viewport": {
+    "width": 750,
+    "height": 413
+  }
+}

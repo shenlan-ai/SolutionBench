@@ -1,0 +1,447 @@
+{
+  "url": "http://127.0.0.1:5173/tasks",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "errors": [],
+  "base": {
+    "document": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "titles": {
+      "h1": 1,
+      "catalogH2": 0
+    },
+    "region": {
+      "rect": {
+        "x": 257.59375,
+        "y": 166,
+        "width": 1124.8125,
+        "height": 300.625,
+        "right": 1382.40625,
+        "bottom": 466.625
+      },
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(23, 23, 23)",
+        "border": "0px none rgb(23, 23, 23)",
+        "radius": "0px",
+        "shadow": "none",
+        "outline": "rgb(23, 23, 23) none 3px"
+      }
+    },
+    "table": {
+      "rect": {
+        "x": 257.59375,
+        "y": 166,
+        "width": 1124.8125,
+        "height": 300.625,
+        "right": 1382.40625,
+        "bottom": 466.625
+      },
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "1px solid color(srgb 0.817569 0.817569 0.817569)",
+        "radius": "10px",
+        "shadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "outline": "rgb(10, 10, 10) none 3px"
+      },
+      "slots": {
+        "toolbar": 1,
+        "search": 1,
+        "oldSearch": 0,
+        "sort": 6,
+        "filter": 1
+      }
+    },
+    "search": {
+      "state": "collapsed",
+      "rect": {
+        "x": 1251.40625,
+        "y": 175.5,
+        "width": 30,
+        "height": 30,
+        "right": 1281.40625,
+        "bottom": 205.5
+      },
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "1px solid rgba(0, 0, 0, 0)",
+        "radius": "999px",
+        "shadow": "none",
+        "outline": "rgb(10, 10, 10) none 3px"
+      }
+    },
+    "trigger": {
+      "rect": {
+        "x": 1252.40625,
+        "y": 176.5,
+        "width": 28,
+        "height": 28,
+        "right": 1280.40625,
+        "bottom": 204.5
+      },
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "1px solid color(srgb 0.817569 0.817569 0.817569)",
+        "radius": "999px",
+        "shadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "outline": "rgb(10, 10, 10) none 3px"
+      },
+      "label": null
+    },
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 900,
+        "right": 200,
+        "bottom": 900
+      },
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(23, 23, 23)",
+        "border": "0px solid rgb(23, 23, 23)",
+        "radius": "0px",
+        "shadow": "none",
+        "outline": "rgb(23, 23, 23) none 0px"
+      },
+      "count": 1,
+      "current": {
+        "attrs": [
+          [
+            "data-slot",
+            "sidebar-item"
+          ],
+          [
+            "data-sidebar-key",
+            "/tasks"
+          ],
+          [
+            "data-current",
+            "true"
+          ],
+          [
+            "data-has-icon",
+            "true"
+          ],
+          [
+            "tabindex",
+            "-1"
+          ],
+          [
+            "data-collection",
+            "react-aria4389838144-_r_2_"
+          ],
+          [
+            "data-key",
+            "/tasks"
+          ],
+          [
+            "id",
+            "react-aria4389838144-_r_3_-/tasks"
+          ],
+          [
+            "role",
+            "row"
+          ],
+          [
+            "aria-label",
+            "Tasks"
+          ],
+          [
+            "aria-level",
+            "1"
+          ],
+          [
+            "aria-posinset",
+            "5"
+          ],
+          [
+            "aria-setsize",
+            "9"
+          ],
+          [
+            "class",
+            "_treeItem_1vz1r_419"
+          ],
+          [
+            "data-rac",
+            ""
+          ],
+          [
+            "data-level",
+            "1"
+          ],
+          [
+            "aria-current",
+            "page"
+          ],
+          [
+            "style",
+            "--tree-item-level: 1;"
+          ]
+        ],
+        "rect": {
+          "x": 9,
+          "y": 254,
+          "width": 182,
+          "height": 44,
+          "right": 191,
+          "bottom": 298
+        },
+        "contentStyle": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(250, 250, 250)",
+          "border": "0px none rgb(250, 250, 250)",
+          "radius": "0px",
+          "shadow": "none",
+          "outline": "rgb(250, 250, 250) none 0px"
+        },
+        "labelStyle": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(250, 250, 250)",
+          "border": "0px solid rgb(250, 250, 250)",
+          "radius": "0px",
+          "shadow": "none",
+          "outline": "rgb(250, 250, 250) none 3px"
+        },
+        "label": "Tasks",
+        "selectionFlow": null
+      },
+      "mainRect": {
+        "x": 200,
+        "y": 0,
+        "width": 1240,
+        "height": 900,
+        "right": 1440,
+        "bottom": 900
+      }
+    },
+    "dots": 1,
+    "checkboxes": {
+      "count": 4,
+      "controlStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "0px none rgb(10, 10, 10)",
+        "radius": "0px",
+        "shadow": "none",
+        "outline": "rgb(10, 10, 10) none 3px"
+      },
+      "indicators": 1,
+      "indicatorRect": {
+        "x": 274.1875,
+        "y": 225.28125,
+        "width": 16.796875,
+        "height": 16.796875,
+        "right": 290.984375,
+        "bottom": 242.078125
+      }
+    }
+  },
+  "hover": {
+    "content": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(250, 250, 250)",
+      "shadow": "none",
+      "outline": "rgb(250, 250, 250) none 0px"
+    },
+    "label": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(250, 250, 250)",
+      "shadow": "none",
+      "outline": "rgb(250, 250, 250) none 3px"
+    },
+    "labelText": "Tasks",
+    "flow": null
+  },
+  "pointerSearch": {
+    "modality": "pointer",
+    "focused": true,
+    "state": "expanded",
+    "width": 288,
+    "height": 30,
+    "outline": "rgb(10, 10, 10) none 3px",
+    "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset, rgba(10, 10, 10, 0.07) 0px 2px 8px 0px, rgba(255, 255, 255, 0.52) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.06) 0px -1px 0px 0px inset",
+    "border": "1px solid rgb(115, 115, 115)"
+  },
+  "noResults": {
+    "text": "No matching TaskClear all conditions",
+    "rect": {
+      "x": 258.59375,
+      "y": 253.390625,
+      "width": 1122.8125,
+      "height": 256
+    }
+  },
+  "clearState": {
+    "clearRemaining": 0,
+    "rowCount": 3
+  },
+  "collapse": {
+    "state": "collapsed",
+    "focusReturned": true,
+    "modality": "keyboard"
+  },
+  "filterDisabled": {
+    "bars": 1,
+    "field": 1,
+    "operator": 1,
+    "remove": 1,
+    "add": 1,
+    "reset": 1,
+    "apply": 1,
+    "valueDisabled": true,
+    "valueStyle": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px none rgb(10, 10, 10)",
+      "padding": "0px",
+      "height": "20.1406px"
+    },
+    "projectMatches": 2
+  },
+  "selected": {
+    "state": "idle",
+    "checked": true,
+    "indicatorCount": 1,
+    "control": {
+      "background": "rgba(0, 0, 0, 0)",
+      "border": "0px none rgb(10, 10, 10)",
+      "shadow": "none",
+      "rect": {
+        "x": 274.1875,
+        "y": 366.421875,
+        "width": 16.796875,
+        "height": 24
+      }
+    },
+    "indicator": {
+      "x": 274.1875,
+      "y": 370.015625,
+      "width": 16.796875,
+      "height": 16.796875
+    },
+    "cell": {
+      "x": 258.59375,
+      "y": 343.390625,
+      "width": 48,
+      "height": 71.078125
+    }
+  },
+  "toggleBefore": {
+    "label": "Collapse sidebar",
+    "title": null,
+    "expanded": "true",
+    "rect": {
+      "x": 159,
+      "y": 13,
+      "width": 28,
+      "height": 28
+    },
+    "style": {
+      "outline": "rgb(10, 10, 10) none 0px",
+      "boxShadow": "none",
+      "background": "rgba(0, 0, 0, 0)"
+    }
+  },
+  "sidebarCollapsed": {
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 72,
+        "height": 900,
+        "right": 72,
+        "bottom": 900
+      },
+      "expanded": "false"
+    },
+    "main": {
+      "x": 72,
+      "y": 0,
+      "width": 1368,
+      "height": 900,
+      "right": 1440,
+      "bottom": 900
+    },
+    "toggle": {
+      "rect": {
+        "x": 20,
+        "y": 13,
+        "width": 32,
+        "height": 32,
+        "right": 52,
+        "bottom": 45
+      },
+      "label": "Expand sidebar",
+      "expanded": "false"
+    },
+    "modality": "pointer",
+    "overflow": 0
+  },
+  "toggleCollapsed": {
+    "_apiName": "Locator",
+    "_frame": {
+      "_type": "Frame",
+      "_guid": "frame@904fb86f75bc7fac96085cc0d785931c"
+    },
+    "_selector": "[data-slot=\"sidebar-toggle\"] button"
+  },
+  "sidebarExpanded": {
+    "sidebar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "width": 200,
+        "height": 900,
+        "right": 200,
+        "bottom": 900
+      },
+      "expanded": "true"
+    },
+    "main": {
+      "x": 200,
+      "y": 0,
+      "width": 1240,
+      "height": 900,
+      "right": 1440,
+      "bottom": 900
+    },
+    "toggle": {
+      "rect": {
+        "x": 159,
+        "y": 13,
+        "width": 28,
+        "height": 28,
+        "right": 187,
+        "bottom": 41
+      },
+      "label": "Collapse sidebar",
+      "expanded": "true"
+    },
+    "modality": "pointer",
+    "overflow": 0
+  },
+  "toggleExpanded": {
+    "label": "Collapse sidebar",
+    "title": null,
+    "expanded": "true"
+  },
+  "keyboardFocus": {
+    "focused": true,
+    "modality": "keyboard",
+    "focusVisible": true,
+    "dataFocusVisible": null,
+    "outline": "rgb(23, 23, 23) solid 2px",
+    "boxShadow": "none",
+    "border": "0px none rgb(10, 10, 10)",
+    "background": "rgba(0, 0, 0, 0)"
+  }
+}

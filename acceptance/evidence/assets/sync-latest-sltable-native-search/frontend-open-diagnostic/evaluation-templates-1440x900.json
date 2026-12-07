@@ -1,0 +1,19 @@
+{
+  "route": "/evaluation-templates",
+  "httpStatus": 200,
+  "snapshot": {
+    "title": "Evaluation templates · SolutionBench",
+    "url": "http://127.0.0.1:4187/evaluation-templates",
+    "bodyText": "Skip to main content\nM\nSolutionBench\nOverview\nSolution templates\nEvaluation templates\nDatasets\nTasks\nSolutions\nBenchmark plans\nScheduled tasks\nRuns\nLocal workbench\nEvaluation templates\nData loaded\nZH\nRefresh\nEvaluation templates\n7 template revisions\nImport templates\nAdd evaluation template\nEvaluation method\nEvaluation method\n\t\nName\n\t\nMethod type\n\t\nReference data\n\t\nMetric count\n\t\nSource\n\t\nVersion\n\n\n\t\n分类评测\n\tDeterministic metrics\tReference data required\t11\t\nUser\n\tv3\n\n\t\n雪花标识验证 1795081739447\n\tDeterministic metrics\tNo reference data\t1\t\nUser\n\tv1\n\n\t\n雪花标识验证 1795081739447\n\tDeterministic metrics\tNo reference data\t1\t\nUser\n\tv2\n\n\t\n雪花标识验证 1795081790495\n\tDeterministic metrics\tNo reference data\t1\t\nUser\n\tv1\n\n\t\n雪花标识验证 1795081790495\n\tDeterministic metrics\tNo reference data\t1\t\nUser\n\tv2\n\n\t\n训练截止日期错误率与调用耗时\n\tDeterministic metrics\tNo reference data\t5\t\nUser\n\tv1\n\n\t\nHuman review\n\tHuman review\tNo reference data\t2\t\nBuilt-in\n\tv1",
+    "headings": [
+      "Evaluation templates"
+    ],
+    "rootChildren": 1,
+    "hasApplicationShell": true,
+    "horizontalOverflow": 0
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "badResponses": []
+}

@@ -41,7 +41,6 @@ const columns: Array<ResourceTableColumn<TestRow>> = [
   {
     id: "score",
     header: "分数",
-    align: "right",
     cell: item => item.score,
     sortValue: item => item.score
   }
@@ -65,7 +64,7 @@ const filters: Array<ResourceTableFilter<TestRow>> = [
   }
 ];
 
-function TableFixture({ data = items, pageSize = 10 }: { data?: TestRow[]; pageSize?: number }) {
+function TableFixture({ data = items, pageSize = 10, title = "测试表格", selectAllLabel = "测试表格" }: { data?: TestRow[]; pageSize?: number; title?: string | null; selectAllLabel?: string }) {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   return (
     <ResourceTable
@@ -74,7 +73,8 @@ function TableFixture({ data = items, pageSize = 10 }: { data?: TestRow[]; pageS
       rowKey={item => item.id}
       selectedKeys={selected}
       onSelectedKeysChange={setSelected}
-      selectAllLabel="测试表格"
+      title={title}
+      selectAllLabel={selectAllLabel}
       selectRowLabel={item => `选择 ${item.name}`}
       searchText={item => [item.name, item.status]}
       filters={filters}
@@ -84,7 +84,65 @@ function TableFixture({ data = items, pageSize = 10 }: { data?: TestRow[]; pageS
   );
 }
 
+async function selectNativeFilterOption(
+  user: ReturnType<typeof userEvent.setup>,
+  dialog: HTMLElement,
+  slot: "filter-field" | "filter-value",
+  option: string
+) {
+  await waitFor(() => {
+    expect(dialog.querySelector(`[data-slot="${slot}"]`)).not.toBeNull();
+  });
+  const control = dialog.querySelector<HTMLElement>(`[data-slot="${slot}"]`);
+  expect(control).not.toBeNull();
+  await user.click(within(control!).getByRole("button"));
+  await user.click(await screen.findByRole("option", { name: new RegExp(`^${option}$`) }));
+  if (slot === "filter-value") {
+    await waitFor(() =>
+      expect(dialog.querySelector('[data-slot="filter-condition-row"]')).toHaveAttribute(
+        "data-state",
+        "complete"
+      )
+    );
+  }
+}
+
 describe("ResourceTable native query adapter", () => {
+  it("renders the explicit table title without exposing the selection label", async () => {
+    const { container } = render(<TableFixture title="数据集目录" selectAllLabel="选择全部数据集" />);
+
+    await waitFor(() => expect(container.querySelector('[data-slot="table"]')).not.toBeNull());
+    expect(container.querySelector('[data-slot="table-caption"]')).toHaveTextContent("数据集目录");
+    expect(container.querySelector('[data-slot="table-caption"]')).not.toHaveTextContent("选择全部数据集");
+    expect(await screen.findByRole("checkbox", { name: "选择全部数据集" })).toBeInTheDocument();
+    expect(container.querySelector(".resource-data-table")).not.toHaveClass("resource-table-title-omitted");
+  });
+
+  it("can suppress only the visible title while preserving the accessible caption", async () => {
+    const { container } = render(<TableFixture title={null} selectAllLabel="评审项" />);
+
+    await waitFor(() => expect(container.querySelector('[data-slot="table"]')).not.toBeNull());
+    expect(container.querySelector(".resource-data-table")).toHaveClass("resource-table-title-omitted");
+    expect(container.querySelector('[data-slot="table-native-caption"]')).toHaveTextContent("评审项");
+  });
+
+  it("centers every data header and body cell", async () => {
+    const { container } = render(<TableFixture />);
+
+    await waitFor(() => expect(container.querySelector('[data-slot="table"]')).not.toBeNull());
+    const headers = Array.from(
+      container.querySelectorAll<HTMLElement>(".resource-data-table thead th[data-column-id]")
+    );
+    const cells = Array.from(
+      container.querySelectorAll<HTMLElement>(".resource-data-table tbody td[data-column-id]")
+    );
+
+    expect(headers).toHaveLength(3);
+    expect(headers.map(header => header.dataset.align)).toEqual(["center", "center", "center"]);
+    expect(cells.length).toBeGreaterThan(0);
+    expect(cells.every(cell => cell.dataset.align === "center")).toBe(true);
+  });
+
   it("applies search, typed filters and sorting before rendering", () => {
     const result = applyResourceTableQuery({
       items,
@@ -194,6 +252,41 @@ describe("ResourceTable native query adapter", () => {
     );
   });
 
+  it("keeps legacy header help data out of table headers", async () => {
+    const legacyColumns = [
+      {
+        id: "name",
+        header: "名称",
+        headerHelp: "不应显示在表头",
+        primary: true,
+        help: () => ({ label: "名称", text: "行内说明仍保留" }),
+        cell: (item: TestRow) => item.name
+      }
+    ] as unknown as Array<ResourceTableColumn<TestRow>>;
+
+    const { container } = render(
+      <ResourceTable
+        items={[items[0]]}
+        columns={legacyColumns}
+        rowKey={item => item.id}
+        onOpen={() => undefined}
+        title="测试表格"
+        selectAllLabel="测试表格"
+        selectRowLabel={item => `选择 ${item.name}`}
+        rowEntrance="none"
+      />
+    );
+
+    const header = container.querySelector('[data-slot="table-head"]');
+    expect(header).not.toBeNull();
+    expect(header!.querySelector(".help-tooltip-trigger")).toBeNull();
+    expect(header).not.toHaveTextContent("不应显示在表头");
+    expect(within(header as HTMLElement).getByRole("button", { name: "名称" })).toBeVisible();
+    await waitFor(() =>
+      expect(container.querySelector('[data-slot="table-body"] .help-tooltip-trigger')).not.toBeNull()
+    );
+  });
+
   it("clamps the active page when the filtered row count shrinks", async () => {
     const user = userEvent.setup();
     const { container, rerender } = render(<TableFixture pageSize={1} />);
@@ -235,6 +328,7 @@ describe("ResourceTable native query adapter", () => {
             cell: () => <input type="checkbox" aria-label="字段缺失时省略" />
           }]}
           rowKey={item => item.id}
+          title="完整输出映射"
           selectAllLabel="完整输出映射"
           selectRowLabel={item => item.name}
           rowEntrance="none"
@@ -257,18 +351,21 @@ describe("ResourceTable native query adapter", () => {
 
     await user.click(screen.getByRole("button", { name: "筛选条件" }));
     const dialog = await screen.findByRole("dialog");
-    await within(dialog).findByRole("button", { name: "应用筛选" });
+    await selectNativeFilterOption(user, dialog, "filter-field", "状态");
+    await selectNativeFilterOption(user, dialog, "filter-value", "已保存");
     expect(dialog).toHaveTextContent("等于");
     expect(dialog).not.toHaveTextContent("equals");
-    await user.click(within(dialog).getByRole("button", { name: "应用筛选" }));
-    await user.click(within(dialog).getByRole("button", { name: "应用筛选条件" }));
+    await user.click(within(dialog).getByRole("button", { name: /^应用筛选$/ }));
 
     await waitFor(() => expect(rowText(container)).toEqual(["Alpha", "Gamma", "Delta"]));
     expect(container.querySelector('[data-page-count="1"]')).not.toBeNull();
     expect(screen.getByRole("button", { name: "筛选条件, 1 个有效筛选条件" })).toBeVisible();
   });
 
-  it("keeps draft rows and their mounted editors through filtering", async () => {
+});
+
+describe("EditableFieldList form bubbles", () => {
+  it("keeps draft rows and their mounted editors through collapse and expand", async () => {
     const user = userEvent.setup();
     function EditableFixture() {
       return (
@@ -292,21 +389,28 @@ describe("ResourceTable native query adapter", () => {
     }
 
     const { container } = render(<EditableFixture />);
+    expect(container.querySelectorAll("table, [data-slot='table'], [data-slot='table-head']")).toHaveLength(0);
+    expect(container.querySelector('[data-slot="search-field-trigger"]')).toBeNull();
+
     const draftEditor = screen.getByLabelText("Draft editor");
     await user.clear(draftEditor);
     await user.type(draftEditor, "kept");
-    await user.click(within(container).getByRole("button", { name: "搜索" }));
-    await user.type(await screen.findByRole("searchbox", { name: "搜索" }), "no-match");
-    await user.click(within(container).getByRole("button", { name: "搜索" }));
+    const bubble = draftEditor.closest<HTMLElement>(".field-list-bubble")!;
+    const disclosure = bubble.querySelector<HTMLElement>(".content-disclosure")!;
 
-    expect(screen.getByText("Saved")).toBeVisible();
-    expect(screen.getByText("Draft")).toBeVisible();
+    await user.click(within(bubble).getByRole("button", { name: "收起 Draft" }));
+    expect(disclosure).toHaveAttribute("data-state", "closed");
+    expect(draftEditor).not.toBeVisible();
+    expect(screen.getByLabelText("Draft editor", { selector: "input" })).toBe(draftEditor);
+
+    await user.click(within(bubble).getByRole("button", { name: "展开 Draft" }));
+    expect(disclosure).toHaveAttribute("data-state", "open");
     expect(screen.getByLabelText("Draft editor")).toBe(draftEditor);
     expect(draftEditor).toHaveValue("kept");
-    expect(within(container).queryByText("没有匹配的字段")).not.toBeInTheDocument();
+    expect(screen.getByText("Stored")).toBeVisible();
   });
 
-  it("marks rows added from the table action as drafts before filtering", async () => {
+  it("marks rows added from the form action as drafts, expands them and focuses their editor", async () => {
     const user = userEvent.setup();
     function AddedRowFixture() {
       const [rows, setRows] = useState([
@@ -333,15 +437,69 @@ describe("ResourceTable native query adapter", () => {
 
     await waitFor(() => expect(container.querySelectorAll(".field-list-draft")).toHaveLength(1));
     const addedEditor = screen.getByLabelText("New field editor");
+    await waitFor(() => expect(addedEditor).toHaveFocus());
+    const addedBubble = addedEditor.closest<HTMLElement>(".field-list-bubble")!;
+    expect(addedBubble.querySelector(".content-disclosure")).toHaveAttribute("data-state", "open");
     await user.type(addedEditor, "!");
-    await user.click(within(container).getByRole("button", { name: "搜索" }));
-    await user.type(await screen.findByRole("searchbox", { name: "搜索" }), "no-match");
-    await user.click(within(container).getByRole("button", { name: "搜索" }));
+    expect(addedEditor).toHaveValue("kept!");
+  });
 
-    expect(screen.getByText("Saved")).toBeVisible();
-    expect(screen.getByText("New field")).toBeVisible();
-    expect(screen.getByLabelText("New field editor")).toHaveValue("kept!");
-    expect(within(container).queryByText("没有匹配的字段")).not.toBeInTheDocument();
+  it("labels each flexible form field without table headers or table controls", () => {
+    const { container } = render(
+      <EditableFieldList
+        label="测试字段"
+        nameLabel="字段"
+        valueLabel="值"
+        flagLabel="选项"
+        detailsLabel="详情"
+        editLabel="编辑"
+        actionLabel="操作"
+        editColumn
+        rows={[{
+          id: "row",
+          name: <span>Alpha</span>,
+          value: <span>Stored</span>,
+          flag: <input type="checkbox" aria-label="选项" />,
+          details: <span>Nested value</span>,
+          edit: <button type="button">Edit</button>,
+          onRemove: () => undefined
+        }]}
+        onReorder={() => undefined}
+      />
+    );
+
+    expect(container.querySelectorAll("table, thead, tbody, th, td, [data-slot='table'], [data-slot='table-head']")).toHaveLength(0);
+    const bubble = container.querySelector<HTMLElement>(".field-list-bubble")!;
+    expect(within(bubble).getByText("值")).toBeVisible();
+    expect(within(bubble).getByText("选项")).toBeVisible();
+    expect(within(bubble).getByText("详情")).toBeVisible();
+    expect(within(bubble).getByText("编辑")).toBeVisible();
+    expect(within(bubble).getByRole("button", { name: "删除字段" })).toBeVisible();
+    expect(within(bubble).getByRole("button", { name: "Edit" })).toBeVisible();
+    expect(container.querySelector('[data-slot="search-field-trigger"]')).toBeNull();
+    expect(container.querySelector('[data-slot="table-filter-trigger"]')).toBeNull();
+  });
+
+  it("omits the action area when the flexible field list has no row actions", () => {
+    const { container } = render(
+      <EditableFieldList
+        label="变量映射"
+        nameLabel="公式变量"
+        valueLabel="真实变量"
+        actionColumn={false}
+        rows={[{
+          id: "prediction",
+          name: <span>prediction</span>,
+          value: <span>output.prediction</span>
+        }]}
+      />
+    );
+
+    const bubble = container.querySelector<HTMLElement>(".field-list-bubble")!;
+    expect(within(bubble).getByText("真实变量")).toBeVisible();
+    expect(bubble.querySelector(".field-list-actions")).toBeNull();
+    expect(container.querySelector('[aria-label="内置字段不可删除"]')).toBeNull();
+    expect(container.querySelector("table")).toBeNull();
   });
 });
 
@@ -350,3 +508,5 @@ function rowText(container: HTMLElement) {
     container.querySelectorAll<HTMLElement>('[data-slot="table-body"] [data-slot="table-row"]')
   ).map(row => row.querySelector('[data-column-id="name"]')?.textContent?.trim() ?? "");
 }
+
+

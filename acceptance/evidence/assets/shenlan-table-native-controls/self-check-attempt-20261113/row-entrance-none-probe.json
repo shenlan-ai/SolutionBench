@@ -1,0 +1,317 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "trial": 1,
+    "pagination": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "filterOpen": {
+      "entries": [
+        {
+          "startTime": 1999,
+          "duration": 73
+        },
+        {
+          "startTime": 1999,
+          "duration": 73
+        }
+      ],
+      "maxDuration": 73,
+      "over50ms": 2
+    },
+    "searchTransition": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "trial": 2,
+    "pagination": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "filterOpen": {
+      "entries": [
+        {
+          "startTime": 2010.2000000476837,
+          "duration": 70
+        },
+        {
+          "startTime": 2010.2000000476837,
+          "duration": 70
+        }
+      ],
+      "maxDuration": 70,
+      "over50ms": 2
+    },
+    "searchTransition": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "trial": 3,
+    "pagination": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "filterOpen": {
+      "entries": [
+        {
+          "startTime": 1967.8000000715256,
+          "duration": 64
+        },
+        {
+          "startTime": 1967.8000000715256,
+          "duration": 64
+        }
+      ],
+      "maxDuration": 64,
+      "over50ms": 2
+    },
+    "searchTransition": {
+      "entries": [
+        {
+          "startTime": 2935.5,
+          "duration": 60
+        },
+        {
+          "startTime": 2935.5,
+          "duration": 60
+        },
+        {
+          "startTime": 2935.5,
+          "duration": 60
+        }
+      ],
+      "maxDuration": 60,
+      "over50ms": 3
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "trial": 1,
+    "pagination": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "filterOpen": {
+      "entries": [
+        {
+          "startTime": 1974.3999999761581,
+          "duration": 60
+        },
+        {
+          "startTime": 1974.3999999761581,
+          "duration": 60
+        }
+      ],
+      "maxDuration": 60,
+      "over50ms": 2
+    },
+    "searchTransition": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "trial": 2,
+    "pagination": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "filterOpen": {
+      "entries": [
+        {
+          "startTime": 1967.1999999284744,
+          "duration": 73
+        },
+        {
+          "startTime": 1967.1999999284744,
+          "duration": 73
+        }
+      ],
+      "maxDuration": 73,
+      "over50ms": 2
+    },
+    "searchTransition": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "trial": 3,
+    "pagination": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "filterOpen": {
+      "entries": [
+        {
+          "startTime": 1988.5,
+          "duration": 102
+        },
+        {
+          "startTime": 1988.5,
+          "duration": 102
+        }
+      ],
+      "maxDuration": 102,
+      "over50ms": 2
+    },
+    "searchTransition": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "trial": 1,
+    "pagination": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "filterOpen": {
+      "entries": [
+        {
+          "startTime": 1979.3999999761581,
+          "duration": 84
+        },
+        {
+          "startTime": 1979.3999999761581,
+          "duration": 84
+        }
+      ],
+      "maxDuration": 84,
+      "over50ms": 2
+    },
+    "searchTransition": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "trial": 2,
+    "pagination": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "filterOpen": {
+      "entries": [
+        {
+          "startTime": 1976.6000000238419,
+          "duration": 76
+        },
+        {
+          "startTime": 1976.6000000238419,
+          "duration": 76
+        }
+      ],
+      "maxDuration": 76,
+      "over50ms": 2
+    },
+    "searchTransition": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "trial": 3,
+    "pagination": {
+      "entries": [
+        {
+          "startTime": 1067.2000000476837,
+          "duration": 56
+        }
+      ],
+      "maxDuration": 56,
+      "over50ms": 1
+    },
+    "filterOpen": {
+      "entries": [
+        {
+          "startTime": 1965.8000000715256,
+          "duration": 65
+        },
+        {
+          "startTime": 1965.8000000715256,
+          "duration": 65
+        }
+      ],
+      "maxDuration": 65,
+      "over50ms": 2
+    },
+    "searchTransition": {
+      "entries": [],
+      "maxDuration": 0,
+      "over50ms": 0
+    },
+    "consoleErrors": [],
+    "pageErrors": []
+  }
+]

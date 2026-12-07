@@ -5,7 +5,7 @@
 ## 必须提供
 
 - `AGENTS.md`、项目设计合同、当前 change、`Design Freeze`、`verification-plan.md` 和被测 revision/diff。
-- 合同版本、页面原型映射、组件映射、状态矩阵、响应式、文案、动效 profile 和已批准例外。
+- 合同版本、页面原型映射、组件映射、状态矩阵、响应式、文案、motion profile/intensity/coverage、tokens、recipes、打断、性能预算、reduced motion 和已批准例外。
 - 每个受影响 Surface ID、入口和应覆盖的页面/状态。
 - 项目启动、构建和检查命令。
 - 测试账号、角色、租户、fixture 和重置方式。
@@ -28,5 +28,7 @@
 - 主要交互从触发到结果能够完成。
 - 实际聚焦输入、展开选择器和复杂工作区没有明显异常。
 - 风险操作有确认、取消和返回路径。
+- 页面、浮层、列表重排、详情展开、加载和提交的实际转场可播放，快速反向能落到最终状态。
+- 已记录初始/runtime reduced motion 结果，以及目标端面的帧率、长任务、CLS 和输入响应证据位置。
 
 不要把设计自检写成 `verification.md`，也不要把“我已测试”作为独立验收证据。

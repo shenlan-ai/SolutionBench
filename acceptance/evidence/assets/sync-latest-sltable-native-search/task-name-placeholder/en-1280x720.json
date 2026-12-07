@@ -1,0 +1,14 @@
+{
+  "language": "en",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "value": "",
+  "placeholder": null,
+  "ariaLabel": "Task name",
+  "ariaLabelledBy": "_r_d_-label",
+  "accessibleLabelText": "Task name",
+  "visibleLabel": "Task name",
+  "pageOverflow": false
+}

@@ -1,0 +1,21 @@
+Attempt: 8
+Date: 2026-11-17T06:52:06+08:00
+Workspace: D:\MyProject\shenlan-ai\SolutionBench
+Branch: feature/shenlan-ui-migration-v1
+HEAD: c16b9e7588d6918e2ed2b24de68567e8cf201923
+Source branch: dev at 8e0f99e93381b02e85eea6b918f1b3f536bdb383
+Change: sync-latest-sltable-native-search
+Surface: web-workbench
+OS: Windows 11 Pro 10.0.26200, 64-bit
+Browser: Chromium 153.0.8010.12 through Playwright, headless, DPR 1
+Browser user agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.8010.12 Safari/537.36
+Viewport: 1440x900 for Attempt 8 live checks
+Input: real mouse and keyboard paths
+Contract: openspec/context/frontend-design.contract.yaml version 2, status ready
+Design Freeze: openspec/changes/sync-latest-sltable-native-search/design.md
+Motion: signature, restrained, web-workbench
+API: http://127.0.0.1:8080, status ok, database ok, artifacts ok
+Vite: http://127.0.0.1:5173, /tasks returned HTTP 200
+Go: go1.26.10 windows/amd64
+Node: v24.21.0
+pnpm: 10.10.0

@@ -1,4 +1,4 @@
 interface:
   display_name: "Project Onboarding"
   short_description: "Initialize project governance, OpenSpec, frontend design contract, and Skills"
-  default_prompt: "Use $project-onboarding to scan the project, ask 1-3 explained-choice questions per round, and complete AGENTS, OpenSpec, the frontend design contract, and project Skills."
+  default_prompt: "Use $project-onboarding to scan only the evidence needed, choose or preserve a complete motion profile with recipes and performance rules for UI projects, ask 1-3 blocking explained-choice questions per round, batch each round's confirmed changes, preserve the one-change-per-delivery-commit Git binding, and stop onboarding as soon as the Baseline, OpenSpec, frontend design contract, and project Skills are ready."

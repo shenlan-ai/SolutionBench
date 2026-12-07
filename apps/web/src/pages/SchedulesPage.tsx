@@ -1,7 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
-import { SlSwitch } from "@shenlan/ui";
-import { parseDate, parseTime, type CalendarDate, type Time } from "@internationalized/date";
+import {
+  SlDatePicker,
+  SlForm,
+  SlFormSection,
+  SlNumberField,
+  SlSwitch,
+  type SlDateValue
+} from "@shenlan/ui";
+import type { CalendarDate, Time } from "@internationalized/date";
 import {
   CalendarClock,
   Check,
@@ -13,16 +20,13 @@ import {
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
 import { api } from "../api";
+import { useAlerts, type AlertInput } from "../alerts";
 import {
   Badge,
-  Input,
-  Sheet,
-  SheetContent,
-  SheetDescription,
-  SheetHeader,
-  SheetTitle
+  Input
 } from "../components/shenlan-controls";
-import { LibrarySelect } from "../components/library-controls";
+import { ResourceEditorWorkspace } from "../components/resource-editor-workspace";
+import { LibraryComboBox, LibrarySelect } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
 import { t, useI18n } from "../i18n";
 import {
@@ -44,7 +48,7 @@ import {
   LoadingState,
   formatError
 } from "../ui";
-import { HeaderCount, PageHeader, WorkbenchSection } from "../workbench";
+import { HeaderCount, PageHeader, TableCatalog } from "../workbench";
 import { useWorkspaceData } from "../WorkspaceContext";
 
 const CADENCES = ["hourly", "daily", "weekly"] as const;
@@ -59,13 +63,12 @@ type ScheduleActionNotice =
 
 export function SchedulesPage({ selectedId }: { selectedId?: string }) {
   const { language } = useI18n();
+  const { notify } = useAlerts();
   const params = useParams({ strict: false }) as { scheduleId?: string };
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { plans, plansLoading } = useWorkspaceData();
-  const [createOpen, setCreateOpen] = useState(false);
   const [editorPending, setEditorPending] = useState(false);
-  const [notice, setNotice] = useState<ScheduleActionNotice>();
   const [schedulesLoadError, setSchedulesLoadError] = useState<Error | null>(null);
   const scheduleID = selectedId ?? params.scheduleId;
   const schedules = useQuery({
@@ -89,28 +92,75 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
     mutationFn: (schedule: RegressionSchedule) =>
       api.updateRegressionSchedule(schedule.id, scheduleInput(schedule, { enabled: false })),
     onSuccess: async (updated) => {
-      setNotice({ kind: "disabled", name: updated.name });
+      notify(scheduleNoticeAlert({ kind: "disabled", name: updated.name }));
       await refreshScheduleQueries(queryClient, updated.id);
+    },
+    onError: (error) => {
+      notify({
+        tone: "danger",
+        title: t("定时任务操作失败"),
+        description: formatError(error)
+      });
     }
   });
   const trigger = useMutation({
     mutationFn: (schedule: RegressionSchedule) =>
       api.triggerRegressionSchedule(schedule.id, true),
     onSuccess: async (result, schedule) => {
-      setNotice(triggerNotice(schedule, result));
+      notify(scheduleNoticeAlert(triggerNotice(schedule, result)));
       await refreshScheduleQueries(queryClient, schedule.id);
+    },
+    onError: (error) => {
+      notify({
+        tone: "danger",
+        title: t("定时任务操作失败"),
+        description: formatError(error)
+      });
     }
   });
-  const actionError = disable.error ?? trigger.error;
-  const closeRoutedSheet = () => {
-    if (editorPending) return;
-    if (scheduleID) void navigate({ to: "/schedules" });
-  };
   const openSchedule = (schedule: RegressionSchedule) => {
     void navigate({ to: "/schedules/$scheduleId", params: { scheduleId: schedule.id } });
   };
-  const creating = createOpen && !scheduleID;
   const pageLoading = schedules.isLoading || plansLoading;
+
+  if (scheduleID) {
+    const closeRoutedEditor = () => {
+      if (!editorPending) void navigate({ to: "/schedules" });
+    };
+    if (routedSchedule.isLoading) {
+      return <div className="page-stack">
+        <PageHeader title={t("编辑定时任务")} />
+        <LoadingState text={t("正在加载定时任务")} />
+      </div>;
+    }
+    if (routedSchedule.isError) {
+      return <div className="page-stack">
+        <PageHeader title={t("编辑定时任务")} />
+        <InlineError>{formatError(routedSchedule.error)}</InlineError>
+        <Button variant="quiet" onClick={closeRoutedEditor}>{t("返回目录")}</Button>
+      </div>;
+    }
+    if (routedSchedule.data) {
+      return <ResourceEditorWorkspace
+        title={t("编辑定时任务")}
+        name={routedSchedule.data.name}
+        help={t("按小时、每日或每周触发已保存的 BenchmarkPlan。")}
+        saving={editorPending}
+      >
+        <ScheduleEditor
+          key={routedSchedule.data.id}
+          schedule={routedSchedule.data}
+          onPendingChange={setEditorPending}
+          onCancel={closeRoutedEditor}
+          onSaved={async (updated) => {
+            await refreshScheduleQueries(queryClient, updated.id);
+            setEditorPending(false);
+            void navigate({ to: "/schedules" });
+          }}
+        />
+      </ResourceEditorWorkspace>;
+    }
+  }
 
   return (
     <div className="page-stack">
@@ -126,7 +176,7 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
           <Button
             variant="primary"
             disabled={pageLoading}
-            onClick={() => setCreateOpen(true)}
+            onClick={() => void navigate({ to: "/schedules/new" })}
           >
             <Plus size={15} />
             {t("新建定时任务")}
@@ -134,9 +184,7 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
         }
       />
 
-      <WorkbenchSection title={t("调度目录")}>
-        {notice ? <ScheduleNotice notice={notice} /> : null}
-        {actionError ? <InlineError>{formatError(actionError)}</InlineError> : null}
+      <TableCatalog label={t("调度目录")} className="schedule-records-table">
         {(schedules.isLoading && !schedulesLoadError) || plansLoading ? (
           <LoadingState text={t("正在加载定时任务")} />
         ) : schedulesLoadError ? (
@@ -163,17 +211,17 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
               <strong>{t("还没有定时任务")}</strong>
               <p>{t("选择一个已保存的 BenchmarkPlan，并设置首次运行时间。")}</p>
             </div>
-            <Button variant="primary" onClick={() => setCreateOpen(true)}>
+            <Button variant="primary" onClick={() => void navigate({ to: "/schedules/new" })}>
               <Plus size={14} />
               {t("新建定时任务")}
             </Button>
           </div>
         ) : (
-          <div className="resource-table-shell schedule-records-table">
-            <ResourceTable
+          <ResourceTable
               items={items}
               rowKey={(schedule) => schedule.id}
               onOpen={openSchedule}
+              title={t("调度目录")}
               selectAllLabel={t("定时任务")}
               selectRowLabel={(schedule) => schedule.name}
               openRowLabel={(schedule) => t("编辑 {name}", { name: schedule.name })}
@@ -271,7 +319,6 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "actions",
                   header: t("操作"),
-                  align: "right",
                   sortable: false,
                   cell: (schedule) => (
                     <div className="schedule-row-actions" onClick={(event) => event.stopPropagation()}>
@@ -305,81 +352,33 @@ export function SchedulesPage({ selectedId }: { selectedId?: string }) {
                   )
                 }
               ]}
-            />
-          </div>
-        )}
-      </WorkbenchSection>
-
-      <Sheet
-        open={Boolean(scheduleID)}
-        onOpenChange={(open) => {
-          if (!open) closeRoutedSheet();
-        }}
-      >
-        <SheetContent
-          side="right"
-          className="workbench-sheet detail-drawer-wide"
-          closeDisabled={editorPending}
-        >
-          <SheetHeader>
-            <SheetTitle>{routedSchedule.data ? t("编辑定时任务") : t("定时任务")}</SheetTitle>
-            {routedSchedule.data ? (
-              <SheetDescription>{routedSchedule.data.name}</SheetDescription>
-            ) : null}
-          </SheetHeader>
-          {routedSchedule.isLoading ? (
-            <div className="detail-drawer-body">
-              <LoadingState text={t("正在加载定时任务")} />
-            </div>
-          ) : routedSchedule.isError ? (
-            <div className="detail-drawer-body page-stack">
-              <InlineError>{formatError(routedSchedule.error)}</InlineError>
-              <Button variant="quiet" onClick={closeRoutedSheet}>{t("返回目录")}</Button>
-            </div>
-          ) : routedSchedule.data ? (
-            <ScheduleEditor
-              key={routedSchedule.data.id}
-              schedule={routedSchedule.data}
-              onPendingChange={setEditorPending}
-              onCancel={closeRoutedSheet}
-              onSaved={async (updated) => {
-                await refreshScheduleQueries(queryClient, updated.id);
-              }}
-            />
-          ) : null}
-        </SheetContent>
-      </Sheet>
-
-      <Sheet
-        open={creating}
-        onOpenChange={(open) => {
-          if (!open && !editorPending) setCreateOpen(false);
-        }}
-      >
-        <SheetContent
-          side="right"
-          className="workbench-sheet detail-drawer-wide"
-          closeDisabled={editorPending}
-        >
-          <SheetHeader>
-            <SheetTitle help={t("创建后 BenchmarkPlan 不能更换。")}>
-              {t("新建定时任务")}
-            </SheetTitle>
-          </SheetHeader>
-          <ScheduleEditor
-            key="new-schedule"
-            onPendingChange={setEditorPending}
-            onCancel={() => setCreateOpen(false)}
-            onSaved={async (created) => {
-              setCreateOpen(false);
-              await refreshScheduleQueries(queryClient, created.id);
-              void navigate({ to: "/schedules/$scheduleId", params: { scheduleId: created.id } });
-            }}
           />
-        </SheetContent>
-      </Sheet>
+        )}
+      </TableCatalog>
     </div>
   );
+}
+
+export function ScheduleCreatePage() {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [pending, setPending] = useState(false);
+  return <ResourceEditorWorkspace
+    title={t("新建定时任务")}
+    name={t("定时任务")}
+    help={t("创建后 BenchmarkPlan 不能更换。")}
+    saving={pending}
+  >
+    <ScheduleEditor
+      key="new-schedule"
+      onPendingChange={setPending}
+      onCancel={() => void navigate({ to: "/schedules" })}
+      onSaved={async (created) => {
+        await refreshScheduleQueries(queryClient, created.id);
+        void navigate({ to: "/schedules" });
+      }}
+    />
+  </ResourceEditorWorkspace>;
 }
 
 function ScheduleEditor({
@@ -415,7 +414,7 @@ function ScheduleEditor({
       : "never"
   );
   const [idempotencyWindow, setIdempotencyWindow] = useState(
-    String(schedule?.idempotency_window_seconds ?? 3600)
+    schedule?.idempotency_window_seconds ?? 3600
   );
   const [errors, setErrors] = useState<Record<string, string>>({});
   const timezones = useMemo(supportedTimeZones, []);
@@ -460,30 +459,31 @@ function ScheduleEditor({
       timezone,
       next_run_at: nextRunAt,
       notification_policy: notificationPolicy,
-      idempotency_window_seconds: Number(idempotencyWindow)
+      idempotency_window_seconds: idempotencyWindow
     });
   };
+  const dateValue: SlDateValue | null =
+    date && time
+      ? {
+          type: "date-time",
+          value: scheduleInstant(date, time, timezone),
+          timeZone: timezone
+        }
+      : null;
 
   return (
-    <form
+    <SlForm
       ref={form}
       className="sheet-form editor-form schedule-editor"
       aria-label={schedule ? t("编辑定时任务") : t("新建定时任务")}
-      onSubmit={submit}
-      noValidate
+      onSubmitIntent={submit}
     >
-      <section className="editor-section">
-        <header className="editor-section-heading">
-          <div className="editor-section-title"><h3>{t("任务身份")}</h3></div>
-        </header>
+      <SlFormSection title={t("任务身份")}>
         <div className="form-grid">
-          <Field label={t("任务名称")} wide>
+          <Field label={t("任务名称")} error={errors.name} wide>
             <Input
               value={name}
               disabled={mutation.isPending}
-              aria-invalid={Boolean(errors.name)}
-              aria-describedby={errors.name ? "schedule-name-error" : undefined}
-              placeholder={t("例如：每日回归检查")}
               onChange={(event) => {
                 setName(event.target.value);
                 setErrors((current) => ({ ...current, name: "" }));
@@ -491,45 +491,35 @@ function ScheduleEditor({
             />
           </Field>
           {schedule ? (
-            <div className="schedule-plan-lock">
-              <span>{t("BenchmarkPlan")}</span>
-              <strong>{planLabel(plans, schedule.plan_id)}</strong>
-              <small>{t("创建后不可更换")}</small>
-            </div>
-          ) : (
-            <Field label={t("BenchmarkPlan")} hint={t("创建后不能更换计划。")} wide>
-              <LibrarySelect
-                ariaLabel={t("BenchmarkPlan")}
-                value={planID}
-                isInvalid={Boolean(errors.planID)}
-                describedBy={errors.planID ? "schedule-plan-error" : undefined}
-                onChange={(value) => {
-                  setPlanID(value);
-                  setErrors((current) => ({ ...current, planID: "" }));
-                }}
-                disabled={mutation.isPending}
-                placeholder={t("选择已保存的 Plan")}
-                options={[
-                  { value: "", label: t("选择已保存的 Plan") },
-                  ...plans.map((plan) => ({
-                    value: plan.id,
-                    label: `${plan.name} · v${plan.version}`,
-                    textValue: plan.name
-                  }))
-                ]}
-              />
+            <Field label={t("BenchmarkPlan")} hint={t("创建后不可更换")} wide>
+              <Input readOnly value={planLabel(plans, schedule.plan_id)} />
             </Field>
+          ) : (
+            <LibraryComboBox
+              className="field-wide field-size-full"
+              label={t("BenchmarkPlan")}
+              description={t("创建后不能更换计划。")}
+              value={planID}
+              error={errors.planID}
+              required
+              onChange={(value) => {
+                setPlanID(value);
+                setErrors((current) => ({ ...current, planID: "" }));
+              }}
+              disabled={mutation.isPending}
+              placeholder={t("选择已保存的 Plan")}
+              options={plans.map((plan) => ({
+                value: plan.id,
+                label: `${plan.name} · v${plan.version}`,
+                textValue: plan.name
+              }))}
+            />
           )}
         </div>
-        {errors.name ? <small id="schedule-name-error" className="workbench-field-error">{errors.name}</small> : null}
-        {errors.planID ? <small id="schedule-plan-error" className="workbench-field-error">{errors.planID}</small> : null}
-      </section>
+      </SlFormSection>
 
-      <section className="editor-section">
-        <header className="editor-section-heading">
-          <div className="editor-section-title"><h3>{t("触发节奏")}</h3></div>
-        </header>
-        <div className="schedule-control-grid">
+      <SlFormSection title={t("触发节奏")}>
+        <div className="form-grid">
           <Field label={t("周期")}>
             <LibrarySelect
               ariaLabel={t("周期")}
@@ -542,66 +532,48 @@ function ScheduleEditor({
               }))}
             />
           </Field>
-          <Field label={t("时区")}>
-            <LibrarySelect
-              ariaLabel={t("时区")}
-              value={timezone}
-              isInvalid={Boolean(errors.timezone)}
-              describedBy={errors.timezone ? "schedule-timezone-error" : undefined}
-              onChange={(value) => {
-                setTimeZone(value);
-                setErrors((current) => ({ ...current, timezone: "" }));
-              }}
-              disabled={mutation.isPending}
-              options={timezones.map((value) => ({ value, label: value }))}
-            />
-          </Field>
-          <Field label={t("下次运行日期")}>
-            <Input
-              type="text"
-              aria-label={t("下次运行日期")}
-              value={date ? `${date.year}-${String(date.month).padStart(2, "0")}-${String(date.day).padStart(2, "0")}` : ""}
-              disabled={mutation.isPending}
-              aria-invalid={Boolean(errors.next_run_at)}
-              placeholder="YYYY-MM-DD"
-              onChange={event => {
-                try {
-                  setDate(parseDate(event.target.value));
-                } catch {
-                  setDate(null);
-                }
-              }}
-            />
-          </Field>
-          <Field label={t("下次运行时间")}>
-            <Input
-              type="text"
-              aria-label={t("下次运行时间")}
-              value={time ? `${String(time.hour).padStart(2, "0")}:${String(time.minute).padStart(2, "0")}` : ""}
-              disabled={mutation.isPending}
-              aria-invalid={Boolean(errors.next_run_at)}
-              placeholder="HH:mm"
-              onChange={event => {
-                try {
-                  setTime(parseTime(event.target.value));
-                } catch {
-                  setTime(null);
-                }
-              }}
-            />
-          </Field>
+          <LibraryComboBox
+            className="field-size-long"
+            label={t("时区")}
+            value={timezone}
+            error={errors.timezone}
+            required
+            onChange={(value) => {
+              setTimeZone(value);
+              setErrors((current) => ({ ...current, timezone: "" }));
+            }}
+            disabled={mutation.isPending}
+            options={timezones.map((value) => ({ value, label: value }))}
+          />
+          <SlDatePicker
+            className="field-size-long"
+            label={t("下次运行")}
+            granularity="minute"
+            timeZone={timezone}
+            value={dateValue ?? undefined}
+            error={errors.next_run_at}
+            required
+            disabled={mutation.isPending}
+            onValueChange={(value) => {
+              setErrors((current) => ({ ...current, next_run_at: "" }));
+              if (!value) {
+                setDate(null);
+                setTime(null);
+                return;
+              }
+              const wall = scheduleWallTime(
+                value.value,
+                value.type === "date-time" ? value.timeZone : timezone
+              );
+              setDate(wall.date);
+              setTime(wall.time);
+            }}
+          />
         </div>
-        {errors.next_run_at ? (
-          <small className="workbench-field-error">{errors.next_run_at}</small>
-        ) : null}
-        {errors.timezone ? <small id="schedule-timezone-error" className="workbench-field-error">{errors.timezone}</small> : null}
-      </section>
+      </SlFormSection>
 
-      <section className="editor-section">
-        <header className="editor-section-heading">
-          <div className="editor-section-title"><h3>{t("执行与回报")}</h3></div>
-        </header>
-        <div className="schedule-control-grid">
+      <SlFormSection title={t("执行与回报")}>
+        <div className="form-grid">
           <Field label={t("通知策略")}>
             <LibrarySelect
               ariaLabel={t("通知策略")}
@@ -614,27 +586,22 @@ function ScheduleEditor({
               }))}
             />
           </Field>
-          <Field
+          <SlNumberField
+            className="field-size-compact"
             label={t("幂等窗口（秒）")}
-            hint={t("相同窗口内的自动和手动触发会复用同一个 Plan 执行。")}
-          >
-            <Input
-              type="number"
-              min={1}
-              step={1}
-              value={idempotencyWindow}
-              disabled={mutation.isPending}
-              aria-invalid={Boolean(errors.idempotencyWindow)}
-              onChange={(event) => {
-                setIdempotencyWindow(event.target.value);
-                setErrors((current) => ({ ...current, idempotencyWindow: "" }));
-              }}
-            />
-          </Field>
+            description={t("相同窗口内的自动和手动触发会复用同一个 Plan 执行。")}
+            minValue={1}
+            step={1}
+            value={idempotencyWindow}
+            error={errors.idempotencyWindow}
+            required
+            disabled={mutation.isPending}
+            onValueChange={(value) => {
+              setIdempotencyWindow(value);
+              setErrors((current) => ({ ...current, idempotencyWindow: "" }));
+            }}
+          />
         </div>
-        {errors.idempotencyWindow ? (
-          <small className="workbench-field-error">{errors.idempotencyWindow}</small>
-        ) : null}
         <div className="schedule-switch-field">
           <div>
             <strong>{t("启用自动调度")}</strong>
@@ -648,7 +615,7 @@ function ScheduleEditor({
             {enabled ? t("已启用") : t("已停用")}
           </SlSwitch>
         </div>
-      </section>
+      </SlFormSection>
 
       {mutation.isError ? <InlineError>{formatError(mutation.error)}</InlineError> : null}
       <div className="sheet-actions">
@@ -660,33 +627,41 @@ function ScheduleEditor({
           {t("保存定时任务")}
         </Button>
       </div>
-    </form>
+    </SlForm>
   );
 }
 
-function ScheduleNotice({ notice }: { notice: ScheduleActionNotice }) {
-  const text =
-    notice.kind === "disabled"
-      ? t("定时任务 {name} 已停用。", { name: notice.name })
-      : notice.kind === "triggered"
-        ? notice.reused
-          ? t("定时任务 {name} 已复用现有 Plan 执行 {id}。", {
-              name: notice.name,
-              id: notice.executionID
-            })
-          : t("定时任务 {name} 已创建 Plan 执行 {id}。", {
-              name: notice.name,
-              id: notice.executionID
-            })
-        : notice.reason === "schedule_disabled"
-          ? t("定时任务 {name} 已停用，未创建执行。", { name: notice.name })
-          : t("定时任务 {name} 当前未到运行时间，未创建执行。", { name: notice.name });
-  return (
-    <div className="schedule-action-notice" role="status" aria-live="polite">
-      <Check size={15} />
-      <span>{text}</span>
-    </div>
-  );
+function scheduleNoticeAlert(notice: ScheduleActionNotice): AlertInput {
+  if (notice.kind === "disabled") {
+    return {
+      tone: "success",
+      title: t("定时任务已停用"),
+      description: t("定时任务 {name} 已停用。", { name: notice.name })
+    };
+  }
+  if (notice.kind === "triggered") {
+    return {
+      tone: "success",
+      title: notice.reused ? t("已复用 Plan 执行") : t("已创建 Plan 执行"),
+      description: notice.reused
+        ? t("定时任务 {name} 已复用现有 Plan 执行 {id}。", {
+            name: notice.name,
+            id: notice.executionID
+          })
+        : t("定时任务 {name} 已创建 Plan 执行 {id}。", {
+            name: notice.name,
+            id: notice.executionID
+          })
+    };
+  }
+  return {
+    tone: "warning",
+    title: t("未创建 Plan 执行"),
+    description:
+      notice.reason === "schedule_disabled"
+        ? t("定时任务 {name} 已停用，未创建执行。", { name: notice.name })
+        : t("定时任务 {name} 当前未到运行时间，未创建执行。", { name: notice.name })
+  };
 }
 
 function triggerNotice(
@@ -746,7 +721,7 @@ function validateScheduleDraft({
   date: CalendarDate | null;
   time: Time | null;
   timezone: string;
-  idempotencyWindow: string;
+  idempotencyWindow: number;
 }) {
   const errors: Record<string, string> = {};
   if (!name.trim()) errors.name = t("请填写任务名称。");
@@ -761,8 +736,7 @@ function validateScheduleDraft({
       errors.timezone = t("时区无效。");
     }
   }
-  const idempotency = Number(idempotencyWindow);
-  if (!Number.isInteger(idempotency) || idempotency <= 0) {
+  if (!Number.isInteger(idempotencyWindow) || idempotencyWindow <= 0) {
     errors.idempotencyWindow = t("幂等窗口必须是正整数秒数。");
   }
   return errors;

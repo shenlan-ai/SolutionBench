@@ -1,0 +1,49 @@
+{
+  "language": "en",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "heading": "Edit benchmark plan",
+  "deleteLabel": "Delete",
+  "layout": {
+    "direction": "row",
+    "overflow": 0
+  },
+  "headerBox": {
+    "x": 281.59375,
+    "y": 99.0050048828125,
+    "width": 1100.8125,
+    "height": 41.75
+  },
+  "copyBox": {
+    "x": 281.59375,
+    "y": 99.0050048828125,
+    "width": 860,
+    "height": 37.75
+  },
+  "actionsBox": {
+    "x": 1294.234375,
+    "y": 104.7550048828125,
+    "width": 88.171875,
+    "height": 32
+  },
+  "buttonBox": {
+    "x": 1295.234375,
+    "y": 105.7550048828125,
+    "width": 86.171875,
+    "height": 30
+  },
+  "labelBox": {
+    "x": 1331.234375,
+    "y": 113.0831298828125,
+    "width": 38.171875,
+    "height": 15.328125
+  },
+  "iconBox": {
+    "x": 1307.234375,
+    "y": 112.7550048828125,
+    "width": 16,
+    "height": 16
+  }
+}

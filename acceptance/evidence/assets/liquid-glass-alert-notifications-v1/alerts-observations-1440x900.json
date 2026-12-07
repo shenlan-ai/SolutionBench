@@ -1,0 +1,63 @@
+{
+  "role": "status",
+  "tone": "success",
+  "duration": "5000",
+  "material": "liquid-glass",
+  "expanded": "true",
+  "reducedMotion": "false",
+  "stackGeometry": {
+    "top": 16,
+    "right": 16,
+    "width": 390,
+    "height": 107.890625
+  },
+  "alert": {
+    "color": "rgb(31, 92, 66)",
+    "backgroundColor": "color(srgb 0.905882 0.952941 0.92549 / 0.92)",
+    "backgroundImage": "none",
+    "borderColor": "rgba(255, 255, 255, 0.42)",
+    "borderRadius": "16px",
+    "boxShadow": "rgba(23, 23, 23, 0.16) 0px 18px 48px 0px, rgba(23, 23, 23, 0.1) 0px 3px 10px 0px",
+    "backdropFilter": "none",
+    "outline": "none 3px rgb(31, 92, 66)",
+    "width": 372,
+    "height": 99.890625
+  },
+  "title": {
+    "color": "rgb(31, 92, 66)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "borderColor": "rgb(31, 92, 66)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "backdropFilter": "none",
+    "outline": "none 3px rgb(31, 92, 66)",
+    "width": 272,
+    "height": 18.890625
+  },
+  "description": {
+    "color": "rgb(31, 92, 66)",
+    "backgroundColor": "rgba(0, 0, 0, 0)",
+    "backgroundImage": "none",
+    "borderColor": "rgb(31, 92, 66)",
+    "borderRadius": "0px",
+    "boxShadow": "none",
+    "backdropFilter": "none",
+    "outline": "none 3px rgb(31, 92, 66)",
+    "width": 272,
+    "height": 39
+  },
+  "dismiss": {
+    "color": "rgb(31, 92, 66)",
+    "backgroundColor": "color(srgb 1 1 1 / 0.76)",
+    "backgroundImage": "none",
+    "borderColor": "rgb(31, 92, 66)",
+    "borderRadius": "50%",
+    "boxShadow": "color(srgb 0.121569 0.360784 0.258824 / 0.18) 0px 0px 0px 1px inset, rgba(23, 23, 23, 0.12) 0px 4px 12px 0px",
+    "backdropFilter": "none",
+    "outline": "none 0px rgb(31, 92, 66)",
+    "width": 28,
+    "height": 28
+  },
+  "pageOverflow": false
+}

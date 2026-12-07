@@ -1,0 +1,233 @@
+{
+  "errors": [],
+  "plan": {
+    "uniqueSlots": [
+      "combobox",
+      "combobox-surface",
+      "combobox-search-icon",
+      "combobox-input",
+      "combobox-trigger"
+    ],
+    "sample": [
+      {
+        "slot": "combobox",
+        "tag": "DIV",
+        "role": null,
+        "ariaLabel": null,
+        "text": "评测任务",
+        "display": "grid",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "slot": "combobox-surface",
+        "tag": "DIV",
+        "role": null,
+        "ariaLabel": null,
+        "text": "",
+        "display": "flex",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "slot": "combobox-search-icon",
+        "tag": "svg",
+        "role": null,
+        "ariaLabel": null,
+        "text": "",
+        "display": "block",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "slot": "combobox-input",
+        "tag": "INPUT",
+        "role": "combobox",
+        "ariaLabel": null,
+        "text": "",
+        "display": "block",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "slot": "combobox-trigger",
+        "tag": "BUTTON",
+        "role": null,
+        "ariaLabel": "打开菜单",
+        "text": "",
+        "display": "grid",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "slot": "combobox",
+        "tag": "DIV",
+        "role": null,
+        "ariaLabel": null,
+        "text": "数据集",
+        "display": "grid",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "slot": "combobox-surface",
+        "tag": "DIV",
+        "role": null,
+        "ariaLabel": null,
+        "text": "",
+        "display": "flex",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "slot": "combobox-search-icon",
+        "tag": "svg",
+        "role": null,
+        "ariaLabel": null,
+        "text": "",
+        "display": "block",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "slot": "combobox-input",
+        "tag": "INPUT",
+        "role": "combobox",
+        "ariaLabel": null,
+        "text": "",
+        "display": "block",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "slot": "combobox-trigger",
+        "tag": "BUTTON",
+        "role": null,
+        "ariaLabel": "打开菜单",
+        "text": "",
+        "display": "grid",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "slot": "combobox",
+        "tag": "DIV",
+        "role": null,
+        "ariaLabel": null,
+        "text": "数据版本",
+        "display": "grid",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      },
+      {
+        "slot": "combobox-surface",
+        "tag": "DIV",
+        "role": null,
+        "ariaLabel": null,
+        "text": "",
+        "display": "flex",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        }
+      }
+    ],
+    "error": "TimeoutError: locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('dialog').locator('[data-slot*=\"combo\"][role=\"button\"], [data-slot*=\"combo\"] button, [data-slot*=\"combo-trigger\"]').first()\u001b[22m\n\u001b[2m    - locator resolved to <button data-rac=\"\" type=\"button\" tabindex=\"-1\" aria-label=\"打开菜单\" aria-expanded=\"false\" aria-haspopup=\"listbox\" data-slot=\"combobox-trigger\" class=\"_iconTrigger_18jv1_81\" id=\"react-aria2375796980-_r_5b_\" data-react-aria-pressable=\"true\" aria-labelledby=\"react-aria2375796980-_r_5b_ react-aria2375796980-_r_5g_\">…</button>\u001b[22m\n\u001b[2m  - attempting click action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m    - waiting 20ms\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is not visible\u001b[22m\n\u001b[2m    - retrying click action\u001b[22m\n\u001b[2m      - waiting 100ms\u001b[22m\n\u001b[2m    58 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m       - element is not visible\u001b[22m\n\u001b[2m     - retrying click action\u001b[22m\n\u001b[2m       - waiting 500ms\u001b[22m\n"
+  },
+  "inline": {
+    "count": 6,
+    "before": {
+      "tag": "DIV",
+      "rect": {
+        "x": 773,
+        "y": 1994.27099609375,
+        "width": 184,
+        "height": 90.59375,
+        "top": 1994.27099609375,
+        "right": 957,
+        "bottom": 2084.86474609375,
+        "left": 773
+      },
+      "text": "字段名称label",
+      "buttons": [
+        {
+          "text": "",
+          "label": "编辑: 字段名称"
+        }
+      ]
+    },
+    "inputs": [
+      {
+        "value": "label",
+        "label": null,
+        "role": null,
+        "rect": {
+          "x": 796,
+          "y": 413.5625,
+          "width": 132,
+          "height": 22.390625,
+          "top": 413.5625,
+          "right": 928,
+          "bottom": 435.953125,
+          "left": 796
+        },
+        "outline": "rgb(10, 10, 10) none 3px"
+      }
+    ],
+    "active": {
+      "tag": "INPUT",
+      "role": null,
+      "label": null
+    },
+    "afterEscape": {
+      "inputs": 0,
+      "buttons": 1
+    }
+  }
+}

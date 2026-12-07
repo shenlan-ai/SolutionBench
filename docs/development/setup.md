@@ -71,6 +71,7 @@ Go 控制面使用单一根 `go.mod`。Python Runner、Python SDK 和插件使�
 - `OTEL_EXPORTER_OTLP_ENDPOINT`: 可选的 OpenTelemetry OTLP/HTTP endpoint。未配置时应用仍可正常启动。
 - `SOLUTIONBENCH_API_TOKEN`: 可选的单用户 Bearer Token；为空时保持 trusted-network 模式。
 - `SOLUTIONBENCH_DEPLOYMENT_PROFILE`: 诊断接口展示的部署 profile。
+- `SOLUTIONBENCH_SNOWFLAKE_NODE_ID`: 可选的 Snowflake 节点号，取值 `0`-`1023`；未配置时从主机名与进程派生。多实例部署应为每个 API 进程配置不同节点号。
 
 ## 验收数据
 

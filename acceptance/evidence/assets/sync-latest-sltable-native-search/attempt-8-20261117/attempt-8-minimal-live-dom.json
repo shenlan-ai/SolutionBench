@@ -1,0 +1,326 @@
+{
+  "errors": [],
+  "tasks": {
+    "sidebarToggle": {
+      "ariaLabel": "收起侧边栏",
+      "title": null,
+      "rect": {
+        "x": 159,
+        "y": 13,
+        "width": 28,
+        "height": 28,
+        "top": 13,
+        "right": 187,
+        "bottom": 41,
+        "left": 159
+      },
+      "text": ""
+    },
+    "visibleNavigation": [
+      {
+        "text": "总览",
+        "visible": true
+      },
+      {
+        "text": "方案模板",
+        "visible": true
+      },
+      {
+        "text": "评测模板",
+        "visible": true
+      },
+      {
+        "text": "数据集",
+        "visible": true
+      },
+      {
+        "text": "任务",
+        "visible": true
+      },
+      {
+        "text": "方案",
+        "visible": true
+      },
+      {
+        "text": "评测计划",
+        "visible": true
+      },
+      {
+        "text": "定时任务",
+        "visible": true
+      },
+      {
+        "text": "运行结果",
+        "visible": true
+      }
+    ],
+    "overflow": 0
+  },
+  "schedule": {
+    "labels": [
+      {
+        "tag": "LABEL",
+        "slot": "field-label",
+        "text": "任务名称",
+        "rect": {
+          "x": 713,
+          "y": 140.984375,
+          "width": 52,
+          "height": 17.546875
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "visible",
+        "visible": true
+      },
+      {
+        "tag": "LABEL",
+        "slot": "input-label",
+        "text": "任务名称",
+        "rect": {
+          "x": 712,
+          "y": 165.53125,
+          "width": 1,
+          "height": 1
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "rect(0px, 0px, 0px, 0px)",
+        "clipPath": "inset(50%)",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "tag": "LABEL",
+        "slot": null,
+        "text": "评测计划*必填",
+        "rect": {
+          "x": 713,
+          "y": 220.53125,
+          "width": 61.265625,
+          "height": 17.546875
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "visible",
+        "visible": true
+      },
+      {
+        "tag": "LABEL",
+        "slot": "field-label",
+        "text": "周期",
+        "rect": {
+          "x": 713,
+          "y": 355.859375,
+          "width": 26,
+          "height": 17.546875
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "visible",
+        "visible": true
+      },
+      {
+        "tag": "LABEL",
+        "slot": null,
+        "text": "每小时每日每周",
+        "rect": {
+          "x": -1,
+          "y": 12,
+          "width": 20,
+          "height": 16
+        },
+        "display": "inline",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "visible",
+        "visible": true
+      },
+      {
+        "tag": "LABEL",
+        "slot": null,
+        "text": "时区*必填",
+        "rect": {
+          "x": 994.671875,
+          "y": 355.859375,
+          "width": 35.265625,
+          "height": 17.546875
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "visible",
+        "visible": true
+      },
+      {
+        "tag": "LABEL",
+        "slot": "field-label",
+        "text": "通知策略",
+        "rect": {
+          "x": 713,
+          "y": 552.546875,
+          "width": 52,
+          "height": 17.546875
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "visible",
+        "visible": true
+      },
+      {
+        "tag": "LABEL",
+        "slot": null,
+        "text": "从不通知执行失败时检测到回归时每次执行后",
+        "rect": {
+          "x": -1,
+          "y": 12,
+          "width": 20,
+          "height": 16
+        },
+        "display": "inline",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "visible",
+        "visible": true
+      },
+      {
+        "tag": "LABEL",
+        "slot": null,
+        "text": "幂等窗口（秒）*",
+        "rect": {
+          "x": 1113,
+          "y": 552.546875,
+          "width": 100.265625,
+          "height": 17.546875
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "visible",
+        "visible": true
+      },
+      {
+        "tag": "LABEL",
+        "slot": "switch-control",
+        "text": "已启用",
+        "rect": {
+          "x": 1317.40625,
+          "y": 716.5,
+          "width": 80.59375,
+          "height": 28
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "visible",
+        "visible": true
+      },
+      {
+        "tag": "SPAN",
+        "slot": "switch-label",
+        "text": "已启用",
+        "rect": {
+          "x": 1359,
+          "y": 721.71875,
+          "width": 39,
+          "height": 17.546875
+        },
+        "display": "block",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "visible",
+        "visible": true
+      },
+      {
+        "tag": "SPAN",
+        "slot": "button-label",
+        "text": "取消",
+        "rect": {
+          "x": 726,
+          "y": 797.875,
+          "width": 26,
+          "height": 15.328125
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "hidden",
+        "visible": true
+      },
+      {
+        "tag": "SPAN",
+        "slot": "button-label",
+        "text": "保存定时任务",
+        "rect": {
+          "x": 1286,
+          "y": 797.875,
+          "width": 99,
+          "height": 15.328125
+        },
+        "display": "flex",
+        "visibility": "visible",
+        "opacity": "1",
+        "clip": "auto",
+        "clipPath": "none",
+        "overflow": "hidden",
+        "visible": true
+      }
+    ],
+    "duplicateVisibleTaskNames": 2,
+    "forms": 1,
+    "sections": 3,
+    "datePickerSurfaces": [
+      {
+        "slot": "date-picker-surface",
+        "radius": "12px",
+        "height": 38,
+        "border": "1px solid color(srgb 0.817569 0.817569 0.817569)",
+        "outline": "rgb(10, 10, 10) none 3px",
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset"
+      }
+    ]
+  },
+  "import": {
+    "inputCount": 1,
+    "legacyFileInputs": 0,
+    "textAfterReject": "导入方案模板从 JSON 文件创建模板版本。模板 JSON 文件支持 JSON 对象或数组，可选择多个文件。拖放文件到此处.json,application/json / 文件超过大小限制: 1 MB选择文件错误invalid.txt文件类型不受支持暂无数据导入 0 个模板",
+    "visibleErrors": [
+      "错误invalid.txt文件类型不受支持"
+    ],
+    "descriptions": [
+      "invalid.txt文件类型不受支持"
+    ]
+  },
+  "plan": {
+    "comboCount": 25,
+    "comboboxCount": 0,
+    "overflow": 0
+  }
+}

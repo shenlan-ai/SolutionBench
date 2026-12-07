@@ -1,0 +1,843 @@
+{
+  "apiBaseURL": "http://127.0.0.1:8080/api/v1",
+  "browser": "153.0.8010.12",
+  "evidenceDirectory": "acceptance/evidence/assets/sync-latest-sltable-native-search/attempt-9-20261117",
+  "generatedAt": "2026-11-16T23:24:11.416Z",
+  "viewportMatrix": [
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "webBaseURL": "http://127.0.0.1:5173",
+  "viewportAudits": [
+    {
+      "baseline": {
+        "checkboxIndicators": 4,
+        "checkboxRoots": 4,
+        "documentGeometry": {
+          "clientWidth": 1280,
+          "scrollWidth": 1280
+        },
+        "filterBarCount": 0,
+        "h1VisibleCount": 1,
+        "legacySearchSlots": 0,
+        "region": {
+          "bottom": 466.625,
+          "height": 300.625,
+          "left": 251.1875,
+          "right": 1228.8125,
+          "top": 166,
+          "width": 977.625,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderWidth": 0,
+          "boxShadow": "none",
+          "visibleH2Count": 0
+        },
+        "search": {
+          "centerDelta": {
+            "x": 0,
+            "y": 0
+          },
+          "rootCount": 1,
+          "state": "collapsed",
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderStyle": "solid",
+            "borderWidth": 1,
+            "boxShadow": "none",
+            "outlineStyle": "none"
+          },
+          "triggerCount": 1
+        },
+        "sort": [
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 359.1875,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 351.1875
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 700.296875,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 692.296875
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 829.484375,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 821.484375
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 958.671875,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 950.671875
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 1060.546875,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 1052.546875
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 1189.8125,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 1181.8125
+          }
+        ],
+        "table": {
+          "bottom": 466.625,
+          "height": 300.625,
+          "left": 251.1875,
+          "right": 1228.8125,
+          "top": 166,
+          "width": 977.625,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderStyle": "solid",
+          "borderWidth": 1,
+          "borderRadius": 10,
+          "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+          "overflow": "hidden"
+        },
+        "tableSortCount": 6,
+        "toolbarCount": 1
+      },
+      "performanceTrials": [
+        {
+          "cls": 0.003034,
+          "inputFocused": true,
+          "longTasks": [
+            54
+          ],
+          "maxLongTaskMs": 54,
+          "overBudgetLongTaskCount": 1,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 1
+        },
+        {
+          "cls": 0.006059,
+          "inputFocused": true,
+          "longTasks": [
+            50,
+            50
+          ],
+          "maxLongTaskMs": 50,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 2
+        },
+        {
+          "cls": 0.0091,
+          "inputFocused": true,
+          "longTasks": [],
+          "maxLongTaskMs": 0,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 3
+        }
+      ],
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      }
+    },
+    {
+      "baseline": {
+        "checkboxIndicators": 4,
+        "checkboxRoots": 4,
+        "documentGeometry": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440
+        },
+        "filterBarCount": 0,
+        "h1VisibleCount": 1,
+        "legacySearchSlots": 0,
+        "region": {
+          "bottom": 466.625,
+          "height": 300.625,
+          "left": 257.59375,
+          "right": 1382.40625,
+          "top": 166,
+          "width": 1124.8125,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderWidth": 0,
+          "boxShadow": "none",
+          "visibleH2Count": 0
+        },
+        "search": {
+          "centerDelta": {
+            "x": 0,
+            "y": 0
+          },
+          "rootCount": 1,
+          "state": "collapsed",
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderStyle": "solid",
+            "borderWidth": 1,
+            "boxShadow": "none",
+            "outlineStyle": "none"
+          },
+          "triggerCount": 1
+        },
+        "sort": [
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 365.59375,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 357.59375
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 776.234375,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 768.234375
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 925.921875,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 917.921875
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 1075.609375,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 1067.609375
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 1193.65625,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 1185.65625
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 1343.40625,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 1335.40625
+          }
+        ],
+        "table": {
+          "bottom": 466.625,
+          "height": 300.625,
+          "left": 257.59375,
+          "right": 1382.40625,
+          "top": 166,
+          "width": 1124.8125,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderStyle": "solid",
+          "borderWidth": 1,
+          "borderRadius": 10,
+          "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+          "overflow": "hidden"
+        },
+        "tableSortCount": 6,
+        "toolbarCount": 1
+      },
+      "performanceTrials": [
+        {
+          "cls": 0.001914,
+          "inputFocused": true,
+          "longTasks": [
+            68
+          ],
+          "maxLongTaskMs": 68,
+          "overBudgetLongTaskCount": 1,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 1
+        },
+        {
+          "cls": 0.003826,
+          "inputFocused": true,
+          "longTasks": [
+            50,
+            50
+          ],
+          "maxLongTaskMs": 50,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 2
+        },
+        {
+          "cls": 0.005743,
+          "inputFocused": true,
+          "longTasks": [],
+          "maxLongTaskMs": 0,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 3
+        }
+      ],
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      }
+    },
+    {
+      "baseline": {
+        "checkboxIndicators": 4,
+        "checkboxRoots": 4,
+        "documentGeometry": {
+          "clientWidth": 1920,
+          "scrollWidth": 1920
+        },
+        "filterBarCount": 0,
+        "h1VisibleCount": 1,
+        "legacySearchSlots": 0,
+        "region": {
+          "bottom": 466.625,
+          "height": 300.625,
+          "left": 400,
+          "right": 1720,
+          "top": 166,
+          "width": 1320,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderWidth": 0,
+          "boxShadow": "none",
+          "visibleH2Count": 0
+        },
+        "search": {
+          "centerDelta": {
+            "x": 0,
+            "y": 0
+          },
+          "rootCount": 1,
+          "state": "collapsed",
+          "style": {
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderStyle": "solid",
+            "borderWidth": 1,
+            "boxShadow": "none",
+            "outlineStyle": "none"
+          },
+          "triggerCount": 1
+        },
+        "sort": [
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 508,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 500
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 1010.828125,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 1002.828125
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 1187.703125,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 1179.703125
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 1364.578125,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 1356.578125
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 1504.0625,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 1496.0625
+          },
+          {
+            "ariaSort": "none",
+            "iconCenterY": 233.671875,
+            "iconLeft": 1681,
+            "labelDisplay": "flex",
+            "labelGap": 8,
+            "svgCount": 1,
+            "surface": {
+              "backgroundColor": "rgba(0, 0, 0, 0)",
+              "borderRadius": 8,
+              "borderStyle": "solid",
+              "borderWidth": 1,
+              "color": "color(srgb 0.135294 0.135294 0.135294)"
+            },
+            "textCenterY": 233.015625,
+            "textRight": 1673
+          }
+        ],
+        "table": {
+          "bottom": 466.625,
+          "height": 300.625,
+          "left": 400,
+          "right": 1720,
+          "top": 166,
+          "width": 1320,
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderStyle": "solid",
+          "borderWidth": 1,
+          "borderRadius": 10,
+          "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+          "overflow": "hidden"
+        },
+        "tableSortCount": 6,
+        "toolbarCount": 1
+      },
+      "performanceTrials": [
+        {
+          "cls": 0.000898,
+          "inputFocused": true,
+          "longTasks": [
+            52
+          ],
+          "maxLongTaskMs": 52,
+          "overBudgetLongTaskCount": 1,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 1
+        },
+        {
+          "cls": 0.001795,
+          "inputFocused": true,
+          "longTasks": [
+            50,
+            50
+          ],
+          "maxLongTaskMs": 50,
+          "overBudgetLongTaskCount": 0,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 2
+        },
+        {
+          "cls": 0.002692,
+          "inputFocused": true,
+          "longTasks": [
+            51,
+            51,
+            51
+          ],
+          "maxLongTaskMs": 51,
+          "overBudgetLongTaskCount": 3,
+          "transitionDuration": "0.17s, 0.17s, 0.17s, 0.17s, 0.17s",
+          "transitionProperty": "inline-size, padding, border-color, background-color, box-shadow",
+          "trial": 3
+        }
+      ],
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  ],
+  "tasksNativeInteractions": {
+    "filter": {
+      "disabled": {
+        "addCount": 1,
+        "applyCount": 1,
+        "clearCount": 1,
+        "fieldSelectCount": 1,
+        "filterBarCount": 1,
+        "operatorSelectCount": 1,
+        "removeCount": 1,
+        "resetCount": 1,
+        "valueInput": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderStyle": "none",
+          "borderWidth": 0,
+          "boxShadow": "none",
+          "color": "rgb(10, 10, 10)",
+          "paddingLeft": "0px",
+          "disabled": true
+        },
+        "valueSurface": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderStyle": "solid",
+          "borderWidth": 1,
+          "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+          "color": "rgb(10, 10, 10)",
+          "paddingLeft": "6px"
+        }
+      },
+      "editing": {
+        "addCount": 1,
+        "applyCount": 1,
+        "clearCount": 1,
+        "fieldSelectCount": 1,
+        "filterBarCount": 1,
+        "operatorSelectCount": 1,
+        "removeCount": 1,
+        "resetCount": 1,
+        "valueInput": null,
+        "valueSurface": null
+      }
+    },
+    "keyboardFocus": {
+      "input": {
+        "borderColor": "rgb(10, 10, 10)",
+        "borderStyle": "none",
+        "borderWidth": 0,
+        "boxShadow": "none",
+        "inputModality": "keyboard",
+        "opacity": 1,
+        "outlineColor": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": 3
+      },
+      "root": {
+        "borderColor": "rgb(82, 82, 82)",
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset, rgba(10, 10, 10, 0.07) 0px 2px 8px 0px, rgba(255, 255, 255, 0.52) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.06) 0px -1px 0px 0px inset",
+        "inputModality": "keyboard",
+        "opacity": 1,
+        "outlineColor": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": 3
+      }
+    },
+    "pointerFocus": {
+      "input": {
+        "borderColor": "rgb(10, 10, 10)",
+        "borderStyle": "none",
+        "borderWidth": 0,
+        "boxShadow": "none",
+        "inputModality": "pointer",
+        "opacity": 1,
+        "outlineColor": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": 3
+      },
+      "root": {
+        "borderColor": "rgb(115, 115, 115)",
+        "borderStyle": "solid",
+        "borderWidth": 1,
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset, rgba(10, 10, 10, 0.07) 0px 2px 8px 0px, rgba(255, 255, 255, 0.52) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.06) 0px -1px 0px 0px inset",
+        "inputModality": "pointer",
+        "opacity": 1,
+        "outlineColor": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": 3
+      }
+    },
+    "rowSelection": {
+      "indicatorCount": 1,
+      "indicatorHeight": 16.796875,
+      "indicatorWidth": 16.796875,
+      "wrapperBackgroundColor": "rgba(0, 0, 0, 0)",
+      "wrapperBorderWidths": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "wrapperBoxShadow": "none"
+    },
+    "sidebar": {
+      "after": {
+        "collapseButton": {
+          "height": 32,
+          "width": 32
+        },
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderStyle": "none",
+          "borderWidth": 0,
+          "boxShadow": "none",
+          "outlineStyle": "none"
+        },
+        "width": 72.078125
+      },
+      "before": {
+        "collapseButton": {
+          "height": 28,
+          "width": 28
+        },
+        "style": {
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "borderStyle": "none",
+          "borderWidth": 0,
+          "boxShadow": "none",
+          "outlineStyle": "none"
+        },
+        "width": 200
+      },
+      "keyboardFocus": {
+        "borderColor": "rgb(10, 10, 10)",
+        "borderStyle": "none",
+        "borderWidth": 0,
+        "boxShadow": "none",
+        "inputModality": "pointer",
+        "opacity": 1,
+        "outlineColor": "rgb(10, 10, 10)",
+        "outlineStyle": "none",
+        "outlineWidth": 3
+      }
+    },
+    "sort": {
+      "after": "none",
+      "before": "none"
+    }
+  },
+  "reducedMotion": {
+    "after": {
+      "animationDuration": "1e-05s",
+      "inputFocused": true,
+      "transitionDuration": "1e-05s"
+    },
+    "before": {
+      "animationDuration": "1e-05s",
+      "transitionDuration": "1e-05s"
+    }
+  },
+  "datasetEditor": {
+    "checkboxCount": 0,
+    "comboBoxInputCount": 0,
+    "datePickerCount": 0,
+    "duplicateVisibleLabels": [],
+    "fieldCount": 3,
+    "formCount": 0,
+    "inlineEditCount": 0,
+    "kind": "dataset",
+    "nativeSelectCount": 0,
+    "numberFieldCount": 0,
+    "resourceTableCount": 0,
+    "tableCount": 0,
+    "textareaCount": 1
+  },
+  "taskEditor": {
+    "checkboxCount": 0,
+    "comboBoxInputCount": 0,
+    "datePickerCount": 0,
+    "duplicateVisibleLabels": [],
+    "fieldCount": 9,
+    "formCount": 0,
+    "inlineEditCount": 0,
+    "kind": "task",
+    "nativeSelectCount": 1,
+    "numberFieldCount": 0,
+    "resourceTableCount": 11,
+    "tableCount": 11,
+    "textareaCount": 0
+  },
+  "scheduleEditor": {
+    "comboBoxInputCount": 2,
+    "datePickerCount": 1,
+    "formCount": 1,
+    "formSectionCount": 3,
+    "numberFieldCount": 1,
+    "taskNameVisibleLabelCount": 1,
+    "taskNameVisibleLabels": [
+      {
+        "height": 17.546875,
+        "slot": "field-label",
+        "width": 52
+      }
+    ]
+  },
+  "runtimeErrors": {
+    "consoleErrors": [],
+    "failedRequests": [],
+    "pageErrors": []
+  }
+}

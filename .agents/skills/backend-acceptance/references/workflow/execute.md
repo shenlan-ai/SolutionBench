@@ -10,7 +10,7 @@
 ## 步骤
 
 1. 读取 AGENTS、change、verification-plan 和被测 revision。
-2. 核对 change ID、feature/source branch 和 protected branches active-change 状态；绑定不成立时直接判 `blocked`。
+2. 核对 change ID、当前 feature 工作流/source branch、worktree 中选中的 active primary change、同一分支已有归档 change 和 protected branches active-change 状态；Change-Commit 绑定不成立时直接判 `blocked`。
 3. 确认环境、服务、数据库、队列和外部依赖。
 4. 安装依赖、执行迁移并启动系统。
 5. 准备可重复测试数据。
@@ -37,6 +37,9 @@
 ## 执行纪律
 
 - 以 specs 为预期，不以当前实现为预期。
+- 优先执行高风险、低成本的检查；独立且无共享资源的接口、Worker、日志和静态检查可以并行。
+- 相同 handler、权限范围和失败类别且使用相同 fixture 的重复实例可以共享代表证据；不同认证、租户、数据分支、事务结果或连接退出路径仍需分别覆盖。
+- 修复后只重跑受影响路径和共用层回归，不复用已经失效的证据，也不重复运行未变化且仍有效的无关证据。
 - 不能只检查 HTTP 200、日志表存在或代码看起来正确。
 - 需要真实接口、数据库或 Worker 的 requirement 只有在实际执行后才能 passed。
 - 数据库连接泄漏不能只靠阅读代码判断。必须比较重复成功、失败、超时、取消和压力场景后的连接池与数据库会话基线。

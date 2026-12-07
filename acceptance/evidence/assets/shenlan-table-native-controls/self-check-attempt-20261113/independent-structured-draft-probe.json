@@ -1,0 +1,50 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "initialRows": 11,
+    "initialDraftRows": 0,
+    "rowsAfterAdd": 12,
+    "draftsAfterAdd": 1,
+    "addedRowKey": "93fcbbdd-61a0-4149-b366-faff9c0a3a81",
+    "addedRowText": "指标名称",
+    "rowsAfterSearch": 12,
+    "draftsAfterSearch": 1,
+    "addedRowMountedAfterSearch": true,
+    "noResultsText": "搜索\n指标配置\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称"
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "initialRows": 11,
+    "initialDraftRows": 0,
+    "rowsAfterAdd": 12,
+    "draftsAfterAdd": 1,
+    "addedRowKey": "91e8989a-7da0-4690-9cef-c2c8f2a0cd38",
+    "addedRowText": "指标名称",
+    "rowsAfterSearch": 12,
+    "draftsAfterSearch": 1,
+    "addedRowMountedAfterSearch": true,
+    "noResultsText": "搜索\n指标配置\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称"
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "initialRows": 11,
+    "initialDraftRows": 0,
+    "rowsAfterAdd": 12,
+    "draftsAfterAdd": 1,
+    "addedRowKey": "5a740c00-aeb9-4bdd-89c2-60876b4d9716",
+    "addedRowText": "指标名称",
+    "rowsAfterSearch": 12,
+    "draftsAfterSearch": 1,
+    "addedRowMountedAfterSearch": true,
+    "noResultsText": "搜索\n指标配置\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称\n\n\n指标名称"
+  }
+]

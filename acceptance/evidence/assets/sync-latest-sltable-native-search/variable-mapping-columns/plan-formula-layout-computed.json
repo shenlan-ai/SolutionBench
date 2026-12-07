@@ -1,0 +1,200 @@
+[
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "heading": {
+      "top": 313.734375,
+      "right": 1216.8125,
+      "centerY": 324.9296875
+    },
+    "surface": {
+      "top": 336.125,
+      "bottom": 384.21875,
+      "left": 287.1875,
+      "right": 1216.8125
+    },
+    "button": {
+      "width": 32,
+      "height": 32,
+      "left": 1176.8125,
+      "right": 1208.8125,
+      "top": 344.171875,
+      "bottom": 376.171875,
+      "centerY": 360.171875,
+      "borderRadius": "50%"
+    },
+    "icon": {
+      "width": 14,
+      "height": 14
+    },
+    "formula": {
+      "top": 336.125,
+      "left": 287.1875,
+      "right": 1216.8125,
+      "bottom": 384.21875,
+      "centerY": 360.171875,
+      "paddingRight": 52,
+      "contentRight": 588.796875
+    },
+    "mappings": {
+      "top": 400.21875
+    },
+    "mappingColumns": {
+      "headers": [
+        "公式变量",
+        "真实变量"
+      ],
+      "cellCounts": [
+        2,
+        2
+      ],
+      "headerCount": 2,
+      "maxTextLines": 1,
+      "nonNowrapCells": 0,
+      "rowAlignment": [
+        true,
+        true
+      ],
+      "documentOverflow": 0,
+      "tableOverflow": 0,
+      "lockCount": 0
+    },
+    "inHeading": false,
+    "parentClass": "metric-formula-surface",
+    "overflow": 0
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "heading": {
+      "top": 403.734375,
+      "right": 1370.40625,
+      "centerY": 414.9296875
+    },
+    "surface": {
+      "top": 426.125,
+      "bottom": 474.21875,
+      "left": 293.59375,
+      "right": 1370.40625
+    },
+    "button": {
+      "width": 32,
+      "height": 32,
+      "left": 1330.40625,
+      "right": 1362.40625,
+      "top": 434.171875,
+      "bottom": 466.171875,
+      "centerY": 450.171875,
+      "borderRadius": "50%"
+    },
+    "icon": {
+      "width": 14,
+      "height": 14
+    },
+    "formula": {
+      "top": 426.125,
+      "left": 293.59375,
+      "right": 1370.40625,
+      "bottom": 474.21875,
+      "centerY": 450.171875,
+      "paddingRight": 52,
+      "contentRight": 595.203125
+    },
+    "mappings": {
+      "top": 490.21875
+    },
+    "mappingColumns": {
+      "headers": [
+        "公式变量",
+        "真实变量"
+      ],
+      "cellCounts": [
+        2,
+        2
+      ],
+      "headerCount": 2,
+      "maxTextLines": 1,
+      "nonNowrapCells": 0,
+      "rowAlignment": [
+        true,
+        true
+      ],
+      "documentOverflow": 0,
+      "tableOverflow": 0,
+      "lockCount": 0
+    },
+    "inHeading": false,
+    "parentClass": "metric-formula-surface",
+    "overflow": 0
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "heading": {
+      "top": 493.734375,
+      "right": 1720,
+      "centerY": 504.9296875
+    },
+    "surface": {
+      "top": 516.125,
+      "bottom": 564.21875,
+      "left": 424,
+      "right": 1720
+    },
+    "button": {
+      "width": 32,
+      "height": 32,
+      "left": 1680,
+      "right": 1712,
+      "top": 524.171875,
+      "bottom": 556.171875,
+      "centerY": 540.171875,
+      "borderRadius": "50%"
+    },
+    "icon": {
+      "width": 14,
+      "height": 14
+    },
+    "formula": {
+      "top": 516.125,
+      "left": 424,
+      "right": 1720,
+      "bottom": 564.21875,
+      "centerY": 540.171875,
+      "paddingRight": 52,
+      "contentRight": 725.609375
+    },
+    "mappings": {
+      "top": 580.21875
+    },
+    "mappingColumns": {
+      "headers": [
+        "公式变量",
+        "真实变量"
+      ],
+      "cellCounts": [
+        2,
+        2
+      ],
+      "headerCount": 2,
+      "maxTextLines": 1,
+      "nonNowrapCells": 0,
+      "rowAlignment": [
+        true,
+        true
+      ],
+      "documentOverflow": 0,
+      "tableOverflow": 0,
+      "lockCount": 0
+    },
+    "inHeading": false,
+    "parentClass": "metric-formula-surface",
+    "overflow": 0
+  }
+]

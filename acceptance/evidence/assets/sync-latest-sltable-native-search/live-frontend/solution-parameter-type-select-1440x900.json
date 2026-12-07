@@ -1,0 +1,41 @@
+{
+  "stages": [
+    {
+      "stage": "pointer-open",
+      "visible": true
+    },
+    {
+      "stage": "escape-close",
+      "openPopovers": 0
+    },
+    {
+      "stage": "trigger-close",
+      "openPopovers": 0
+    },
+    {
+      "stage": "outside-close",
+      "openPopovers": 0
+    },
+    {
+      "stage": "keyboard-select",
+      "openPopovers": 0,
+      "value": "string-list"
+    },
+    {
+      "stage": "option-select",
+      "openPopovers": 0,
+      "value": "boolean"
+    }
+  ],
+  "keyboardValue": "string-list",
+  "pointerValue": "boolean",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "summary": {
+    "url": "http://127.0.0.1:5173/solution-templates/new",
+    "heading": "Create solution template",
+    "tables": 0,
+    "nestedTables": 0,
+    "overflow": 0
+  }
+}

@@ -1,5 +1,7 @@
-import { formulaFieldBindings, fullMetricFormula, replaceFormulaReferences } from "./singleMetricFormula";
+import { formulaFieldBindings, fullMetricFormula, metricVariableName, normalizeV3Calculation, replaceFormulaReferences } from "./singleMetricFormula";
 import type { MetricCalculation } from "./types";
+
+export { metricVariableName };
 
 export function formulaVariables(calculation: MetricCalculation) {
   return calculation.engine === "metric-formula/v3" ? calculation.variables ?? []
@@ -7,18 +9,25 @@ export function formulaVariables(calculation: MetricCalculation) {
 }
 
 export function templateCalculation(calculation: MetricCalculation): MetricCalculation {
-  if (calculation.engine === "metric-formula/v3") return calculation;
+  if (calculation.engine === "metric-formula/v3") return normalizeV3Calculation(calculation);
   const source = fullMetricFormula(calculation), paths = Object.values(formulaFieldBindings(source));
   const used = new Set<string>(), names: Record<string, string> = {};
   for (const path of paths) {
-    const base = path.replace(/[^a-zA-Z0-9_]/g, "_").slice(0, 55);
-    let name = base;
-    for (let index = 2; used.has(name); index++) name = `${base}_${index}`;
-    used.add(name); names[path] = name;
+    names[path] = metricVariableName(path, used);
   }
   const next = { ...calculation };
   delete next.bindings; delete next.aggregation; delete next.denominator; delete next.percentile;
-  return { ...next, engine: "metric-formula/v3", expression: replaceFormulaReferences(source, names), variables: paths.map(path => ({ name: names[path] })) };
+  const descriptions = new Map((calculation.variables ?? []).map(variable => [variable.name, variable.description]));
+  const variables = paths.map(path => ({
+    name: names[path],
+    ...(descriptions.get(path) ? { description: descriptions.get(path) } : {})
+  }));
+  return normalizeV3Calculation({
+    ...next,
+    engine: "metric-formula/v3",
+    expression: replaceFormulaReferences(source, names),
+    variables
+  });
 }
 
 export function variablePreview(calculation: MetricCalculation): MetricCalculation {

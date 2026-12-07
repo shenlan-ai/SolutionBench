@@ -1,0 +1,22 @@
+{
+  "route": "/",
+  "httpStatus": 200,
+  "snapshot": {
+    "title": "Resource overview · SolutionBench",
+    "url": "http://127.0.0.1:4187/overview",
+    "bodyText": "Skip to main content\nM\nSolutionBench\nOverview\nSolution templates\nEvaluation templates\nDatasets\nTasks\nSolutions\nBenchmark plans\nScheduled tasks\nRuns\nResource overview\nData loaded\nZH\nRefresh\nResource overview\n1 runs in progress\nView latest run results\nEvaluation workflow\n01\nPrepare dataset\n02\nDefine Task\n03\nChoose Solution template\n04\nCreate Solution\n05\nChoose evaluation method\n06\nCreate BenchmarkPlan\nRecent plans\nView all\nplan 1795591496879427400\nintegrity task 1795591496879427400 · v1 · 1 Solutions\n11/25, 03:24 PM\nconcurrent 20261125072456.416557000\nintegration task 20261125072456.416557000 · v1 · 0 Solutions\n11/25, 03:24 PM\nplan 1795591284210116600\nintegrity task 1795591284210116600 · v1 · 1 Solutions\n11/25, 03:21 PM\nconcurrent 20261125072123.728367200\nintegration task 20261125072123.728367200 · v1 · 0 Solutions\n11/25, 03:21 PM\nRecent runs\nView results\nintegrity task 1795591496981037100\nintegrity 1795591496981037100 · 3/3 Case\nCompleted\nintegrity task 1795591496879427400\nintegrity 1795591496879427400 · 3/3 Case\nFailed\nintegrity task 1795591496703533900\nintegrity 1795591496703533900 · 1/3 Case\nCompleted\nintegration task 20261125072456.416557000\nintegration 20261125072456.416557000 ",
+    "headings": [
+      "Resource overview",
+      "Evaluation workflow",
+      "Recent plans",
+      "Recent runs"
+    ],
+    "rootChildren": 1,
+    "hasApplicationShell": true,
+    "horizontalOverflow": 0
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "requestFailures": [],
+  "badResponses": []
+}

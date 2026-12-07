@@ -1,0 +1,108 @@
+{
+  "url": "http://127.0.0.1:5173/datasets/dataset_1497d052-2967-45a8-b038-8637f7793574",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "errors": [],
+  "before": {
+    "title": "Edit dataset",
+    "fileUploads": 1,
+    "fileInputs": 1,
+    "fileInputInsideUpload": true,
+    "fileSelects": 1,
+    "fileEmpty": 1,
+    "fileItems": 0,
+    "fileLegacy": 0,
+    "upload": {
+      "x": 713,
+      "y": 278.140625,
+      "width": 685,
+      "height": 313.640625,
+      "right": 1398,
+      "bottom": 591.78125
+    },
+    "uploadStyle": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "border": "0px none rgba(0, 0, 0, 0)",
+      "radius": "10px",
+      "shadow": "none",
+      "outline": "rgb(10, 10, 10) none 3px",
+      "height": "313.641px",
+      "padding": "0px"
+    },
+    "numberFields": 1,
+    "numberField": {
+      "x": 1063.5,
+      "y": 737.328125,
+      "width": 334.5,
+      "height": 67.546875,
+      "right": 1398,
+      "bottom": 804.875
+    },
+    "numberStyle": {
+      "background": "rgba(0, 0, 0, 0)",
+      "color": "rgb(10, 10, 10)",
+      "border": "1px solid color(srgb 0.817569 0.817569 0.817569)",
+      "radius": "8px",
+      "shadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+      "outline": "rgb(10, 10, 10) none 3px",
+      "height": "46px",
+      "padding": "0px 8px 0px 6px"
+    },
+    "descriptions": 1,
+    "description": {
+      "x": 713,
+      "y": 1071.15625,
+      "width": 685,
+      "height": 133.46875,
+      "right": 1398,
+      "bottom": 1204.625
+    },
+    "comboboxes": [
+      {
+        "rect": {
+          "x": 1095.203125,
+          "y": 952.609375,
+          "width": 302.796875,
+          "height": 57.546875,
+          "right": 1398,
+          "bottom": 1010.15625
+        },
+        "label": "Dataset version",
+        "input": true,
+        "trigger": true
+      }
+    ],
+    "labels": [
+      "Case key",
+      "Label field",
+      "reference fields",
+      "Sensitive fields"
+    ],
+    "duplicateLabels": [],
+    "tables": 1,
+    "casesTable": true,
+    "pageOverflow": 0
+  },
+  "selectedFile": {
+    "items": 1,
+    "names": [
+      "attempt8-dataset.csvQueuedtext/csv / 16 B"
+    ],
+    "removeButtons": 1,
+    "lists": 1,
+    "duplicateSelectedLists": 1,
+    "fileUploadRect": {
+      "x": 713,
+      "y": 278.140625,
+      "width": 685,
+      "height": 337.03125
+    }
+  },
+  "afterRemove": {
+    "items": 0,
+    "empty": 1
+  }
+}

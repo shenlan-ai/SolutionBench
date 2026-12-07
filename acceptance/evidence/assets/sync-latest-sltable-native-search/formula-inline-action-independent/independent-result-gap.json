@@ -1,0 +1,131 @@
+{
+  "browser": {
+    "version": "153.0.8010.12"
+  },
+  "errors": [],
+  "helpIcons": [
+    {
+      "label": null,
+      "inMetric": false,
+      "color": "rgb(99, 99, 99)",
+      "ratio": 5.56,
+      "effectiveBg": "rgb(246, 246, 246)",
+      "box": {
+        "w": 0,
+        "h": 0
+      },
+      "svg": {
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "label": "帮助：任务与数据",
+      "inMetric": false,
+      "color": "rgb(99, 99, 99)",
+      "ratio": 5.56,
+      "effectiveBg": "rgb(246, 246, 246)",
+      "box": {
+        "w": 0,
+        "h": 0
+      },
+      "svg": {
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "label": null,
+      "inMetric": false,
+      "color": "rgb(99, 99, 99)",
+      "ratio": 5.56,
+      "effectiveBg": "rgb(246, 246, 246)",
+      "box": {
+        "w": 0,
+        "h": 0
+      },
+      "svg": {
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "label": "帮助：参评方案",
+      "inMetric": false,
+      "color": "rgb(99, 99, 99)",
+      "ratio": 5.56,
+      "effectiveBg": "rgb(246, 246, 246)",
+      "box": {
+        "w": 0,
+        "h": 0
+      },
+      "svg": {
+        "w": 0,
+        "h": 0
+      }
+    },
+    {
+      "label": null,
+      "inMetric": false,
+      "color": "rgb(99, 99, 99)",
+      "ratio": 5.56,
+      "effectiveBg": "rgb(246, 246, 246)",
+      "box": {
+        "w": 24,
+        "h": 24
+      },
+      "svg": {
+        "w": 14,
+        "h": 14
+      }
+    },
+    {
+      "label": "帮助：评测方法",
+      "inMetric": false,
+      "color": "rgb(99, 99, 99)",
+      "ratio": 5.56,
+      "effectiveBg": "rgb(246, 246, 246)",
+      "box": {
+        "w": 24,
+        "h": 24
+      },
+      "svg": {
+        "w": 14,
+        "h": 14
+      }
+    }
+  ],
+  "contrast": {
+    "helpIcon": {
+      "label": null,
+      "inMetric": false,
+      "color": "rgb(99, 99, 99)",
+      "ratio": 5.56,
+      "effectiveBg": "rgb(246, 246, 246)",
+      "box": {
+        "w": 24,
+        "h": 24
+      },
+      "svg": {
+        "w": 14,
+        "h": 14
+      }
+    }
+  },
+  "focus": {
+    "afterCloseButtonReturn": {
+      "activeIsControl": true,
+      "activeTag": "BUTTON",
+      "activeClass": "_button_vrq0u_70",
+      "activeLabel": "试算公式",
+      "modality": "pointer"
+    }
+  },
+  "dialog": {
+    "opened": true,
+    "errorText": "错误\nExpected property name or '}' in JSON at position 2 (line 1 column 3)",
+    "pageOverflowX": 0,
+    "closeButtonCount": 1,
+    "closedOnCloseButton": true
+  }
+}

@@ -1,11 +1,35 @@
-version: 87
-updated_at: "2026-11-13"
+version: 105
+updated_at: "2026-12-01"
 
 criteria:
   - id: ACC-TABLE-NATIVE-CONTROLS-001
+    version: 2
+    title: 全站记录集合使用 SlTable 原生数据控制
+    status: proposed
+    statement: >
+      Web 的资源目录、Dataset 用例与导入预览、Run 结果、Review 和 Decision Evidence 等记录集合
+      SHALL 通过 `@shenlan/ui` `SlTable` 渲染，并使用其原生搜索、字段过滤、排序与分页，
+      页面 SHALL NOT 保留重复的目录级搜索或表格过滤控件。
+      方案模板参数、评测模板指标、变量映射、输出映射、对象字段、数组项和字符串列表等配置面 SHALL 使用普通表单气泡，
+      SHALL NOT 渲染 `table`、表头、表格搜索、筛选、排序、分页、列结构或表格外框；全站 SHALL NOT 出现 `table table`。
+      原生查询 SHALL 保持行打开、跨结果选择、批量动作、加载/空/无匹配/错误状态、长内容局部滚动和右侧 Drawer 路由；
+      指针操作 SHALL NOT 新增焦点框，键盘操作 SHALL 保留单一可见焦点，控件文字与状态 SHALL 保持可读，
+      原生筛选浮层与数据行 SHALL 无主转场长任务并尊重 reduced motion。
+      本次迁移 SHALL 不新增 API 写请求、后端筛选规则或测试夹具之外的数据变更。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/components/resource-table.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-native-controls-evidence.spec.ts e2e/dataset-catalog.spec.ts e2e/case-results.spec.ts e2e/configuration-surface-tables.spec.ts e2e/schedules-and-run-sorting.spec.ts --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate --all --strict --no-interactive
+    introduced_by: openspec/changes/archive/2026-11-13-shenlan-table-native-controls
+    supersedes:
+      - ACC-TABLE-NATIVE-CONTROLS-001@1
+
+  - id: ACC-TABLE-NATIVE-CONTROLS-001
     version: 1
     title: 全站业务表格使用 SlTable 原生数据控制
-    status: active
+    status: superseded
+    superseded_by: ACC-TABLE-NATIVE-CONTROLS-001@2
     statement: >
       Web 的资源目录、Dataset 用例与导入预览、Run 结果、Review、Decision Evidence 和结构化编辑表
       SHALL 全部通过 `@shenlan/ui` `SlTable` 渲染，并使用其原生搜索、字段过滤、排序与分页，
@@ -21,6 +45,335 @@ criteria:
       - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-native-controls-evidence.spec.ts e2e/dataset-catalog.spec.ts e2e/case-results.spec.ts e2e/editable-lists.spec.ts e2e/schedules-and-run-sorting.spec.ts --project=chromium
       - command: D:\Devtools\openspec\openspec.cmd validate --all --strict --no-interactive
     introduced_by: openspec/changes/archive/2026-11-13-shenlan-table-native-controls
+
+  - id: ACC-TABLE-TITLE-OWNERSHIP-001
+    version: 2
+    title: 记录表格只有一个由原生 caption 负责的可见标题
+    status: proposed
+    statement: >
+      每张记录集合表格 SHALL 只有一个可见标题，该标题 SHALL 由原生 `SlTable` caption
+      通过 `ResourceTable.title` 呈现；`selectAllLabel` SHALL 只用于全选和行选择。
+      表格外 SHALL NOT 再渲染同名 `h2`、`h3`、`h4`、`strong` 标题或帮助触发器。
+      当外层页面或区块标题已经命名该表格时，表格 SHALL 只隐藏可见 caption，
+      并保留可访问 caption、工具栏、搜索、筛选、排序、行操作和分页。
+      方案模板参数、评测模板指标、变量映射、输出映射、对象字段、数组项和字符串列表等配置气泡 SHALL NOT 渲染 caption、表头或表格外框，
+      其标题 SHALL 由区块标题和每个气泡的独立字段标签承担。中英文及
+      `1280x720`、`1440x900`、`1920x1080` 桌面视口 SHALL 保持该规则。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/components/resource-table.test.tsx src/configurationEditor.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-catalog-layout.spec.ts e2e/configuration-surface-tables.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run build
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+    supersedes:
+      - ACC-TABLE-TITLE-OWNERSHIP-001@1
+
+  - id: ACC-TABLE-TITLE-OWNERSHIP-001
+    version: 1
+    title: 每张表格只有一个由原生 caption 负责的可见标题
+    status: superseded
+    superseded_by: ACC-TABLE-TITLE-OWNERSHIP-001@2
+    statement: >
+      每张业务表格与结构化编辑表格 SHALL 只有一个可见标题，该标题 SHALL 由原生 `SlTable` caption
+      通过 `ResourceTable.title` 呈现；`selectAllLabel` SHALL 只用于全选和行选择。
+      表格外 SHALL NOT 再渲染同名 `h2`、`h3`、`h4`、`strong` 标题或帮助触发器。
+      当外层页面、编辑器或区块标题已经命名该表格时，表格 SHALL 只隐藏可见 caption，
+      并保留可访问 caption、工具栏、搜索、筛选、排序、行操作和分页。
+      主目录、配置编辑器、输出映射、公式变量、指标、模板参数和数组列表 SHALL 在中英文及
+      `1280x720`、`1440x900`、`1920x1080` 下保持该规则。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/components/resource-table.test.tsx src/configurationEditor.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-catalog-layout.spec.ts e2e/template-variable-bindings.spec.ts e2e/structured-object-fields.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/workspace.spec.ts --grep "inline nested array and output mapping" --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run build
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-TABLE-SINGLE-LINE-ROWS-001
+    version: 2
+    title: 记录表格每一行的主内容保持单行
+    status: proposed
+    statement: >
+      每张记录集合 `ResourceTable` SHALL 在支持的桌面视口中把每一行的主内容保持为一条水平线。
+      单元格文本、状态、次要元数据、选择值和徽标 SHALL NOT 换成第二行；
+      超出宽度的内容 SHALL 在行内省略或在自身容器内滚动，而不是换行。
+      同一单元格内的输入框、复选框、选择器等组合控件 SHALL 并排显示，SHALL NOT 上下堆叠，
+      行高 SHALL NOT 因换行或控件堆叠而增加。
+      配置气泡中的多字段 SHALL 使用普通表单网格逐行排布，SHALL NOT 被强制压缩成单行或表格行；
+      每个气泡的字段标签、控件和说明 MAY 自然换行，但 SHALL NOT 造成页面横向溢出。
+      中英文主目录和记录表格 SHALL 在 `1280x720`、`1440x900`、`1920x1080` 下保持单行规则。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/components/resource-table.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-catalog-layout.spec.ts e2e/configuration-surface-tables.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run build
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+    supersedes:
+      - ACC-TABLE-SINGLE-LINE-ROWS-001@1
+
+  - id: ACC-TABLE-SINGLE-LINE-ROWS-001
+    version: 1
+    title: 表格每一行的主内容保持单行
+    status: superseded
+    superseded_by: ACC-TABLE-SINGLE-LINE-ROWS-001@2
+    statement: >
+      每张 `ResourceTable` SHALL 在支持的桌面视口中把每一行的主内容保持为一条水平线。
+      单元格文本、状态、次要元数据、选择值和徽标 SHALL NOT 换成第二行；
+      超出宽度的内容 SHALL 在行内省略或在自身容器内滚动，而不是换行。
+      同一单元格内的输入框、复选框、选择器等组合控件 SHALL 并排显示，SHALL NOT 上下堆叠，
+      行高 SHALL NOT 因换行或控件堆叠而增加。对象、数组和参数等嵌套编辑面板 MAY 作为主行下方的独立详情区，
+      但 SHALL NOT 作为该行的额外文字行。中英文主目录、配置编辑器、输出映射、公式变量、指标、模板参数和数组列表
+      SHALL 在 `1280x720`、`1440x900`、`1920x1080` 下保持该规则。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/components/resource-table.test.tsx src/configurationEditor.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-catalog-layout.spec.ts e2e/template-variable-bindings.spec.ts e2e/structured-object-fields.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/workspace.spec.ts --grep "inline nested array and output mapping" --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run build
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-TABLE-CENTER-ALIGNMENT-001
+    version: 2
+    title: 每张记录表格的每一列默认居中对齐
+    status: proposed
+    statement: >
+      所有通过 `ResourceTable` 渲染的目录和只读证据记录表
+      SHALL 将每一列的表头与数据单元格对齐到组件库 `SlTable` 的 `center`。
+      Web SHALL NOT 在 `ResourceTableColumn` 声明 `left`/`right`，SHALL NOT 向单列传入 `start`/`end` 覆盖。
+      复合控件 MAY 保留内部网格和文本对齐，但表格列对齐 SHALL 保持居中。
+      该变更 SHALL NOT 改变每张记录表格唯一原生 caption 标题、单行行内容、搜索、排序、筛选、选择和分页行为。
+      配置气泡 SHALL NOT 渲染表格列或列对齐。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/components/resource-table.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-catalog-layout.spec.ts --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+    supersedes:
+      - ACC-TABLE-CENTER-ALIGNMENT-001@1
+
+  - id: ACC-TABLE-CENTER-ALIGNMENT-001
+    version: 1
+    title: 每张表格的每一列默认居中对齐
+    status: superseded
+    superseded_by: ACC-TABLE-CENTER-ALIGNMENT-001@2
+    statement: >
+      所有通过 `ResourceTable` 渲染的目录、只读证据表、结构化编辑表和可编辑字段列表
+      SHALL 将每一列的表头与数据单元格对齐到组件库 `SlTable` 的 `center`。
+      Web SHALL NOT 在 `ResourceTableColumn` 声明 `left`/`right`，SHALL NOT 向单列传入 `start`/`end` 覆盖。
+      复合控件 MAY 保留内部网格和文本对齐，但表格列对齐 SHALL 保持居中。
+      该变更 SHALL NOT 改变每张表格唯一原生 caption 标题、单行行内容、搜索、排序、筛选、选择和分页行为。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/components/resource-table.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-catalog-layout.spec.ts --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-EDITABLE-TABLE-HEADERS-001
+    version: 2
+    title: 每个可见记录表格列都有独立可识别表头
+    status: proposed
+    statement: >
+      所有通过 `ResourceTable` 渲染的记录表格 SHALL 为每个可见数据或操作列提供恰好一个表头。
+      表头 SHALL 有可见文本，或在选择列中使用可访问复选框标签。
+      每行列数 SHALL 与表头列数一致。
+      配置编辑器、参数、指标、变量映射、输出映射、对象字段、数组项和字符串列表 SHALL NOT 使用列结构或表头，
+      而 SHALL 为每个气泡内的字段提供独立标签。桌面宽度 SHALL 保持记录表多列；
+      窄视口兼容布局 MAY 回退为单列，但 SHALL NOT 丢失嵌套详情、搜索、排序、拖拽、草稿或删除能力。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/components/resource-table.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-catalog-layout.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/configuration-surface-tables.spec.ts --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+    supersedes:
+      - ACC-EDITABLE-TABLE-HEADERS-001@1
+
+  - id: ACC-EDITABLE-TABLE-HEADERS-001
+    version: 1
+    title: 每个可见表格列都有独立可识别表头
+    status: superseded
+    superseded_by: ACC-EDITABLE-TABLE-HEADERS-001@2
+    statement: >
+      所有通过 `ResourceTable` 渲染的表格 SHALL 为每个可见数据或操作列提供恰好一个表头。
+      可编辑字段列表 SHALL 将排序、字段名称、值、选项、详情、编辑和操作分别渲染为独立列，
+      SHALL NOT 将多个独立控件塞入同一列并共用单一表头。仅当至少一行提供内容时，
+      选项、详情或编辑列 MAY 出现。表头 SHALL 有可见文本，或在选择列中使用可访问复选框标签。
+      每行列数 SHALL 与表头列数一致。输出映射 SHALL 分别展示任务输出字段、响应路径或表达式、
+      字段缺失时省略和操作表头。桌面宽度 SHALL 保持多列；窄视口兼容布局 MAY 回退为单列，
+      但 SHALL NOT 丢失嵌套详情、搜索、排序、拖拽、草稿或删除能力。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/configurationEditor.test.tsx src/components/resource-table.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/workspace.spec.ts --grep "inline nested array and output mapping" --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/table-catalog-layout.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/editable-lists.spec.ts --grep "routed editor tables keep primary entries on one line" --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-SOLUTION-TEMPLATE-AUTO-ID-001
+    version: 1
+    title: 方案模板技术 ID 由服务端生成且不再由 Web 用户填写
+    status: proposed
+    statement: >
+      SolutionTemplate 创建接口的 `id` SHALL 可省略；省略或留空时服务端 SHALL 生成符合
+      `^[a-z][a-z0-9-]{1,63}$` 的小写 kebab-case `template-<snowflake>` 身份，并返回可用该身份与版本读取的模板。
+      显式合法 `id` SHALL 继续被接受并保留，以兼容导入和自动化；现有格式、内置保留 ID 与重复版本校验 SHALL 保持。
+      Web 创建和编辑抽屉 SHALL NOT 显示 `唯一 ID` 或 `资源标识（高级）` 控件；创建请求 SHALL 省略 `id`，
+      已有模板另存新版本 SHALL 在内部继续使用原模板 ID。OpenAPI SHALL 将 `SolutionTemplateCreate.id` 标记为可选，
+      且不得要求数据库迁移。
+    verification:
+      - command: go test ./apps/api/server ./packages/core/process ./packages/core/common
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/workspace.spec.ts --grep "template" --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-SNOWFLAKE-IDENTITY-001
+    version: 1
+    title: 运行时资源 ID 统一使用雪花算法并由服务端生成
+    status: proposed
+    statement: >
+      所有由平台为新资源生成的运行时身份 SHALL 使用共享雪花算法，保留既有小写前缀并追加十进制雪花后缀，
+      例如 `task-<snowflake>`、`template-<snowflake>`、`eval-template-<snowflake>` 与 `run_<snowflake>`。
+      生成器 SHALL 接受 `SOLUTIONBENCH_SNOWFLAKE_NODE_ID`（`0`-`1023`），未设置时从主机与进程派生稳定节点；
+      SHALL 串行生成、在并发下保持唯一，并在墙钟回退时不重复。
+      Task、SolutionTemplate 与 EvaluationTemplate 创建接口 SHALL 允许省略 `id`，省略或留空时由服务端生成；
+      显式合法 `id` SHALL 继续接受以兼容导入和自动化。
+      Web 创建和编辑表单 SHALL NOT 提供任何手动编辑技术资源 ID 的控件。
+      幂等、Replay、Case 身份、指标行与评审记录等确定性标识 SHALL 继续使用内容哈希，不得改为雪花值，
+      且该变更 SHALL NOT 要求数据库迁移或改写历史 ID。
+    verification:
+      - command: D:\Devtools\go\bin\go.exe test ./packages/core/common ./packages/core/process ./apps/api/server
+      - command: D:\Devtools\go\bin\go.exe test ./...
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-EVALUATION-TEMPLATE-AUTO-ID-001
+    version: 1
+    title: 评测模板技术 ID 由服务端生成且不再由 Web 用户填写
+    status: proposed
+    statement: >
+      EvaluationTemplate 创建接口的 `id` SHALL 可省略；省略或留空时服务端 SHALL 生成小写 kebab-case
+      `eval-template-<snowflake>` 身份并返回该模板。显式合法 `id` SHALL 继续被接受并保留。
+      Web 创建和编辑页面 SHALL NOT 显示 `唯一 ID`、`Unique ID` 或 `资源标识（高级）` 控件；
+      创建请求 SHALL 省略 `id`；已有模板保存新版本 SHALL 在请求内部沿用原 ID，并路由到同一 ID 的新版本。
+      OpenAPI SHALL 将 `EvaluationTemplateCreate.id` 标记为可选，并保留内置模板 ID 与重复版本校验。
+    verification:
+      - command: D:\Devtools\go\bin\go.exe test ./packages/core/process ./apps/api/server
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/App.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/workspace.spec.ts --grep "concise evaluation methods" --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-SIDEBAR-DENSITY-001
+    version: 1
+    title: 展开的桌面侧栏页签使用 36px 原生行高
+    status: proposed
+    statement: >
+      展开的内联主 `SlSidebar` SHALL 使用共享 `--sl-component-sidebar-row-height`（`36px`）
+      作为每个导航页签的最小高度，并保持现有行间距。选中指示 SHALL 与页签行高一致。
+      折叠 rail 和 overlay/窄视口导航 SHALL 保留至少 `44px` 的命中区。
+      行高 SHALL 由共享组件库 token 提供，项目 CSS SHALL NOT 单独重写侧栏行高。
+      页签标签、图标、当前路由、hover、selected、键盘焦点、折叠动画与持久化行为 SHALL NOT 改变。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir D:\MyProject\shenlan-ai\shenlan-UI-library\packages\ui exec vitest run src/components/Navigation/Sidebar.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir D:\MyProject\shenlan-ai\shenlan-UI-library\packages\ui run build
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/workspace.spec.ts --grep "sidebar compact|sidebar branding|collapses desktop navigation|keeps the desktop sidebar" --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-EDITOR-ACTIVE-STAGE-001
+    version: 1
+    title: 多阶段编辑器持续显示当前阶段
+    status: proposed
+    statement: >
+      共享多阶段编辑器的当前阶段 SHALL 只在原生 `button[data-slot="button-control"]` 上暴露一个
+      `aria-current="step"`，并由其公开 `@shenlan/ui` Button 根节点持续显示 `--accent` 黑底、
+      `--surface` 白字与同色黑边框；序号、标签和尾部箭头 SHALL 同时保持白色且文字对比度至少 4.5:1。
+      选中态 SHALL 在 hover 后保留；切换阶段 SHALL 同时移动语义与可见选中态，不得留下第二个选中项。
+      指针焦点 SHALL 不新增选中外观，键盘焦点 SHALL 与选中态保持分离，`1280x720`、`1440x900`
+      与 `1920x1080` SHALL 无页面级横向溢出。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/design-rules.spec.ts --grep "multi-step editor keeps the current stage visibly selected" --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web build
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-PLAN-FORMULA-LAYOUT-001
+    version: 1
+    title: 计划指标公式优先层级与紧凑试算动作
+    status: proposed
+    statement: >
+      Plan 指标编辑器 SHALL 先展示“模板公式”标题和只读公式，再展示变量映射 SlTable；
+      表格外 SHALL NOT 保留重复的“变量映射”标题或问号，但表格可访问名称、列标题和变量旁的说明问号 SHALL 保留。
+      只读公式框内最右侧 SHALL 使用共享 ghost Button 呈现一个 14px Lucide 播放图标，不显示可见文字；按钮 SHALL NOT 留在“模板公式”标题行；
+      “试算公式” SHALL 继续作为可访问名称和 title，点击后打开原试算 SlDialog，关闭后焦点返回同一按钮。
+      公式 SHALL 预留尾部内边距，正文不得被按钮遮挡；动作视觉盒 SHALL 保持 32px 紧凑尺寸、垂直居中并距公式右内缘 8px；指针焦点 SHALL 不新增装饰，键盘焦点 SHALL 可见。
+      `1280x720`、`1440x900` 与 `1920x1080` SHALL 无整页横向溢出，且原有变量映射和试算业务行为 SHALL 保持。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/template-variable-bindings.spec.ts --grep "plan formula keeps the play action inside the formula surface" --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run build
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-STRUCTURED-OBJECT-FIELDS-001
+    version: 3
+    title: 紧凑对象参数使用可折叠字段气泡
+    status: proposed
+    statement: >
+      结构化小对象参数（例如 `response_format`）SHALL 在参数表单内使用一个可独立折叠的字段气泡呈现字段名称、类型和值，
+      SHALL 保留新增、改名、类型切换、值编辑、删除、空值/重复校验、折叠后再展开的草稿保留和键盘焦点；
+      该参数内 SHALL NOT 嵌套 `SlTable` 工具栏、搜索、排序、过滤、分页或表格外框，`data-configuration-object-fields` SHALL 标记为 `bubble`。
+      数组项、指标集合、变量映射和 Schema 属性集合等列表型结构 SHALL 同样使用递归字段气泡，
+      保留草稿行、增删和重排行为，SHALL NOT 使用 `SlTable`。
+      所有纯图标新增、删除、编辑和排序动作 SHALL 将 Lucide 图标放入组件库原生 `iconStart` 槽，
+      删除动作 SHALL 显示一个清楚的 14px 垃圾桶图标、保留本地化可访问名称和 title，且 SHALL NOT 生成
+      `button-label` 文字槽、压扁的图标或无法辨认的白色方框；交互外观 SHALL 保持组件库原生 ghost 图标按钮。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/structured-object-fields.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run build
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+    supersedes:
+      - ACC-STRUCTURED-OBJECT-FIELDS-001@2
+
+  - id: ACC-STRUCTURED-OBJECT-FIELDS-001
+    version: 2
+    title: 紧凑对象参数使用直接字段配置
+    status: superseded
+    superseded_by: ACC-STRUCTURED-OBJECT-FIELDS-001@3
+    statement: >
+      结构化小对象参数（例如 `response_format`）SHALL 在参数表单内使用直接字段配置行呈现字段名称、类型和值，
+      SHALL 保留新增、改名、类型切换、值编辑、删除、空值/重复校验和键盘焦点；
+      该参数内 SHALL NOT 嵌套 `SlTable` 工具栏、搜索、排序、过滤、分页或表格外框。
+      数组、指标集合、变量映射和 Schema 属性集合等列表型结构 SHALL 继续使用原生 `SlTable`，
+      并保留草稿行、搜索、过滤、增删和重排行为；直接对象字段 SHALL 只使用 `@shenlan/ui` 共享控件。
+      所有纯图标新增、删除、编辑和排序动作 SHALL 将 Lucide 图标放入组件库原生 `iconStart` 槽，
+      删除动作 SHALL 显示一个清楚的 14px 垃圾桶图标、保留本地化可访问名称和 title，且 SHALL NOT 生成
+      `button-label` 文字槽、压扁的图标或无法辨认的白色方框；交互外观 SHALL 保持组件库原生 ghost 图标按钮。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/structured-object-fields.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run build
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
 
   - id: ACC-FRONTEND-CIRCULAR-CONFORMANCE-001
     version: 2
@@ -71,6 +424,28 @@ criteria:
       - command: pnpm --dir apps/web test -- src/ui.test.tsx
       - command: pnpm --dir apps/web exec playwright test e2e/frontend-contract-readiness.spec.ts --project=chromium
     introduced_by: openspec/changes/frontend-contract-readiness-v1
+
+  - id: ACC-LIQUID-GLASS-ALERT-001
+    version: 1
+    title: 统一液态玻璃 Alert 通知队列
+    status: proposed
+    statement: >
+      Web 的全局成功、警告、信息和失败操作反馈 SHALL 统一进入路由树之外的应用级右上角
+      `SlAlertStack`，并以 `liquid-glass`、语义 tone、16px 通知圆角和视口安全区呈现。
+      每条消息 SHALL 默认显示 5000ms，在悬停、键盘聚焦或展开时暂停计时；
+      多条消息 SHALL 新到旧堆叠，悬停、键盘聚焦或触控展开全部内容，队列 SHALL 最多保留 5 条并在第六条到达时淘汰最早消息。
+      活动 Dialog/Drawer 打开时，同一队列 SHALL 保持状态和计时并 Portal 到当前模态焦点范围内，关闭控件 SHALL 可交互。
+      标题、说明、图标和关闭动作 SHALL 在实际玻璃表面保持可读；失败 SHALL 使用 assertive Alert 语义，
+      指针焦点 SHALL NOT 新增装饰，键盘 Tab SHALL 到达关闭控件并保留单一可见焦点。
+      初始与运行时 reduced motion SHALL 让进入和展开立即落定，长文 SHALL 在通知视口内换行或滚动且不得造成整页横向溢出。
+      字段校验、内容加载失败、详情缺失和不可执行阻塞 SHALL 继续留在原因附近，不改为自动消失的全局消息。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec vitest run src/alerts.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/alerts.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/workbench-motion.spec.ts --project=chromium
+      - command: D:\Devtools\openspec\openspec.cmd validate liquid-glass-alert-notifications-v1 --strict --no-interactive
+      - command: go run ./packages/dev/cmd/solutionbench-dev verify
+    introduced_by: openspec/changes/liquid-glass-alert-notifications-v1
 
   - id: ACC-SHARED-BUTTON-PENDING-001
     version: 1
@@ -230,9 +605,28 @@ criteria:
     introduced_by: openspec/changes/gpt-channel-openai-solutions-v1
 
   - id: ACC-CONTENT-DISCLOSURE-001
+    version: 3
+    title: 全站非表格折叠与配置气泡可独立收起
+    status: proposed
+    statement: >
+      非表格内容折叠 SHALL 复用共享 Accordion/ContentDisclosure，标题 20/18/16px、至少 44px 点击区域及 18px 箭头；
+      禁止原生 details/summary 及小字入口。所有表格、嵌套行与其父组 SHALL 常显，禁止折叠为单行。
+      方案模板参数、评测模板指标、变量映射、输出映射、对象字段、数组项和字符串列表 SHALL 使用共享 ContentDisclosure 气泡，
+      每个业务项默认展开、可独立收起和重新展开，并在收起期间保留草稿、校验和错误定位。
+      输入草稿、键盘焦点与错误定位 SHALL 保持；中英 1440/960/320px、Enter/Space/Tab、快速切换和 reduced motion SHALL 可用。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/disclosure.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/template-bubble-evidence.spec.ts --project=chromium
+      - command: go run ./packages/dev/cmd/solutionbench-dev verify
+    introduced_by: openspec/changes/always-expanded-tables-v1
+    supersedes:
+      - ACC-CONTENT-DISCLOSURE-001@2
+
+  - id: ACC-CONTENT-DISCLOSURE-001
     version: 2
     title: 全站非表格折叠与表格常显
-    status: active
+    status: superseded
+    superseded_by: ACC-CONTENT-DISCLOSURE-001@3
     statement: >
       非表格内容折叠 SHALL 复用共享Accordion，标题20/18/16px、至少44px点击区域及18px箭头；禁止原生details/summary及小字入口。所有表格、嵌套行与其父组 SHALL 常显，禁止折叠为单行；输入草稿、键盘焦点与错误定位 SHALL 保持。
     verification:
@@ -242,9 +636,28 @@ criteria:
       - ACC-CONTENT-DISCLOSURE-001@1
 
   - id: ACC-METRIC-CONFIG-ACCORDION-001
+    version: 7
+    title: 指标配置层级与可折叠气泡
+    status: proposed
+    statement: >
+      计划指标和评测模板指标 SHALL 各自使用独立、默认展开、可单独收起的 ContentDisclosure 气泡；
+      计划指标的启用与问号保持独立交互，评测模板指标的启用勾选框、名称和图标伸缩按钮保持同一标题行。
+      指标气泡收起后 SHALL 隐藏公式、变量映射、帮助气泡和配置内容，但勾选框仍可操作，再次展开恢复原值与焦点。
+      指标标题 20/18/16px、正文 14px，中英文桌面视口可达，试算、校验和草稿保留。
+      指标配置 SHALL NOT 使用表格、表头或表格外框。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/plan-metric-bubbles.spec.ts e2e/template-bubble-evidence.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: go run ./packages/dev/cmd/solutionbench-dev verify
+    introduced_by: openspec/changes/always-expanded-tables-v1
+    supersedes:
+      - ACC-METRIC-CONFIG-ACCORDION-001@6
+
+  - id: ACC-METRIC-CONFIG-ACCORDION-001
     version: 6
     title: 指标配置常显层级
-    status: active
+    status: superseded
+    superseded_by: ACC-METRIC-CONFIG-ACCORDION-001@7
     statement: >
       计划指标 SHALL 使用静态语义标题，指标启用与问号独立交互；全部变量列表 SHALL 始终可见，禁用指标也不折叠。模板指标 SHALL 保留名称、编辑、删除列表及独立弹窗。标题20/18/16px、正文14px，中英文320px可达，试算和草稿保留。
     verification:
@@ -1217,7 +1630,51 @@ criteria:
       - command: pnpm --dir apps/web test -- runSorting.test.ts scheduleEditing.test.ts
       - command: pnpm --dir apps/web exec playwright test e2e/schedules-and-run-sorting.spec.ts --grep "schedule"
       - command: go run ./packages/dev/cmd/solutionbench-dev verify
+    superseded_by: ACC-WEB-SCHEDULE-MANAGEMENT-001@2
     introduced_by: openspec/changes/plan-schedules-and-run-sorting-v1
+
+  - id: ACC-WEB-SCHEDULE-MANAGEMENT-001
+    version: 2
+    title: Web 定时任务管理
+    status: active
+    statement: |
+      Web SHALL provide a table-first scheduled-task catalog whose create and edit flows
+      open routed pages under the stable workbench shell with clickable breadcrumb navigation,
+      rather than authoring Drawers. The catalog SHALL support update of hourly, daily, or
+      weekly Benchmark Plan schedules, timezone-aware next-run editing, enable/disable, and
+      forced immediate trigger.
+      A schedule's Benchmark Plan SHALL remain immutable after creation. Disable SHALL retain
+      the schedule without executing it. Trigger feedback SHALL use the persisted executed and
+      reused result and SHALL NOT fabricate run history.
+    verification:
+      - command: go test ./apps/api/server ./packages/core/regression ./packages/core/store
+      - command: pnpm --dir apps/web test -- runSorting.test.ts scheduleEditing.test.ts
+      - command: pnpm --dir apps/web exec playwright test e2e/schedules-and-run-sorting.spec.ts e2e/direct-editors.spec.ts e2e/shenlan-ui-regressions.spec.ts --grep "schedule|routed editors|create and import routes"
+      - command: go run ./packages/dev/cmd/solutionbench-dev verify
+    superseded_by: ACC-WEB-SCHEDULE-MANAGEMENT-001@3
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-WEB-SCHEDULE-MANAGEMENT-001
+    version: 3
+    title: Web 定时任务管理
+    status: active
+    statement: |
+      Web SHALL provide a table-first scheduled-task catalog whose create and edit flows
+      open routed pages under the stable workbench shell with clickable breadcrumb navigation,
+      rather than authoring Drawers. The catalog SHALL support update of hourly, daily, or
+      weekly Benchmark Plan schedules, timezone-aware next-run editing, enable/disable, and
+      forced immediate trigger.
+      A successful create or update SHALL refresh the catalog before returning to `/schedules`;
+      a failed save SHALL keep the current editor route with its draft and error message.
+      A schedule's Benchmark Plan SHALL remain immutable after creation. Disable SHALL retain
+      the schedule without executing it. Trigger feedback SHALL use the persisted executed and
+      reused result and SHALL NOT fabricate run history.
+    verification:
+      - command: go test ./apps/api/server ./packages/core/regression ./packages/core/store
+      - command: pnpm --dir apps/web test -- runSorting.test.ts scheduleEditing.test.ts
+      - command: pnpm --dir apps/web exec playwright test e2e/schedules-and-run-sorting.spec.ts e2e/direct-editors.spec.ts e2e/shenlan-ui-regressions.spec.ts --grep "schedule|routed editors|create and import routes"
+      - command: go run ./packages/dev/cmd/solutionbench-dev verify
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
 
   - id: ACC-RUN-PLAN-FILTER-SORT-001
     version: 1
@@ -2138,12 +2595,14 @@ criteria:
     introduced_by: openspec/changes/global-editable-list-add-drag-v1
 
   - id: ACC-CONFIG-MODE-001
-    version: 4
+    version: 6
     title: 配置编辑方式切换清晰可达
     status: active
     statement: >
-      ConfigurationEditor与参数定义/字段结构专用切换 SHALL 将模式选择、活动正文和切换错误放在同一连续圆角外边界内。
-      浅灰模式栏与白底正文 SHALL 同轴直接相连，不显示通用解释小字、重复面板标题、中间横线或独立正文卡片。
+      路由编辑页中的资源上下文Tabs、ConfigurationEditor、参数定义和字段结构专用切换 SHALL 直接融入应用画布，不绘制页面级或配置级白色卡片、外边框、圆角、阴影或额外内嵌容器；上下文Tabs MAY 保留单条底部分隔线。
+      模式选择、活动正文和切换错误 SHALL 同轴直接相连，不显示通用解释小字、重复面板标题、中间横线或独立正文卡片；Input、Select、Table 等控件保留组件库原生命面。
+      必需桌面宽度下的编辑动作栏 SHALL 位于正常文档流，不得覆盖已显示字段；仅保留的紧凑兼容范围 MAY 使用不透明画布吸底动作层。
+      非路由内嵌或只读场景 MAY 保留连续容器，但同一模式栏与正文仍不得拆分出重复标题或独立正文卡片。
       两个入口等宽且选中项黑底白字，模式项和编辑区次要文字动作 SHALL 至少32px高；
       中英文 1440/960/620/375/320px SHALL 完整可读，支持方向键、Home/End、Tab；
       无效 JSON SHALL 保留草稿并阻止模式切换，相同解析错误 SHALL 只显示一次。
@@ -2268,3 +2727,318 @@ criteria:
       - command: D:\Devtools\openspec\openspec.cmd validate --all --strict --no-interactive
       - command: go run ./packages/dev/cmd/solutionbench-dev verify
     introduced_by: openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1
+
+  - id: ACC-FIXED-INLINE-SIDEBAR-001
+    version: 1
+    title: 桌面内联侧边栏在工作区滚动时保持固定
+    status: proposed
+    statement: >
+      当桌面内联 `SlSidebar` 可见且工作区内容超过视口高度时，侧边栏 SHALL 固定于视口顶部，
+      工作区内容在其下方滚动；侧边栏 SHALL 保持视口高度并保留自身的内部导航滚动。
+      原生宽度、收起、当前路由、指针与键盘焦点行为 SHALL 保持不变；`860px` 及以下的 overlay
+      导航 SHALL 保持现有抽屉行为，SHALL NOT 变成固定桌面侧栏。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/workspace.spec.ts --grep "inline sidebar stays fixed" --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-FULL-WIDTH-COMPOSITE-TABLE-001
+    version: 2
+    title: 宽复合配置气泡独占表单整行
+    status: proposed
+    statement: >
+      表单参数网格中的宽复合配置区，包括 `完整输出映射`、参数定义、指标定义、对象字段、数组项和字符串列表，
+      SHALL 独占整行并占满父级表单的可用宽度。该区域 SHALL NOT 继承普通标量字段的单列 flex 宽度，
+      SHALL NOT 只占半行并在内部产生横向滚动条。配置区 SHALL 使用普通表单气泡，
+      SHALL NOT 渲染表格或表格外框；相邻标量字段 SHALL 保留既有 compact/standard 宽度。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/configuration-surface-tables.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+    supersedes:
+      - ACC-FULL-WIDTH-COMPOSITE-TABLE-001@1
+
+  - id: ACC-FULL-WIDTH-COMPOSITE-TABLE-001
+    version: 1
+    title: 宽复合表格独占表单整行
+    status: superseded
+    superseded_by: ACC-FULL-WIDTH-COMPOSITE-TABLE-001@2
+    statement: >
+      表单参数网格中的宽复合表格，包括 `完整输出映射`，SHALL 独占整行并占满父级表单的可用宽度。
+      该区域 SHALL NOT 继承普通标量字段的单列 flex 宽度，SHALL NOT 只占半行并在内部产生横向滚动条。
+      原生表格宽度 SHALL 与所在表单行一致，列与行保持对齐；相邻标量字段 SHALL 保留既有 compact/standard 宽度。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/workspace.spec.ts --grep "inline nested array and output mapping zh-CN 1440" --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-VARIABLE-MAPPING-COLUMNS-001
+    version: 2
+    title: Plan 变量映射使用每个公式变量一个表单气泡
+    status: proposed
+    statement: >
+      Plan 指标编辑器的变量映射 SHALL 为每个公式变量渲染一个独立、默认展开且可单独收起的表单气泡，
+      气泡内以普通字段标签呈现 `公式变量` 与 `真实变量`，真实变量使用运行字段选择器。
+      变量映射 SHALL NOT 渲染表格、表头、`操作` 列或内置字段锁图标，因为映射行没有删除动作。
+      共享 `EditableFieldList` 的锁图标 SHALL 继续用于确有删除动作但内置行不可删除的列表。
+      在支持的桌面视口中，映射气泡 SHALL 保持可读、无表格或页面级横向溢出；中英文均适用。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/template-variable-bindings.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/configuration-surface-tables.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+    supersedes:
+      - ACC-VARIABLE-MAPPING-COLUMNS-001@1
+
+  - id: ACC-VARIABLE-MAPPING-COLUMNS-001
+    version: 1
+    title: Plan 变量映射使用公式变量与真实变量两列
+    status: superseded
+    superseded_by: ACC-VARIABLE-MAPPING-COLUMNS-001@2
+    statement: >
+      Plan 指标编辑器的变量映射表 SHALL 仅包含 `公式变量` 与 `真实变量` 两个数据列，每个公式变量对应一行，
+      真实变量列使用运行字段选择器。该表 SHALL NOT 显示 `操作` 列或内置字段锁图标，因为映射行没有删除动作。
+      共享 `EditableFieldList` 的锁图标 SHALL 继续用于确有删除动作但内置行不可删除的列表。
+      在支持的桌面视口中，映射表每行 SHALL 保持居中、单行内容，并且 SHALL NOT 产生表格或页面级横向溢出；中英文均适用。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/template-variable-bindings.spec.ts --grep "plan formula keeps" --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-POINTER-TYPING-FOCUS-001
+    version: 1
+    title: 指针聚焦输入后的输入保持无焦点边框
+    status: proposed
+    statement: >
+      指针点击聚焦文本输入、textarea、select 或 contenteditable 后，打字、光标移动、编辑快捷键
+      与 IME 组合输入 SHALL NOT 改变 `data-input-modality`，SHALL NOT 新增 outline、焦点环、
+      光晕或第二层边框，SHALL NOT 改变控件几何或业务状态。
+      `Tab`/`Shift+Tab` SHALL 恢复键盘模态，并在下一个控件显示一个可见焦点指示；再次指针聚焦
+      SHALL 回到无焦点装饰状态。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/input-modality-typing.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-TASK-NAME-PLACEHOLDER-001
+    version: 1
+    title: 定时任务名称不使用示例占位文案
+    status: proposed
+    statement: >
+      定时任务创建与编辑表单中的任务名称输入框 SHALL 仅使用可见字段标签提供命名含义，
+      SHALL NOT 在控件内部渲染示例 placeholder 或替代说明文案。空的新建表单 SHALL 保持
+      可见与可访问名称 `任务名称` / `Task name`，必填校验、保存失败后的草稿保留与
+      pointer/keyboard 焦点行为 SHALL 保持不变；中英文和 `1280x720`、`1440x900`、
+      `1920x1080` 桌面视口均适用。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/task-name-placeholder.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/input-modality-typing.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-FORM-OVERLAY-SCROLL-STABILITY-001
+    version: 1
+    title: 表单非模态浮层不锁定文档滚动
+    status: proposed
+    statement: >
+      表单类非模态浮层（`SlSelect`、`SlComboBox`、`SlDatePicker`、`SlPopover`、
+      `SlHoverCard`、`SlMenu` 以及折叠侧栏 flyout）打开时 SHALL NOT 在 `html` 或
+      `body` 上设置 `overflow: hidden` 或其他滚动锁。固定内联侧栏、品牌头、首个导航项
+      和顶部工具栏在浮层打开、选择与 `Escape` 关闭前后 SHALL 保持同一视口位置与尺寸，
+      文档 `scrollY` 与 `scrollHeight` SHALL 保持不变。业务 `SlDialog`、`SlDrawer` 与
+      `CommandMenu` 仍保持模态。评测计划变量映射 Select 在 `1062x611` 用户复现视口
+      与 `1280x720`、`1440x900`、`1920x1080` 桌面视口均适用，中英文均须验证。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir D:\MyProject\shenlan-ai\shenlan-UI-library\packages\ui exec vitest run src/components/Forms/Select.test.tsx src/components/Forms/ComboBox.test.tsx src/components/Forms/DatePicker.test.tsx
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/sidebar-popover-stability.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-ROUTED-EDITOR-HEADER-ACTIONS-001
+    version: 1
+    title: 路由编辑页页头动作保持单行
+    status: proposed
+    statement: >
+      路由创建、导入和编辑页的页头标题区域与动作组 SHALL 在中英文及 `574px` 至
+      `1920px` 的验证宽度内保持同一水平行；标题区域可以在空间不足时压缩，动作组 SHALL 保持固有宽度。
+      图标动作的 Lucide 图标与本地化标签 SHALL 单行垂直对齐，删除按钮 SHALL NOT 换行或上下堆叠。
+      共享 Button 语义、pointer/keyboard 焦点行为与页面无横向溢出 SHALL 保持不变；
+      该规则只作用于路由资源编辑页页头，SHALL NOT 放宽或删除全局窄屏页头规则。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/routed-editor-header-actions.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-PLAN-EVALUATION-METHOD-ACTIONS-001
+    version: 1
+    title: 评测方法复制动作与删除动作同规格纯图标
+    status: proposed
+    statement: >
+      计划评测方法行的复制动作 SHALL 使用共享 ghost `size="md"` 图标 Button、原生 `iconStart`
+      槽和 14px Lucide Copy 图标，SHALL NOT 渲染可见文字或 `button-label`；可访问名称与 title
+      SHALL 保持“复制评测方法 {index}” / “Duplicate evaluation method {index}”。
+      复制与相邻删除按钮的渲染宽高 SHALL 相差不超过 1px，二者 SHALL 保持单行且页面无横向溢出；
+      复制、删除、焦点与拖拽排序行为 SHALL 保持不变。中英文和 `1280x720`、`1440x900`、
+      `1920x1080` 桌面视口均适用。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/plan-evaluation-method-actions.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-PLAN-METRIC-BUBBLES-001
+    version: 6
+    title: 评测方法指标以独立可折叠气泡表面隔离
+    status: proposed
+    statement: >
+      计划评测方法中的每个指标 SHALL 在展开态与收起态都渲染为独立的圆角气泡表面，使用 `@shenlan/ui`
+      共享 token 的 1px 四边边界、raised surface 与至少 10px 圆角；收起态 SHALL 保留相同的边框、
+      底色与阴影，确保指标始终是独立气泡。相邻指标之间 SHALL 以不小于 15px 的留白分隔，
+      SHALL NOT 依赖页面级横向分隔线。指标标题区 SHALL 使用透明背景且 SHALL NOT 叠加标题阴影或
+      灰色标题带；展开时标题与配置内容之间 SHALL 有一条贯穿气泡内部宽度的 1px 横线，收起时该横线
+      消失。标题区与配置区 SHALL 各自保留至少 16px 横向内边距，配置区保留至少 16px 纵向内边距。
+      启停勾选框 SHALL 位于指标名称左侧，并相对标题区标准内边距左移约 4px，与名称之间保留约 8px 的清晰间隔；指标名称 SHALL 以纯文本单行显示，不得包在按钮、焦点框或额外边框中；其右侧 SHALL 渲染独立 ghost
+      图标 Button（约 32px × 32px、仅含 chevron、无可见文字或 button-label），并通过 ariaLabel 提供
+      “展开/收起 {name}”可访问名称，且不得占据整行标题作为点击区域。收起后 SHALL 只显示启停勾选框、
+      指标名称和图标伸缩按钮，公式、变量映射气泡、帮助气泡与配置内容隐藏，勾选框仍可操作，再次展开
+      恢复原值与焦点行为。指标标题文字 SHALL 保持单行，各气泡左右边缘与宽度 SHALL 对齐；公式、
+      变量映射气泡、启停、试算、焦点与校验行为 SHALL 保持不变。中英文和 `1280x720`、`1440x900`、
+      `1920x1080` 桌面视口 SHALL 无页面横向溢出。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/plan-metric-bubbles.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+    supersedes:
+      - ACC-PLAN-METRIC-BUBBLES-001@5
+
+  - id: ACC-PLAN-METRIC-BUBBLES-001
+    version: 5
+    title: 评测方法指标以独立气泡表面隔离
+    status: superseded
+    superseded_by: ACC-PLAN-METRIC-BUBBLES-001@6
+    statement: >
+      计划评测方法中的每个指标 SHALL 在展开态与收起态都渲染为独立的圆角气泡表面，使用 `@shenlan/ui`
+      共享 token 的 1px 四边边界、raised surface 与至少 10px 圆角；收起态 SHALL 保留相同的边框、
+      底色与阴影，确保指标始终是独立气泡。相邻指标之间 SHALL 以不小于 15px 的留白分隔，
+      SHALL NOT 依赖页面级横向分隔线。指标标题区 SHALL 使用透明背景且 SHALL NOT 叠加标题阴影或
+      灰色标题带；展开时标题与配置内容之间 SHALL 有一条贯穿气泡内部宽度的 1px 横线，收起时该横线
+      消失。标题区与配置区 SHALL 各自保留至少 16px 横向内边距，配置区保留至少 16px 纵向内边距。
+      启停勾选框 SHALL 位于指标名称左侧，并相对标题区标准内边距左移约 4px，与名称之间保留约 8px 的清晰间隔；指标名称 SHALL 以纯文本单行显示，不得包在按钮、焦点框或额外边框中；其右侧 SHALL 渲染独立 ghost
+      图标 Button（约 32px × 32px、仅含 chevron、无可见文字或 button-label），并通过 ariaLabel 提供
+      “展开/收起 {name}”可访问名称，且不得占据整行标题作为点击区域。收起后 SHALL 只显示启停勾选框、
+      指标名称和图标伸缩按钮，公式、变量映射表、帮助气泡与配置内容隐藏，勾选框仍可操作，再次展开
+      恢复原值与焦点行为。指标标题文字 SHALL 保持单行，各气泡左右边缘与宽度 SHALL 对齐；公式、
+      变量映射表、启停、试算、焦点与校验行为 SHALL 保持不变。中英文和 `1280x720`、`1440x900`、
+      `1920x1080` 桌面视口 SHALL 无页面横向溢出。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/plan-metric-bubbles.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-FORM-ROW-ALIGNMENT-001
+    version: 1
+    title: 同一行表单字段共享控件基线
+    status: proposed
+    statement: >
+      同一排可见表单字段 SHALL 共享标签顶部、控件顶部与控件高度，偏差均不得超过 1px；
+      标签换行或中英文文案长度变化 SHALL NOT 将同排控件下移，也不得通过隐藏或截断必要标签
+      文案规避换行。多行 textarea 不参与普通控件高度比较，但控件顶部 SHALL 对齐。该规则适用于
+      Input、Select、ComboBox、NumberField、DatePicker 及等价单行字段控件，并覆盖所有路由、
+      编辑步骤与可见折叠区域。中英文和 `1280x720`、`1440x900`、`1920x1080` 桌面视口均须通过。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/form-row-alignment.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/frontend-design-conformance.spec.ts --project=chromium -g "routed resource editors"
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-EVALUATION-TEMPLATE-METRIC-BUBBLES-001
+    version: 1
+    title: 评测模板指标使用独立可折叠表单气泡
+    status: proposed
+    statement: >
+      Evaluation Template 编辑页的指标配置 SHALL 为每个指标渲染一个独立、默认展开且可单独收起的 `ContentDisclosure` 气泡，
+      SHALL NOT 使用 `SlTable`、表头、表格搜索、筛选、排序、分页、列结构或表格外框。
+      每个气泡 SHALL 保留内联改名、作用域、版本、方向、单位、聚合方式、说明、公式、变量、评测器和高级字段编辑；
+      新增指标 SHALL 自动聚焦新指标，重名 SHALL 被拒绝并保留草稿，高级 JSON SHALL 显示错误并可从错误中恢复，
+      收起后再展开 SHALL 保留草稿值。拖动和键盘排序、删除及保存 payload SHALL 保持正确。
+      中英文及 `1280x720`、`1440x900`、`1920x1080` 桌面视口 SHALL 无页面横向溢出；
+      `data-configuration-item-count` SHALL 与直接子级气泡数量一致。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/template-bubble-evidence.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/configuration-surface-tables.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-TEMPLATE-PARAMETER-FORM-001
+    version: 2
+    title: 方案模板参数定义使用可折叠表单气泡
+    status: proposed
+    statement: >
+      Solution Template 编辑页的“参数定义”区域 SHALL 使用纵向表单气泡列表，每个参数 SHALL 为独立、默认展开且可单独收起的
+      `ContentDisclosure` 气泡，包含名称编辑、拖动排序、类型、说明、必填/高级/默认值标记、默认值和更多约束控件。
+      该区域 SHALL NOT 渲染 `SlTable`、表头、表格搜索、筛选、排序、分页、列结构或表格外框，
+      且 SHALL 只保留一个可见“参数定义”标题。参数内部 object/string-list 默认值编辑器 SHALL 使用递归字段气泡，
+      SHALL NOT 使用 `SlTable`。新增、改名、拖拽排序、删除、必填、高级、默认值、折叠后草稿保留
+      和校验行为 SHALL 保持可用；所有控件 SHALL 复用 `@shenlan/ui` 共享字段、选择、文本域、勾选、
+      数字和按钮组件。中英文及 `1280x720`、`1440x900`、`1920x1080` 桌面视口 SHALL 无页面横向溢出。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/template-bubble-evidence.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+    supersedes:
+      - ACC-TEMPLATE-PARAMETER-FORM-001@1
+
+  - id: ACC-TEMPLATE-PARAMETER-FORM-001
+    version: 1
+    title: 方案模板参数定义使用纵向表单
+    status: superseded
+    superseded_by: ACC-TEMPLATE-PARAMETER-FORM-001@2
+    statement: >
+      Solution Template 编辑页的“参数定义”区域 SHALL 使用纵向表单列表，每个参数 SHALL 为独立表单项，
+      包含名称编辑、拖动排序、类型、说明、必填/高级/默认值标记、默认值和更多约束控件。
+      该区域 SHALL NOT 渲染 `SlTable`、表头、表格搜索、筛选、排序、分页、列结构或表格外框，
+      且 SHALL 只保留一个可见“参数定义”标题。参数内部 object/string-list 默认值编辑器 MAY 继续使用
+      共享 `ConfigurationEditor` 及其原生 `SlTable`。新增、改名、拖拽排序、删除、必填、高级、默认值
+      和校验行为 SHALL 保持可用；所有控件 SHALL 复用 `@shenlan/ui` 共享字段、选择、文本域、勾选、
+      数字和按钮组件。中英文及 `1280x720`、`1440x900`、`1920x1080` 桌面视口 SHALL 无页面横向溢出。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web test
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/workspace.spec.ts --grep "deep solution template parameter editing" --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run typecheck
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+
+  - id: ACC-TASK-CONTRACT-FORM-001
+    version: 1
+    title: Task 数据契约使用可折叠表单气泡
+    status: proposed
+    statement: >
+      Task 创建与编辑页的“数据契约”SHALL 使用输入契约、输出契约、参考输出结构和资源附件结构四个独立可折叠表单气泡；
+      输入契约与输出契约默认展开，参考输出结构和资源附件结构默认收起。每个声明字段 SHALL 对应一个独立可折叠的普通表单气泡，
+      标题行保留拖动、改名、展开和删除，正文提供数据类型、必填、标题、单位、说明、枚举和高级约束。
+      对象、数组和字符串列表 SHALL 递归使用字段气泡，任意深度 SHALL NOT 渲染 `table`、表头、表格搜索、筛选、排序、
+      分页、列结构或表格外框，页面 SHALL NOT 出现 `table table`。编辑单个字段时 SHALL 保留未知 Schema 扩展、
+      额外属性和其他三个契约；高级 JSON 与可视化字段 SHALL 继续同步。中英文及 `1280x720`、`1440x900`、
+      `1920x1080` 桌面视口 SHALL 无页面横向溢出，指针焦点 SHALL NOT 新增装饰，键盘导航 SHALL 保留单一可见焦点。
+    verification:
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/task-contract-form.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/task-contract-form-real.spec.ts --project=chromium
+      - command: D:\Devtools\pnpm\pnpm.cmd --dir apps/web run test
+      - command: D:\Devtools\openspec\openspec.cmd validate sync-latest-sltable-native-search --strict --no-interactive
+    introduced_by: openspec/changes/sync-latest-sltable-native-search
+

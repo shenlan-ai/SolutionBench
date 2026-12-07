@@ -1,0 +1,374 @@
+[
+  {
+    "viewport": {
+      "width": 621,
+      "height": 550
+    },
+    "top": {
+      "actionRect": {
+        "x": 24.828125,
+        "y": 479,
+        "width": 571.34375,
+        "height": 71,
+        "top": 479,
+        "right": 596.171875,
+        "bottom": 550,
+        "left": 24.828125
+      },
+      "actionsPosition": "sticky",
+      "actionsZ": "12",
+      "actionsBackground": "rgb(255, 255, 255)",
+      "triggerRect": {
+        "x": 31.828125,
+        "y": 506.15625,
+        "width": 368,
+        "height": 34,
+        "top": 506.15625,
+        "right": 399.828125,
+        "bottom": 540.15625,
+        "left": 31.828125
+      },
+      "overlapHeight": 34,
+      "hits": [
+        {
+          "x": 139.096875,
+          "y": 523.15625,
+          "insideActions": true
+        },
+        {
+          "x": 224.79843749999998,
+          "y": 523.15625,
+          "insideActions": true
+        },
+        {
+          "x": 310.5,
+          "y": 523.15625,
+          "insideActions": true
+        }
+      ],
+      "sidePadding": 24.84,
+      "tabsTop": 186.3125,
+      "tabsPosition": "sticky",
+      "overflow": 0
+    },
+    "scrolled": {
+      "toolbarTop": 0,
+      "tabsTop": 58,
+      "activeTabs": [
+        "配置"
+      ],
+      "sidePadding": 24.84,
+      "overflow": 0
+    }
+  },
+  {
+    "viewport": {
+      "width": 712,
+      "height": 550
+    },
+    "top": {
+      "actionRect": {
+        "x": 28.46875,
+        "y": 479,
+        "width": 655.0625,
+        "height": 71,
+        "top": 479,
+        "right": 683.53125,
+        "bottom": 550,
+        "left": 28.46875
+      },
+      "actionsPosition": "sticky",
+      "actionsZ": "12",
+      "actionsBackground": "rgb(255, 255, 255)",
+      "triggerRect": {
+        "x": 35.46875,
+        "y": 506.15625,
+        "width": 368,
+        "height": 34,
+        "top": 506.15625,
+        "right": 403.46875,
+        "bottom": 540.15625,
+        "left": 35.46875
+      },
+      "overlapHeight": 34,
+      "hits": [
+        {
+          "x": 159.48125000000002,
+          "y": 523.15625,
+          "insideActions": true
+        },
+        {
+          "x": 257.740625,
+          "y": 523.15625,
+          "insideActions": true
+        },
+        {
+          "x": 356,
+          "y": 523.15625,
+          "insideActions": true
+        }
+      ],
+      "sidePadding": 28.48,
+      "tabsTop": 186.3125,
+      "tabsPosition": "sticky",
+      "overflow": 0
+    },
+    "scrolled": {
+      "toolbarTop": 0,
+      "tabsTop": 58,
+      "activeTabs": [
+        "配置"
+      ],
+      "sidePadding": 28.48,
+      "overflow": 0
+    }
+  },
+  {
+    "viewport": {
+      "width": 860,
+      "height": 550
+    },
+    "top": {
+      "actionRect": {
+        "x": 32,
+        "y": 479,
+        "width": 796,
+        "height": 71,
+        "top": 479,
+        "right": 828,
+        "bottom": 550,
+        "left": 32
+      },
+      "actionsPosition": "sticky",
+      "actionsZ": "12",
+      "actionsBackground": "rgb(255, 255, 255)",
+      "triggerRect": {
+        "x": 39,
+        "y": 506.15625,
+        "width": 368,
+        "height": 34,
+        "top": 506.15625,
+        "right": 407,
+        "bottom": 540.15625,
+        "left": 39
+      },
+      "overlapHeight": 34,
+      "hits": [
+        {
+          "x": 191.20000000000002,
+          "y": 523.15625,
+          "insideActions": true
+        },
+        {
+          "x": 310.59999999999997,
+          "y": 523.15625,
+          "insideActions": true
+        },
+        {
+          "x": 430,
+          "y": 523.15625,
+          "insideActions": true
+        }
+      ],
+      "sidePadding": 32,
+      "tabsTop": 186.3125,
+      "tabsPosition": "sticky",
+      "overflow": 0
+    },
+    "scrolled": {
+      "toolbarTop": 0,
+      "tabsTop": 58,
+      "activeTabs": [
+        "配置"
+      ],
+      "sidePadding": 32,
+      "overflow": 0
+    }
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "top": {
+      "actionRect": {
+        "x": 275.1875,
+        "y": 630.78125,
+        "width": 953.625,
+        "height": 71,
+        "top": 630.78125,
+        "right": 1228.8125,
+        "bottom": 701.78125,
+        "left": 275.1875
+      },
+      "actionsPosition": "sticky",
+      "actionsZ": "12",
+      "actionsBackground": "rgb(255, 255, 255)",
+      "triggerRect": {
+        "x": 939.265625,
+        "y": 402.046875,
+        "width": 280.546875,
+        "height": 34,
+        "top": 402.046875,
+        "right": 1219.8125,
+        "bottom": 436.046875,
+        "left": 939.265625
+      },
+      "overlapHeight": 0,
+      "hits": [
+        {
+          "x": 465.9125,
+          "y": 533.4140625,
+          "insideActions": false
+        },
+        {
+          "x": 608.95625,
+          "y": 533.4140625,
+          "insideActions": false
+        },
+        {
+          "x": 752,
+          "y": 533.4140625,
+          "insideActions": false
+        }
+      ],
+      "sidePadding": 51.2,
+      "tabsTop": 161.75,
+      "tabsPosition": "sticky",
+      "overflow": 0
+    },
+    "scrolled": {
+      "toolbarTop": 0,
+      "tabsTop": 115.75,
+      "activeTabs": [
+        "配置"
+      ],
+      "sidePadding": 51.2,
+      "overflow": 0
+    }
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 900
+    },
+    "top": {
+      "actionRect": {
+        "x": 281.59375,
+        "y": 630.78125,
+        "width": 1100.8125,
+        "height": 71,
+        "top": 630.78125,
+        "right": 1382.40625,
+        "bottom": 701.78125,
+        "left": 281.59375
+      },
+      "actionsPosition": "sticky",
+      "actionsZ": "12",
+      "actionsBackground": "rgb(255, 255, 255)",
+      "triggerRect": {
+        "x": 1043.796875,
+        "y": 402.046875,
+        "width": 329.609375,
+        "height": 34,
+        "top": 402.046875,
+        "right": 1373.40625,
+        "bottom": 436.046875,
+        "left": 1043.796875
+      },
+      "overlapHeight": 0,
+      "hits": [
+        {
+          "x": 501.75625,
+          "y": 533.4140625,
+          "insideActions": false
+        },
+        {
+          "x": 666.878125,
+          "y": 533.4140625,
+          "insideActions": false
+        },
+        {
+          "x": 832,
+          "y": 533.4140625,
+          "insideActions": false
+        }
+      ],
+      "sidePadding": 57.6,
+      "tabsTop": 161.75,
+      "tabsPosition": "sticky",
+      "overflow": 0
+    },
+    "scrolled": {
+      "toolbarTop": 0,
+      "tabsTop": 161.75,
+      "activeTabs": [
+        "配置"
+      ],
+      "sidePadding": 57.6,
+      "overflow": 0
+    }
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "top": {
+      "actionRect": {
+        "x": 412,
+        "y": 630.78125,
+        "width": 1320,
+        "height": 71,
+        "top": 630.78125,
+        "right": 1732,
+        "bottom": 701.78125,
+        "left": 412
+      },
+      "actionsPosition": "sticky",
+      "actionsZ": "12",
+      "actionsBackground": "rgb(255, 255, 255)",
+      "triggerRect": {
+        "x": 1251,
+        "y": 402.046875,
+        "width": 368,
+        "height": 34,
+        "top": 402.046875,
+        "right": 1619,
+        "bottom": 436.046875,
+        "left": 1251
+      },
+      "overlapHeight": 0,
+      "hits": [
+        {
+          "x": 676,
+          "y": 533.4140625,
+          "insideActions": false
+        },
+        {
+          "x": 874,
+          "y": 533.4140625,
+          "insideActions": false
+        },
+        {
+          "x": 1072,
+          "y": 533.4140625,
+          "insideActions": false
+        }
+      ],
+      "sidePadding": 64,
+      "tabsTop": 161.75,
+      "tabsPosition": "sticky",
+      "overflow": 0
+    },
+    "scrolled": {
+      "toolbarTop": 0,
+      "tabsTop": 161.75,
+      "activeTabs": [
+        "配置"
+      ],
+      "sidePadding": 64,
+      "overflow": 0
+    }
+  }
+]

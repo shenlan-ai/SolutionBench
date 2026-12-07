@@ -93,8 +93,49 @@ page_patterns:
   adopted: []
 
 motion:
-  profile: functional
-  tokens: {}
+  profile: fluent
+  intensity: balanced
+  coverage: all_surfaces
+  grammar:
+    - state
+    - causality
+    - spatial_continuity
+    - hierarchy_direction
+    - direct_manipulation
+    - result_settlement
+  tokens:
+    feedback_ms: 120
+    micro_ms: 160
+    overlay_ms: 240
+    page_ms: 300
+    stagger_ms: 32
+    enter_easing: cubic-bezier(0.22, 1, 0.36, 1)
+    move_easing: cubic-bezier(0.2, 0, 0, 1)
+    exit_easing: cubic-bezier(0.4, 0, 1, 1)
+  recipes:
+    page_transition: shared_context_fade_slide
+    shell_navigation: stable_shell_morph
+    overlay: origin_scale_fade
+    list_reorder: flip
+    content_reveal: bounded_stagger
+    loading_to_content: crossfade
+    detail_expand: shared_element
+    overlay_origin: trigger
+    tabs_indicator: continuous_crossfade
+    accordion_expand: measured_layout_continuity
+    panel_expansion: stable_layout_continuity
+    submission: pending_to_result
+    toast: directional_queue
+    number_change: real_value_interpolation
+    drag: direct_manipulation
+  interruption: latest_action_wins
+  reduced_motion: immediate_final_state
+  performance:
+    target_fps: 60
+    max_primary_long_task_ms: 50
+    dropped_frame_budget_pct: 5
+    cls_budget: 0.1
+  surface_overrides: {}
   signature_moments: []
 
 copy:

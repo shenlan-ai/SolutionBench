@@ -32,6 +32,7 @@ AGENTS.md Frontend Surfaces 表是唯一端面来源。验收计划必须把每�
 - 每个页面记录冻结页面原型 ID，并检查与合同版本一致。
 - 每个页面记录整页文字盘点，覆盖正文、次要文字、placeholder、帮助、错误、caption、标签、表头、元数据、空态、Toast、浮层、disabled 和 readonly。
 - 每个实际交互组件族记录 default、hover、focus、pressed、selected、disabled 和 pending 的适用性，并安排前景、有效背景和对比度证据。
+- 每个页面记录适用的 page/shell/overlay/list/detail/loading/submission/direct-manipulation motion recipe，并安排真实播放、时长/easing、打断、reduced motion 和性能证据。
 - 同一 Surface type 不能自动代表另一个 Surface ID。
 - 1440、1024、390px 只能作为 Web 辅助尺寸。
 - 某个受支持端面没有目标环境或无法运行时，整体不能 `passed`。

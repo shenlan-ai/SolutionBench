@@ -5,14 +5,11 @@ import { HelpTooltip } from "../components/help-tooltip";
 import {
   Badge,
   Input,
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
   Textarea
 } from "../components/shenlan-controls";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
+import { SlFileUpload } from "@shenlan/ui";
 import { Download, Plus, Upload } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 
@@ -28,11 +25,13 @@ import { useWorkspaceData } from "../WorkspaceContext";
 import { parameterEditorState, parameterEditorValues, renameManifestParameter, validateManifestParameters } from "../templateParameterEditor";
 import { solutionTemplateParameters } from "../solutionInstanceName";
 import { useResourceEditing } from "../useResourceEditing";
-import {
-  FilePicker,
-  LibrarySelect
-} from "../components/library-controls";
+import { LibrarySelect } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
+import {
+  fileSelectionItems,
+  mergeFileSelection,
+  removeFileSelection
+} from "../lib/file-selection";
 
 import { t, useI18n } from "../i18n";
 import { localizedTemplateValue } from "../labels";
@@ -58,7 +57,7 @@ import {
   HeaderCount,
   PageHeader,
   SelectionActionBar,
-  WorkbenchSection
+  TableCatalog
 } from "../workbench";
 
 const solutionProviders: SolutionProvider[] = ["http", "openai-compatible", "python-code"];
@@ -70,17 +69,13 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
     queryKey: ["solution-templates"],
     queryFn: () => api.solutionTemplates()
   });
-  const [adding, setAdding] = useState(false);
-  const [importing, setImporting] = useState(false);
-  const [selectedTemplate, setSelectedTemplate] = useState<SolutionTemplate>();
   const editor = useResourceEditing(selectedId);
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
   const items = useMemo(() => templates.data?.items ?? [], [templates.data]);
   const routedTemplate = useTemplateDetail("solution-template", selectedId, items, api.solutionTemplate, templates.isLoading);
-  const activeTemplate = selectedTemplate && templateKey(selectedTemplate) === selectedId ? selectedTemplate : routedTemplate.data;
+  const activeTemplate = routedTemplate.data;
   const closeTemplate = () => {
     if (editor.saving) return;
-    setSelectedTemplate(undefined);
     if (selectedId) void navigate({ to: "/solution-templates" });
   };
   const selectedTemplates = items.filter((template) =>
@@ -92,6 +87,36 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
       params: { templateId: templateKey(template) }
     });
   };
+
+  if (selectedId) {
+    if (!activeTemplate) {
+      return <div className="page-stack">
+        <PageHeader title={t("编辑方案模板")} />
+        <ResourceDetailState state={routedTemplate} onClose={closeTemplate} />
+      </div>;
+    }
+    return <ResourceEditorWorkspace
+      key={templateKey(activeTemplate)}
+      title={t("编辑方案模板")}
+      name={localizedTemplateValue(activeTemplate.name, activeTemplate.source, "未提供说明")}
+      version={activeTemplate.version}
+      help={localizedTemplateValue(activeTemplate.description, activeTemplate.source, "这个模板没有提供说明。")}
+      saving={editor.saving}
+      actions={<><Button variant="quiet" onClick={() => downloadTemplates([activeTemplate])}><Download size={15} />{t("导出 JSON")}</Button><DeleteResourceAction resource={{ kind: "solution-templates", id: activeTemplate.id, version: activeTemplate.version }} name={activeTemplate.name} onDeleted={closeTemplate} /></>}
+    >
+      <SolutionTemplateEditor
+        key={templateKey(activeTemplate)}
+        template={activeTemplate}
+        templates={items}
+        onSaving={editor.setSaving}
+        onCancel={closeTemplate}
+        onSaved={template => {
+          if (editor.current.current !== selectedId) return;
+          void navigate({ to: "/solution-templates/$templateId", params: { templateId: templateKey(template) } });
+        }}
+      />
+    </ResourceEditorWorkspace>;
+  }
 
   return (
     <div className="page-stack">
@@ -107,11 +132,11 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
         }
         actions={
           <>
-            <Button variant="quiet" onClick={() => setImporting(true)}>
+            <Button variant="quiet" onClick={() => void navigate({ to: "/solution-templates/import" })}>
               <Upload size={15} />
               {t("导入模板")}
             </Button>
-            <Button variant="primary" onClick={() => setAdding(true)}>
+            <Button variant="primary" onClick={() => void navigate({ to: "/solution-templates/new" })}>
               <Plus size={15} />
               {t("创建模板")}
             </Button>
@@ -119,7 +144,7 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
         }
       />
 
-      <WorkbenchSection title={t("模板目录")}>
+      <TableCatalog label={t("模板目录")}>
         <SelectionActionBar visible={selectedTemplates.length > 0}>
             <span>
               {t("已选择 {count} 项", { count: selectedTemplates.length })}
@@ -144,13 +169,13 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
             {t("模板加载失败：{message}", { message: formatError(templates.error) })}
           </InlineError>
         ) : (
-          <div className="resource-table-shell">
-            <ResourceTable
+          <ResourceTable
               items={items}
               rowKey={templateKey}
               onOpen={openTemplate}
               selectedKeys={selectedKeys}
               onSelectedKeysChange={setSelectedKeys}
+              title={t("模板目录")}
               selectAllLabel={t("选择当前页全部模板")}
               selectRowLabel={(template) =>
                 t("选择模板 {name}", { name: template.name })
@@ -217,84 +242,75 @@ export function SolutionTemplatesPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "parameters",
                   header: t("参数数量"),
-                  align: "right",
                   sortValue: template => solutionTemplateParameters(template.parameters).length,
                   cell: (template) => solutionTemplateParameters(template.parameters).length
                 },
                 {
                   id: "revision",
                   header: t("版本"),
-                  align: "right",
                   sortValue: template => Number(template.version),
                   cell: (template) => `v${template.version}`
                 }
               ]}
-            />
-          </div>
+          />
         )}
-      </WorkbenchSection>
-
-      <Sheet
-        open={Boolean(selectedId)}
-        onOpenChange={(open) => {
-          if (!open) closeTemplate();
-        }}
-      >
-        <SheetContent side="right" className="workbench-sheet" closeDisabled={editor.saving}>
-          <SheetHeader><SheetTitle>{activeTemplate ? t("编辑方案模板") : t("资源详情")}</SheetTitle></SheetHeader>
-          {activeTemplate ? <>
-            <ResourceEditorWorkspace key={templateKey(activeTemplate)} name={localizedTemplateValue(activeTemplate.name, activeTemplate.source, "未提供说明")} version={activeTemplate.version} help={localizedTemplateValue(activeTemplate.description, activeTemplate.source, "这个模板没有提供说明。")} saving={editor.saving}
-              actions={<><Button variant="quiet" onClick={() => downloadTemplates([activeTemplate])}><Download size={15} />{t("导出 JSON")}</Button><DeleteResourceAction resource={{ kind: "solution-templates", id: activeTemplate.id, version: activeTemplate.version }} name={activeTemplate.name} onDeleted={closeTemplate} /></>}>
-              <SolutionTemplateEditor key={templateKey(activeTemplate)} template={activeTemplate} templates={items} onSaving={editor.setSaving} onCancel={closeTemplate} onSaved={template => {
-                if (editor.current.current !== selectedId) return;
-                setSelectedTemplate(template);
-                void navigate({ to: "/solution-templates/$templateId", params: { templateId: templateKey(template) } });
-              }} />
-            </ResourceEditorWorkspace>
-          </> : <ResourceDetailState state={routedTemplate} onClose={closeTemplate} />}
-        </SheetContent>
-      </Sheet>
-
-      <Sheet open={adding} onOpenChange={setAdding}>
-        <SheetContent side="right" className="workbench-sheet">
-          <SheetHeader>
-            <SheetTitle help={t("模板保存 HTTP、OpenAI-compatible 或 Python-code 的内部执行配置。")}>{t("添加 Solution 模板")}</SheetTitle>
-          </SheetHeader>
-          <CreateSolutionTemplateForm
-            onCreated={(template) => {
-              setAdding(false);
-              setSelectedTemplate(template);
-              void navigate({
-                to: "/solution-templates/$templateId",
-                params: { templateId: templateKey(template) }
-              });
-            }}
-          />
-        </SheetContent>
-      </Sheet>
-      <Sheet open={importing} onOpenChange={setImporting}>
-        <SheetContent side="right" className="workbench-sheet">
-          <SheetHeader>
-            <SheetTitle help={t("从 JSON 文件创建模板版本。") }>{t("导入 Solution 模板")}</SheetTitle>
-          </SheetHeader>
-          <ImportSolutionTemplateForm
-            existing={items}
-            onImported={(created) => {
-              setImporting(false);
-              const latest = created.at(-1);
-              setSelectedTemplate(latest);
-              if (latest) {
-                void navigate({
-                  to: "/solution-templates/$templateId",
-                  params: { templateId: templateKey(latest) }
-                });
-              }
-            }}
-          />
-        </SheetContent>
-      </Sheet>
+      </TableCatalog>
     </div>
   );
+}
+
+export function SolutionTemplateCreatePage() {
+  const navigate = useNavigate();
+  const [saving, setSaving] = useState(false);
+  return <ResourceEditorWorkspace
+    title={t("创建方案模板")}
+    name={t("Solution 模板")}
+    help={t("模板保存 HTTP、OpenAI-compatible 或 Python-code 的内部执行配置。")}
+    saving={saving}
+  >
+    <CreateSolutionTemplateForm
+      onPendingChange={setSaving}
+      onCreated={(template) => {
+        void navigate({
+          to: "/solution-templates/$templateId",
+          params: { templateId: templateKey(template) }
+        });
+      }}
+    />
+  </ResourceEditorWorkspace>;
+}
+
+export function SolutionTemplateImportPage() {
+  const navigate = useNavigate();
+  const templates = useQuery({
+    queryKey: ["solution-templates"],
+    queryFn: () => api.solutionTemplates()
+  });
+  const [saving, setSaving] = useState(false);
+  return <ResourceEditorWorkspace
+    title={t("导入 Solution 模板")}
+    name={t("Solution 模板")}
+    help={t("从 JSON 文件创建模板版本。")}
+    saving={saving}
+  >
+    {templates.isLoading
+      ? <LoadingState text={t("正在加载模板")} />
+      : <ImportSolutionTemplateForm
+        existing={templates.data?.items ?? []}
+        onPendingChange={setSaving}
+        onImported={(created) => {
+          const latest = created.at(-1);
+          if (latest) {
+            void navigate({
+              to: "/solution-templates/$templateId",
+              params: { templateId: templateKey(latest) }
+            });
+          } else {
+            void navigate({ to: "/solution-templates" });
+          }
+        }}
+      />}
+  </ResourceEditorWorkspace>;
 }
 
 export function SolutionTemplateDetailPage() {
@@ -325,13 +341,15 @@ function downloadTemplates(templates: SolutionTemplate[]) {
 
 function ImportSolutionTemplateForm({
   existing,
+  onPendingChange,
   onImported
 }: {
   existing: SolutionTemplate[];
+  onPendingChange: (pending: boolean) => void;
   onImported: (templates: SolutionTemplate[]) => void;
 }) {
   const queryClient = useQueryClient();
-  const [filenames, setFilenames] = useState<string[]>([]);
+  const [files, setFiles] = useState<File[]>([]);
   const [definitions, setDefinitions] = useState<SolutionTemplateDefinition[]>([]);
   const [error, setError] = useState("");
   const duplicates = definitions.filter((definition) =>
@@ -351,6 +369,8 @@ function ImportSolutionTemplateForm({
       }
       return created;
     },
+    onMutate: () => onPendingChange(true),
+    onSettled: () => onPendingChange(false),
     onSuccess: async (created) => {
       setError("");
       await queryClient.invalidateQueries({ queryKey: ["solution-templates"] });
@@ -362,7 +382,6 @@ function ImportSolutionTemplateForm({
   async function readFiles(selected: File[]) {
     setDefinitions([]);
     setError("");
-    setFilenames(selected.map((file) => file.name));
     if (selected.length === 0) return;
     if (selected.some((file) => !file.name.toLowerCase().endsWith(".json"))) {
       setError(t("请选择 .json 模板文件"));
@@ -384,21 +403,29 @@ function ImportSolutionTemplateForm({
 
   return (
     <div className="sheet-form editor-form">
-      <FilePicker
+      <SlFileUpload
         label={t("模板 JSON 文件")}
-        hint={t("支持 JSON 对象或数组，可选择多个文件。")}
-        ariaLabel={t("模板 JSON 文件")}
+        description={t("支持 JSON 对象或数组，可选择多个文件。")}
         accept=".json,application/json"
+        maxSize={1024 * 1024}
         multiple
-        selectedNames={filenames}
-        showValue={false}
-        onFilesChange={(files) => void readFiles(files)}
+        value={fileSelectionItems(files, "solution-template")}
+        onSelectFiles={(selected, detail) => {
+          const next = mergeFileSelection(
+            files,
+            selected,
+            detail,
+            "solution-template"
+          );
+          setFiles(next);
+          void readFiles(next);
+        }}
+        onRemoveIntent={(itemId) => {
+          const next = removeFileSelection(files, itemId, "solution-template");
+          setFiles(next);
+          void readFiles(next);
+        }}
       />
-      {filenames.length > 0 ? (
-        <p className="template-manifest-note">
-          {t("已选择：{names}", { names: filenames.join(", ") })}
-        </p>
-      ) : null}
       {definitions.length > 0 ? (
         <div className="template-import-preview">
           <strong>{t("待导入 {count} 个模板版本", { count: definitions.length })}</strong>
@@ -438,14 +465,15 @@ function ImportSolutionTemplateForm({
 }
 
 function CreateSolutionTemplateForm({
+  onPendingChange,
   onCreated
 }: {
+  onPendingChange: (pending: boolean) => void;
   onCreated: (template: SolutionTemplate) => void;
 }) {
   const { tasks } = useWorkspaceData();
   const queryClient = useQueryClient();
   const editorRef = useRef<HTMLDivElement>(null);
-  const [id, setID] = useState("");
   const [name, setName] = useState("");
   const [version, setVersion] = useState("1");
   const [provider, setProvider] = useState<SolutionProvider>("http");
@@ -461,7 +489,6 @@ function CreateSolutionTemplateForm({
       const manifest = { ...parseJSONObject(manifestJSON), name: "{{name}}", provider };
       validateManifestParameters(manifest, values);
       return api.createSolutionTemplate({
-        id,
         name,
         version,
         description,
@@ -469,6 +496,8 @@ function CreateSolutionTemplateForm({
         manifest
       });
     },
+    onMutate: () => onPendingChange(true),
+    onSettled: () => onPendingChange(false),
     onSuccess: async (template) => {
       setError("");
       await queryClient.invalidateQueries({ queryKey: ["solution-templates"] });
@@ -480,9 +509,6 @@ function CreateSolutionTemplateForm({
   return (
     <EditorForm steps={[{ key: "basics", label: t("基本信息") }, { key: "parameters", label: t("模板参数") }, { key: "advanced", label: t("高级设置") }]} disabled={create.isPending} className="sheet-form editor-form" ref={editorRef}>
       <EditorSection name="basics" title={t("基本信息")}><div className="form-grid">
-        <Field label={t("唯一 ID")}>
-          <Input value={id} onChange={(event) => setID(event.target.value)} />
-        </Field>
         <Field label={t("名称")} width="long">
           <Input value={name} onChange={(event) => setName(event.target.value)} />
         </Field>
@@ -534,7 +560,7 @@ function CreateSolutionTemplateForm({
           <EditorFinalAction><Button
           variant="primary"
           pending={create.isPending}
-          disabled={!id.trim() || !name.trim() || create.isPending}
+          disabled={!name.trim() || create.isPending}
           onClick={() => {
             try { validateEditorFields(editorRef.current); create.mutate(); }
             catch (reason) { const message = formatError(reason); setError(editorFieldHasError(editorRef.current, message) ? "" : message); }
@@ -542,7 +568,7 @@ function CreateSolutionTemplateForm({
         >
           <Plus size={15} />
           {t("保存模板")}
-        </Button><HelpTooltip label={t("保存说明")}>{t("发布后同 ID 与 version 不可覆盖。")}</HelpTooltip></EditorFinalAction>
+        </Button><HelpTooltip label={t("保存说明")}>{t("发布后同一版本不可覆盖。")}</HelpTooltip></EditorFinalAction>
       </div>
     </EditorForm>
   );

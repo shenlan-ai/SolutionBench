@@ -1,0 +1,88 @@
+{
+  "language": "en",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "bubbleSnapshot": [
+    {
+      "key": "input_schema",
+      "state": "open",
+      "left": 281.59375,
+      "width": 1100.8125,
+      "top": 383.25,
+      "title": "Input contract"
+    },
+    {
+      "key": "output_schema",
+      "state": "open",
+      "left": 281.59375,
+      "width": 1100.8125,
+      "top": 933.09375,
+      "title": "Output contract"
+    },
+    {
+      "key": "reference_schema",
+      "state": "closed",
+      "left": 281.59375,
+      "width": 1100.8125,
+      "top": 1482.9375,
+      "title": "Reference output schema"
+    },
+    {
+      "key": "asset_schema",
+      "state": "closed",
+      "left": 281.59375,
+      "width": 1100.8125,
+      "top": 1563.9375,
+      "title": "Attachment schema"
+    }
+  ],
+  "contractWidth": 1100.8125,
+  "audit": {
+    "rootCount": 3,
+    "bubbleCount": 16,
+    "roots": [
+      {
+        "classes": "configuration-editor",
+        "kinds": [
+          "configuration-editor"
+        ],
+        "label": "Complete Task data contract",
+        "bubbleCount": 7,
+        "directBubbleCount": 0,
+        "expectedItemCount": null,
+        "requiresItemCount": false,
+        "violations": []
+      },
+      {
+        "classes": "task-contract-editor",
+        "kinds": [
+          "task-contract"
+        ],
+        "label": "task-contract",
+        "bubbleCount": 7,
+        "directBubbleCount": 4,
+        "expectedItemCount": 4,
+        "requiresItemCount": true,
+        "violations": []
+      },
+      {
+        "classes": "editable-field-list task-schema-field-list",
+        "kinds": [
+          "editable-field-list"
+        ],
+        "label": "Complete Task data contract.input_schema.properties",
+        "bubbleCount": 2,
+        "directBubbleCount": 2,
+        "expectedItemCount": 2,
+        "requiresItemCount": true,
+        "violations": []
+      }
+    ],
+    "mismatches": [],
+    "missingCounts": [],
+    "violations": []
+  },
+  "overflow": 0
+}

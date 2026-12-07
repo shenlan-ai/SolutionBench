@@ -1,11 +1,31 @@
-version: 97
-updated_at: "2026-11-13"
+version: 116
+updated_at: "2026-12-01"
 
 links:
-  - criterion: ACC-TABLE-NATIVE-CONTROLS-001@1
-    change: shenlan-table-native-controls
+  - criterion: ACC-TABLE-NATIVE-CONTROLS-001@2
+    change: sync-latest-sltable-native-search
     specs: [frontend-regression-guardrails, web-evaluation-workbench]
     code:
+      - apps/web/src/components/resource-table.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/components/configuration-editor.tsx
+      - apps/web/src/components/template-parameter-editor.tsx
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/components/solution-output-mapping.tsx
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/src/components/resource-table.test.tsx
+      - apps/web/e2e/configuration-surfaces.ts
+      - apps/web/e2e/configuration-surface-tables.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.png
+
+  - criterion: ACC-TABLE-NATIVE-CONTROLS-001@1
+    change: fix-sltable-control-surfaces
+    specs: [frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/src/theme.css
       - apps/web/src/components/resource-table.tsx
       - apps/web/src/components/editable-field-list.tsx
       - apps/web/src/components/editable-list-controls.tsx
@@ -25,12 +45,26 @@ links:
     tests:
       - apps/web/src/components/resource-table.test.tsx
       - apps/web/e2e/table-controls.ts
+      - apps/web/e2e/sltable-control-surfaces.spec.ts
       - apps/web/e2e/table-native-controls-evidence.spec.ts
       - apps/web/e2e/dataset-catalog.spec.ts
       - apps/web/e2e/case-results.spec.ts
       - apps/web/e2e/editable-lists.spec.ts
       - apps/web/e2e/schedules-and-run-sorting.spec.ts
     evidence:
+      - acceptance/evidence/assets/sltable-control-surfaces/component-library-lock.json
+      - acceptance/evidence/assets/sltable-control-surfaces/search-disclosure-performance-20261113.json
+      - acceptance/evidence/assets/sltable-control-surfaces/observations-latest-1280x720.json
+      - acceptance/evidence/assets/sltable-control-surfaces/observations-latest-1440x900.json
+      - acceptance/evidence/assets/sltable-control-surfaces/observations-latest-1920x1080.json
+      - acceptance/evidence/assets/sltable-control-surfaces/latest-default-1280x720.png
+      - acceptance/evidence/assets/sltable-control-surfaces/latest-default-1440x900.png
+      - acceptance/evidence/assets/sltable-control-surfaces/latest-default-1920x1080.png
+      - acceptance/evidence/assets/sltable-control-surfaces/latest-sort-default-1280x720.png
+      - acceptance/evidence/assets/sltable-control-surfaces/latest-sort-hover-1280x720.png
+      - acceptance/evidence/assets/sltable-control-surfaces/latest-search-collapsed-1280x720.png
+      - acceptance/evidence/assets/sltable-control-surfaces/latest-search-expanded-1280x720.png
+      - acceptance/evidence/assets/sltable-control-surfaces/latest-filter-composer-1280x720.png
       - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-native-table-dom-audit.json
       - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-focus-probe.json
       - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-draft-edit-probe.json
@@ -42,6 +76,452 @@ links:
       - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-run-review-draft-1440x900.png
       - acceptance/evidence/assets/shenlan-table-native-controls/independent-attempt-3-20261113/independent-structured-editor-1440x900.png
       - openspec/changes/archive/2026-11-13-shenlan-table-native-controls/verification.md
+      - openspec/changes/archive/2026-11-13-fix-sltable-control-surfaces/verification.md
+
+  - criterion: ACC-TABLE-TITLE-OWNERSHIP-001@2
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/src/components/resource-table.tsx
+      - apps/web/src/components/template-parameter-editor.tsx
+      - apps/web/src/components/editable-field-list.tsx
+    tests:
+      - apps/web/src/components/resource-table.test.tsx
+      - apps/web/e2e/table-catalog-layout.spec.ts
+      - apps/web/e2e/configuration-surface-tables.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.png
+
+  - criterion: ACC-TABLE-TITLE-OWNERSHIP-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/resource-table.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/components/configuration-editor.tsx
+      - apps/web/src/components/solution-output-mapping.tsx
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/components/template-parameter-editor.tsx
+      - apps/web/src/components/resource-editors.tsx
+      - apps/web/src/components/plan-configuration-fields.tsx
+      - apps/web/src/pages/TasksPage.tsx
+      - apps/web/src/pages/SolutionTemplatesPage.tsx
+      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/src/pages/DatasetsPage.tsx
+      - apps/web/src/DecisionEvidence.tsx
+      - apps/web/src/ResultsWorkspace.tsx
+      - apps/web/src/ReviewWorkspace.tsx
+      - apps/web/src/theme.css
+      - docs/development/web-workbench.md
+      - docs/user-guide/editing-resources.md
+    tests:
+      - apps/web/src/components/resource-table.test.tsx
+      - apps/web/src/configurationEditor.test.tsx
+      - apps/web/e2e/table-catalog-layout.spec.ts
+      - apps/web/e2e/template-variable-bindings.spec.ts
+      - apps/web/e2e/structured-object-fields.spec.ts
+      - apps/web/e2e/workspace.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/library-sync-0399e9e/
+
+  - criterion: ACC-TABLE-SINGLE-LINE-ROWS-001@2
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/src/components/resource-table.tsx
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/src/components/resource-table.test.tsx
+      - apps/web/e2e/table-catalog-layout.spec.ts
+      - apps/web/e2e/configuration-surface-tables.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.png
+
+  - criterion: ACC-TABLE-SINGLE-LINE-ROWS-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/theme.css
+      - apps/web/src/components/resource-table.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/components/solution-output-mapping.tsx
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/components/template-parameter-editor.tsx
+      - apps/web/src/pages/TasksPage.tsx
+      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/src/pages/DatasetsPage.tsx
+      - docs/development/web-workbench.md
+      - docs/user-guide/editing-resources.md
+    tests:
+      - apps/web/src/components/resource-table.test.tsx
+      - apps/web/src/configurationEditor.test.tsx
+      - apps/web/e2e/table-catalog-layout.spec.ts
+      - apps/web/e2e/workspace.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/table-single-line-rows/
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/library-sync-0399e9e/
+
+  - criterion: ACC-TABLE-CENTER-ALIGNMENT-001@2
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/src/components/resource-table.tsx
+    tests:
+      - apps/web/src/components/resource-table.test.tsx
+      - apps/web/e2e/table-catalog-layout.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/table-center-alignment/*.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/table-center-alignment/*.png
+
+  - criterion: ACC-TABLE-CENTER-ALIGNMENT-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/resource-table.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/pages/TasksPage.tsx
+      - apps/web/src/pages/DatasetsPage.tsx
+      - apps/web/src/pages/SolutionsPage.tsx
+      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/src/pages/RunsPage.tsx
+      - apps/web/src/pages/SolutionTemplatesPage.tsx
+      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/src/ResultsWorkspace.tsx
+      - apps/web/src/ReviewWorkspace.tsx
+      - apps/web/src/DecisionEvidence.tsx
+    tests:
+      - apps/web/src/components/resource-table.test.tsx
+      - apps/web/e2e/table-catalog-layout.spec.ts
+      - apps/web/e2e/workspace.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/table-center-alignment/
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/table-catalog-layout-zh-CN-1440x900.json
+
+  - criterion: ACC-EDITABLE-TABLE-HEADERS-001@2
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/src/components/resource-table.tsx
+      - apps/web/src/components/editable-field-list.tsx
+    tests:
+      - apps/web/src/components/resource-table.test.tsx
+      - apps/web/e2e/table-catalog-layout.spec.ts
+      - apps/web/e2e/configuration-surface-tables.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.png
+
+  - criterion: ACC-EDITABLE-TABLE-HEADERS-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/components/solution-output-mapping.tsx
+      - apps/web/src/theme.css
+      - apps/web/src/i18n.tsx
+    tests:
+      - apps/web/src/configurationEditor.test.tsx
+      - apps/web/src/components/resource-table.test.tsx
+      - apps/web/e2e/workspace.spec.ts
+      - apps/web/e2e/table-catalog-layout.spec.ts
+      - apps/web/e2e/editable-lists.spec.ts
+      - apps/web/e2e/template-variable-bindings.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/table-header-audit/
+
+  - criterion: ACC-FIXED-INLINE-SIDEBAR-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/e2e/workspace.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/fixed-sidebar/
+
+  - criterion: ACC-FULL-WIDTH-COMPOSITE-TABLE-001@2
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/src/theme.css
+      - apps/web/src/components/solution-output-mapping.tsx
+    tests:
+      - apps/web/e2e/configuration-surface-tables.spec.ts
+      - apps/web/e2e/workspace.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/full-width-output-mapping/*.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/full-width-output-mapping/*.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.json
+
+  - criterion: ACC-FULL-WIDTH-COMPOSITE-TABLE-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/e2e/workspace.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/full-width-output-mapping/
+
+  - criterion: ACC-VARIABLE-MAPPING-COLUMNS-001@2
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/e2e/template-variable-bindings.spec.ts
+      - apps/web/e2e/configuration-surface-tables.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.json
+
+  - criterion: ACC-VARIABLE-MAPPING-COLUMNS-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/theme.css
+      - apps/web/src/i18n.tsx
+    tests:
+      - apps/web/src/components/resource-table.test.tsx
+      - apps/web/e2e/template-variable-bindings.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/variable-mapping-bubbles/
+
+  - criterion: ACC-POINTER-TYPING-FOCUS-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/main.tsx
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/e2e/input-modality-typing.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/input-modality-typing/
+
+  - criterion: ACC-SOLUTION-TEMPLATE-AUTO-ID-001@1
+    change: sync-latest-sltable-native-search
+    specs: [platform-api, frontend-regression-guardrails]
+    code:
+      - packages/contracts/openapi.yaml
+      - packages/core/common/id.go
+      - packages/core/process/service.go
+      - apps/web/src/pages/SolutionTemplatesPage.tsx
+      - apps/web/src/components/resource-editors.tsx
+      - docs/development/web-workbench.md
+      - docs/user-guide/editing-resources.md
+    tests:
+      - packages/core/common/id_test.go
+      - packages/core/process/service_test.go
+      - apps/api/server/solution_template_editor_test.go
+      - apps/web/e2e/fixtures.ts
+      - apps/web/e2e/workspace.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/solution-template-auto-id/
+
+  - criterion: ACC-SNOWFLAKE-IDENTITY-001@1
+    change: sync-latest-sltable-native-search
+    specs: [platform-api, frontend-regression-guardrails]
+    code:
+      - packages/core/common/id.go
+      - packages/core/process/service.go
+      - apps/api/server/resources.go
+      - packages/contracts/openapi.yaml
+      - apps/web/src/generated/contracts.ts
+      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - docs/development/web-workbench.md
+      - docs/development/setup.md
+      - docs/user-guide/editing-resources.md
+    tests:
+      - packages/core/common/id_test.go
+      - packages/core/process/service_test.go
+      - apps/api/server/tasks_test.go
+      - apps/api/server/solution_template_editor_test.go
+      - apps/api/server/templates_test.go
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/evaluation-template-auto-id/evidence.json
+
+  - criterion: ACC-EVALUATION-TEMPLATE-AUTO-ID-001@1
+    change: sync-latest-sltable-native-search
+    specs: [platform-api, frontend-regression-guardrails]
+    code:
+      - packages/core/common/id.go
+      - packages/core/process/service.go
+      - packages/contracts/openapi.yaml
+      - apps/web/src/pages/EvaluationTemplatesPage.tsx
+      - apps/web/src/i18n.tsx
+    tests:
+      - packages/core/process/service_test.go
+      - apps/api/server/templates_test.go
+      - apps/web/src/App.test.tsx
+      - apps/web/e2e/workspace.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/evaluation-template-auto-id/
+
+  - criterion: ACC-SIDEBAR-DENSITY-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/AppShell.tsx
+      - apps/web/e2e/workspace.spec.ts
+    tests:
+      - apps/web/e2e/workspace.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/sidebar-density/evidence.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/sidebar-density/expanded-1440x900.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/sidebar-density/collapsed-1440x900.png
+
+  - criterion: ACC-EDITOR-ACTIVE-STAGE-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/editor-section.tsx
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/e2e/design-rules.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/plan-active-step-1280x720-zh-CN.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/plan-active-step-1440x900-zh-CN.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/plan-active-step-1920x1080-zh-CN.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/plan-active-step-computed.json
+
+  - criterion: ACC-PLAN-FORMULA-LAYOUT-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/components/metric-formula-tryout.tsx
+      - apps/web/src/theme.css
+      - docs/development/web-workbench.md
+      - docs/tutorials/configure-metric-formulas.md
+      - docs/user-guide/editing-resources.md
+      - docs/user-guide/metric-formulas.md
+    tests:
+      - apps/web/e2e/template-variable-bindings.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/formula-inline-action/plan-formula-layout-1280x720-zh-CN.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/formula-inline-action/plan-formula-layout-1440x900-zh-CN.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/formula-inline-action/plan-formula-layout-1920x1080-zh-CN.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/formula-inline-action/plan-formula-layout-computed.json
+
+  - criterion: ACC-STRUCTURED-OBJECT-FIELDS-001@3
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/components/editable-list-controls.tsx
+      - apps/web/src/components/configuration-editor.tsx
+      - apps/web/src/components/template-parameter-editor.tsx
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/src/configurationEditor.test.tsx
+      - apps/web/e2e/structured-object-fields.spec.ts
+      - apps/web/e2e/configuration-surface-tables.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/*-field-bubbles.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/*-field-bubbles.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.json
+
+  - criterion: ACC-STRUCTURED-OBJECT-FIELDS-001@2
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/src/ui.tsx
+      - apps/web/src/components/configuration-editor.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/components/editable-list-controls.tsx
+      - apps/web/src/components/plan-configuration-fields.tsx
+      - apps/web/src/workbench.tsx
+      - apps/web/src/theme.css
+      - docs/development/web-workbench.md
+      - docs/user-guide/editing-resources.md
+    tests:
+      - apps/web/src/ui.test.tsx
+      - apps/web/src/configurationEditor.test.tsx
+      - apps/web/e2e/structured-object-fields.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/response-format-before.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/zh-CN-1280x720-remove-action.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/zh-CN-1440x900-remove-action.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/zh-CN-1920x1080-remove-action.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/en-1280x720-remove-action.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/en-1440x900-remove-action.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/en-1920x1080-remove-action.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/zh-CN-1280x720-direct-fields.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/zh-CN-1280x720-direct-fields.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/zh-CN-1440x900-direct-fields.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/zh-CN-1440x900-direct-fields.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/zh-CN-1920x1080-direct-fields.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/zh-CN-1920x1080-direct-fields.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/en-1280x720-direct-fields.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/en-1280x720-direct-fields.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/en-1440x900-direct-fields.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/en-1440x900-direct-fields.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/en-1920x1080-direct-fields.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/structured-object-fields/en-1920x1080-direct-fields.json
+
+  - criterion: ACC-EVALUATION-TEMPLATE-METRIC-BUBBLES-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/components/content-disclosure.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/e2e/template-bubble-evidence.spec.ts
+      - apps/web/e2e/configuration-surface-tables.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/evaluation-template-metric-bubbles/*.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/evaluation-template-metric-bubbles/*.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.json
+
+  - criterion: ACC-TEMPLATE-PARAMETER-FORM-001@2
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/template-parameter-editor.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/components/editable-list-controls.tsx
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/e2e/template-bubble-evidence.spec.ts
+      - apps/web/e2e/configuration-surface-tables.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/template-parameter-form/*.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/template-parameter-form/*.png
+
+  - criterion: ACC-TEMPLATE-PARAMETER-FORM-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/template-parameter-editor.tsx
+      - apps/web/src/components/editable-list-controls.tsx
+      - apps/web/src/theme.css
+      - docs/development/web-workbench.md
+    tests:
+      - apps/web/src/App.test.tsx
+      - apps/web/e2e/workspace.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/template-parameter-form/zh-CN-1440x900-parameter-form.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/template-parameter-form/zh-CN-1280x720-parameter-form.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/template-parameter-form/zh-CN-1920x1080-parameter-form.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/template-parameter-form/en-1440x900-parameter-form.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/template-parameter-form/en-1920x1080-parameter-form.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/template-parameter-form/parameter-form-dom.json
 
   - criterion: ACC-FRONTEND-CIRCULAR-CONFORMANCE-001@2
     change: frontend-design-conformance-v1
@@ -98,6 +578,34 @@ links:
       - acceptance/evidence/frontend-contract-readiness-v1/semantic-status-1440x900.png
       - acceptance/evidence/frontend-contract-readiness-v1/verification.md
 
+  - criterion: ACC-LIQUID-GLASS-ALERT-001@1
+    change: liquid-glass-alert-notifications-v1
+    specs: [web-evaluation-workbench]
+    code:
+      - apps/web/src/alerts.tsx
+      - apps/web/src/App.tsx
+      - apps/web/src/AppShell.tsx
+      - apps/web/src/pages/OverviewPage.tsx
+      - apps/web/src/pages/PlansPage.tsx
+      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/src/theme.css
+      - apps/web/src/i18n.tsx
+      - docs/development/web-workbench.md
+    tests:
+      - apps/web/src/alerts.test.tsx
+      - apps/web/e2e/alerts.spec.ts
+      - apps/web/e2e/workbench-motion.spec.ts
+    evidence:
+      - openspec/changes/liquid-glass-alert-notifications-v1/verification-plan.md
+      - acceptance/evidence/assets/liquid-glass-alert-notifications-v1/alerts-observations-1440x900.json
+      - acceptance/evidence/assets/liquid-glass-alert-notifications-v1/alerts-keyboard-focus-1440x900.json
+      - acceptance/evidence/assets/liquid-glass-alert-notifications-v1/alerts-keyboard-focus-1440x900.png
+      - acceptance/evidence/assets/liquid-glass-alert-notifications-v1/alerts-expanded-1280x720.png
+      - acceptance/evidence/assets/liquid-glass-alert-notifications-v1/alerts-expanded-1440x900.png
+      - acceptance/evidence/assets/liquid-glass-alert-notifications-v1/alerts-expanded-1920x1080.png
+      - acceptance/evidence/assets/liquid-glass-alert-notifications-v1/alerts-five-expanded-1280x720.png
+      - acceptance/evidence/assets/liquid-glass-alert-notifications-v1/alerts-failure-expanded-1920x1080.png
+
   - criterion: ACC-SHARED-BUTTON-PENDING-001@1
     change: frontend-contract-readiness-v1
     specs: [frontend-regression-guardrails, frontend-visual-system]
@@ -139,6 +647,61 @@ links:
       - apps/web/e2e/schedules-and-run-sorting.spec.ts
     evidence:
       - acceptance/evidence/schedules-and-run-sorting-2026-10-26.md
+
+  - criterion: ACC-WEB-SCHEDULE-MANAGEMENT-001@2
+    change: sync-latest-sltable-native-search
+    specs: [continuous-regression, web-evaluation-workbench, frontend-regression-guardrails]
+    code:
+      - apps/web/src/router.tsx
+      - apps/web/src/AppShell.tsx
+      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/src/components/resource-editor-workspace.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/theme.css
+      - docs/development/web-workbench.md
+    tests:
+      - apps/web/src/scheduleEditing.test.ts
+      - apps/web/e2e/schedules-and-run-sorting.spec.ts
+      - apps/web/e2e/direct-editors.spec.ts
+      - apps/web/e2e/shenlan-ui-regressions.spec.ts
+      - apps/web/e2e/routed-editor.ts
+    evidence:
+      - openspec/changes/sync-latest-sltable-native-search/verification.md
+      - acceptance/evidence/assets/routed-resource-editors/live-stack/zh-CN-1440-task-routed-editor.png
+      - acceptance/evidence/assets/routed-resource-editors/live-stack/en-1440-task-routed-editor.png
+      - acceptance/evidence/assets/routed-resource-editors/editor-table/zh-CN-1440-editor-table.png
+      - acceptance/evidence/assets/routed-resource-editors/editor-table/en-1440-editor-table.png
+      - acceptance/evidence/assets/routed-resource-editors/authoring-routes/zh-CN-1440-schedules-new.png
+      - acceptance/evidence/frontend-design-conformance-v1/logs/editor-geometry-1280x720.json
+
+  - criterion: ACC-WEB-SCHEDULE-MANAGEMENT-001@3
+    change: sync-latest-sltable-native-search
+    specs: [continuous-regression, web-evaluation-workbench, frontend-regression-guardrails]
+    code:
+      - apps/web/src/router.tsx
+      - apps/web/src/AppShell.tsx
+      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/src/components/resource-editor-workspace.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/theme.css
+      - docs/development/web-workbench.md
+    tests:
+      - apps/web/src/scheduleEditing.test.ts
+      - apps/web/e2e/schedules-and-run-sorting.spec.ts
+      - apps/web/e2e/direct-editors.spec.ts
+      - apps/web/e2e/shenlan-ui-regressions.spec.ts
+      - apps/web/e2e/routed-editor.ts
+    evidence:
+      - openspec/changes/sync-latest-sltable-native-search/verification.md
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/schedule-save-return/
+      - acceptance/evidence/assets/routed-resource-editors/live-stack/zh-CN-1440-task-routed-editor.png
+      - acceptance/evidence/assets/routed-resource-editors/live-stack/en-1440-task-routed-editor.png
+      - acceptance/evidence/assets/routed-resource-editors/editor-table/zh-CN-1440-editor-table.png
+      - acceptance/evidence/assets/routed-resource-editors/editor-table/en-1440-editor-table.png
+      - acceptance/evidence/assets/routed-resource-editors/authoring-routes/zh-CN-1440-schedules-new.png
+      - acceptance/evidence/frontend-design-conformance-v1/logs/editor-geometry-1280x720.json
+      - acceptance/evidence/frontend-design-conformance-v1/logs/editor-geometry-1440x900.json
+      - acceptance/evidence/frontend-design-conformance-v1/logs/editor-geometry-1920x1080.json
 
   - criterion: ACC-RUN-PLAN-FILTER-SORT-001@1
     change: plan-schedules-and-run-sorting-v1
@@ -321,6 +884,21 @@ links:
     evidence:
       - acceptance/evidence/gpt-channel-openai-solutions-2026-10-22.md
 
+  - criterion: ACC-CONTENT-DISCLOSURE-001@3
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/content-disclosure.tsx
+      - apps/web/src/components/template-parameter-editor.tsx
+      - apps/web/src/components/metric-calculation-editor.tsx
+    tests:
+      - apps/web/src/components/contentDisclosure.test.tsx
+      - apps/web/e2e/disclosure.spec.ts
+      - apps/web/e2e/template-bubble-evidence.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/template-parameter-form/*.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/evaluation-template-metric-bubbles/*.json
+
   - criterion: ACC-CONTENT-DISCLOSURE-001@2
     change: always-expanded-tables-v1
     specs: [frontend-regression-guardrails]
@@ -342,6 +920,20 @@ links:
       - apps/web/e2e/workspace.spec.ts
     evidence:
       - acceptance/evidence/always-expanded-tables-2026-10-22.md
+
+  - criterion: ACC-METRIC-CONFIG-ACCORDION-001@7
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/components/content-disclosure.tsx
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/e2e/plan-metric-bubbles.spec.ts
+      - apps/web/e2e/template-bubble-evidence.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/metric-bubble-surfaces/*.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/evaluation-template-metric-bubbles/*.json
 
   - criterion: ACC-METRIC-CONFIG-ACCORDION-001@6
     change: always-expanded-tables-v1
@@ -657,19 +1249,22 @@ links:
       - apps/web/e2e/workspace.spec.ts
     evidence:
       - acceptance/evidence/single-formula-metric-editor-2026-10-20.md
-  - criterion: ACC-CONFIG-MODE-001@4
-    change: cohesive-evaluation-editor-v1
+  - criterion: ACC-CONFIG-MODE-001@6
+    change: sync-latest-sltable-native-search
     specs: [web-evaluation-workbench, frontend-regression-guardrails]
     code:
       - apps/web/src/components/configuration-editor.tsx
       - apps/web/src/components/resource-editors.tsx
       - apps/web/src/components/template-parameter-editor.tsx
       - apps/web/src/components/editor-section.tsx
+      - apps/web/src/components/resource-editor-workspace.tsx
       - apps/web/src/workbench.tsx
       - apps/web/src/theme.css
     tests:
       - apps/web/e2e/workspace.spec.ts
+      - apps/web/e2e/frontend-design-conformance.spec.ts
     evidence:
+      - acceptance/evidence/frontend-design-conformance-v1/
       - acceptance/evidence/cohesive-evaluation-editor-2026-10-20.md
       - acceptance/evidence/cohesive-editor-desktop-2026-10-20.jpg
       - acceptance/evidence/cohesive-editor-mobile-2026-10-20.jpg
@@ -2908,3 +3503,113 @@ links:
       - acceptance/evidence/assets/shenlan-ui-migration-v1/shenlan-search-no-match-1440x900-zh-CN.png
       - acceptance/evidence/shenlan-ui-migration-v1/comparison.md
       - openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/verification.md
+
+  - criterion: ACC-TASK-NAME-PLACEHOLDER-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/pages/SchedulesPage.tsx
+      - apps/web/src/i18n.tsx
+    tests:
+      - apps/web/e2e/task-name-placeholder.spec.ts
+      - apps/web/e2e/input-modality-typing.spec.ts
+      - apps/web/e2e/schedules-and-run-sorting.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/task-name-placeholder/
+
+  - criterion: ACC-FORM-OVERLAY-SCROLL-STABILITY-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/library-controls.tsx
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/pages/SchedulesPage.tsx
+      - docs/development/web-workbench.md
+    tests:
+      - apps/web/e2e/sidebar-popover-stability.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/sidebar-popover-stability/
+
+  - criterion: ACC-ROUTED-EDITOR-HEADER-ACTIONS-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/theme.css
+      - docs/development/web-workbench.md
+    tests:
+      - apps/web/e2e/routed-editor-header-actions.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/routed-editor-header-actions/
+
+  - criterion: ACC-PLAN-EVALUATION-METHOD-ACTIONS-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/plan-configuration-fields.tsx
+      - apps/web/src/i18n.tsx
+      - docs/development/web-workbench.md
+    tests:
+      - apps/web/e2e/plan-evaluation-method-actions.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/plan-evaluation-method-actions/
+
+  - criterion: ACC-PLAN-METRIC-BUBBLES-001@6
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails, web-evaluation-workbench]
+    code:
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/components/editable-field-list.tsx
+      - apps/web/src/theme.css
+    tests:
+      - apps/web/e2e/plan-metric-bubbles.spec.ts
+      - apps/web/e2e/template-variable-bindings.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/metric-bubble-surfaces/*.json
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/metric-bubble-surfaces/*.png
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/configuration-surface-tables/*.json
+
+  - criterion: ACC-PLAN-METRIC-BUBBLES-001@5
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/metric-calculation-editor.tsx
+      - apps/web/src/components/content-disclosure.tsx
+      - apps/web/src/theme.css
+      - docs/development/web-workbench.md
+    tests:
+      - apps/web/src/contentDisclosure.test.tsx
+      - apps/web/e2e/plan-metric-bubbles.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/metric-bubble-surfaces/
+
+  - criterion: ACC-FORM-ROW-ALIGNMENT-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/theme.css
+      - apps/web/src/i18n.tsx
+      - docs/development/web-workbench.md
+    tests:
+      - apps/web/e2e/field-alignment.ts
+      - apps/web/e2e/form-row-alignment.spec.ts
+      - apps/web/e2e/frontend-design-conformance.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/form-row-alignment/
+
+  - criterion: ACC-TASK-CONTRACT-FORM-001@1
+    change: sync-latest-sltable-native-search
+    specs: [frontend-regression-guardrails]
+    code:
+      - apps/web/src/components/task-schema-form.tsx
+      - apps/web/src/components/configuration-editor.tsx
+      - apps/web/src/theme.css
+      - apps/web/src/i18n.tsx
+    tests:
+      - apps/web/src/configurationEditor.test.tsx
+      - apps/web/e2e/task-contract-form.spec.ts
+      - apps/web/e2e/task-contract-form-real.spec.ts
+      - apps/web/e2e/configuration-surface-tables.spec.ts
+    evidence:
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/task-contract-form/
+      - acceptance/evidence/assets/sync-latest-sltable-native-search/task-contract-form-real/
+

@@ -1,0 +1,21 @@
+{
+  "baseline": {
+    "backgroundColor": "color(srgb 1 1 1 / 0.76)",
+    "boxShadow": "color(srgb 0.121569 0.360784 0.258824 / 0.18) 0px 0px 0px 1px inset, rgba(23, 23, 23, 0.12) 0px 4px 12px 0px",
+    "color": "rgb(31, 92, 66)",
+    "outlineColor": "rgb(31, 92, 66)",
+    "outlineStyle": "none",
+    "outlineWidth": "0px"
+  },
+  "focused": {
+    "activeSlot": "alert-dismiss",
+    "inputModality": "keyboard",
+    "withinAlertDismiss": true,
+    "backgroundColor": "color(srgb 1 1 1 / 0.76)",
+    "boxShadow": "color(srgb 0.121569 0.360784 0.258824 / 0.18) 0px 0px 0px 1px inset, rgba(23, 23, 23, 0.12) 0px 4px 12px 0px",
+    "color": "rgb(31, 92, 66)",
+    "outlineColor": "rgb(23, 23, 23)",
+    "outlineStyle": "solid",
+    "outlineWidth": "2px"
+  }
+}

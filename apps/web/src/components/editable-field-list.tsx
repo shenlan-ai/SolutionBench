@@ -1,24 +1,40 @@
 /* eslint-disable react-refresh/only-export-components */
+import { SlInlineEdit } from "@shenlan/ui";
 import { LockKeyhole, Trash2 } from "lucide-react";
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type HTMLAttributes } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  type HTMLAttributes
+} from "react";
 import { t } from "../i18n";
 import { Button } from "../ui";
-import { ResourceTable, type ResourceTableColumn } from "./resource-table";
-import { Input } from "./shenlan-controls";
+import { ContentDisclosure } from "./content-disclosure";
 import { ListAddButton, ListDragHandle, useListReorder } from "./editable-list-controls";
 
 export type EditableFieldRow = {
   id: string;
   name: ReactNode;
-  value: ReactNode;
+  nameText?: string;
+  value?: ReactNode;
+  flag?: ReactNode;
   details?: ReactNode;
   edit?: ReactNode;
+  content?: ReactNode;
+  defaultOpen?: boolean;
+  headerMeta?: ReactNode;
+  dataAttributes?: Record<`data-${string}`, string | number | boolean | undefined>;
   removeLabel?: string;
   onRemove?: () => void;
   reorderLabel?: string;
   reorderable?: boolean;
   draft?: boolean;
 };
+
+const EditableFieldDraftContext = createContext(false);
 
 // Form controls own focus and text keys, independently of the surrounding grid.
 const fieldEvents: HTMLAttributes<HTMLDivElement> = {
@@ -27,19 +43,13 @@ const fieldEvents: HTMLAttributes<HTMLDivElement> = {
   onKeyDown: event => { if (event.key !== "Escape") event.stopPropagation(); }
 };
 
-export function EditableFieldList({ label, rows, nameLabel = t("字段名称"), valueLabel = t("值"), className = "", valueColumn = true, editColumn = false, onAdd, addLabel = t("添加字段"), onReorder }: {
-  label: string; rows: EditableFieldRow[]; nameLabel?: string; valueLabel?: string; className?: string; valueColumn?: boolean; editColumn?: boolean;
-  onAdd?: () => void; addLabel?: string; onReorder?: (from: number, to: number) => void;
+export function EditableFieldList({ label, title = label, rows, nameLabel = t("字段名称"), valueLabel = t("值"), flagLabel = t("选项"), detailsLabel = t("详情"), editLabel = t("编辑"), actionLabel = t("操作"), className = "", valueColumn = true, editColumn = false, actionColumn = true, defaultOpen = true, layout = "columns", onAdd, addLabel = t("添加字段"), onReorder }: {
+  label: string; title?: string | null; rows: EditableFieldRow[]; nameLabel?: string; valueLabel?: string; flagLabel?: string; detailsLabel?: string; editLabel?: string; actionLabel?: string; className?: string; valueColumn?: boolean; editColumn?: boolean; actionColumn?: boolean; defaultOpen?: boolean;
+  layout?: "columns" | "stacked"; onAdd?: () => void; addLabel?: string; onReorder?: (from: number, to: number) => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const pendingAdd = useRef<Set<string> | null>(null);
   const [addedRowIDs, setAddedRowIDs] = useState<Set<string>>(() => new Set());
-  useEffect(() => {
-    const element = root.current;
-    const restore = (event: Event) => event.stopPropagation();
-    element?.addEventListener("react-aria-focus-scope-restore", restore, true);
-    return () => element?.removeEventListener("react-aria-focus-scope-restore", restore, true);
-  }, []);
   useEffect(() => {
     const previous = pendingAdd.current;
     if (!previous) return;
@@ -62,86 +72,74 @@ export function EditableFieldList({ label, rows, nameLabel = t("字段名称"), 
     focusAddedRow();
   }
   const reorderEnabled = !!onReorder;
-  const entries = rows.map((row, index) => {
-    const draft = row.draft === true || addedRowIDs.has(row.id);
-    return {
-      id: row.id,
-      index,
-      row,
-      draft,
-      canReorder: reorderEnabled && row.reorderable !== false && !draft
-    };
-  });
-  const columns = useMemo<ResourceTableColumn<(typeof entries)[number]>[]>(() => [{
-    id: "field",
-    header: nameLabel,
-    primary: true,
-    sortValue: entry => reactNodeText(entry.row.name),
-    cell: entry => <div
-      className={[
-        "field-list-cell-content",
-        reorderEnabled ? "has-reorder" : "",
-        valueColumn ? "has-value" : "",
-        editColumn ? "has-edit" : "",
-        entry.row.details ? "has-details" : ""
-      ].filter(Boolean).join(" ")}
-    >
-      <div className="field-list-main-grid">
-        {reorderEnabled ? <div className="field-list-reorder" {...fieldEvents}>
-          {entry.canReorder ? <ListDragHandle index={entry.index} label={entry.row.reorderLabel} /> : null}
-        </div> : null}
-        <div className="field-list-name" {...fieldEvents}>{entry.row.name}</div>
-        {valueColumn ? <div className="field-list-value" {...fieldEvents}>
-          <div className="field-list-value-content">{entry.row.value}</div>
-        </div> : null}
-        {editColumn ? <div className="field-list-edit" {...fieldEvents}>{entry.row.edit}</div> : null}
-        <div className="field-list-delete" {...fieldEvents}>
-          {entry.row.onRemove ? <Button type="button" variant="ghost" className="field-list-remove" aria-label={entry.row.removeLabel ?? t("删除字段")} onClick={entry.row.onRemove}><Trash2 size={14} aria-hidden="true" /></Button> : !entry.draft ? <span className="field-list-lock" aria-label={t("内置字段不可删除")}><LockKeyhole size={14} aria-hidden="true" /></span> : null}
-        </div>
-      </div>
-      {entry.row.details ? <div className="field-list-detail" {...fieldEvents}>{entry.row.details}</div> : null}
-    </div>
-  }], [editColumn, nameLabel, reorderEnabled, valueColumn]);
-  return <div ref={root} data-reorder-root data-field-list-label={label} className={`editable-field-list ${className}`} {...fieldEvents}>
-    <ResourceTable
-      items={entries}
-      columns={columns}
-      rowKey={entry => entry.id}
-      selectAllLabel={label}
-      selectRowLabel={entry => `${nameLabel} ${reactNodeText(entry.row.name)}`}
-      searchText={entry => [
-        reactNodeText(entry.row.name),
-        reactNodeText(entry.row.value),
-        reactNodeText(entry.row.edit)
-      ]}
-      searchPlaceholder={
-        valueColumn
-          ? t("搜索{name}或{value}", { name: nameLabel, value: valueLabel })
-          : t("搜索{name}", { name: nameLabel })
-      }
-      filters={[{
-        id: "state",
-        label: t("字段状态"),
-        options: [
-          { value: "saved", label: t("已保存") },
-          { value: "draft", label: t("草稿") }
-        ],
-        value: entry => entry.draft ? "draft" : "saved"
-      }]}
-      preserveRow={entry => entry.draft}
-      rowEntrance="none"
-      rowClassName={entry => [
-        entry.draft ? "field-list-draft" : "field-list-row",
-        dropIndex === entry.index ? "field-list-drop-target" : ""
-      ].filter(Boolean).join(" ")}
-      rowAttributes={entry => ({
-        "data-key": entry.id,
-        "data-field-list-main-row": true,
-        "data-list-reorder-index": entry.canReorder ? entry.index : undefined
+  return <div ref={root} role="group" aria-label={label} data-configuration-item-count={rows.length} data-reorder-root data-field-list-label={label} className={`editable-field-list ${className}`.trim()} {...fieldEvents}>
+    {title ? <div className="field-list-title">{title}</div> : null}
+    <div className="field-list-bubbles">
+      {rows.map((row, index) => {
+        const pendingRow = pendingAdd.current ? !pendingAdd.current.has(row.id) : false;
+        const draft = row.draft === true || addedRowIDs.has(row.id) || pendingRow;
+        const canReorder = reorderEnabled && row.reorderable !== false && !draft;
+        const rowName = row.nameText?.trim() || reactNodeText(row.name) || `${nameLabel} ${index + 1}`;
+        return <section
+          key={row.id}
+          className={[
+            "field-list-bubble",
+            "editor-config-bubble",
+            draft ? "field-list-draft" : "field-list-row",
+            dropIndex === index ? "field-list-drop-target" : ""
+          ].filter(Boolean).join(" ")}
+          data-key={row.id}
+          data-field-list-main-row
+          data-field-list-name-text={rowName}
+          data-list-reorder-index={canReorder ? index : undefined}
+          {...row.dataAttributes}
+        >
+          <ContentDisclosure
+            defaultOpen={draft || (row.defaultOpen ?? defaultOpen)}
+            headingLevel={4}
+            validate={false}
+            triggerMode="icon"
+            expandLabel={t("展开 {name}", { name: rowName })}
+            collapseLabel={t("收起 {name}", { name: rowName })}
+            leadingActions={reorderEnabled ? <div className="field-list-reorder" {...fieldEvents}>
+              {canReorder ? <ListDragHandle index={index} label={row.reorderLabel ?? t("拖动调整 {name}", { name: rowName })} /> : null}
+            </div> : null}
+            title={<div className="field-list-name" {...fieldEvents} data-field-list-name>
+              <div className="field-list-name-main">
+                <EditableFieldDraftContext.Provider value={draft}>
+                  {row.name}
+                </EditableFieldDraftContext.Provider>
+              </div>
+              {row.headerMeta !== undefined ? <div className="field-list-header-meta">{row.headerMeta}</div> : null}
+            </div>}
+            actions={actionColumn ? <div className="field-list-actions" {...fieldEvents} aria-label={actionLabel}>
+              {row.onRemove ? <Button type="button" variant="ghost" size="md" className="field-list-remove" aria-label={row.removeLabel ?? t("删除字段")} title={row.removeLabel ?? t("删除字段")} onClick={row.onRemove} iconStart={<Trash2 size={14} aria-hidden="true" />} /> : !draft ? <span className="field-list-lock" aria-label={t("内置字段不可删除")}><LockKeyhole size={14} aria-hidden="true" /></span> : null}
+            </div> : null}
+          >
+            <div className={`field-list-body field-list-layout-${layout}`} {...fieldEvents}>
+              {row.content !== undefined ? <div className="field-list-content" data-field-list-content>{row.content}</div> : <>
+                {valueColumn && row.value !== undefined ? <div className="field-list-field" data-field-list-value>
+                  <span className="field-list-field-label">{valueLabel}</span>
+                  <div className="field-list-value-content">{row.value}</div>
+                </div> : null}
+                {row.flag !== undefined ? <div className="field-list-field field-list-flag">
+                  <span className="field-list-field-label">{flagLabel}</span>
+                  <div className="field-list-field-control">{row.flag}</div>
+                </div> : null}
+                {editColumn ? <div className="field-list-field field-list-edit">
+                  <span className="field-list-field-label">{editLabel}</span>
+                  <div className="field-list-field-control">{row.edit ?? null}</div>
+                </div> : null}
+                {row.details !== undefined ? <div className="field-list-field field-list-detail" data-field-list-detail>
+                  <span className="field-list-field-label">{detailsLabel}</span>
+                  <div className="field-list-field-control">{row.details}</div>
+                </div> : null}
+              </>}
+            </div>
+          </ContentDisclosure>
+        </section>;
       })}
-      pageSize={Math.max(1, entries.length)}
-      noResultsContent={t("没有匹配的字段")}
-    />
+    </div>
     {onAdd ? <ListAddButton label={addLabel} onAdd={addRow} /> : null}
   </div>;
 }
@@ -155,47 +153,90 @@ function reactNodeText(node: ReactNode): string {
   }
   return "";
 }
-
-export function InlineFieldName({ value, onCommit, validate, draft = false, label = t("字段名称"), placeholder = t("新字段名称") }: {
+export function InlineFieldName({ value, onCommit, validate, draft = false, hideLabel = false, label = t("字段名称"), placeholder = t("新字段名称") }: {
   value: string; onCommit: (name: string) => void; validate?: (name: string) => string;
-  draft?: boolean; label?: string; placeholder?: string;
+  draft?: boolean; hideLabel?: boolean; label?: string; placeholder?: string;
 }) {
-  const [text, setText] = useState(value);
+  const listDraft = useContext(EditableFieldDraftContext);
+  const rowDraft = draft || listDraft;
   const [error, setError] = useState("");
-  const input = useRef<HTMLInputElement>(null);
-  const errorID = useId();
-  useEffect(() => { setText(value); setError(""); input.current?.setCustomValidity(""); }, [value]);
+  const [editing, setEditing] = useState(rowDraft);
+  const editor = useRef<HTMLDivElement>(null);
+  const canceling = useRef(false);
+  useEffect(() => { setError(""); }, [value]);
   useEffect(() => {
-    const sync = () => input.current?.setCustomValidity(error);
-    sync();
-    const frame = window.requestAnimationFrame(sync);
+    if (rowDraft) setEditing(true);
+  }, [rowDraft]);
+  useEffect(() => {
+    if (editing) canceling.current = false;
+  }, [editing]);
+  useEffect(() => {
+    if (!error || editing) return;
+    const frame = window.requestAnimationFrame(() => setEditing(true));
     return () => window.cancelAnimationFrame(frame);
-  }, [error]);
+  }, [editing, error]);
   function message(next: string) {
     return draft && next === "" ? "" : !next.trim() ? t("字段名不能为空或重复。") : validate?.(next.trim()) ?? "";
   }
-  function commit() {
-    const reason = message(text); input.current?.setCustomValidity(reason); setError(reason);
-    if (reason || (draft && text === "")) return;
-    const next = text.trim(); setText(next);
+  function commit(text: string) {
+    const reason = message(text);
+    setError(reason);
+    if (reason || (draft && text === "")) return false;
+    const next = text.trim();
     if (draft || next !== value) onCommit(next);
+    return true;
   }
-  return <div className="field-list-name-editor">
-    <Input ref={input} aria-label={label} placeholder={placeholder} value={text} aria-invalid={!!error} aria-describedby={error ? errorID : undefined}
-      onChange={event => { const next = event.target.value; const reason = message(next); setText(next); setError(reason); event.target.setCustomValidity(reason); }}
-      onBlur={commit} onKeyDown={event => {
-        if (event.key === "Enter" && !event.nativeEvent.isComposing) {
-          event.preventDefault(); event.stopPropagation();
-          const table = event.currentTarget.closest("table"), key = event.currentTarget.closest("tr")?.dataset.key;
-          commit();
-          requestAnimationFrame(() => {
-            const row = Array.from(table?.tBodies[0]?.rows ?? []).find(row => row.dataset.key === key);
-            row?.querySelector<HTMLInputElement>(".field-list-name input")?.focus();
-          });
-        }
-        if (event.key === "Escape" && text !== value) { event.preventDefault(); event.stopPropagation(); setText(value); setError(""); input.current?.setCustomValidity(""); }
-      }} />
-    {error ? <span id={errorID} className="workbench-field-error">{error}</span> : null}
+  return <div
+    ref={editor}
+    className="field-list-name-editor"
+    onKeyDown={event => {
+      if (event.key === "Escape" && event.defaultPrevented) { canceling.current = true; event.stopPropagation(); }
+    }}
+    onBlur={event => {
+      if (!editing || !(event.target instanceof HTMLInputElement)) return;
+      if (canceling.current) { canceling.current = false; return; }
+      const nextTarget = event.relatedTarget;
+      if (nextTarget instanceof Node && event.currentTarget.contains(nextTarget)) return;
+      if (commit(event.target.value)) {
+        setEditing(false);
+        return;
+      }
+      window.requestAnimationFrame(() => editor.current?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true }));
+    }}
+    onInputCapture={event => {
+      if (!(event.target instanceof HTMLInputElement)) return;
+      const input = event.target;
+      const reason = message(input.value);
+      input.setCustomValidity(reason);
+      if (reason) {
+        input.setAttribute("aria-invalid", "true");
+      } else {
+        input.removeAttribute("aria-invalid");
+        setError("");
+      }
+    }}
+  >
+    <SlInlineEdit
+      className={hideLabel ? "field-list-name-editor-compact" : undefined}
+      label={label}
+      value={value}
+      placeholder={placeholder}
+      // Project validation owns empty and duplicate messages; the library's
+      // required state intercepts before custom validation can run.
+      required={false}
+      error={error || undefined}
+      editing={editing}
+      onEditingChange={setEditing}
+      onSaveIntent={text => {
+        canceling.current = false;
+        if (!commit(text)) setEditing(true);
+      }}
+      onCancelIntent={() => {
+        canceling.current = true;
+        setError("");
+        setEditing(false);
+      }}
+    />
   </div>;
 }
 
@@ -214,3 +255,4 @@ export function useFieldListKeys(count: number) {
     }
   };
 }
+

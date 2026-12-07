@@ -1,10 +1,15 @@
-import { HelpTooltip } from "./components/help-tooltip";
-import { Link, Outlet, useRouterState } from "@tanstack/react-router";
-import { SlIconButton, SlTooltip } from "@shenlan/ui";
+import { Link, Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import {
+  SlDot,
+  SlIconButton,
+  SlSidebar,
+  type SlSidebarItemData
+} from "@shenlan/ui";
 import {
   BarChart3,
   Boxes,
   CalendarClock,
+  ChevronRight,
   Database,
   FileCode2,
   FlaskConical,
@@ -12,18 +17,16 @@ import {
   Languages,
   ListChecks,
   Menu,
-  PanelLeftClose,
-  PanelLeftOpen,
   PlayCircle,
   RefreshCw,
-  X,
   Workflow
 } from "lucide-react";
 import { MotionConfig } from "motion/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-import { Button } from "./ui";
+import { useAlerts } from "./alerts";
 import { restoreDeferredSheetFocus } from "./components/shenlan-controls";
+import { Button } from "./ui";
 import { t, useI18n } from "./i18n";
 import { WorkspaceProvider, useWorkspaceData } from "./WorkspaceContext";
 
@@ -62,10 +65,16 @@ export function AppShell() {
 
 function AppLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const navigate = useNavigate();
   const { workspaceError, workspaceLoading, invalidateWorkspace } = useWorkspaceData();
+  const { notify, dismissByKey } = useAlerts();
   const { language, setLanguage } = useI18n();
   const activePath = activeNavigationPath(pathname);
+  const connectivityAlertActive = useRef(false);
   const [navigationOpen, setNavigationOpen] = useState(false);
+  const [overlayNavigation, setOverlayNavigation] = useState(
+    () => matchesMediaQuery("(max-width: 860px)")
+  );
   const [railCollapsed, setRailCollapsed] = useState(() => {
     try {
       return window.localStorage.getItem("solutionbench.rail-collapsed") === "true";
@@ -74,92 +83,84 @@ function AppLayout() {
     }
   });
 
-  const toggleRail = () => {
-    setRailCollapsed((current) => {
-      const next = !current;
-      try {
-        window.localStorage.setItem("solutionbench.rail-collapsed", String(next));
-      } catch {
-        // Storage is optional; the shell remains usable without it.
-      }
-      return next;
-    });
-  };
-
   useEffect(() => setNavigationOpen(false), [pathname]);
+  useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const media = window.matchMedia("(max-width: 860px)");
+    const update = () => {
+      setOverlayNavigation(media.matches);
+      if (!media.matches) setNavigationOpen(false);
+    };
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
   useEffect(() => restoreDeferredSheetFocus(), [pathname]);
   useEffect(() => {
-    document.title = `${breadcrumb(pathname)} · SolutionBench`;
+    document.title = `${breadcrumbItems(pathname).at(-1)?.label ?? t("工作台")} · SolutionBench`;
   }, [language, pathname]);
+  useEffect(() => {
+    const key = "workspace-connectivity";
+    if (!workspaceError) {
+      if (connectivityAlertActive.current) {
+        connectivityAlertActive.current = false;
+        dismissByKey(key);
+      }
+      return;
+    }
+    if (connectivityAlertActive.current) return;
+
+    connectivityAlertActive.current = true;
+    notify({
+      key,
+      tone: "danger",
+      title: t("平台 API 暂时不可用"),
+      description: t("资源列表可能不完整。请启动本地 API 后刷新页面。")
+    });
+  }, [dismissByKey, notify, workspaceError]);
+
+  const navigationItems = useMemo<SlSidebarItemData[]>(
+    () =>
+      navigation.map((item) => ({
+        id: item.to,
+        label: t(item.label),
+        textValue: t(item.label),
+        icon: item.icon
+      })),
+    [language]
+  );
+  const changeNavigationExpanded = (expanded: boolean) => {
+    if (overlayNavigation) {
+      setNavigationOpen(expanded);
+      return;
+    }
+    setRailCollapsed(!expanded);
+    try {
+      window.localStorage.setItem("solutionbench.rail-collapsed", String(!expanded));
+    } catch {
+      // Storage is optional; the shell remains usable without it.
+    }
+  };
 
   return (
     <>
       <a className="skip-link" href="#main-content">
         {t("跳到主要内容")}
       </a>
-      <div className={railCollapsed ? "app-shell app-shell-collapsed" : "app-shell"}>
-        {navigationOpen ? (
-          <button
-            className="navigation-backdrop"
-            aria-label={t("关闭导航")}
-            onClick={() => setNavigationOpen(false)}
-          />
-        ) : null}
-        <aside className={navigationOpen ? "app-rail app-rail-open" : "app-rail"}>
-        <div className="rail-header">
-          <Link to="/overview" className="brand-lockup" aria-label={t("SolutionBench 总览")}>
-            <span className="brand-glyph"><Workflow size={18} strokeWidth={2.25} /></span>
-            <span>
-              <strong>SolutionBench</strong>
-            </span>
-          </Link>
-          <SlIconButton
-            label={t("关闭导航")}
-            tooltip={t("关闭导航")}
-            size="sm"
-            className="rail-close"
-            onPress={() => setNavigationOpen(false)}
-          >
-            <X size={19} />
-          </SlIconButton>
-          <SlIconButton
-            label={railCollapsed ? t("展开导航") : t("收起导航")}
-            tooltip={railCollapsed ? t("展开导航") : t("收起导航")}
-            size="sm"
-            className="rail-collapse-toggle"
-            aria-expanded={!railCollapsed}
-            onPress={toggleRail}
-          >
-            {railCollapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}
-          </SlIconButton>
-        </div>
-
-        <nav className="app-navigation" aria-label={t("主导航")}>
-          {navigation.map((item) => {
-            const link = (
-              <Link
-                key={item.to}
-                to={item.to}
-                startTransition
-                className={activePath === item.to ? "nav-link nav-link-active" : "nav-link"}
-                aria-label={t(item.label)}
-                aria-current={activePath === item.to ? "page" : undefined}
-                onClick={() => setNavigationOpen(false)}
-              >
-                <span className="nav-link-icon" aria-hidden="true">{item.icon}</span>
-                <span>{t(item.label)}</span>
-              </Link>
-            );
-
-            return railCollapsed && !navigationOpen ? (
-              <SlTooltip key={item.to} content={t(item.label)} placement="right" className="rail-tooltip">
-                {link}
-              </SlTooltip>
-            ) : link;
-          })}
-        </nav>
-
-        </aside>
+      <div className="app-shell">
+        <SlSidebar
+          header="SolutionBench"
+          presentation={overlayNavigation ? "overlay" : "inline"}
+          items={navigationItems}
+          ariaLabel={t("主导航")}
+          expanded={overlayNavigation ? navigationOpen : !railCollapsed}
+          onExpandedChange={changeNavigationExpanded}
+          activeKey={activePath}
+          onNavigate={(key) => {
+            setNavigationOpen(false);
+            void navigate({ to: key as ShellLink });
+          }}
+        />
 
         <div className="app-main">
           <header className="app-toolbar">
@@ -177,13 +178,25 @@ function AppLayout() {
             <span className="brand-glyph"><Workflow size={18} strokeWidth={2.5} /></span>
             <strong>SolutionBench</strong>
           </Link>
-          <div className="toolbar-breadcrumb">
-            <span>{t("本地工作台")}</span>
-            <strong>{breadcrumb(pathname)}</strong>
-          </div>
+          <nav className="toolbar-breadcrumb" aria-label={t("面包屑导航")}>
+            {breadcrumbItems(pathname).map((item, index, items) => (
+              <span className="toolbar-breadcrumb-item" key={`${item.label}:${index}`}>
+                {item.to ? (
+                  <Link to={item.to} activeOptions={{ exact: true }}>{item.label}</Link>
+                ) : (
+                  <strong aria-current={index === items.length - 1 ? "page" : undefined}>{item.label}</strong>
+                )}
+                {index < items.length - 1 ? <ChevronRight size={13} aria-hidden="true" /> : null}
+              </span>
+            ))}
+          </nav>
           <div className="toolbar-actions">
             <span className="connection-copy">
-              <span className={workspaceError ? "status-dot status-dot-error" : "status-dot"} />
+              <SlDot
+                decorative
+                size="sm"
+                tone={workspaceError ? "danger" : workspaceLoading ? "warning" : "success"}
+              />
               {workspaceError
                 ? t("需要检查连接")
                 : workspaceLoading
@@ -206,17 +219,18 @@ function AppLayout() {
           </div>
           </header>
           <main id="main-content" className="workspace" tabIndex={-1}>
-            {workspaceError && pathname !== "/overview" ? (
-              <div className="workspace-notice page-alert" role="alert">
-                <div className="help-heading"><strong>{t("平台 API 暂时不可用")}</strong><HelpTooltip label={t("平台 API 暂时不可用")}>{t("资源列表可能不完整。请启动本地 API 后刷新页面。")}</HelpTooltip></div>
-              </div>
-            ) : null}
             <Outlet />
           </main>
         </div>
       </div>
     </>
   );
+}
+
+function matchesMediaQuery(query: string) {
+  if (typeof window.matchMedia === "function") return window.matchMedia(query).matches;
+  const maxWidth = Number(query.match(/max-width:\s*(\d+)px/)?.[1]);
+  return Number.isFinite(maxWidth) ? window.innerWidth <= maxWidth : false;
 }
 
 function activeNavigationPath(pathname: string): ShellLink {
@@ -231,23 +245,60 @@ function activeNavigationPath(pathname: string): ShellLink {
   return "/overview";
 }
 
-function breadcrumb(pathname: string) {
-  if (pathname === "/overview") return t("资源总览");
-  if (pathname === "/tasks") return t("Task 目录");
-  if (pathname.startsWith("/tasks/")) return t("编辑 Task");
-  if (pathname === "/solution-templates") return t("Solution 模板");
-  if (pathname.startsWith("/solution-templates/")) return t("编辑方案模板");
-  if (pathname === "/evaluation-templates") return t("评测模板");
-  if (pathname.startsWith("/evaluation-templates/")) return t("编辑评测模板");
-  if (pathname === "/datasets") return t("数据集与版本");
-  if (pathname.startsWith("/datasets/")) return t("编辑数据集");
-  if (pathname === "/solutions") return t("Solution 实例");
-  if (pathname.startsWith("/solutions/")) return t("编辑方案");
-  if (pathname === "/plans") return t("BenchmarkPlan");
-  if (pathname.startsWith("/plans/")) return t("编辑评测计划");
-  if (pathname === "/schedules") return t("定时任务");
-  if (pathname.startsWith("/schedules/")) return t("编辑定时任务");
-  if (pathname === "/runs") return t("运行与证据");
-  if (pathname.startsWith("/runs/")) return t("运行详情");
-  return t("工作台");
+type BreadcrumbItem = { label: string; to?: ShellLink };
+
+function breadcrumbItems(pathname: string): BreadcrumbItem[] {
+  if (pathname === "/overview") return [{ label: t("资源总览") }];
+
+  const catalog = catalogBreadcrumb(pathname);
+  if (!catalog) return [{ label: t("工作台") }];
+  if (pathname === catalog.to) return [{ label: t("本地工作台"), to: "/overview" }, { label: catalog.label }];
+
+  const terminal = editorBreadcrumb(pathname, catalog.to);
+  return [
+    { label: t("本地工作台"), to: "/overview" },
+    { label: catalog.label, to: catalog.to },
+    { label: terminal }
+  ];
+}
+
+function catalogBreadcrumb(pathname: string): { label: string; to: ShellLink } | undefined {
+  if (pathname.startsWith("/tasks")) return { label: t("Task 目录"), to: "/tasks" };
+  if (pathname.startsWith("/solution-templates")) return { label: t("Solution 模板"), to: "/solution-templates" };
+  if (pathname.startsWith("/evaluation-templates")) return { label: t("评测模板"), to: "/evaluation-templates" };
+  if (pathname.startsWith("/datasets")) return { label: t("数据集与版本"), to: "/datasets" };
+  if (pathname.startsWith("/solutions")) return { label: t("Solution 实例"), to: "/solutions" };
+  if (pathname.startsWith("/plans")) return { label: t("BenchmarkPlan"), to: "/plans" };
+  if (pathname.startsWith("/schedules")) return { label: t("定时任务"), to: "/schedules" };
+  if (pathname.startsWith("/runs")) return { label: t("运行与证据"), to: "/runs" };
+  return undefined;
+}
+
+function editorBreadcrumb(pathname: string, catalog: ShellLink) {
+  if (pathname.endsWith("/new")) {
+    const labels: Partial<Record<ShellLink, string>> = {
+      "/tasks": t("新建 Task"),
+      "/datasets": t("新建数据集"),
+      "/solutions": t("创建 Solution"),
+      "/plans": t("新建 BenchmarkPlan"),
+      "/schedules": t("新建定时任务"),
+      "/solution-templates": t("创建方案模板"),
+      "/evaluation-templates": t("添加评测模板")
+    };
+    return labels[catalog] ?? t("新建资源");
+  }
+  if (pathname.endsWith("/import")) {
+    return catalog === "/solution-templates" ? t("导入 Solution 模板") : t("导入评测模板");
+  }
+  const labels: Partial<Record<ShellLink, string>> = {
+    "/tasks": t("编辑 Task"),
+    "/datasets": t("编辑数据集"),
+    "/solutions": t("编辑方案"),
+    "/plans": t("编辑评测计划"),
+    "/schedules": t("编辑定时任务"),
+    "/solution-templates": t("编辑方案模板"),
+    "/evaluation-templates": t("编辑评测模板"),
+    "/runs": t("运行详情")
+  };
+  return labels[catalog] ?? t("详情");
 }

@@ -1,0 +1,19 @@
+{
+  "browser": "Chromium",
+  "route": "/evaluation-templates/classification-evaluation@3",
+  "tableCount": 4,
+  "observations": [
+    {
+      "caption": "Metric configuration",
+      "headerAlignments": [
+        "center"
+      ],
+      "cellAlignments": [
+        "center"
+      ],
+      "dataColumns": 1,
+      "dataCells": 11
+    }
+  ],
+  "documentOverflow": 0
+}

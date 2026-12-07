@@ -17,11 +17,16 @@ type ContentDisclosureProps = Omit<
   HTMLAttributes<HTMLDivElement>,
   "title" | "defaultValue" | "dir"
 > & {
+  [key: `data-${string}`]: string | number | boolean | undefined;
   title: ReactNode;
   defaultOpen?: boolean;
   headingLevel?: 3 | 4 | 5 | 6;
   validate?: boolean;
   actions?: ReactNode;
+  leadingActions?: ReactNode;
+  expandLabel?: string;
+  collapseLabel?: string;
+  triggerMode?: "title" | "icon";
 };
 
 export function ContentDisclosure({
@@ -31,6 +36,10 @@ export function ContentDisclosure({
   headingLevel = 4,
   validate = true,
   actions,
+  leadingActions,
+  expandLabel,
+  collapseLabel,
+  triggerMode = "title",
   className = "",
   ...props
 }: ContentDisclosureProps) {
@@ -39,6 +48,23 @@ export function ContentDisclosure({
   const root = useRef<HTMLDivElement>(null);
   const bodyId = useId();
   const Heading = `h${headingLevel}` as "h3" | "h4" | "h5" | "h6";
+  const titleContent = <span className="content-disclosure-title">{title}</span>;
+  const trigger = (iconOnly: boolean) => (
+    <SlButton
+      variant="ghost"
+      size="sm"
+      interaction="press"
+      aria-controls={bodyId}
+      aria-expanded={open}
+      ariaLabel={open ? collapseLabel : expandLabel}
+      onPress={toggle}
+      className={`content-disclosure-trigger${iconOnly ? " content-disclosure-trigger-icon" : ""}`}
+      iconStart={iconOnly ? <ChevronDown aria-hidden="true" className="content-disclosure-chevron" /> : undefined}
+      iconEnd={iconOnly ? undefined : <ChevronDown aria-hidden="true" className="content-disclosure-chevron" />}
+    >
+      {iconOnly ? null : titleContent}
+    </SlButton>
+  );
 
   useEffect(() => {
     const node = root.current;
@@ -69,25 +95,11 @@ export function ContentDisclosure({
       {...props}
     >
       <div className="content-disclosure-heading">
+        {leadingActions}
         <Heading className="content-disclosure-header">
-          <SlButton
-            variant="ghost"
-            size="sm"
-            interaction="press"
-            aria-controls={bodyId}
-            aria-expanded={open}
-            onPress={toggle}
-            className="content-disclosure-trigger"
-            iconEnd={
-              <ChevronDown
-                aria-hidden="true"
-                className="content-disclosure-chevron"
-              />
-            }
-          >
-            <span className="content-disclosure-title">{title}</span>
-          </SlButton>
+          {triggerMode === "icon" ? titleContent : trigger(false)}
         </Heading>
+        {triggerMode === "icon" ? trigger(true) : null}
         {actions}
       </div>
       <div

@@ -1,0 +1,56 @@
+{
+  "sourceWorktree": "D:\\MyProject\\shenlan-ai\\shenlan-UI-library-c21d1bb-clean-20261117",
+  "sourceHead": "c21d1bb1c5af68a70184d127d2a9a00dbd98a52d",
+  "installedPackage": "D:\\MyProject\\shenlan-ai\\SolutionBench\\apps\\web\\node_modules\\@shenlan\\ui\\dist",
+  "sourceStatusNote": "git status lists two generated files because of CRLF normalization, but each worktree hash-object equals its HEAD blob and git diff is empty",
+  "generatedFiles": [
+    {
+      "path": "packages/ui/src/styles/generated-tokens.css",
+      "worktreeBlob": "8467afc0fd85c121809f1efb312ab474363e809c",
+      "headBlob": "8467afc0fd85c121809f1efb312ab474363e809c",
+      "contentIdentical": true
+    },
+    {
+      "path": "packages/ui/src/tokens/generated.ts",
+      "worktreeBlob": "0065687b2adac43d849d52f6b72ef5edefd69515",
+      "headBlob": "0065687b2adac43d849d52f6b72ef5edefd69515",
+      "contentIdentical": true
+    }
+  ],
+  "artifacts": [
+    {
+      "file": "styles.css",
+      "sourceSha256": "9A15EE0C9A055C71A065BC4BE9F869BE423CB85901726C516562CD94E5D44E2B",
+      "installedSha256": "9A15EE0C9A055C71A065BC4BE9F869BE423CB85901726C516562CD94E5D44E2B",
+      "match": true
+    },
+    {
+      "file": "components/Data/Table.js",
+      "sourceSha256": "90651550EC4121483C18471AF290D2D21AA75DADBFB1BA4C2790B2C422086D4B",
+      "installedSha256": "90651550EC4121483C18471AF290D2D21AA75DADBFB1BA4C2790B2C422086D4B",
+      "match": true
+    },
+    {
+      "file": "components/Forms/SearchField.js",
+      "sourceSha256": "7AC448F1539B04507E54DFB0CFE20895D3E8A2677DBDE4810DE894EB4BF8833B",
+      "installedSha256": "7AC448F1539B04507E54DFB0CFE20895D3E8A2677DBDE4810DE894EB4BF8833B",
+      "match": true
+    },
+    {
+      "file": "components/Forms/Field.js",
+      "sourceSha256": "2FAF714BCD35849548882551DD672973E41A24C5D151294C3D7B715FA4DD41FC",
+      "installedSha256": "2FAF714BCD35849548882551DD672973E41A24C5D151294C3D7B715FA4DD41FC",
+      "match": true
+    },
+    {
+      "file": "components/Workflow/FilterBar.js",
+      "sourceSha256": "42071CE8B3C512F4FF25E77DF2C48700D52F49067CB100370D3345E06A4AFFCB",
+      "installedSha256": "42071CE8B3C512F4FF25E77DF2C48700D52F49067CB100370D3345E06A4AFFCB",
+      "match": true
+    }
+  ],
+  "vitePrebundle": {
+    "containsTableSearch": true,
+    "containsRetiredTableSearchForm": false
+  }
+}

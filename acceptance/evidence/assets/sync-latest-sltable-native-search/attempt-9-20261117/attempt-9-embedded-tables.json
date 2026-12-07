@@ -1,0 +1,319 @@
+{
+  "taskContract": {
+    "documentGeometry": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "tableCount": 20,
+    "tables": [
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 6556.421875,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 651,
+        "scroller": {
+          "clientWidth": 649,
+          "scrollWidth": 649
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 1057.15625,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 625,
+        "scroller": {
+          "clientWidth": 623,
+          "scrollWidth": 623
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 152.390625,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 599,
+        "scroller": {
+          "clientWidth": 597,
+          "scrollWidth": 597
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 464.375,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 599,
+        "scroller": {
+          "clientWidth": 597,
+          "scrollWidth": 597
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 196.390625,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 573,
+        "scroller": {
+          "clientWidth": 571,
+          "scrollWidth": 571
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 3248,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 625,
+        "scroller": {
+          "clientWidth": 623,
+          "scrollWidth": 623
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 152.390625,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 599,
+        "scroller": {
+          "clientWidth": 597,
+          "scrollWidth": 597
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 2655.21875,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 599,
+        "scroller": {
+          "clientWidth": 597,
+          "scrollWidth": 597
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 159.421875,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 573,
+        "scroller": {
+          "clientWidth": 571,
+          "scrollWidth": 571
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 265.96875,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 573,
+        "scroller": {
+          "clientWidth": 571,
+          "scrollWidth": 571
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 265.96875,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 573,
+        "scroller": {
+          "clientWidth": 571,
+          "scrollWidth": 571
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 265.96875,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 573,
+        "scroller": {
+          "clientWidth": 571,
+          "scrollWidth": 571
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 265.96875,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 573,
+        "scroller": {
+          "clientWidth": 571,
+          "scrollWidth": 571
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 265.96875,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 573,
+        "scroller": {
+          "clientWidth": 571,
+          "scrollWidth": 571
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 1519.34375,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 625,
+        "scroller": {
+          "clientWidth": 623,
+          "scrollWidth": 623
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 152.390625,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 599,
+        "scroller": {
+          "clientWidth": 597,
+          "scrollWidth": 597
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 926.5625,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 599,
+        "scroller": {
+          "clientWidth": 597,
+          "scrollWidth": 597
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 658.578125,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 573,
+        "scroller": {
+          "clientWidth": 571,
+          "scrollWidth": 571
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 304.390625,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 547,
+        "scroller": {
+          "clientWidth": 545,
+          "scrollWidth": 560
+        }
+      },
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 1,
+        "height": 156.53125,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 1,
+        "toolbarCount": 1,
+        "width": 625,
+        "scroller": {
+          "clientWidth": 623,
+          "scrollWidth": 623
+        }
+      }
+    ],
+    "inlineEdit": {
+      "inputCount": 1,
+      "moduleName": null,
+      "state": "editing"
+    }
+  },
+  "datasetVersions": {
+    "documentGeometry": {
+      "clientWidth": 1440,
+      "scrollWidth": 1440
+    },
+    "tableCount": 1,
+    "tables": [
+      {
+        "checkboxIndicatorCount": 0,
+        "filterTriggerCount": 0,
+        "height": 363.796875,
+        "legacySearchSlotCount": 0,
+        "searchRootCount": 1,
+        "sortCount": 6,
+        "toolbarCount": 1,
+        "width": 685,
+        "scroller": {
+          "clientWidth": 683,
+          "scrollWidth": 768
+        }
+      }
+    ]
+  }
+}

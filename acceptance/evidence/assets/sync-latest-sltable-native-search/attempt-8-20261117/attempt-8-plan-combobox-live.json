@@ -1,0 +1,85 @@
+{
+  "errors": [],
+  "visibleComboInputs": 3,
+  "combos": [
+    {
+      "role": "combobox",
+      "value": "文本分类 · 多字段输出",
+      "placeholder": "请选择",
+      "inputRect": {
+        "x": 760,
+        "y": 460.2418212890625,
+        "width": 241.703125,
+        "height": 22.390625
+      },
+      "surfaceRect": {
+        "x": 730,
+        "y": 453.4449462890625,
+        "width": 317.5,
+        "height": 36
+      },
+      "surfaceStyle": {
+        "border": "1px solid color(srgb 0.817569 0.817569 0.817569)",
+        "radius": "8px",
+        "outline": "rgb(10, 10, 10) none 3px",
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset"
+      }
+    },
+    {
+      "role": "combobox",
+      "value": "LLM 三题情感分类",
+      "placeholder": "请选择",
+      "inputRect": {
+        "x": 1093.5,
+        "y": 460.2418212890625,
+        "width": 241.703125,
+        "height": 22.390625
+      },
+      "surfaceRect": {
+        "x": 1063.5,
+        "y": 453.4449462890625,
+        "width": 317.5,
+        "height": 36
+      },
+      "surfaceStyle": {
+        "border": "1px solid color(srgb 0.817569 0.817569 0.817569)",
+        "radius": "8px",
+        "outline": "rgb(10, 10, 10) none 3px",
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset"
+      }
+    },
+    {
+      "role": "combobox",
+      "value": "v2 · 3 题",
+      "placeholder": "请选择",
+      "inputRect": {
+        "x": 760,
+        "y": 533.7886962890625,
+        "width": 84.203125,
+        "height": 22.390625
+      },
+      "surfaceRect": {
+        "x": 730,
+        "y": 526.9918212890625,
+        "width": 160,
+        "height": 36
+      },
+      "surfaceStyle": {
+        "border": "1px solid color(srgb 0.817569 0.817569 0.817569)",
+        "radius": "8px",
+        "outline": "rgb(10, 10, 10) none 3px",
+        "boxShadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset"
+      }
+    }
+  ],
+  "open": {
+    "listboxes": 1,
+    "options": 3,
+    "active": {
+      "tag": "INPUT",
+      "slot": "combobox-input",
+      "role": "combobox"
+    }
+  },
+  "overflow": 0
+}

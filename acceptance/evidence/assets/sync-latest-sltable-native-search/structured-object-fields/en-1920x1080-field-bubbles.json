@@ -1,0 +1,98 @@
+{
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "evidence": {
+    "surface": "bubble",
+    "bubbleCount": 1,
+    "bubbles": [
+      {
+        "name": "response_format.format",
+        "value": {
+          "x": 428,
+          "y": 582.5,
+          "width": 1288,
+          "height": 68,
+          "top": 582.5,
+          "right": 1716,
+          "bottom": 650.5,
+          "left": 428
+        },
+        "detail": null,
+        "control": {
+          "x": 777.8125,
+          "y": 583.5,
+          "width": 929.1875,
+          "height": 34,
+          "top": 583.5,
+          "right": 1707,
+          "bottom": 617.5,
+          "left": 777.8125
+        }
+      }
+    ],
+    "violations": [],
+    "root": {
+      "x": 412,
+      "y": 514.5,
+      "width": 1320,
+      "height": 192,
+      "top": 514.5,
+      "right": 1732,
+      "bottom": 706.5,
+      "left": 412
+    },
+    "pageOverflow": 0
+  },
+  "removeAction": {
+    "accessibleName": "Remove response_format.format",
+    "title": "Remove response_format.format",
+    "iconOnly": "true",
+    "variant": "ghost",
+    "labelPresent": false,
+    "iconPresent": true,
+    "iconRect": {
+      "x": 1693,
+      "y": 533,
+      "width": 14,
+      "height": 14,
+      "top": 533,
+      "right": 1707,
+      "bottom": 547,
+      "left": 1693
+    },
+    "controlRect": {
+      "x": 1685,
+      "y": 525,
+      "width": 30,
+      "height": 30,
+      "top": 525,
+      "right": 1715,
+      "bottom": 555,
+      "left": 1685
+    },
+    "rootRect": {
+      "x": 1684,
+      "y": 524,
+      "width": 32,
+      "height": 32,
+      "top": 524,
+      "right": 1716,
+      "bottom": 556,
+      "left": 1684
+    },
+    "background": "rgba(0, 0, 0, 0)"
+  },
+  "removeFocus": {
+    "rootBorderWidth": "1px",
+    "rootBorderColor": "oklab(0.796161 0.0000362375 0.0000159592)",
+    "controlOutlineStyle": "none",
+    "controlOutlineWidth": "3px",
+    "controlOutlineOffset": "0px",
+    "focusVisible": "true"
+  },
+  "responseFormat": {
+    "format": true
+  }
+}

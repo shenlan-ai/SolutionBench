@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { mockWorkspace } from "./fixtures";
+import { routedEditor } from "./routed-editor";
 
 for (const destination of ["catalog", "plans", "history"] as const) {
   test(`save and leave saves exactly one revision before continuing ${destination}`, async ({ page }) => {
@@ -15,11 +16,11 @@ for (const destination of ["catalog", "plans", "history"] as const) {
     });
     await page.goto("/tasks");
     await page.getByRole("button", { name: "编辑 文本分类", exact: true }).click();
-    const editor = page.getByRole("dialog").first();
+    const editor = routedEditor(page);
     await editor.getByRole("textbox", { name: "名称", exact: true }).fill("保存并离开后的任务");
-    if (destination === "catalog") await editor.getByRole("button", { name: "关闭", exact: true }).click();
+    if (destination === "catalog") await editor.getByRole("button", { name: "取消", exact: true }).click();
     else if (destination === "history") await page.evaluate(() => history.back());
-    else await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href="/plans"]')?.click());
+    else await page.getByRole("treegrid", { name: "主导航" }).getByRole("row", { name: "评测计划", exact: true }).click();
     const confirmation = page.getByRole("alertdialog", { name: "有未保存的修改", exact: true });
     await confirmation.getByRole("button", { name: "保存并离开", exact: true }).click();
     await expect(confirmation.getByRole("button", { name: "保存并离开", exact: true })).toBeDisabled();
@@ -31,7 +32,8 @@ for (const destination of ["catalog", "plans", "history"] as const) {
     await expect(page).toHaveURL(destination === "plans" ? /\/plans$/ : /\/tasks$/);
     await expect(confirmation).toHaveCount(0);
     expect(saved).toHaveLength(1);
-    expect(saved[0]).toMatchObject({ id: "text-classification-revision", name: "保存并离开后的任务", input_schema: { properties: { text: { type: "string" } } } });
+    expect(saved[0]).toMatchObject({ name: "保存并离开后的任务", input_schema: { properties: { text: { type: "string" } } } });
+    expect(saved[0]).not.toHaveProperty("id");
   });
 }
 
@@ -46,10 +48,10 @@ test("save and leave retains a failed draft and retries successfully in English"
       : route.fulfill({ json: { ...route.request().postDataJSON(), kind: "text-classification" } });
   });
   await page.goto("/tasks/text-classification");
-  const editor = page.getByRole("dialog").first();
+  const editor = routedEditor(page);
   const name = editor.getByRole("textbox", { name: "Name", exact: true });
   await name.fill("Failed task draft");
-  await editor.getByRole("button", { name: "Close", exact: true }).click();
+  await editor.getByRole("button", { name: "Cancel", exact: true }).click();
   const confirmation = page.getByRole("alertdialog", { name: "Unsaved changes", exact: true });
   await confirmation.getByRole("button", { name: "Save and leave", exact: true }).click();
   await expect(confirmation.locator(".inline-error")).toContainText("Task save unavailable");
@@ -65,10 +67,10 @@ test("save and leave validates hidden stages and preserves invalid JSON without 
   const writes: string[] = [];
   page.on("request", request => { if (request.method() === "POST") writes.push(request.url()); });
   await page.goto("/tasks/text-classification");
-  const editor = page.getByRole("dialog").first();
+  const editor = routedEditor(page);
   const name = editor.getByRole("textbox", { name: "名称", exact: true });
   await name.fill("");
-  await editor.getByRole("button", { name: "关闭", exact: true }).click();
+  await editor.getByRole("button", { name: "取消", exact: true }).click();
   const confirmation = page.getByRole("alertdialog", { name: "有未保存的修改", exact: true });
   await confirmation.getByRole("button", { name: "保存并离开", exact: true }).click();
   await expect(confirmation.locator(".inline-error")).toContainText("请填写名称和版本。");
@@ -78,7 +80,7 @@ test("save and leave validates hidden stages and preserves invalid JSON without 
   await editor.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
   const json = editor.locator("textarea.code-editor, .code-editor textarea");
   await json.fill('{ "input_schema":');
-  await editor.getByRole("button", { name: "关闭", exact: true }).click();
+  await editor.getByRole("button", { name: "取消", exact: true }).click();
   await confirmation.getByRole("button", { name: "保存并离开", exact: true }).click();
   await expect(confirmation.locator(".inline-error")).toBeVisible();
   await expect(page).toHaveURL(/\/tasks\/text-classification$/);
@@ -98,13 +100,14 @@ for (const language of ["zh-CN", "en"] as const) {
       const writes: string[] = [];
       page.on("request", request => { if (["POST", "PUT", "DELETE"].includes(request.method())) writes.push(request.url()); });
       await page.goto("/tasks/text-classification");
-      const editor = page.getByRole("dialog").first();
+      const editor = routedEditor(page);
       const name = editor.getByRole("textbox", { name: english ? "Name" : "名称", exact: true });
       const original = await name.inputValue();
       await name.click();
       await page.keyboard.press("End");
       await page.keyboard.type(" draft");
-      await page.keyboard.press("Escape");
+      const cancel = editor.getByRole("button", { name: english ? "Cancel" : "取消", exact: true });
+      await cancel.click();
       const confirmation = page.getByRole("alertdialog", { name: english ? "Unsaved changes" : "有未保存的修改", exact: true });
       const saveAndLeave = confirmation.getByRole("button", { name: english ? "Save and leave" : "保存并离开", exact: true });
       await expect(confirmation).toBeVisible();
@@ -117,21 +120,21 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.keyboard.press("Escape");
       await expect(confirmation).toHaveCount(0);
       await expect(name).toHaveValue(original + " draft");
-      await expect(name).toBeFocused();
+      await expect(cancel).toBeFocused();
 
-      await editor.getByRole("button", { name: english ? "Cancel" : "取消", exact: true }).click();
+      await cancel.click();
       await expect(confirmation).toBeVisible();
       await page.keyboard.press("Escape");
-      await expect(editor.getByRole("button", { name: english ? "Cancel" : "取消", exact: true })).toBeFocused();
+      await expect(cancel).toBeFocused();
       await expect(name).toHaveValue(original + " draft");
       await name.fill(original);
-      await editor.getByRole("button", { name: english ? "Close" : "关闭", exact: true }).click();
+      await cancel.click();
       await expect(page).toHaveURL(/\/tasks$/);
-      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(routedEditor(page)).toHaveCount(0);
 
       await page.getByRole("button", { name: english ? "Edit 文本分类" : "编辑 文本分类", exact: true }).click();
       await name.fill(original + " discarded");
-      await editor.getByRole("button", { name: english ? "Close" : "关闭", exact: true }).click();
+      await cancel.click();
       await confirmation.getByRole("button", { name: english ? "Discard changes" : "放弃修改", exact: true }).click();
       await expect(page).toHaveURL(/\/tasks$/);
       expect(writes).toEqual([]);
@@ -157,11 +160,11 @@ test("history and internal navigation protect a task draft", async ({ page }) =>
 
   await page.getByRole("button", { name: "编辑 文本分类", exact: true }).click();
   await name.fill("站内导航草稿");
-  await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href="/plans"]')?.click());
+  await page.getByRole("treegrid", { name: "主导航" }).getByRole("row", { name: "评测计划", exact: true }).click();
   await expect(confirmation).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(name).toHaveValue("站内导航草稿");
-  await page.evaluate(() => document.querySelector<HTMLAnchorElement>('a[href="/plans"]')?.click());
+  await page.getByRole("treegrid", { name: "主导航" }).getByRole("row", { name: "评测计划", exact: true }).click();
   await confirmation.getByRole("button", { name: "放弃修改" }).click();
   await expect(page).toHaveURL(/\/plans$/);
 });
@@ -169,12 +172,12 @@ test("history and internal navigation protect a task draft", async ({ page }) =>
 test("contract edits and invalid JSON remain protected without losing the stage", async ({ page }) => {
   await mockWorkspace(page, true);
   await page.goto("/tasks/text-classification");
-  const editor = page.getByRole("dialog").first();
+  const editor = routedEditor(page);
   await editor.locator('[data-editor-target="contract"] button').click();
   await editor.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
   const json = editor.locator("textarea.code-editor, .code-editor textarea");
   await json.fill('{ "input_schema":');
-  await editor.getByRole("button", { name: "关闭", exact: true }).click();
+  await editor.getByRole("button", { name: "取消", exact: true }).click();
   const confirmation = page.getByRole("alertdialog", { name: "有未保存的修改", exact: true });
   await page.keyboard.press("Escape");
   await expect(json).toHaveValue('{ "input_schema":');
@@ -188,25 +191,25 @@ test("save failure keeps protection and a successful revision bypasses it", asyn
   await page.route("**/api/v1/tasks", route => {
     if (route.request().method() !== "POST") return route.fallback();
     if (fail) return route.fulfill({ status: 503, json: { error: { message: "Task save unavailable" } } });
-    saved = { ...route.request().postDataJSON(), kind: "text-classification", created_at: "2026-10-23T00:00:00Z" };
+    saved = { ...route.request().postDataJSON(), id: "task-generated", kind: "text-classification", created_at: "2026-10-23T00:00:00Z" };
     return route.fulfill({ json: saved });
   });
-  await page.route("**/api/v1/tasks/text-classification-revision", route => route.fulfill({ json: saved }));
+  await page.route("**/api/v1/tasks/task-generated", route => route.fulfill({ json: saved }));
   await page.goto("/tasks/text-classification");
-  const editor = page.getByRole("dialog").first();
+  const editor = routedEditor(page);
   await editor.getByRole("textbox", { name: "名称", exact: true }).fill("保存后的任务");
   await editor.locator('[data-editor-target="contract"] button').click();
   await editor.getByRole("button", { name: "另存 Task 修订", exact: true }).click();
   await expect(editor.locator(".inline-error")).toContainText("Task save unavailable");
-  await editor.getByRole("button", { name: "关闭", exact: true }).click();
+  await editor.getByRole("button", { name: "取消", exact: true }).click();
   const confirmation = page.getByRole("alertdialog", { name: "有未保存的修改", exact: true });
   await expect(confirmation).toBeVisible();
   await page.keyboard.press("Escape");
   fail = false;
   await editor.getByRole("button", { name: "另存 Task 修订", exact: true }).click();
-  await expect(page).toHaveURL(/\/tasks\/text-classification-revision$/);
+  await expect(page).toHaveURL(/\/tasks\/task-generated$/);
   await expect(confirmation).toHaveCount(0);
-  await editor.getByRole("button", { name: "关闭", exact: true }).click();
+  await editor.getByRole("button", { name: "取消", exact: true }).click();
   await expect(page).toHaveURL(/\/tasks$/);
 });
 
@@ -234,7 +237,7 @@ test("a confirmed successful deletion does not ask to discard the deleted task",
       : { kind: "tasks", resource_id: "text-classification", fingerprint: "preview", deleted_at: "2026-10-23T00:00:00Z" } });
   });
   await page.goto("/tasks/text-classification");
-  const editor = page.getByRole("dialog");
+  const editor = routedEditor(page);
   await editor.getByRole("textbox", { name: "名称", exact: true }).fill("删除前的草稿");
   await editor.getByRole("button", { name: "删除", exact: true }).click();
   await page.getByRole("alertdialog").getByRole("button", { name: "确认删除", exact: true }).click();

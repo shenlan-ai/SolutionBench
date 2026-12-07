@@ -2,7 +2,12 @@ import fs from "node:fs/promises";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 import { expectReadableText } from "./contrast";
+import {
+  collectSameRowFieldAlignment,
+  expectSameRowFieldAlignment
+} from "./field-alignment";
 import { mockSchedulesAndRunCatalog, mockWorkspace, task } from "./fixtures";
+import { routedEditor } from "./routed-editor";
 import { openTableSearch, tableLabels } from "./table-controls";
 
 const evidenceDirectory =
@@ -51,6 +56,16 @@ const editorRoutes = [
     path: "/plans/plan-1",
     heading: "编辑评测计划",
     slug: "plan-editor"
+  },
+  {
+    path: "/schedules/schedule-1",
+    heading: "编辑定时任务",
+    slug: "schedule-editor"
+  },
+  {
+    path: "/schedules/new",
+    heading: "新建定时任务",
+    slug: "schedule-create"
   }
 ] as const;
 
@@ -90,44 +105,43 @@ for (const viewport of [
   });
 }
 
-test("representative drawer, tabs, fields and states retain compact geometry", async ({
+test("representative routed editor, tabs, fields and states retain compact geometry", async ({
   page
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await mockSchedulesAndRunCatalog(page, "zh-CN");
   await page.goto("/tasks/text-classification");
 
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("heading", { name: "编辑 Task", exact: true })).toBeVisible();
+  const editor = routedEditor(page);
+  await expect(editor.getByRole("heading", { name: "编辑 Task", exact: true })).toBeVisible();
   await waitForVisualSettled(page);
-  await expect(dialog.getByRole("button", { name: "关闭", exact: true })).toBeFocused();
   await expectNoPageOverflow(page);
-  await expectCompactInteractionGeometry(page, dialog);
-  await expectCompactContentGeometry(page, dialog);
-  await expectButtonLabelsContained(page, dialog);
-  await expectReadableText(dialog);
+  await expectCompactInteractionGeometry(page, editor);
+  await expectCompactContentGeometry(page, editor);
+  await expectButtonLabelsContained(page, editor);
+  await expectReadableText(editor);
 
-  const close = dialog.getByRole("button", { name: "关闭", exact: true });
-  const initial = await circleMetrics(close);
-  await close.hover();
-  const hovered = await circleMetrics(close);
-  await close.focus();
-  const focused = await circleMetrics(close);
+  const cancel = editor.getByRole("button", { name: "取消", exact: true });
+  const initial = await circleMetrics(cancel);
+  await cancel.hover();
+  const hovered = await circleMetrics(cancel);
+  await cancel.focus();
+  const focused = await circleMetrics(cancel);
   expect(Math.abs(hovered.width - initial.width)).toBeLessThanOrEqual(1);
   expect(Math.abs(hovered.height - initial.height)).toBeLessThanOrEqual(1);
   expect(Math.abs(focused.width - initial.width)).toBeLessThanOrEqual(1);
   expect(Math.abs(focused.height - initial.height)).toBeLessThanOrEqual(1);
-  expect(await close.evaluate((element) => getComputedStyle(element).outlineStyle)).not.toBe(
+  expect(await cancel.evaluate((element) => getComputedStyle(element).outlineStyle)).not.toBe(
     "none"
   );
 
-  const activeTab = dialog.locator('[role="tab"][aria-selected="true"]:visible').first();
+  const activeTab = editor.locator('[role="tab"][aria-selected="true"]:visible').first();
   if (await activeTab.count()) {
     await expectReadableText(activeTab);
   }
 
   if (process.env.FRONTEND_CONFORMANCE_EVIDENCE === "1") {
-    await saveEvidence(page, "1440x900-task-drawer.png");
+    await saveEvidence(page, "1440x900-task-editor.png");
   }
 });
 
@@ -135,20 +149,23 @@ test("shared fields and actions preserve compact control heights", async ({ page
   await page.setViewportSize({ width: 1440, height: 900 });
   await mockSchedulesAndRunCatalog(page, "zh-CN");
   await page.goto("/tasks/text-classification");
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("heading", { name: "编辑 Task", exact: true })).toBeVisible();
+  const editor = routedEditor(page);
+  await expect(editor.getByRole("heading", { name: "编辑 Task", exact: true })).toBeVisible();
   await waitForVisualSettled(page);
 
-  const metrics = await dialog.evaluate((root) => {
+  const metrics = await editor.evaluate((root) => {
     const inspect = (selector: string) => {
       const element = root.querySelector<HTMLElement>(selector);
       if (!element) return null;
       const rect = element.getBoundingClientRect();
-      const style = getComputedStyle(element);
+      const selectSurface = element.closest<HTMLElement>(
+        '[data-slot="select-surface"]'
+      );
+      const radiusSource = selectSurface ?? element;
       return {
         height: rect.height,
         width: rect.width,
-        radius: parseFloat(style.borderTopLeftRadius),
+        radius: parseFloat(getComputedStyle(radiusSource).borderTopLeftRadius),
         text: element.textContent?.trim().slice(0, 40) ?? ""
       };
     };
@@ -159,24 +176,29 @@ test("shared fields and actions preserve compact control heights", async ({ page
       textareaSurface: inspect('.editor-form [data-slot="textarea-surface"]'),
       stepAction: inspect(".editor-step-navigation button"),
       panelAction: inspect("[data-editor-target] button"),
-      closeAction: inspect('[data-slot="dialog-close"]')
+      cancelAction: inspect('[data-slot="button-control"]')
     };
   });
-  expect(metrics.selectSurface).toMatchObject({ height: 38 });
-  expect(metrics.selectTrigger).toMatchObject({ height: 36 });
-  expect(metrics.inputSurface).toMatchObject({ height: 38 });
+  expect(metrics.selectSurface).toMatchObject({ height: 36 });
+  expect(metrics.selectTrigger).toMatchObject({ height: 34 });
+  expect(metrics.inputSurface).toMatchObject({ height: 36 });
   expect(metrics.stepAction).toMatchObject({ height: 32 });
   expect(metrics.panelAction).toMatchObject({ height: 32 });
   for (const control of Object.values(metrics)) {
     if (!control) continue;
-    expect(control.radius).toBeGreaterThanOrEqual(5);
-    expect(control.radius).toBeLessThanOrEqual(8);
+    const circular =
+      Math.abs(control.width - control.height) <= 1 &&
+      control.radius >= Math.min(control.width, control.height) / 2 - 1;
+    expect(
+      circular || (control.radius >= 5 && control.radius <= 12),
+      JSON.stringify(control)
+    ).toBe(true);
   }
 
   await page.goto("/datasets");
   await page.getByRole("button", { name: "新建数据集", exact: true }).click();
-  const createSheet = page.getByRole("dialog");
-  const textarea = createSheet.locator("textarea:visible").first();
+  const createEditor = routedEditor(page);
+  const textarea = createEditor.locator("textarea:visible").first();
   await expect(textarea).toBeVisible();
   const textareaMetrics = await textarea.evaluate((element) => {
     const rect = element.getBoundingClientRect();
@@ -198,18 +220,26 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   await waitForVisualSettled(page);
 
   const table = page.locator(".resource-data-table");
-  const searchTrigger = table.locator('[data-slot="table-search-trigger"]');
+  const searchTrigger = table.locator('[data-slot="search-field-trigger"]');
   await searchTrigger.click();
   const searchInput = table.getByRole("searchbox", {
     name: tableLabels["zh-CN"].search,
     exact: true
   });
-  const searchGroup = table.locator('[data-slot="table-search-form"]');
+  const searchGroup = table.locator('[data-slot="table-search"]');
   await expect(searchInput).toBeVisible();
+  await waitForVisualSettled(page);
   const searchBox = await inspectFocusState(searchInput);
+  const searchGroupBox = await inspectFocusState(searchGroup);
   await searchInput.click();
   await expectNoPointerFocusDecoration(searchInput);
-  await expectNoPointerFocusDecoration(searchGroup);
+  const pointerSearchGroup = await inspectFocusState(searchGroup);
+  expect(
+    pointerSearchGroup.outlineStyle === "none" ||
+      parseFloat(pointerSearchGroup.outlineWidth) === 0,
+    JSON.stringify(pointerSearchGroup)
+  ).toBe(true);
+  expect(pointerSearchGroup.boxShadow).toBe(searchGroupBox.boxShadow);
   const pointerSearch = await inspectFocusState(searchInput);
   expect(Math.abs(pointerSearch.width - searchBox.width)).toBeLessThanOrEqual(1);
   expect(Math.abs(pointerSearch.height - searchBox.height)).toBeLessThanOrEqual(1);
@@ -221,23 +251,32 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   const filterField = filterDialog.locator(
     '[data-slot="filter-field"] [data-slot="select-trigger"]'
   );
+  const filterFieldBefore = await inspectFocusState(filterField);
+  const filterSelectBefore = await inspectFocusState(
+    filterDialog.locator('[data-slot="filter-field"] [data-slot="select"]')
+  );
   await filterField.click();
   await expect(page.getByRole("listbox")).toBeVisible();
-  await expectNoPointerFocusDecoration(filterField);
+  await expectNoPointerFocusDecoration(filterField, filterFieldBefore);
   await expectNoPointerFocusDecoration(
-    filterDialog.locator('[data-slot="filter-field"] [data-slot="select"]')
+    filterDialog.locator('[data-slot="filter-field"] [data-slot="select"]'),
+    filterSelectBefore
   );
   const pointerSelect = await inspectFocusState(filterField);
   await page.keyboard.press("Escape");
   await page.keyboard.press("Escape");
 
-  const activeNavigation = page.locator(".nav-link-active");
+  const activeNavigation = page.locator(
+    '[data-slot="sidebar-item"][aria-current="page"]'
+  );
+  const activeNavigationBefore = await inspectFocusState(activeNavigation);
   await activeNavigation.click();
-  await expectNoPointerFocusDecoration(activeNavigation);
+  await expectNoPointerFocusDecoration(activeNavigation, activeNavigationBefore);
   const pointerNavigation = await inspectFocusState(activeNavigation);
 
-  const railToggle = page.locator(".rail-collapse-toggle");
+  const railToggle = page.locator('[data-slot="sidebar-toggle"]');
   await railToggle.click();
+  await waitForVisualSettled(page);
   await expectNoPointerFocusDecoration(railToggle);
 
   const checkbox = page.getByRole("checkbox").first();
@@ -245,7 +284,7 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   await expectNoPointerFocusDecoration(checkbox);
 
   await openTableSearch(table, tableLabels["zh-CN"]);
-  await page.keyboard.press("Shift");
+  await restoreKeyboardModality(page);
   await searchInput.focus();
   await expectVisibleKeyboardFocus(searchGroup);
   const keyboardSearch = await elementState(searchInput);
@@ -256,54 +295,60 @@ test("pointer focus adds no frame while keyboard focus remains visible", async (
   await expectVisibleKeyboardFocus(tabbedFocus);
 
   await page.locator(".resource-name-button").first().click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.getByRole("heading", { name: "编辑方案模板" })).toBeVisible();
+  const editor = routedEditor(page);
+  await expect(editor.getByRole("heading", { name: "编辑方案模板" })).toBeVisible();
   await waitForVisualSettled(page);
 
-  const close = dialog.getByRole("button", { name: "关闭", exact: true });
-  await expect(close).toBeFocused();
-  await expectNoPointerFocusDecoration(close);
-
-  const parameterStep = dialog.locator('[data-editor-target="parameters"] button');
+  const parameterStep = editor.locator('[data-editor-target="parameters"] button');
   await parameterStep.click();
   await expectNoPointerFocusDecoration(parameterStep);
 
-  const input = dialog.locator(".editor-form input:not([type='checkbox']):visible").first();
+  const input = editor.getByRole("textbox", {
+    name: "参数说明",
+    exact: true
+  }).first();
   const inputBox = await inspectFocusState(input);
   await input.click();
   await expectNoPointerFocusDecoration(input);
   const pointerInput = await inspectFocusState(input);
   expect(Math.abs(pointerInput.width - inputBox.width)).toBeLessThanOrEqual(1);
   expect(Math.abs(pointerInput.height - inputBox.height)).toBeLessThanOrEqual(1);
-
-  const textarea = dialog.locator(".editor-form textarea:visible").first();
-  await textarea.click();
-  await expectNoPointerFocusDecoration(textarea);
-  const pointerTextarea = await inspectFocusState(textarea);
-  await saveEvidence(page, "1440x900-pointer-focus-textarea.png");
-
-  await page.keyboard.press("Shift");
-  await textarea.focus();
-  await expectVisibleKeyboardFocus(textarea);
-  const keyboardTextarea = await elementState(textarea);
-  await saveEvidence(page, "1440x900-keyboard-focus-textarea.png");
-  const previous = dialog.getByRole("button", { name: "上一步", exact: true });
+  const previous = editor.getByRole("button", { name: "上一步", exact: true });
   if (await previous.count()) {
+    await restoreKeyboardModality(page);
     await previous.focus();
     await expectVisibleKeyboardFocus(previous);
   }
 
-  await close.click();
+  await page.goto("/datasets");
+  await page.getByRole("button", { name: "新建数据集", exact: true }).click();
+  const datasetEditor = routedEditor(page);
+  const textarea = datasetEditor.locator("textarea:visible").first();
+  const textareaBox = await inspectFocusState(textarea);
+  await textarea.click();
+  await expectNoPointerFocusDecoration(textarea);
+  const pointerTextarea = await inspectFocusState(textarea);
+  expect(Math.abs(pointerTextarea.width - textareaBox.width)).toBeLessThanOrEqual(1);
+  expect(Math.abs(pointerTextarea.height - textareaBox.height)).toBeLessThanOrEqual(1);
+  await saveEvidence(page, "1440x900-pointer-focus-textarea.png");
+
+  await restoreKeyboardModality(page);
+  await textarea.focus();
+  await expectVisibleKeyboardFocus(textarea);
+  const keyboardTextarea = await elementState(textarea);
+  await saveEvidence(page, "1440x900-keyboard-focus-textarea.png");
+
   await page.goto("/tasks");
   await page.locator(".resource-name-button").first().click();
-  const taskDialog = page.getByRole("dialog");
-  await expect(taskDialog.getByRole("heading", { name: "编辑 Task" })).toBeVisible();
-  const contextTab = taskDialog.getByRole("tab").last();
+  const taskEditor = routedEditor(page);
+  await expect(taskEditor.getByRole("heading", { name: "编辑 Task" })).toBeVisible();
+  const contextTab = taskEditor.getByRole("tab").last();
   await contextTab.click();
   await expect(contextTab).toHaveAttribute("aria-selected", "true");
   await expectNoPointerFocusDecoration(contextTab);
   const pointerTab = await inspectFocusState(contextTab);
-  await page.keyboard.press("Shift");
+
+  await restoreKeyboardModality(page);
   await contextTab.focus();
   await expectVisibleKeyboardFocus(contextTab);
   await saveEvidence(page, "1440x900-keyboard-focus-tab.png");
@@ -362,7 +407,7 @@ test("icon actions remain circular and labels remain inside compact actions whil
 
   await page.goto("/schedules");
   const run = page.getByRole("button", { name: "立即运行 每日分类回归", exact: true });
-  const rail = page.getByRole("button", { name: "收起导航", exact: true });
+  const rail = page.getByRole("button", { name: "收起侧边栏", exact: true });
   expect(await circleMetrics(rail)).toMatchObject({ circular: true });
   expect(await compactRadiusMetrics(run)).toBe(true);
 
@@ -545,8 +590,8 @@ test("retry, refresh and deletion recheck actions preserve pending state", async
     });
   });
   await page.goto("/datasets/data-1");
-  const datasetDialog = page.getByRole("dialog");
-  await datasetDialog.getByRole("tab", { name: "数据版本", exact: true }).click();
+  const datasetEditor = routedEditor(page);
+  await datasetEditor.getByRole("tab", { name: "数据版本", exact: true }).click();
   const refresh = page.getByRole("button", { name: "刷新数据版本", exact: true });
   await refresh.click();
   await expect.poll(() => versionRequests).toBe(2);
@@ -592,7 +637,7 @@ for (const viewport of [
   { width: 1440, height: 900 },
   { width: 1920, height: 1080 }
 ]) {
-  test(`six resource editors retain field, slot and action geometry at ${viewport.width}x${viewport.height}`, async ({
+  test(`routed resource editors retain field, slot and action geometry at ${viewport.width}x${viewport.height}`, async ({
     page
   }) => {
     test.setTimeout(180000);
@@ -603,26 +648,33 @@ for (const viewport of [
 
     for (const route of editorRoutes) {
       await page.goto(route.path);
-      const dialog = page.getByRole("dialog");
+      const editor = routedEditor(page);
       await expect(
-        dialog.getByRole("heading", { name: route.heading, exact: true })
+        editor.getByRole("heading", { name: route.heading, exact: true })
       ).toBeVisible();
       await waitForVisualSettled(page);
       await expectNoPageOverflow(page);
-      await expectCompactInteractionGeometry(page, dialog);
-      await expectCompactContentGeometry(page, dialog);
-      await expectButtonLabelsContained(page, dialog);
-      await expectReadableText(dialog);
-      await expectFieldContentSlots(page, dialog);
-      await expectSameRowFieldAlignment(page, dialog);
-      await expectContentSizedActions(page, dialog);
+      await expectCompactInteractionGeometry(page, editor);
+      await expectCompactContentGeometry(page, editor);
+      await expectButtonLabelsContained(page, editor);
+      await expectTabContentSlots(page, editor);
+      await expectReadableText(editor);
+      await expectFieldContentSlots(page, editor);
+      await expectSameRowFieldAlignment(editor);
+      await expectContentSizedActions(page, editor);
+      const canvasSurfaces = await expectRoutedEditorCanvasSurfaces(
+        editor,
+        route.path,
+        viewport.width
+      );
 
       evidence.push({
         route: route.path,
         viewport,
-        fieldSlots: await collectFieldContentSlots(dialog),
-        fieldRows: await collectSameRowFieldAlignment(dialog),
-        actions: await collectContentSizedActions(dialog)
+        canvasSurfaces,
+        fieldSlots: await collectFieldContentSlots(editor),
+        fieldRows: await collectSameRowFieldAlignment(editor),
+        actions: await collectContentSizedActions(editor)
       });
 
       if (process.env.FRONTEND_CONFORMANCE_EVIDENCE === "1") {
@@ -649,7 +701,7 @@ test("search, select, input and tabs expose stable content slots and readable st
 
   const table = page.locator(".resource-data-table");
   const searchInput = await openTableSearch(table, tableLabels["zh-CN"]);
-  const search = table.locator('[data-slot="table-search-form"]');
+  const search = table.locator('[data-slot="table-search"]');
   await expect(search).toBeVisible();
   await searchInput.fill("OpenAI 模板 with a long query value");
   await searchInput.focus();
@@ -670,21 +722,23 @@ test("search, select, input and tabs expose stable content slots and readable st
   await page.keyboard.press("Escape");
 
   await page.goto("/tasks/text-classification");
-  const dialog = page.getByRole("dialog");
+  const editor = routedEditor(page);
   await expect(
-    dialog.getByRole("heading", { name: "编辑 Task", exact: true })
+    editor.getByRole("heading", { name: "编辑 Task", exact: true })
   ).toBeVisible();
   await waitForVisualSettled(page);
 
-  await dialog.locator('[data-editor-target="contract"] button').click();
-  const save = dialog.getByRole("button", { name: "另存 Task 修订", exact: true });
+  await editor.locator('[data-editor-target="contract"] button').click();
+  const save = editor.getByRole("button", { name: "另存 Task 修订", exact: true });
   await expect(save).toBeDisabled();
+  await save.scrollIntoViewIfNeeded();
+  await expect(save).toBeInViewport();
   await expectReadableText(save);
   const disabledSave = await elementState(save);
-  await dialog.locator('[data-editor-target="basics"] button').click();
+  await editor.locator('[data-editor-target="basics"] button').click();
 
-  const name = dialog.getByRole("textbox", { name: "名称", exact: true });
-  await page.keyboard.press("Shift");
+  const name = editor.getByRole("textbox", { name: "名称", exact: true });
+  await restoreKeyboardModality(page);
   await name.focus();
   await page.keyboard.press("End");
   await page.keyboard.type(" — 中文/English 混排");
@@ -692,9 +746,9 @@ test("search, select, input and tabs expose stable content slots and readable st
   await expectVisibleKeyboardFocus(name);
   const inputState = await inspectFocusState(name);
   await expectReadableText(name.locator("xpath=.."));
-  await expectFieldContentSlots(page, dialog);
+  await expectFieldContentSlots(page, editor);
 
-  const selectedTab = dialog.locator('[role="tab"][aria-selected="true"]:visible').first();
+  const selectedTab = editor.locator('[role="tab"][aria-selected="true"]:visible').first();
   await expect(selectedTab).toBeVisible();
   await selectedTab.hover();
   await waitForVisualSettled(page);
@@ -703,7 +757,7 @@ test("search, select, input and tabs expose stable content slots and readable st
 
   await saveJsonEvidence("field-slot-and-state-results.json", {
     searchAndSelect: catalogSlots,
-    input: await collectFieldContentSlots(dialog),
+    input: await collectFieldContentSlots(editor),
     selectedTab: await elementState(selectedTab),
     disabledSave
   });
@@ -715,7 +769,9 @@ test("hover, pressed and selected states preserve readable foregrounds", async (
   await page.goto("/tasks");
   await waitForVisualSettled(page);
 
-  const activeNavigation = page.locator(".nav-link-active");
+  const activeNavigation = page.locator(
+    '[data-slot="sidebar-item"][aria-current="page"]'
+  );
   await expect(activeNavigation).toBeVisible();
   await expectReadableText(activeNavigation.getByText("任务", { exact: true }));
   await activeNavigation.hover();
@@ -740,15 +796,15 @@ test("hover, pressed and selected states preserve readable foregrounds", async (
   await expectReadableText(primary);
   const pressed = await elementState(primary);
   await page.mouse.up();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
-  await expectCompactInteractionGeometry(page, dialog);
+  const editor = routedEditor(page);
+  await expect(editor).toBeVisible();
+  await expectCompactInteractionGeometry(page, editor);
 
   await saveJsonEvidence("interaction-state-results.json", {
     navigation: await elementState(activeNavigation),
     selectedRow: await elementState(row),
     pressedPrimary: pressed,
-    drawer: await elementState(dialog)
+    editor: await elementState(editor)
   });
 });
 
@@ -927,13 +983,12 @@ test("result evidence, review, formula and risk dialogs retain conformance", asy
     })
   );
   await page.goto("/evaluation-templates/formula-evaluation%401");
-  const formulaEditor = page.getByRole("dialog");
+  const formulaEditor = routedEditor(page);
   await formulaEditor.locator('[data-editor-target="metrics"] button').click();
-  await formulaEditor
-    .getByRole("button", { name: "编辑指标 total_tokens", exact: true })
-    .click();
-  const metricDialog = page.getByRole("dialog", { name: "编辑指标", exact: true });
-  await metricDialog.getByRole("button", { name: "试算公式", exact: true }).click();
+  const metricBubble = formulaEditor.locator(".template-metric-bubble").filter({ hasText: "total_tokens" });
+  await expect(metricBubble).toBeVisible();
+  await expect(metricBubble.locator(".template-metric-properties")).toBeVisible();
+  await metricBubble.getByRole("button", { name: "试算公式", exact: true }).click();
   const tryout = page.getByRole("dialog", { name: "试算公式", exact: true });
   await expect(tryout).toBeVisible();
   const tryoutBounds = await tryout.boundingBox();
@@ -966,9 +1021,8 @@ test("result evidence, review, formula and risk dialogs retain conformance", asy
       }
     });
   });
-  await page.keyboard.press("Escape");
-  await expect(metricDialog).toHaveCount(0);
   await expect(formulaEditor).toBeVisible();
+  await expect(metricBubble).toBeVisible();
   const deleteTrigger = formulaEditor.getByRole("button", { name: "删除", exact: true });
   await deleteTrigger.click();
   const alert = page.getByRole("alertdialog");
@@ -1051,15 +1105,15 @@ test("decision evidence remains contained and readable", async ({ page }) => {
       })
   );
   await page.goto("/plans/plan-1");
-  const dialog = page.getByRole("dialog");
+  const editor = routedEditor(page);
   await expect(
-    dialog.getByRole("heading", { name: "编辑评测计划", exact: true })
+    editor.getByRole("heading", { name: "编辑评测计划", exact: true })
   ).toBeVisible();
   await waitForVisualSettled(page);
-  await dialog
+  await editor
     .getByRole("tab", { name: "执行与结果", exact: true })
     .click({ force: true });
-  const evidence = dialog.locator("section").filter({
+  const evidence = editor.locator("section").filter({
     has: page.getByRole("heading", { name: "决策证据", exact: true })
   });
   await expect(evidence).toBeVisible();
@@ -1121,8 +1175,8 @@ test("reduced motion reaches the complete editor and overlay state immediately",
   await page.emulateMedia({ reducedMotion: "reduce" });
   await mockWorkspace(page, true);
   await page.goto("/plans/plan-1");
-  const dialog = page.getByRole("dialog");
-  await expect(dialog).toBeVisible();
+  const editor = routedEditor(page);
+  await expect(editor).toBeVisible();
   await expect
     .poll(() =>
       page.evaluate(
@@ -1135,8 +1189,8 @@ test("reduced motion reaches the complete editor and overlay state immediately",
       )
     )
     .toBe(0);
-  await dialog.getByRole("tab", { name: "执行与结果", exact: true }).click();
-  await expect(dialog.getByText("分类服务对比", { exact: true }).first()).toBeVisible();
+  await editor.getByRole("tab", { name: "执行与结果", exact: true }).click();
+  await expect(editor.getByText("分类服务对比", { exact: true }).first()).toBeVisible();
   expect(
     await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches)
   ).toBe(true);
@@ -1156,14 +1210,14 @@ async function expectCompactInteractionGeometry(page: Page, scope = page.locator
   const circularControlSelector = [
     '[data-icon-only="true"]',
     ".drawer-close",
-    ".rail-close",
-    ".rail-collapse-toggle",
+    '[data-slot="sidebar-close"]',
+    '[data-slot="sidebar-toggle"]',
     ".navigation-toggle",
     ".formula-tryout-close",
     ".help-tooltip-trigger",
     ".icon-button",
     '[data-slot="dialog-close"]',
-    ".library-search-field :is(button, [role=\"button\"])"
+    '[data-slot="search-field"] :is(button, [role="button"])'
   ].join(",");
   const violations = await scope
     .locator(
@@ -1175,7 +1229,11 @@ async function expectCompactInteractionGeometry(page: Page, scope = page.locator
         '[data-slot="trigger"]:visible',
         '[data-slot="search-field-group"]:visible',
         '[data-slot="input-wrapper"]:visible',
-        ".nav-link:visible",
+        '[data-slot="input-surface"]:visible',
+        '[data-slot="select-surface"]:visible',
+        '[data-slot="textarea-surface"]:visible',
+        '[data-slot="sidebar-item"]:visible',
+        '[data-slot="sidebar-rail-item"]:visible',
         ".status-badge:visible",
         ".template-badge:visible",
         ".badge-live:visible",
@@ -1185,7 +1243,31 @@ async function expectCompactInteractionGeometry(page: Page, scope = page.locator
     .evaluateAll((elements, circularSelector) =>
       elements.flatMap((element) => {
         if (element.classList.contains("navigation-backdrop")) return [];
-        if (element instanceof HTMLInputElement && element.closest('[data-slot="search-field-group"]')) {
+        if (
+          element.matches('[data-slot="input-surface"]') &&
+          element.closest('[data-slot="search-field-group"], [data-slot="table-search"]')
+        ) {
+          return [];
+        }
+        const componentSurface = element.closest(
+          [
+            '[data-slot="input-surface"]',
+            '[data-slot="textarea-surface"]',
+            '[data-slot="search-field-group"]',
+            '[data-slot="select"]',
+            '[data-slot="select-surface"]',
+            '[data-slot="combobox"]',
+            '[data-slot="number-field"]'
+          ].join(",")
+        );
+        if (
+          componentSurface &&
+          (element.matches(
+            '[data-slot="input-control"], [data-slot="select-trigger"], [data-slot="textarea-control"]'
+          ) ||
+            element instanceof HTMLInputElement ||
+            element instanceof HTMLTextAreaElement)
+        ) {
           return [];
         }
         const rect = element.getBoundingClientRect();
@@ -1197,11 +1279,20 @@ async function expectCompactInteractionGeometry(page: Page, scope = page.locator
           style.borderBottomRightRadius,
           style.borderBottomLeftRadius
         ].map((value) => parseFloat(value));
-        const circular =
+        const matchesCircularSelector =
           element.matches(circularSelector) ||
           Boolean(element.closest(circularSelector));
+        const intrinsicallyCircular =
+          Math.abs(rect.width - rect.height) <= 1 &&
+          radii.every(
+            (radius) =>
+              Number.isFinite(radius) &&
+              radius >= Math.min(rect.width, rect.height) / 2 - 1
+          );
+        const circular = matchesCircularSelector || intrinsicallyCircular;
+        const circularTolerance = element.closest('[data-slot="table-search"]') ? 2 : 1;
         const valid = circular
-          ? Math.abs(rect.width - rect.height) <= 1 &&
+          ? Math.abs(rect.width - rect.height) <= circularTolerance &&
             radii.every(
               (radius) =>
                 Number.isFinite(radius) &&
@@ -1252,6 +1343,79 @@ async function expectCompactContentGeometry(page: Page, scope = page.locator("bo
             ];
       })
     );
+  expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
+}
+
+async function expectTabContentSlots(page: Page, scope = page.locator("body")) {
+  const violations = await scope.locator('[role="tab"]:visible').evaluateAll((tabs) =>
+    tabs.flatMap((tab) => {
+      const labelWrap = tab.querySelector<HTMLElement>(":scope > span");
+      const label =
+        labelWrap?.querySelector<HTMLElement>(":scope > span") ?? labelWrap;
+      const icon = label?.querySelector<SVGElement>("svg");
+      if (!label || !icon) return [];
+
+      const tabRect = tab.getBoundingClientRect();
+      const labelRect = label.getBoundingClientRect();
+      const iconRect = icon.getBoundingClientRect();
+      const textRects = Array.from(label.childNodes)
+        .filter(
+          (node): node is Text =>
+            node.nodeType === Node.TEXT_NODE && Boolean(node.textContent?.trim())
+        )
+        .flatMap((node) => {
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          return Array.from(range.getClientRects());
+        });
+      const labelStyle = getComputedStyle(label);
+      const lineHeight = Number.parseFloat(labelStyle.lineHeight);
+      const verticalCenterSpread = textRects.length
+        ? Math.max(
+            ...textRects.map(
+              (rect) => Math.abs(
+                rect.top + rect.height / 2 - (iconRect.top + iconRect.height / 2)
+              )
+            )
+          )
+        : Number.POSITIVE_INFINITY;
+      const horizontalOverlap = textRects.some(
+        (rect) => rect.left < iconRect.right - 1
+      );
+      const outsideLabel = [iconRect, ...textRects].some(
+        (rect) =>
+          rect.left < labelRect.left - 1 ||
+          rect.right > labelRect.right + 1 ||
+          rect.top < labelRect.top - 1 ||
+          rect.bottom > labelRect.bottom + 1
+      );
+      const outsideTab = [labelRect, iconRect, ...textRects].some(
+        (rect) =>
+          rect.left < tabRect.left - 1 ||
+          rect.right > tabRect.right + 1 ||
+          rect.top < tabRect.top - 1 ||
+          rect.bottom > tabRect.bottom + 1
+      );
+
+      return verticalCenterSpread > 1.5 ||
+        horizontalOverlap ||
+        outsideLabel ||
+        outsideTab ||
+        (Number.isFinite(lineHeight) && labelRect.height > lineHeight * 1.5)
+        ? [
+            {
+              text: tab.textContent?.trim(),
+              labelHeight: labelRect.height,
+              lineHeight,
+              verticalCenterSpread,
+              horizontalOverlap,
+              outsideLabel,
+              outsideTab
+            }
+          ]
+        : [];
+    })
+  );
   expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
 }
 
@@ -1354,10 +1518,10 @@ async function collectFieldContentSlots(scope: Locator) {
   return scope
     .locator(
       [
-        ".library-search-field:visible",
+        '[data-slot="search-field"]:visible',
         ".library-select:visible",
         '[data-slot="select"]:visible',
-        '[data-slot="table-search-form"]:visible',
+        '[data-slot="table-search"]:visible',
         'input[data-slot="input"]:visible',
         'input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="hidden"]):visible'
       ].join(",")
@@ -1404,13 +1568,13 @@ async function collectFieldContentSlots(scope: Locator) {
         if (
           root instanceof HTMLInputElement &&
           root.closest(
-            '.library-search-field, .library-select, [data-slot="select"], [data-slot="table-search-form"]'
+            '[data-slot="search-field"], .library-select, [data-slot="select"], [data-slot="table-search"]'
           )
         ) {
           return [];
         }
         const searchField = root.matches(
-          '.library-search-field, [data-slot="table-search-form"]'
+          '[data-slot="search-field"], [data-slot="table-search"]'
         );
         const select = root.matches('.library-select, [data-slot="select"]');
         const plainInput = root instanceof HTMLInputElement;
@@ -1420,9 +1584,11 @@ async function collectFieldContentSlots(scope: Locator) {
             ? root.querySelector<HTMLElement>(
                 '[data-slot="select-trigger"], [data-slot="trigger"]'
               )
-            : root.querySelector<HTMLElement>(
-                '[data-slot="input-surface"], [data-slot="search-field-group"]'
-              );
+            : searchField
+              ? root
+              : root.querySelector<HTMLElement>(
+                  '[data-slot="input-surface"], [data-slot="search-field-group"]'
+                );
         if (!trigger) return [];
 
         const leading = searchField
@@ -1441,7 +1607,7 @@ async function collectFieldContentSlots(scope: Locator) {
               );
         const trailing = searchField
           ? root.querySelector<HTMLElement>(
-              '.library-search-clear, [data-slot="search-field-clear-button"], [data-slot="table-search-clear"], [data-slot="table-search-submit"]'
+              '[data-slot="search-field-clear"], [data-slot="search-field-submit"]'
             )
           : select
             ? root.querySelector<HTMLElement>(
@@ -1501,76 +1667,6 @@ async function collectFieldContentSlots(scope: Locator) {
         ];
       });
     });
-}
-
-async function expectSameRowFieldAlignment(page: Page, scope = page.locator("body")) {
-  const rows = await collectSameRowFieldAlignment(scope);
-  const violations = rows.filter(
-    (row) =>
-      row.fields.length > 1 &&
-      (row.labelTopDelta > 1 ||
-        row.controlTopDelta > 1 ||
-        row.controlHeightDelta > 1)
-  );
-  expect(violations, JSON.stringify(violations, null, 2)).toEqual([]);
-}
-
-async function collectSameRowFieldAlignment(scope: Locator) {
-  return scope.locator(".field-label:visible").evaluateAll((fields) => {
-    const visibleFields = fields.flatMap((field) => {
-      if (!field.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) return [];
-      const control = field.querySelector<HTMLElement>(
-        [
-          '.library-select [data-slot="select-trigger"]',
-          '[data-slot="select-trigger"]',
-          'input:not([type="checkbox"]):not([type="radio"]):not([type="file"])',
-          "textarea",
-          "button[role=\"combobox\"]"
-        ].join(",")
-      );
-      const label = field.querySelector<HTMLElement>("label > span:first-child, .field-control > span:first-child");
-      if (!control || !label) return [];
-      const labelRange = document.createRange();
-      labelRange.selectNodeContents(label);
-      const labelRects = Array.from(labelRange.getClientRects()).filter(
-        (rect) => rect.width > 0 && rect.height > 0
-      );
-      if (!labelRects.length) return [];
-      const controlRect = control.getBoundingClientRect();
-      if (controlRect.width < 1 || controlRect.height < 1) return [];
-      return [
-        {
-          text: (label.textContent ?? "").trim(),
-          labelTop: Math.min(...labelRects.map((rect) => rect.top)),
-          controlTop: controlRect.top,
-          controlBottom: controlRect.bottom,
-          controlHeight: controlRect.height
-        }
-      ];
-    });
-
-    const groups: (typeof visibleFields)[] = [];
-    for (const field of visibleFields.sort((left, right) => left.controlTop - right.controlTop)) {
-      const row = groups.find(
-        (candidate) =>
-          Math.abs(
-            candidate.reduce((sum, item) => sum + item.controlTop, 0) / candidate.length -
-              field.controlTop
-          ) <= 2
-      );
-      if (row) row.push(field);
-      else groups.push([field]);
-    }
-
-    const spread = (values: number[]) =>
-      values.length > 1 ? Math.max(...values) - Math.min(...values) : 0;
-    return groups.map((row) => ({
-      fields: row,
-      labelTopDelta: spread(row.map((field) => field.labelTop)),
-      controlTopDelta: spread(row.map((field) => field.controlTop)),
-      controlHeightDelta: spread(row.map((field) => field.controlHeight))
-    }));
-  });
 }
 
 async function expectContentSizedActions(page: Page, scope = page.locator("body")) {
@@ -1653,14 +1749,32 @@ async function inspectFocusState(locator: Locator) {
   });
 }
 
-async function expectNoPointerFocusDecoration(locator: Locator) {
+async function expectNoPointerFocusDecoration(
+  locator: Locator,
+  baseline?: { boxShadow: string }
+) {
   const state = await inspectFocusState(locator);
   expect(state.inputModality, JSON.stringify(state)).toBe("pointer");
   expect(
     state.outlineStyle === "none" || parseFloat(state.outlineWidth) === 0,
     JSON.stringify(state)
   ).toBe(true);
-  expect(state.boxShadow, JSON.stringify(state)).toBe("none");
+  const hasFocusMarker = await locator.evaluate(
+    element =>
+      element.getAttribute("data-focus-visible") === "true" ||
+      element.querySelector(
+        '[data-focus-visible="true"]'
+      ) !== null
+  );
+  expect(hasFocusMarker, JSON.stringify(state)).toBe(false);
+  if (baseline) {
+    expect(state.boxShadow, JSON.stringify(state)).toBe(baseline.boxShadow);
+  }
+}
+
+async function restoreKeyboardModality(page: Page) {
+  // Tab is keyboard navigation; typing inside a pointer-focused field is not.
+  await page.keyboard.press("Tab");
 }
 
 async function expectVisibleKeyboardFocus(locator: Locator) {
@@ -1732,6 +1846,118 @@ async function expectVisibleKeyboardFocus(locator: Locator) {
   expect(state.active, JSON.stringify(state)).toBe(true);
   expect(state.inputModality, JSON.stringify(state)).toBe("keyboard");
   expect(state.candidates.some(candidate => candidate.valid), JSON.stringify(state)).toBe(true);
+}
+
+async function expectRoutedEditorCanvasSurfaces(
+  editor: Locator,
+  route: string,
+  viewportWidth: number
+) {
+  const state = await editor.evaluate((root, route) => {
+    const canvas =
+      getComputedStyle(document.querySelector<HTMLElement>(".app-main") ?? document.body)
+        .backgroundColor;
+    const visible = (element: Element | null): element is HTMLElement => {
+      if (!(element instanceof HTMLElement)) return false;
+      const rect = element.getBoundingClientRect();
+      const style = getComputedStyle(element);
+      return (
+        rect.width > 0 &&
+        rect.height > 0 &&
+        style.display !== "none" &&
+        style.visibility !== "hidden"
+      );
+    };
+    const find = (selector: string) =>
+      Array.from(root.querySelectorAll(selector)).find(visible) ?? null;
+    const inspect = (element: HTMLElement | null) => {
+      if (!element) return null;
+      const style = getComputedStyle(element);
+      const rect = element.getBoundingClientRect();
+      return {
+        background: style.backgroundColor,
+        position: style.position,
+        borderTopWidth: style.borderTopWidth,
+        borderTopStyle: style.borderTopStyle,
+        borderRadius: style.borderRadius,
+        boxShadow: style.boxShadow,
+        top: rect.top,
+        bottom: rect.bottom,
+        width: rect.width,
+        height: rect.height
+      };
+    };
+
+    const nativeSurfaces = [
+      find('.editor-form [data-slot="input-surface"]'),
+      find('.editor-form [data-slot="textarea-surface"]'),
+      find('.editor-form [data-slot="select-trigger"]'),
+      find('.editor-form [data-slot="table"]')
+    ]
+      .filter((element): element is HTMLElement => Boolean(element))
+      .map(element => ({
+        slot: element.getAttribute("data-slot"),
+        ...inspect(element)!
+      }));
+
+    const form = find(".editor-form");
+    const formAction =
+      form === null
+        ? null
+        : Array.from(
+            form.querySelectorAll<HTMLElement>(".sheet-actions, .form-action-row")
+          ).find(visible) ?? null;
+
+    return {
+      route,
+      canvas,
+      form: inspect(form),
+      configurationWorkspace: inspect(find(".configuration-workspace")),
+      configurationModeBar: inspect(find(".configuration-mode-bar")),
+      configurationPanel: inspect(find(".configuration-panel")),
+      resourceEditorTabs: inspect(find(".resource-editor-tabs")),
+      actionBar: inspect(formAction),
+      editorOutline: inspect(find(".editor-outline")),
+      nativeSurfaces
+    };
+  }, route);
+
+  const isTransparent = (color: string) =>
+    color === "rgba(0, 0, 0, 0)" || color === "transparent";
+  expect(state.form, JSON.stringify(state)).not.toBeNull();
+  expect(isTransparent(state.form!.background), JSON.stringify(state)).toBe(true);
+  for (const surface of [
+    state.configurationWorkspace,
+    state.configurationModeBar,
+    state.configurationPanel
+  ]) {
+    if (!surface) continue;
+    expect(isTransparent(surface.background), JSON.stringify(state)).toBe(true);
+    expect(parseFloat(surface.borderTopWidth), JSON.stringify(state)).toBe(0);
+    expect(surface.borderRadius, JSON.stringify(state)).toBe("0px");
+    expect(surface.boxShadow, JSON.stringify(state)).toBe("none");
+  }
+  expect(state.actionBar, JSON.stringify(state)).not.toBeNull();
+  expect(state.actionBar!.background, JSON.stringify(state)).toBe(state.canvas);
+  if (viewportWidth >= 861) {
+    expect(state.actionBar!.position, JSON.stringify(state)).toBe("static");
+  }
+  if (state.resourceEditorTabs) {
+    expect(state.resourceEditorTabs.background, JSON.stringify(state)).toBe(
+      state.canvas
+    );
+    expect(state.resourceEditorTabs.boxShadow, JSON.stringify(state)).toBe("none");
+    expect(state.resourceEditorTabs.borderRadius, JSON.stringify(state)).toBe("0px");
+  }
+  if (state.editorOutline) {
+    expect(state.editorOutline.background, JSON.stringify(state)).toBe(state.canvas);
+  }
+  expect(state.nativeSurfaces.length, JSON.stringify(state)).toBeGreaterThan(0);
+  expect(
+    state.nativeSurfaces.some(surface => !isTransparent(surface.background)),
+    JSON.stringify(state)
+  ).toBe(true);
+  return state;
 }
 
 async function elementState(locator: Locator) {

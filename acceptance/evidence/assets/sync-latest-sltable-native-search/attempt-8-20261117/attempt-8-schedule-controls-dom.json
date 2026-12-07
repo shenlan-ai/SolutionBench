@@ -1,0 +1,244 @@
+{
+  "url": "http://127.0.0.1:5173/schedules",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "errors": [],
+  "before": {
+    "heading": "New scheduled task",
+    "forms": 1,
+    "sections": [
+      {
+        "title": "Task identity",
+        "rect": {
+          "x": 713,
+          "y": 103.390625,
+          "width": 685,
+          "height": 194.875,
+          "right": 1398,
+          "bottom": 298.265625
+        },
+        "style": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(10, 10, 10)",
+          "border": "0px none rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "outline": "rgb(10, 10, 10) none 3px",
+          "height": "194.875px",
+          "padding": "0px"
+        }
+      },
+      {
+        "title": "Trigger cadence",
+        "rect": {
+          "x": 713,
+          "y": 318.265625,
+          "width": 685,
+          "height": 176.6875,
+          "right": 1398,
+          "bottom": 494.953125
+        },
+        "style": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(10, 10, 10)",
+          "border": "0px none rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "outline": "rgb(10, 10, 10) none 3px",
+          "height": "176.688px",
+          "padding": "0px"
+        }
+      },
+      {
+        "title": "Execution and reporting",
+        "rect": {
+          "x": 713,
+          "y": 514.953125,
+          "width": 685,
+          "height": 270.328125,
+          "right": 1398,
+          "bottom": 785.28125
+        },
+        "style": {
+          "background": "rgba(0, 0, 0, 0)",
+          "color": "rgb(10, 10, 10)",
+          "border": "0px none rgba(0, 0, 0, 0)",
+          "radius": "0px",
+          "shadow": "none",
+          "outline": "rgb(10, 10, 10) none 3px",
+          "height": "270.328px",
+          "padding": "0px"
+        }
+      }
+    ],
+    "comboboxes": 2,
+    "combobox": {
+      "rect": {
+        "x": 713,
+        "y": 220.53125,
+        "width": 685,
+        "height": 77.734375,
+        "right": 1398,
+        "bottom": 298.265625
+      },
+      "style": {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "1px solid color(srgb 0.817569 0.817569 0.817569)",
+        "radius": "8px",
+        "shadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "outline": "rgb(10, 10, 10) none 3px",
+        "height": "36px",
+        "padding": "0px 8px 0px 6px"
+      },
+      "input": true,
+      "trigger": true
+    },
+    "datePickers": 1,
+    "date": {
+      "rect": {
+        "x": 713,
+        "y": 435.40625,
+        "width": 640,
+        "height": 59.546875,
+        "right": 1353,
+        "bottom": 494.953125
+      },
+      "surface": {
+        "x": 713,
+        "y": 456.953125,
+        "width": 640,
+        "height": 38,
+        "right": 1353,
+        "bottom": 494.953125
+      },
+      "surfaceStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "1px solid color(srgb 0.817569 0.817569 0.817569)",
+        "radius": "12px",
+        "shadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "outline": "rgb(10, 10, 10) none 3px",
+        "height": "38px",
+        "padding": "0px"
+      },
+      "input": {
+        "x": 720,
+        "y": 463.953125,
+        "width": 593.609375,
+        "height": 24,
+        "right": 1313.609375,
+        "bottom": 487.953125
+      },
+      "calendarTrigger": {
+        "x": 1317.609375,
+        "y": 460.75,
+        "width": 30.390625,
+        "height": 30.390625,
+        "right": 1348,
+        "bottom": 491.140625
+      }
+    },
+    "numberFields": 1,
+    "number": {
+      "rect": {
+        "x": 1113,
+        "y": 552.546875,
+        "width": 160,
+        "height": 137.65625,
+        "right": 1273,
+        "bottom": 690.203125
+      },
+      "surface": {
+        "x": 1113,
+        "y": 591.640625,
+        "width": 160,
+        "height": 46,
+        "right": 1273,
+        "bottom": 637.640625
+      },
+      "surfaceStyle": {
+        "background": "rgba(0, 0, 0, 0)",
+        "color": "rgb(10, 10, 10)",
+        "border": "1px solid color(srgb 0.817569 0.817569 0.817569)",
+        "radius": "8px",
+        "shadow": "rgba(10, 10, 10, 0.07) 0px 1px 2px 0px, rgba(10, 10, 10, 0.05) 0px 3px 8px 0px, rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(10, 10, 10, 0.05) 0px -1px 0px 0px inset",
+        "outline": "rgb(10, 10, 10) none 3px",
+        "height": "46px",
+        "padding": "0px 8px 0px 6px"
+      },
+      "input": {
+        "x": 1168,
+        "y": 603.4375,
+        "width": 48,
+        "height": 22.390625,
+        "right": 1216,
+        "bottom": 625.828125
+      },
+      "inc": {
+        "x": 1220,
+        "y": 592.640625,
+        "width": 44,
+        "height": 44,
+        "right": 1264,
+        "bottom": 636.640625
+      },
+      "dec": {
+        "x": 1120,
+        "y": 592.640625,
+        "width": 44,
+        "height": 44,
+        "right": 1164,
+        "bottom": 636.640625
+      }
+    },
+    "switches": 1,
+    "labels": [
+      "Task name",
+      "Task name",
+      "Benchmark plans*Required",
+      "Cadence",
+      "HourlyDailyWeekly",
+      "Timezone*Required",
+      "Notification policy",
+      "NeverOn execution failureOn detected regressionAfter every execution",
+      "Idempotency window (seconds)*",
+      "Active"
+    ],
+    "duplicateLabels": [
+      "Task name"
+    ],
+    "nativeSelects": 2,
+    "legacySelects": 0,
+    "pageOverflow": 0
+  },
+  "validation": {
+    "alerts": [
+      "Enter a task name."
+    ],
+    "active": {
+      "tag": "INPUT",
+      "label": "Task name",
+      "labelledby": "_r_2b_-label"
+    },
+    "invalidCount": 8,
+    "outline": "rgb(10, 10, 10) none 3px",
+    "boxShadow": "none"
+  },
+  "keyboardCombo": {
+    "focused": true,
+    "modality": "keyboard",
+    "comboOutline": "rgb(10, 10, 10) none 3px",
+    "comboShadow": "none",
+    "inputOutline": "rgb(23, 23, 23) solid 2px",
+    "inputShadow": "none"
+  },
+  "calendar": {
+    "popover": 1,
+    "calendars": 1,
+    "cells": 35,
+    "dialogs": 2
+  }
+}

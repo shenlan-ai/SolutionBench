@@ -1,0 +1,116 @@
+{
+  "url": "http://127.0.0.1:4187/solution-templates/template-95f9d8e2-b159-4fef-ac63-0428e8f9133c%402",
+  "writes": [
+    {
+      "name": "自动标识模板",
+      "version": "1",
+      "description": "",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Solution instance name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "description": "HTTP endpoint URL",
+          "required": true,
+          "advanced": false
+        }
+      ],
+      "manifest": {
+        "api_version": "solutionbench/v1",
+        "kind": "Solution",
+        "name": "{{name}}",
+        "version": "1",
+        "provider": "http",
+        "task": {
+          "id": "placeholder",
+          "version": "1"
+        },
+        "mapping": {
+          "version": "solutionbench/mapping/v1",
+          "input": {
+            "input": "case.input"
+          },
+          "output": {
+            "output": "output"
+          }
+        },
+        "config": {
+          "url": "{{url}}",
+          "method": "POST",
+          "request": {
+            "encoding": "json"
+          },
+          "response": {
+            "encoding": "json"
+          }
+        }
+      }
+    },
+    {
+      "id": "template-95f9d8e2-b159-4fef-ac63-0428e8f9133c",
+      "name": "自动标识模板 v2",
+      "version": "2",
+      "description": "",
+      "parameters": [
+        {
+          "name": "name",
+          "description": "Solution instance name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "url",
+          "type": "string",
+          "description": "HTTP endpoint URL",
+          "required": true,
+          "advanced": false
+        }
+      ],
+      "manifest": {
+        "api_version": "solutionbench/v1",
+        "kind": "Solution",
+        "name": "{{name}}",
+        "version": "1",
+        "provider": "http",
+        "task": {
+          "id": "placeholder",
+          "version": "1"
+        },
+        "mapping": {
+          "version": "solutionbench/mapping/v1",
+          "input": {
+            "input": "case.input"
+          },
+          "output": {
+            "output": "output"
+          }
+        },
+        "config": {
+          "url": "{{url}}",
+          "method": "POST",
+          "request": {
+            "encoding": "json"
+          },
+          "response": {
+            "encoding": "json"
+          }
+        }
+      }
+    }
+  ],
+  "evidence": {
+    "idInputCount": 0,
+    "dialog": {
+      "width": 760,
+      "height": 900,
+      "left": 520,
+      "top": 0
+    },
+    "pageOverflow": false
+  }
+}

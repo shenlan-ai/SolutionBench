@@ -1,0 +1,32 @@
+{
+  "solution-template-new": {
+    "statusUrl": "http://127.0.0.1:5173/solution-templates/new",
+    "title": "Create solution template · SolutionBench",
+    "heading": "Create solution template",
+    "bodyText": "Skip to main content\nM\nSolutionBench\nOverview\nSolution templates\nEvaluation templates\nDatasets\nTasks\nSolutions\nBenchmark plans\nScheduled tasks\nRuns\nLocal workbench\nSolution templates\nCreate solution template\nData loaded\nZH\nRefresh\nCreate solution template\nSolution templates\n01\nBasic information\n02\nTemplate parameters\n03\nAdvanced settings\nBasic information\nName\nName\nVersion\nVersion\nExecution\nHTTP execution\n \nHTTP execution\nOpenAI compatible\nPython execution\nDescription\nDescription\nPrevious\nNext",
+    "disclosures": 24,
+    "tables": 0,
+    "nestedTables": 0,
+    "selects": 11,
+    "overflow": 0,
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  "evaluation-template-new": {
+    "statusUrl": "http://127.0.0.1:5173/evaluation-templates/new",
+    "title": "Add evaluation template · SolutionBench",
+    "heading": "Add evaluation template",
+    "bodyText": "Skip to main content\nM\nSolutionBench\nOverview\nSolution templates\nEvaluation templates\nDatasets\nTasks\nSolutions\nBenchmark plans\nScheduled tasks\nRuns\nLocal workbench\nEvaluation templates\nAdd evaluation template\nData loaded\nZH\nRefresh\nAdd evaluation template\nEvaluationTemplate\n01\nBasic information\n02\nMetric configuration\n03\nAdvanced settings\nBasic information\nName\nName\nVersion\nVersion\nEvaluation method\nDeterministic metrics\n \nDeterministic metrics\nLLM Judge\nHuman review\nMetric plugin\nReference data policy\nNo reference data\n \nNo reference data\nReference data optional\nReference data required\nDescription\nDescription\nCancel\nPrevious\nNext",
+    "disclosures": 4,
+    "tables": 0,
+    "nestedTables": 0,
+    "selects": 6,
+    "overflow": 0,
+    "status": 200,
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  }
+}

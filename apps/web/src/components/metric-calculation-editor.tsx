@@ -1,9 +1,8 @@
 import { HelpTooltip } from "./help-tooltip";
 /* eslint-disable react-refresh/only-export-components */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Checkbox, Input } from "./shenlan-controls";
-import { Pencil } from "lucide-react";
-import { SlDialog } from "@shenlan/ui";
+import { Checkbox, Input, Textarea } from "./shenlan-controls";
+import { Trash2 } from "lucide-react";
 
 import { api, APIError } from "../api";
 import { t } from "../i18n";
@@ -12,15 +11,15 @@ import type { SampleField } from "../metricCalculation";
 import { objectItems, objectValue, supportedMetricBinding } from "../planEditing";
 import type { EvaluationMetricDefinition, MetricCalculation, Task } from "../types";
 import { Button, Field, InlineError, formatError } from "../ui";
-import { validateEditorFields, type ConfigurationField } from "../configurationEditing";
+import { validateEditorFields } from "../configurationEditing";
 import { LibrarySelect, type LibrarySelectOption } from "./library-controls";
-import { ObjectFieldList } from "./configuration-editor";
-import { EditableFieldList, InlineFieldName, useFieldListKeys } from "./editable-field-list";
+import { EditableFieldList, InlineFieldName, useFieldListKeys, type EditableFieldRow } from "./editable-field-list";
+import { ListAddButton, ListDragHandle, useListReorder } from "./editable-list-controls";
 import { MetricFormulaInput, type FormulaSyntaxStatus } from "./metric-formula-input";
 import { MetricFormulaTryout } from "./metric-formula-tryout";
 import { displayMetricFormula, fullMetricFormula, singleMetricCalculation, storeMetricFormula } from "../singleMetricFormula";
-import { formulaVariables, mappedCalculation, planVariableMappings, renameFormulaVariable, templateCalculation, variablePreview } from "../metricVariables";
-import { ContentSection } from "./content-section";
+import { formulaVariables, mappedCalculation, metricVariableName, planVariableMappings, renameFormulaVariable, variablePreview } from "../metricVariables";
+import { ContentDisclosure } from "./content-disclosure";
 
 function MetricConfigurationSection({ children, label, hint, enabled = true, onEnabledChange, actions, headingLevel = 5 }: {
   children: ReactNode; label: string; hint?: string; enabled?: boolean;
@@ -33,12 +32,22 @@ function MetricConfigurationSection({ children, label, hint, enabled = true, onE
     catch (reason) { setError(formatError(reason)); }
   }
   return <div ref={container} className="metric-config-details metric-config-integrated" data-metric-enabled={enabled}>
-    <ContentSection headingLevel={headingLevel} title={label} actions={<>
-      {onEnabledChange ? <Checkbox className="parameter-editor-flag metric-enabled-control" aria-label={label} checked={enabled} onCheckedChange={next => next ? onEnabledChange(next) : validateThen(() => onEnabledChange(next))} /> : null}
-      {hint ? <HelpTooltip label={label}>{hint}</HelpTooltip> : null}{actions}
-    </>}>
+    <ContentDisclosure
+      className="metric-config-disclosure"
+      headingLevel={headingLevel}
+      defaultOpen
+      validate={false}
+      title={label}
+      triggerMode="icon"
+      expandLabel={t("展开 {name}", { name: label })}
+      collapseLabel={t("收起 {name}", { name: label })}
+      leadingActions={onEnabledChange ? <Checkbox className="parameter-editor-flag metric-enabled-control" aria-label={label} checked={enabled} onCheckedChange={next => next ? onEnabledChange(next) : validateThen(() => onEnabledChange(next))} /> : null}
+      actions={<>
+        {hint ? <span className="metric-config-hint"><HelpTooltip label={label}>{hint}</HelpTooltip></span> : null}{actions}
+      </>}
+    >
       {error ? <InlineError>{error}</InlineError> : null}{children}
-    </ContentSection>
+    </ContentDisclosure>
   </div>;
 }
 
@@ -75,10 +84,17 @@ export function defaultCalculation(): MetricCalculation {
 
 export function MetricCalculationEditor({ value, onChange, options, formulaLast = false, includeErrorHandling = true }: { value: MetricCalculation; onChange: (value: MetricCalculation) => void; options: MetricFieldOption[]; formulaLast?: boolean; includeErrorHandling?: boolean }) {
   const [validation, setValidation] = useState<{ key: string; status: FormulaSyntaxStatus; error?: string }>();
-  const source = fullMetricFormula(value), text = displayMetricFormula(source, options);
+  const stableOptions = useRef(options);
+  useEffect(() => {
+    if (options.length) stableOptions.current = options;
+  }, [options]);
+  // Editing a formula can temporarily remove every field reference. Keep the
+  // last known field catalog so users can still complete and store field paths.
+  const fieldOptions = options.length ? options : stableOptions.current;
+  const source = fullMetricFormula(value), text = displayMetricFormula(source, fieldOptions);
   const definitionKey = JSON.stringify(value);
   const currentValidation = validation?.key === definitionKey ? validation : undefined;
-  const setFormula = (formula: string) => onChange(singleMetricCalculation(value, storeMetricFormula(formula, options)));
+  const setFormula = (formula: string) => onChange(singleMetricCalculation(value, storeMetricFormula(formula, fieldOptions)));
   useEffect(() => {
     let cancelled = false;
     const timer = window.setTimeout(() => {
@@ -97,8 +113,8 @@ export function MetricCalculationEditor({ value, onChange, options, formulaLast 
   return <div className="metric-calculation-form single-formula-editor">
     {includeErrorHandling && formulaLast ? errorHandling : null}
     <section className="metric-step">
-      <div className="metric-step-heading"><div className="metric-formula-label">{t("计算公式")}<HelpTooltip label={t("计算公式")}>{t("输入字段名或 [ 选择字段；直接输入 + - * / 运算。mean() 求平均，sum() 求总和，可组合多个汇总结果。")}{"\n"}{t("↑ ↓ 选择 · Enter 插入")}</HelpTooltip></div><MetricFormulaTryout calculation={variablePreview(value)} source={source} text={text} fields={options} /></div>
-      <MetricFormulaInput text={text} fields={options} onChange={setFormula} syntaxStatus={currentValidation?.status ?? "checking"} syntaxError={currentValidation?.error} />
+      <div className="metric-step-heading"><div className="metric-formula-label">{t("计算公式")}<HelpTooltip label={t("计算公式")}>{t("输入字段名或 [ 选择字段；直接输入 + - * / 运算。mean() 求平均，sum() 求总和，可组合多个汇总结果。")}{"\n"}{t("↑ ↓ 选择 · Enter 插入")}</HelpTooltip></div><MetricFormulaTryout calculation={variablePreview(value)} source={source} text={text} fields={fieldOptions} /></div>
+      <MetricFormulaInput text={text} fields={fieldOptions} onChange={setFormula} syntaxStatus={currentValidation?.status ?? "checking"} syntaxError={currentValidation?.error} />
     </section>
     {includeErrorHandling && !formulaLast ? errorHandling : null}
   </div>;
@@ -115,17 +131,19 @@ export function PlanMetricFields({ definitions, value, onChange, task, parameter
       const variables = calculation ? formulaVariables(calculation) : [];
       const executable = calculation ? mappedCalculation(calculation, mappings) : undefined;
       const previewSource = executable ? fullMetricFormula(executable) : "";
-      return <section className="metric-definition" key={definition.name} aria-label={metricLabel(definition.name)}>
+      return <section className="metric-definition" data-metric-surface="bubble" key={definition.name} aria-label={metricLabel(definition.name)}>
         <MetricConfigurationSection enabled={enabled} label={metricLabel(definition.name)} hint={definition.description} onEnabledChange={enabled => update(definition.name, { enabled })}>
           {calculation ? <>
-            <div className="help-heading"><h5>{t("变量映射")}</h5><HelpTooltip label={t("变量映射")}>{t("公式由模板定义。将每个公式变量映射到当前任务的运行字段。")}</HelpTooltip></div>
-            {variables.length ? <EditableFieldList className="metric-variable-mappings" label={t("变量映射")} nameLabel={t("公式变量")} rows={variables.map(variable => ({
+            <div className="metric-step-heading"><div className="metric-formula-label">{t("模板公式")}</div></div>
+            <div className="metric-formula-surface">
+              <code className="formula-tryout-expression">{fullMetricFormula(calculation)}</code>
+              {executable ? <MetricFormulaTryout calculation={executable} source={previewSource} text={displayMetricFormula(previewSource, options)} fields={options} /> : null}
+            </div>
+            {variables.length ? <EditableFieldList className="metric-variable-mappings" label={t("变量映射")} nameLabel={t("公式变量")} valueLabel={t("真实变量")} actionColumn={false} rows={variables.map(variable => ({
               id: variable.name,
               name: <div className="help-heading"><span>{variable.name}</span>{variable.description ? <HelpTooltip label={variable.name}>{variable.description}</HelpTooltip> : null}</div>,
               value: <LibrarySelect ariaLabel={t("变量 {name} 的运行字段", { name: variable.name })} value={mappings[variable.name] ?? ""} options={[{ value: "", label: t("请选择运行字段") }, ...options, ...(!options.some(option => option.value === mappings[variable.name]) && mappings[variable.name] ? [{ value: mappings[variable.name], label: mappings[variable.name] }] : [])]} onChange={path => update(definition.name, { variable_bindings: { ...mappings, [variable.name]: path } })} />
             }))} /> : null}
-            <div className="metric-step-heading"><div className="metric-formula-label">{t("模板公式")}</div>{executable ? <MetricFormulaTryout calculation={executable} source={previewSource} text={displayMetricFormula(previewSource, options)} fields={options} /> : null}</div>
-            <code className="formula-tryout-expression">{fullMetricFormula(calculation)}</code>
           </> : <div className="help-heading"><span>{t("计算方式")}</span><HelpTooltip label={t("计算方式")}>{t("此指标使用历史算法或外部评审执行器；自动公式模式须为所有指标配置计算方式。")}</HelpTooltip></div>}
         </MetricConfigurationSection>
       </section>;
@@ -134,106 +152,255 @@ export function PlanMetricFields({ definitions, value, onChange, task, parameter
 }
 
 function TemplateVariableFields({ value, onChange }: { value: MetricCalculation; onChange: (value: MetricCalculation) => void }) {
-  const variables = value.variables ?? [], keys = useFieldListKeys(variables.length);
+  const variables = value.variables ?? [];
+  const keys = useFieldListKeys(variables.length);
+  const [draftIndex, setDraftIndex] = useState<number | null>(null);
   const invalidName = (name: string, index: number) => !/^[a-zA-Z_][a-zA-Z0-9_]{0,63}$/.test(name) || variables.some((variable, current) => current !== index && variable.name === name) ? t("变量名须为字母或下划线开头的唯一标识符。") : "";
+  function reorder(from: number, to: number) {
+    const next = [...variables];
+    const [variable] = next.splice(from, 1);
+    next.splice(to, 0, variable);
+    keys.move(from, to);
+    onChange({ ...value, variables: next });
+  }
+  const rows: EditableFieldRow[] = variables.map((variable, index) => ({
+    id: keys.ids[index],
+    nameText: variable.name,
+    name: <InlineFieldName
+      value={variable.name}
+      label={t("变量名称")}
+      hideLabel
+      draft={draftIndex === index}
+      validate={name => invalidName(name, index)}
+      onCommit={name => {
+        setDraftIndex(current => current === index ? null : current);
+        onChange(renameFormulaVariable(value, variable.name, name));
+      }}
+    />,
+    value: <Input
+      aria-label={t("变量 {name} 的说明", { name: variable.name })}
+      value={variable.description ?? ""}
+      onChange={event => onChange({ ...value, variables: variables.map((old, current) => current === index ? { ...old, description: event.target.value } : old) })}
+    />,
+    draft: draftIndex === index,
+    removeLabel: t("移除 {name}", { name: variable.name }),
+    onRemove: () => {
+      keys.remove(index);
+      onChange({ ...value, variables: variables.filter((_, current) => current !== index) });
+    },
+    reorderLabel: t("拖动调整 {name}", { name: variable.name })
+  }));
   return <section className="metric-step">
-    <div className="help-heading"><h4>{t("公式变量")}</h4><HelpTooltip label={t("公式变量")}>{t("在模板中定义变量，在计划中映射实际运行字段。重命名变量会同步更新公式引用。")}</HelpTooltip></div>
-    <EditableFieldList label={t("公式变量")} nameLabel={t("变量名称")} valueLabel={t("说明")} rows={variables.map((variable, index) => ({
-      id: keys.ids[index], name: <InlineFieldName value={variable.name} label={t("变量名称")} validate={name => invalidName(name, index)} onCommit={name => onChange(renameFormulaVariable(value, variable.name, name))} />,
-      value: <Input aria-label={t("变量 {name} 的说明", { name: variable.name })} value={variable.description ?? ""} onChange={event => onChange({ ...value, variables: variables.map((old, current) => current === index ? { ...old, description: event.target.value } : old) })} />,
-      onRemove: () => { keys.remove(index); onChange({ ...value, variables: variables.filter((_, current) => current !== index) }); }, removeLabel: t("移除 {name}", { name: variable.name }), reorderLabel: t("拖动调整 {name}", { name: variable.name })
-    }))} addLabel={t("添加变量")} onAdd={() => {
-      let name = "variable"; for (let index = 2; variables.some(variable => variable.name === name); index++) name = `variable_${index}`;
-      keys.append(); onChange({ ...value, variables: [...variables, { name }] });
-    }} onReorder={(from, to) => { const next = [...variables]; const [variable] = next.splice(from, 1); next.splice(to, 0, variable); keys.move(from, to); onChange({ ...value, variables: next }); }} />
+    <div className="metric-step-heading"><div className="metric-formula-label">{t("公式变量")}</div></div>
+    <EditableFieldList
+      label={t("公式变量")}
+      title={null}
+      nameLabel={t("变量名称")}
+      valueLabel={t("说明")}
+      rows={rows}
+      addLabel={t("添加变量")}
+      onReorder={reorder}
+      onAdd={() => {
+        let name = "variable";
+        for (let index = 2; variables.some(variable => variable.name === name); index += 1) name = `variable_${index}`;
+        setDraftIndex(variables.length);
+        keys.append();
+        onChange({ ...value, variables: [...variables, { name }] });
+      }}
+    />
   </section>;
 }
 
-const templateMetricDescriptors: Record<string, ConfigurationField> = {
-  name: { label: "指标名称", type: "string", fixed: true },
-  scope: { label: "指标范围", type: "string", fixed: true, options: ["case", "aggregate", "slice"], optionLabels: { case: "逐题", aggregate: "整体", slice: "切片" } },
-  version: { label: "版本", type: "string", fixed: true },
-  description: { label: "说明", type: "string", fixed: true },
-  direction: { label: "优化方向", type: "string", fixed: true, options: ["higher", "lower", "target"], optionLabels: { higher: "越高越好", lower: "越低越好", target: "接近目标" } },
-  unit: { label: "单位", type: "string", fixed: true },
-  aggregation: { label: "聚合方式", type: "string", fixed: true, options: ["mean", "sum", "count", "rate", "percentile"] },
-  evaluator: { label: "执行器", type: "object", fixed: true }
-};
-function TemplateMetricProperties({ metric, onChange }: { metric: Record<string, unknown>; onChange: (metric: Record<string, unknown>) => void }) {
+const metricScopeOptions = [{ value: "case", label: t("逐题") }, { value: "aggregate", label: t("整体") }, { value: "slice", label: t("切片") }];
+const metricDirectionOptions = [{ value: "higher", label: t("越高越好") }, { value: "lower", label: t("越低越好") }, { value: "target", label: t("接近目标") }];
+const metricAggregationOptions = ["mean", "sum", "count", "rate", "percentile"].map(value => ({ value, label: t({ mean: "平均值", sum: "总和", count: "计数", rate: "比率", percentile: "百分位" }[value]!) }));
+
+const templateMetricKnownKeys = new Set(["name", "scope", "version", "description", "direction", "unit", "aggregation", "evaluator", "calculation"]);
+
+function TemplateMetricProperties({ metric, onChange, tasks, parameters }: {
+  metric: Record<string, unknown>;
+  onChange: (metric: Record<string, unknown>) => void;
+  tasks: Task[];
+  parameters: Record<string, unknown>;
+}) {
   const calculation = metric.calculation as MetricCalculation | undefined;
-  const options = formulaVariables(calculation ?? defaultCalculation()).map(variable => ({ value: variable.name, label: variable.name }));
-  const fields = Object.fromEntries(Object.entries(templateMetricDescriptors).map(([key, descriptor]) => [key, { ...descriptor, removable: !["name", "scope"].includes(key) }]));
+  const catalog = [...metricFieldOptions(undefined, parameters), ...tasks.flatMap(task => metricFieldOptions(task, parameters))];
+  const uniqueCatalog = [...new Map(catalog.map(option => [option.value, option])).values()];
+  const used = new Set<string>();
+  const options: MetricFieldOption[] = uniqueCatalog.map(option => ({
+    ...option,
+    value: metricVariableName(option.value, used),
+    label: option.value
+  }));
+  for (const variable of formulaVariables(calculation ?? defaultCalculation())) {
+    if (options.some(option => option.value === variable.name)) continue;
+    options.push({ value: variable.name, label: variable.name });
+  }
+  const update = (patch: Record<string, unknown>) => onChange({ ...metric, ...patch });
+  const hasEvaluator = metric.evaluator !== undefined && metric.evaluator !== null;
+  const extra = Object.fromEntries(Object.entries(metric).filter(([key]) => !templateMetricKnownKeys.has(key)));
+  const [extraText, setExtraText] = useState(() => JSON.stringify(extra, null, 2));
+  const [extraError, setExtraError] = useState("");
+  const patchExtra = (text: string) => {
+    setExtraText(text);
+    let parsed: unknown;
+    try { parsed = JSON.parse(text); }
+    catch { setExtraError(t("请输入有效的 JSON 对象。")); return; }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) { setExtraError(t("请输入有效的 JSON 对象。")); return; }
+    setExtraError("");
+    const reserved = Object.fromEntries(Object.entries(metric).filter(([key]) => templateMetricKnownKeys.has(key)));
+    const extras = Object.fromEntries(Object.entries(parsed as Record<string, unknown>).filter(([key]) => !templateMetricKnownKeys.has(key)));
+    onChange({ ...reserved, ...extras });
+  };
   return <div className="template-metric-properties">
-    <ObjectFieldList value={Object.fromEntries(Object.entries({ scope: "aggregate", ...metric }).filter(([key]) => key !== "calculation"))} definition={{ fields, defaultExpanded: true }} path={t("指标字段")} reservedNames={["name", "calculation", "expression", "missing"]} onChange={next => onChange({ name: metric.name ?? "", ...objectValue(next), ...(calculation ? { calculation } : {}) })} extraRows={[{
-      id: "calculation-missing", name: t("异常处理方式"),
-      value: <LibrarySelect ariaLabel={t("异常处理方式")} value={calculation?.missing ?? "skip"} onChange={missing => onChange({ ...metric, calculation: { ...(calculation ?? defaultCalculation()), missing } })} options={[{ value: "error", label: t("报错并终止") }, { value: "skip", label: t("跳过并记录覆盖率") }, ...(!calculation || !fullMetricFormula(calculation).includes("macro_") ? [{ value: "zero", label: t("按零计入（显式选择）") }] : [])]} />
-    }]} />
-    {calculation ? <TemplateVariableFields value={calculation} onChange={calculation => onChange({ ...metric, calculation })} /> : null}
-    {calculation ? <MetricCalculationEditor value={calculation} options={options} onChange={calculation => onChange({ ...metric, calculation })} includeErrorHandling={false} /> : <Field label={t("计算公式")} wide><Button type="button" variant="quiet" aria-label={t("配置字段公式")} onClick={() => onChange({ ...metric, calculation: defaultCalculation() })}>{t("配置字段公式")}</Button></Field>}
+    <div className="form-grid template-metric-form">
+      <Field label={t("指标范围")} width="compact"><LibrarySelect ariaLabel={t("指标范围")} value={String(metric.scope ?? "aggregate")} onChange={scope => update({ scope })} options={metricScopeOptions} /></Field>
+      <Field label={t("版本")} width="compact"><Input aria-label={t("版本")} value={String(metric.version ?? "1")} onChange={event => update({ version: event.target.value })} /></Field>
+      <Field label={t("优化方向")} width="compact"><LibrarySelect ariaLabel={t("优化方向")} value={String(metric.direction ?? "higher")} onChange={direction => update({ direction })} options={metricDirectionOptions} /></Field>
+      <Field label={t("单位")} width="compact"><Input aria-label={t("单位")} value={String(metric.unit ?? "")} onChange={event => update({ unit: event.target.value })} /></Field>
+      <Field label={t("聚合方式")} width="compact"><LibrarySelect ariaLabel={t("聚合方式")} value={String(metric.aggregation ?? "")} onChange={aggregation => update({ aggregation })} options={[{ value: "", label: t("未设置") }, ...metricAggregationOptions]} /></Field>
+      <Field label={t("说明")} width="long"><Textarea value={String(metric.description ?? "")} onChange={event => update({ description: event.target.value })} /></Field>
+    </div>
+    {calculation ? <div className="template-metric-form">
+      <Field label={t("异常处理方式")} width="compact"><LibrarySelect ariaLabel={t("异常处理方式")} value={calculation.missing} onChange={missing => update({ calculation: { ...calculation, missing: missing as MetricCalculation["missing"] } })} options={[{ value: "error", label: t("报错并终止") }, { value: "skip", label: t("跳过并记录覆盖率") }, ...(!fullMetricFormula(calculation).includes("macro_") ? [{ value: "zero", label: t("按零计入（显式选择）") }] : [])]} /></Field>
+    </div> : null}
+    {calculation ? <MetricCalculationEditor value={calculation} options={options} onChange={next => update({ calculation: next })} includeErrorHandling={false} /> : <Field label={t("计算公式")} wide><Button type="button" variant="quiet" aria-label={t("配置字段公式")} onClick={() => update({ calculation: defaultCalculation() })}>{t("配置字段公式")}</Button></Field>}
+    {calculation ? <TemplateVariableFields value={calculation} onChange={next => update({ calculation: next })} /> : null}
+    {hasEvaluator ? <TemplateEvaluatorFields value={metric.evaluator} onChange={evaluator => update({ evaluator })} onRemove={() => update({ evaluator: undefined })} /> : <Field label={t("评分算法")} wide><Button type="button" variant="quiet" aria-label={t("添加评分算法")} onClick={() => update({ evaluator: { type: "exact-match", output_path: "output" } })}>{t("添加评分算法")}</Button></Field>}
+    <ContentDisclosure className="parameter-constraints" headingLevel={6} title={<>{t("其他指标字段")}</>}>
+      <Textarea className="code-editor" spellCheck={false} wrap="off" aria-label={t("其他指标字段")} aria-invalid={!!extraError} value={extraText} onChange={event => patchExtra(event.target.value)} />
+      {extraError ? <InlineError>{extraError}</InlineError> : null}
+    </ContentDisclosure>
   </div>;
 }
 
-function TemplateMetricDialog({ metric, onChange, validateName }: {
-  metric: Record<string, unknown>; onChange: (metric: Record<string, unknown>) => void; validateName: (name: string) => boolean;
-}) {
-  const [open, setOpen] = useState(false);
-  const [draft, setDraft] = useState(metric);
-  const [error, setError] = useState("");
-  const body = useRef<HTMLDivElement>(null);
-  const [pending, setPending] = useState(false);
-  const saving = useRef(false);
-  function changeOpen(next: boolean) {
-    if (next) { setDraft({ ...structuredClone(metric), ...(metric.calculation ? { calculation: templateCalculation(metric.calculation as MetricCalculation) } : {}) }); setError(""); }
-    setOpen(next);
-  }
-  async function complete() {
-    if (saving.current) return;
-    saving.current = true; setPending(true);
-    try {
-      validateEditorFields(body.current);
-      const name = String(draft.name ?? "").trim();
-      if (!name || !validateName(name)) {
-        const namePath = `${t("指标字段")}.name`;
-        Array.from(body.current?.querySelectorAll<HTMLInputElement>("input") ?? [])
-          .find(input => input.closest<HTMLElement>("[data-key]")?.dataset.key === namePath)
-          ?.focus();
-        throw new Error(t("字段名不能为空或重复。"));
-      }
-      if (draft.calculation) {
-        try { await api.previewMetric({ calculation: { ...variablePreview(draft.calculation as MetricCalculation), missing: "skip" }, samples: [{}] }); }
-        catch (reason) { if (!(reason instanceof APIError && reason.code === "calculation_failed")) throw reason; }
-      }
-      onChange({ ...draft, name }); setOpen(false);
-    } catch (reason) { setError(formatError(reason)); }
-    finally { saving.current = false; setPending(false); }
-  }
-  return <>
-    <Button type="button" variant="ghost" className="field-list-edit-button" aria-label={t("编辑指标 {name}", { name: String(metric.name) })} onClick={() => changeOpen(true)}><Pencil size={18} aria-hidden="true" /></Button>
-    <SlDialog
-      open={open}
-      onOpenChange={changeOpen}
-      title={t("编辑指标")}
-      size="lg"
-      closeOnBackdrop={!pending}
-      className="metric-parameter-dialog"
-      actions={
-        <>
-          <Button type="button" variant="quiet" onClick={() => changeOpen(false)}>{t("取消")}</Button>
-          <Button type="button" variant="primary" pending={pending} disabled={pending} onClick={() => void complete()}>{t("完成")}</Button>
-        </>
-      }
-    >
-      <div ref={body} className="formula-tryout-body metric-parameter-content">
-        <TemplateMetricProperties metric={draft} onChange={next => { setDraft(next); setError(""); }} />
-        {error ? <InlineError>{error}</InlineError> : null}
-      </div>
-    </SlDialog>
-  </>;
+const evaluatorTypes = [
+  { value: "exact-match", label: t("完全匹配") },
+  { value: "contains", label: t("包含文本") },
+  { value: "regex", label: t("正则匹配") },
+  { value: "numeric-tolerance", label: t("数值容差") },
+  { value: "json-path-equals", label: t("字段值相等") },
+  { value: "weighted-fields", label: t("多字段加权") }
+];
+const evaluatorKnownKeys = new Set(["type", "kind", "output_path", "reference_path", "expected", "pattern", "tolerance", "target", "weight", "direction", "case_sensitive", "normalize", "trim_space", "fields", "name"]);
+
+function TemplateEvaluatorFields({ value, onChange, onRemove }: { value: unknown; onChange: (value: Record<string, unknown>) => void; onRemove: () => void }) {
+  const evaluator = objectValue(value);
+  const type = String(evaluator.type ?? evaluator.kind ?? "exact-match");
+  const fields = Array.isArray(evaluator.fields) ? evaluator.fields.map(objectValue) : [];
+  const extra = Object.fromEntries(Object.entries(evaluator).filter(([key]) => !evaluatorKnownKeys.has(key)));
+  const [expectedText, setExpectedText] = useState(() => evaluator.expected === undefined ? "" : typeof evaluator.expected === "string" ? evaluator.expected : JSON.stringify(evaluator.expected, null, 2));
+  const [extraText, setExtraText] = useState(() => JSON.stringify(extra, null, 2));
+  const [extraError, setExtraError] = useState("");
+  const update = (patch: Record<string, unknown>) => onChange({ ...evaluator, ...patch });
+  const patchType = (next: string) => update({ type: next, ...(Object.hasOwn(evaluator, "kind") ? { kind: next } : {}) });
+  const patchExpected = (text: string) => {
+    setExpectedText(text);
+    const trimmed = text.trim();
+    if (!trimmed) {
+      const rest = { ...evaluator };
+      delete rest.expected;
+      onChange(rest);
+      return;
+    }
+    try { update({ expected: JSON.parse(trimmed) }); }
+    catch { update({ expected: text }); }
+  };
+  const patchExtra = (text: string) => {
+    setExtraText(text);
+    let parsed: unknown;
+    try { parsed = JSON.parse(text); }
+    catch { setExtraError(t("请输入有效的 JSON 对象。")); return; }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) { setExtraError(t("请输入有效的 JSON 对象。")); return; }
+    setExtraError("");
+    onChange({ ...Object.fromEntries(Object.entries(evaluator).filter(([key]) => evaluatorKnownKeys.has(key))), ...(parsed as Record<string, unknown>) });
+  };
+  return <section className="template-evaluator-editor">
+    <div className="metric-step-heading"><div className="metric-formula-label">{t("评分算法")}</div><Button type="button" variant="ghost" className="field-list-remove" aria-label={t("移除评分算法")} title={t("移除评分算法")} onClick={onRemove} iconStart={<Trash2 size={14} aria-hidden="true" />} /></div>
+    <div className="form-grid template-metric-form">
+      <Field label={t("算法类型")} width="compact"><LibrarySelect ariaLabel={t("算法类型")} value={type} onChange={patchType} options={evaluatorTypes} /></Field>
+      <Field label={t("输出路径")} width="compact"><Input aria-label={t("输出路径")} value={String(evaluator.output_path ?? "")} onChange={event => update({ output_path: event.target.value })} /></Field>
+      <Field label={t("参考路径")} width="compact"><Input aria-label={t("参考路径")} value={String(evaluator.reference_path ?? "")} onChange={event => update({ reference_path: event.target.value })} /></Field>
+      <Field label={t("方向")} width="compact"><LibrarySelect ariaLabel={t("方向")} value={String(evaluator.direction ?? "")} onChange={direction => update({ direction })} options={[{ value: "", label: t("未设置") }, ...metricDirectionOptions]} /></Field>
+      {type === "regex" ? <Field label={t("匹配表达式")} width="compact"><Input aria-label={t("匹配表达式")} value={String(evaluator.pattern ?? "")} onChange={event => update({ pattern: event.target.value })} /></Field> : null}
+      {type === "numeric-tolerance" ? <Field label={t("容差")} width="compact"><Input aria-label={t("容差")} inputMode="decimal" value={String(evaluator.tolerance ?? "")} onChange={event => update({ tolerance: event.target.value === "" ? 0 : Number(event.target.value) })} /></Field> : null}
+      {type === "numeric-tolerance" || type === "json-path-equals" ? <Field label={t("目标值")} width="compact"><Input aria-label={t("目标值")} inputMode="decimal" value={String(evaluator.target ?? "")} onChange={event => update({ target: event.target.value === "" ? undefined : Number(event.target.value) })} /></Field> : null}
+      {type !== "weighted-fields" ? <Field label={t("权重")} width="compact"><Input aria-label={t("权重")} inputMode="decimal" value={String(evaluator.weight ?? "")} onChange={event => update({ weight: event.target.value === "" ? 0 : Number(event.target.value) })} /></Field> : null}
+      <Field label={t("期望值")} width="long" hint={t("字符串可直接输入；数字、布尔或对象按 JSON 解析。")}><Textarea aria-label={t("期望值")} value={expectedText} onChange={event => patchExpected(event.target.value)} /></Field>
+    </div>
+    <div className="parameter-editor-flags">
+      <Checkbox className="parameter-editor-flag" aria-label={t("区分大小写")} checked={evaluator.case_sensitive === true} onCheckedChange={case_sensitive => update({ case_sensitive })}><span>{t("区分大小写")}</span></Checkbox>
+      <Checkbox className="parameter-editor-flag" aria-label={t("归一化")} checked={evaluator.normalize === true} onCheckedChange={normalize => update({ normalize })}><span>{t("归一化")}</span></Checkbox>
+      <Checkbox className="parameter-editor-flag" aria-label={t("去除首尾空白")} checked={evaluator.trim_space === true} onCheckedChange={trim_space => update({ trim_space })}><span>{t("去除首尾空白")}</span></Checkbox>
+    </div>
+    {type === "weighted-fields" ? <TemplateWeightedFields fields={fields} onChange={next => update({ fields: next })} /> : null}
+    <ContentDisclosure className="parameter-constraints" headingLevel={6} title={<>{t("其他执行器字段")}</>}>
+      <Textarea className="code-editor" spellCheck={false} wrap="off" aria-label={t("其他执行器字段")} aria-invalid={!!extraError} value={extraText} onChange={event => patchExtra(event.target.value)} />
+      {extraError ? <InlineError>{extraError}</InlineError> : null}
+    </ContentDisclosure>
+  </section>;
 }
 
-export function TemplateMetricFields({ value, onChange }: { value: unknown; onChange: (value: unknown) => void }) {
+function TemplateWeightedFields({ fields, onChange }: { fields: Record<string, unknown>[]; onChange: (fields: Record<string, unknown>[]) => void }) {
+  const keys = useFieldListKeys(fields.length);
+  function update(index: number, patch: Record<string, unknown>) {
+    onChange(fields.map((old, current) => current === index ? { ...old, ...patch } : old));
+  }
+  function move(from: number, to: number) {
+    const next = [...fields];
+    const [field] = next.splice(from, 1);
+    next.splice(to, 0, field);
+    keys.move(from, to);
+    onChange(next);
+  }
+  const rows: EditableFieldRow[] = fields.map((field, index) => {
+    const name = t("第 {index} 项", { index: index + 1 });
+    return {
+      id: keys.ids[index],
+      nameText: name,
+      name: <span>{name}</span>,
+      value: <div className="weighted-field-form">
+        <Field label={t("参考路径")} width="full"><Input aria-label={t("参考路径")} value={String(field.reference_path ?? "")} onChange={event => update(index, { reference_path: event.target.value })} /></Field>
+        <Field label={t("输出路径")} width="full"><Input aria-label={t("输出路径")} value={String(field.output_path ?? "")} onChange={event => update(index, { output_path: event.target.value })} /></Field>
+        <Field label={t("权重")} width="compact"><Input aria-label={t("权重")} inputMode="decimal" value={String(field.weight ?? "")} onChange={event => update(index, { weight: event.target.value === "" ? 0 : Number(event.target.value) })} /></Field>
+      </div>,
+      removeLabel: t("移除 {name}", { name }),
+      onRemove: () => {
+        keys.remove(index);
+        onChange(fields.filter((_, current) => current !== index));
+      },
+      reorderLabel: t("拖动调整 {name}", { name })
+    };
+  });
+  return <div className="metric-step">
+    <div className="metric-step-heading"><div className="metric-formula-label">{t("加权字段")}</div></div>
+    <EditableFieldList
+      label={t("加权字段")}
+      title={null}
+      nameLabel={t("字段")}
+      valueLabel={t("字段配置")}
+      rows={rows}
+      addLabel={t("添加字段")}
+      onReorder={move}
+      onAdd={() => {
+        keys.append();
+        onChange([...fields, { reference_path: "", output_path: "", weight: 1 }]);
+      }}
+    />
+  </div>;
+}
+
+export function TemplateMetricFields({ value, onChange, tasks = [], parameters = {} }: {
+  value: unknown;
+  onChange: (value: unknown) => void;
+  title?: string | null;
+  tasks?: Task[];
+  parameters?: Record<string, unknown>;
+}) {
   const metrics = objectItems(value);
   const keys = useFieldListKeys(metrics.length);
+  const list = useRef<HTMLDivElement>(null);
+  const [draftIndex, setDraftIndex] = useState<number | null>(null);
   const uniqueMetricName = () => {
     const exists = (name: string) => metrics.some(metric => metric.name === name);
     if (!exists("metric")) return "metric";
@@ -242,20 +409,47 @@ export function TemplateMetricFields({ value, onChange }: { value: unknown; onCh
       if (!exists(name)) return name;
     }
   };
-  const reorder = (from: number, to: number) => {
+  const dropIndex = useListReorder(list, (from, to) => {
     const next = [...metrics];
     const [metric] = next.splice(from, 1);
     next.splice(to, 0, metric);
     keys.move(from, to); onChange(next);
-  };
-  return <div className="metric-definitions template-metric-definitions">
-    <EditableFieldList label={t("指标配置")} nameLabel={t("指标名称")} className="template-metric-list" valueColumn={false} editColumn rows={[
-      ...metrics.map((metric, index) => ({
-        id: keys.ids[index], name: <InlineFieldName value={String(metric.name ?? "")} label={t("指标名称")} validate={name => metrics.some((item, current) => current !== index && item.name === name) ? t("字段名不能为空或重复。") : ""} onCommit={name => onChange(metrics.map((old, current) => current === index ? { ...old, name } : old))} />, value: metricLabel(String(metric.name || t("新指标"))),
-        edit: <TemplateMetricDialog metric={metric} validateName={name => !metrics.some((item, current) => current !== index && item.name === name)} onChange={next => onChange(metrics.map((old, current) => current === index ? next : old))} />,
-        reorderLabel: t("拖动调整 {name}", { name: String(metric.name) }),
-        removeLabel: t("移除 {name}", { name: String(metric.name) }), onRemove: () => { keys.remove(index); onChange(metrics.filter((_, current) => current !== index)); }
-      }))
-    ]} addLabel={t("添加指标")} onAdd={() => { const name = uniqueMetricName(); keys.append(); onChange([...metrics, { name, version: "1", direction: "higher", scope: "aggregate", calculation: defaultCalculation() }]); }} onReorder={reorder} />
+  });
+  return <div ref={list} className="metric-definitions template-metric-definitions template-metric-list" data-configuration-item-count={metrics.length} data-reorder-root role="group" aria-label={t("指标配置")}>
+    {metrics.map((metric, index) => {
+      const name = String(metric.name ?? "");
+      return <section
+        key={keys.ids[index]}
+        className={`metric-definition template-metric-bubble editor-config-bubble${dropIndex === index ? " field-list-drop-target" : ""}`}
+        data-metric-surface="bubble"
+        data-list-reorder-index={index}
+      >
+        <ContentDisclosure
+          headingLevel={5}
+          defaultOpen
+          validate={false}
+          triggerMode="icon"
+          expandLabel={t("展开 {name}", { name })}
+          collapseLabel={t("收起 {name}", { name })}
+          leadingActions={<ListDragHandle index={index} label={t("拖动调整 {name}", { name })} />}
+          title={<InlineFieldName value={name} label={t("指标名称")} hideLabel draft={draftIndex === index} validate={next => metrics.some((item, current) => current !== index && item.name === next) ? t("字段名不能为空或重复。") : ""} onCommit={next => { setDraftIndex(current => current === index ? null : current); onChange(metrics.map((old, current) => current === index ? { ...old, name: next } : old)); }} />}
+          actions={<Button type="button" variant="ghost" className="field-list-remove" aria-label={t("移除 {name}", { name })} title={t("移除 {name}", { name })} onClick={() => { keys.remove(index); onChange(metrics.filter((_, current) => current !== index)); }} iconStart={<Trash2 size={14} aria-hidden="true" />} />}
+        >
+          <TemplateMetricProperties metric={metric} tasks={tasks} parameters={parameters} onChange={next => onChange(metrics.map((old, current) => current === index ? next : old))} />
+        </ContentDisclosure>
+      </section>;
+    })}
+    <ListAddButton label={t("添加指标")} onAdd={() => {
+      const name = uniqueMetricName();
+      const index = metrics.length;
+      setDraftIndex(index);
+      keys.append();
+      onChange([...metrics, { name, version: "1", direction: "higher", scope: "aggregate", calculation: defaultCalculation() }]);
+      window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+        list.current
+          ?.querySelector<HTMLElement>(`[data-list-reorder-index="${index}"] .field-list-name-editor input`)
+          ?.focus({ preventScroll: true });
+      }));
+    }} />
   </div>;
 }

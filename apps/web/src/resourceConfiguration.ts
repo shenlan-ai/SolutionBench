@@ -2,13 +2,26 @@ import type { ConfigurationField } from "./configurationEditing";
 import type { Task } from "./types";
 
 const text = (label: string, extra: Partial<ConfigurationField> = {}): ConfigurationField => ({ label, type: "string", fixed: true, ...extra });
-const number = (label: string): ConfigurationField => ({ label, type: "number", fixed: true });
+const number = (
+  label: string,
+  extra: Partial<ConfigurationField> = {}
+): ConfigurationField => ({
+  label,
+  type: "number",
+  fixed: true,
+  step: 0.01,
+  formatOptions: { maximumFractionDigits: 12 },
+  ...extra
+});
+const integer = (label: string): ConfigurationField =>
+  number(label, { step: 1, formatOptions: { maximumFractionDigits: 0 } });
 const flag = (label: string): ConfigurationField => ({ label, type: "boolean", fixed: true });
 const strings = (label: string): ConfigurationField => ({ label, type: "array", fixed: true, item: { type: "string", fixed: true } });
 const object = (label: string, fields: Record<string, ConfigurationField> = {}, extra: Partial<ConfigurationField> = {}): ConfigurationField => ({ label, type: "object", fields, fixed: true, ...extra });
 const list = (label: string, fields: Record<string, ConfigurationField>, initial: unknown): ConfigurationField => ({ label, type: "array", fixed: true, item: { type: "object", fields, initial, fixed: true } });
 
 export const schemaDefinition: ConfigurationField = {
+  presentation: "schema",
   type: "object", fixed: true, fields: value => ({
     type: text("数据类型", { width: "compact", options: ["object", "string", "number", "integer", "boolean", "array", "null"], optionLabels: { object: "对象", string: "文本", number: "数值", integer: "整数", boolean: "布尔值", array: "列表", null: "空值" }, fixed: false,
       item: { fixed: true, options: ["object", "string", "number", "integer", "boolean", "array", "null"], optionLabels: { object: "对象", string: "文本", number: "数值", integer: "整数", boolean: "布尔值", array: "列表", null: "空值" } } }),
@@ -17,8 +30,8 @@ export const schemaDefinition: ConfigurationField = {
     required: { ...strings("必填字段"), item: { type: "string", fixed: true, choices: Object.keys(value.properties && typeof value.properties === "object" ? value.properties : {}).map(key => ({ value: key, label: key })) } }, items: { ...schemaDefinition, label: "条目结构" },
     additionalProperties: { ...schemaDefinition, label: "允许额外字段", type: "boolean", fixed: false }, enum: { label: "枚举值", type: "array" },
     format: text("格式"), pattern: text("匹配表达式"), default: text("默认值", { fixed: false }),
-    minimum: number("最小值"), maximum: number("最大值"), minLength: number("最小长度"), maxLength: number("最大长度"),
-    minItems: number("最小项数"), maxItems: number("最大项数"), uniqueItems: flag("条目唯一"),
+    minimum: number("最小值"), maximum: number("最大值"), minLength: integer("最小长度"), maxLength: integer("最大长度"),
+    minItems: integer("最小项数"), maxItems: integer("最大项数"), uniqueItems: flag("条目唯一"),
     anyOf: { label: "满足任一结构", type: "array", item: schemaDefinition },
     oneOf: { label: "仅满足一个结构", type: "array", item: schemaDefinition },
     allOf: { label: "满足全部结构", type: "array", item: schemaDefinition },
@@ -30,12 +43,12 @@ export const taskContractDefinition = object("数据契约", {
   input_schema: { ...schemaDefinition, label: "输入契约" }, output_schema: { ...schemaDefinition, label: "输出契约" },
   reference_schema: { ...schemaDefinition, label: "参考输出结构", hint: "定义评测对照的标准答案格式，例如分类标签或正确转写。实际参考输出保存在数据集中。无需标准答案时可留空。" },
   asset_schema: { ...schemaDefinition, label: "资源附件结构", hint: "定义图片、音频、PDF 等附件引用的格式。实际文件通过数据集关联，此处不上传文件。纯文本任务可留空。" }
-});
+}, { presentation: "contract" });
 
 const parameterFields: Record<string, ConfigurationField> = {
   name: text("参数名称"), description: text("参数说明"), type: text("参数类型", { width: "compact", options: ["string", "string-list", "boolean", "object", "integer", "number"] }),
   required: flag("必填参数"), advanced: flag("高级参数"), default: text("默认值", { fixed: false }), options: strings("枚举选项"),
-  minimum: number("最小值"), maximum: number("最大值"), min_items: number("最小项数")
+  minimum: number("最小值"), maximum: number("最大值"), min_items: integer("最小项数")
 };
 export const parameterListDefinition = list("模板参数", parameterFields, { name: "", description: "", type: "string", required: false });
 
@@ -59,7 +72,7 @@ export const pluginDefinition = object("指标插件", {
 });
 export const humanReviewDefinition = object("人工评审配置", {
   review_mode: text("评审模式", { options: ["accept-reject", "rubric-score", "label-annotation", "pairwise-preference"], optionLabels: { "accept-reject": "通过或拒绝", "rubric-score": "量表评分", "label-annotation": "标签标注", "pairwise-preference": "成对偏好" } }),
-  reviewers_per_case: number("每题评审人数"), require_adjudication: flag("要求仲裁"),
+  reviewers_per_case: integer("每题评审人数"), require_adjudication: flag("要求仲裁"),
   visibility: text("可见范围", { options: ["input-only", "blind-output", "full-context"], optionLabels: { "input-only": "仅输入", "blind-output": "匿名输出", "full-context": "完整上下文" } }),
   output_schema: { ...schemaDefinition, label: "输出契约" }, publish_mapping: object("发布映射", {}, { additional: { type: "string" } })
 });
@@ -83,8 +96,8 @@ const metricBinding = { name: text("指标名称"), enabled: flag("启用"), var
 const slices = list("切片", { field: text("切片字段"), values: strings("切片值"), holdout: flag("保留集"), challenge: flag("挑战集") }, { field: "", values: [] });
 export const executionPolicyDefinition = object("执行策略", {
   version: text("策略版本", { readOnly: true }),
-  concurrency: number("并发度"), retry_limit: number("重试上限"), request_timeout_ms: number("请求超时毫秒"),
-  rate_limit_per_second: number("每秒请求上限"), warmup_count: number("预热次数"), case_limit: number("题目上限"),
+  concurrency: integer("并发度"), retry_limit: integer("重试上限"), request_timeout_ms: integer("请求超时毫秒"),
+  rate_limit_per_second: integer("每秒请求上限"), warmup_count: integer("预热次数"), case_limit: integer("题目上限"),
   cold_start: flag("冷启动"), graceful_failure: flag("允许单题失败")
 }, { closed: true });
 export const planDefinition = object("计划配置", {
@@ -95,7 +108,7 @@ export const planDefinition = object("计划配置", {
     name: text("绑定名称"), version: text("版本", { width: "compact" }), template_id: text("评测模板 ID"), template_version: text("模板版本", { width: "compact" }), parameters: object("评测参数"),
     metrics: list("指标配置", metricBinding, { name: "" }), slices
   }, { name: "", template_id: "", template_version: "1", metrics: [] }),
-  repetitions: number("重复次数"), random_seed: number("随机种子"), slices,
+  repetitions: integer("重复次数"), random_seed: integer("随机种子"), slices,
   execution_policy: executionPolicyDefinition, decision_policy: object("决策策略", { version: text("策略版本", { options: ["decision-policy/v1"], optionLabels: { "decision-policy/v1": "标准决策策略（v1）" } }) }),
   metric_policy: object("指标策略"), review_policy: object("评审策略"), gate_policy: object("准入策略"), judge_policy: object("裁判策略")
 });

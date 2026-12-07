@@ -1,0 +1,126 @@
+{
+  "language": "zh-CN",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "surfaces": [
+    {
+      "borderTopWidth": "1px",
+      "borderBottomWidth": "1px",
+      "borderInlineWidth": "1px",
+      "borderTopColor": "rgb(229, 229, 229)",
+      "borderBottomColor": "rgb(229, 229, 229)",
+      "borderRadius": "10px",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px",
+      "rect": {
+        "top": 742.0680541992188,
+        "bottom": 1123.943115234375,
+        "left": 275.1875,
+        "right": 1228.8125,
+        "width": 953.625,
+        "height": 381.87506103515625
+      },
+      "heading": {
+        "left": 276.1875,
+        "right": 1227.8125,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "borderBottomWidth": "1px",
+        "paddingTop": "8px",
+        "paddingInline": "16px"
+      },
+      "bodyPaddingInline": "16px",
+      "titleHeight": 24,
+      "checkboxBeforeTitle": true,
+      "checkboxInlineOffset": 12,
+      "checkboxTitleGap": 8,
+      "titleInsideTrigger": false,
+      "titleWrappedInButton": false,
+      "iconTrigger": {
+        "text": "",
+        "labelSlots": 0,
+        "chevrons": 1,
+        "ariaLabel": "收起 准确率",
+        "ariaExpanded": "true",
+        "buttonWidth": 30,
+        "buttonHeight": 32,
+        "wrapperWidth": 32,
+        "wrapperHeight": 32
+      }
+    },
+    {
+      "borderTopWidth": "1px",
+      "borderBottomWidth": "1px",
+      "borderInlineWidth": "1px",
+      "borderTopColor": "rgb(229, 229, 229)",
+      "borderBottomColor": "rgb(229, 229, 229)",
+      "borderRadius": "10px",
+      "backgroundColor": "rgb(255, 255, 255)",
+      "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px",
+      "rect": {
+        "top": 1139.943115234375,
+        "bottom": 1521.818115234375,
+        "left": 275.1875,
+        "right": 1228.8125,
+        "width": 953.625,
+        "height": 381.875
+      },
+      "heading": {
+        "left": 276.1875,
+        "right": 1227.8125,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "none",
+        "borderBottomWidth": "1px",
+        "paddingTop": "8px",
+        "paddingInline": "16px"
+      },
+      "bodyPaddingInline": "16px",
+      "titleHeight": 24,
+      "checkboxBeforeTitle": true,
+      "checkboxInlineOffset": 12,
+      "checkboxTitleGap": 8,
+      "titleInsideTrigger": false,
+      "titleWrappedInButton": false,
+      "iconTrigger": {
+        "text": "",
+        "labelSlots": 0,
+        "chevrons": 1,
+        "ariaLabel": "收起 宏平均精确率",
+        "ariaExpanded": "true",
+        "buttonWidth": 30,
+        "buttonHeight": 32,
+        "wrapperWidth": 32,
+        "wrapperHeight": 32
+      }
+    }
+  ],
+  "collapsedSurface": {
+    "borderTopWidth": "1px",
+    "borderRightWidth": "1px",
+    "borderBottomWidth": "1px",
+    "borderLeftWidth": "1px",
+    "borderTopColor": "rgb(229, 229, 229)",
+    "borderRightColor": "rgb(229, 229, 229)",
+    "borderBottomColor": "rgb(229, 229, 229)",
+    "borderLeftColor": "rgb(229, 229, 229)",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px",
+    "headingBorderBottomWidth": "0px",
+    "titleText": "准确率",
+    "checkboxBeforeTitle": true,
+    "checkboxInlineOffset": 12,
+    "checkboxTitleGap": 8
+  },
+  "restoredSurface": {
+    "borderTopColor": "rgb(229, 229, 229)",
+    "backgroundColor": "rgb(255, 255, 255)",
+    "boxShadow": "color(srgb 0.0901961 0.0901961 0.0901961 / 0.04) 0px 1px 2px 0px"
+  },
+  "collapse": {
+    "openHeight": 381.875,
+    "collapsedHeight": 54
+  },
+  "overflow": 0
+}

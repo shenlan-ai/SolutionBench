@@ -1,0 +1,421 @@
+{
+  "browser": "Chromium",
+  "locale": "zh-CN",
+  "route": "/tasks",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "states": {
+    "sortDefault": {
+      "activeInside": false,
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "borderTopWidth": "1px",
+      "borderVisible": false,
+      "boxShadow": "none",
+      "centerX": 606.609375,
+      "centerY": 301.7734375,
+      "color": "rgb(99, 99, 99)",
+      "expanded": false,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": 32.765625,
+      "inputModality": "keyboard",
+      "outlineColor": "rgb(99, 99, 99)",
+      "outlineOffset": "0px",
+      "outlineVisible": false,
+      "rect": {
+        "bottom": 318.15625,
+        "left": 579.609375,
+        "right": 633.609375,
+        "top": 285.390625
+      },
+      "surfaceColor": "rgb(243, 243, 243)",
+      "textDecorationLine": "none",
+      "width": 54
+    },
+    "sortIconDefault": {
+      "activeInside": false,
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(0, 0, 0)",
+      "borderTopWidth": "0px",
+      "borderVisible": false,
+      "boxShadow": "none",
+      "centerX": 601.8177185058594,
+      "centerY": 313.65625,
+      "color": "rgb(99, 99, 99)",
+      "expanded": false,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": 2.16668701171875,
+      "inputModality": "keyboard",
+      "outlineColor": "rgb(99, 99, 99)",
+      "outlineOffset": "0px",
+      "outlineVisible": false,
+      "rect": {
+        "bottom": 314.7395935058594,
+        "left": 599.6510620117188,
+        "right": 603.984375,
+        "top": 312.5729064941406
+      },
+      "surfaceColor": "rgb(243, 243, 243)",
+      "textDecorationLine": "none",
+      "width": 4.33331298828125
+    },
+    "sortHover": {
+      "activeInside": false,
+      "backgroundColor": "rgb(243, 243, 243)",
+      "borderColor": "rgb(99, 99, 99)",
+      "borderTopWidth": "1px",
+      "borderVisible": true,
+      "boxShadow": "none",
+      "centerX": 606.609375,
+      "centerY": 301.7734375,
+      "color": "rgb(23, 23, 23)",
+      "expanded": false,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": 32.765625,
+      "inputModality": "keyboard",
+      "outlineColor": "rgb(23, 23, 23)",
+      "outlineOffset": "0px",
+      "outlineVisible": false,
+      "rect": {
+        "bottom": 318.15625,
+        "left": 579.609375,
+        "right": 633.609375,
+        "top": 285.390625
+      },
+      "surfaceColor": "rgb(243, 243, 243)",
+      "textDecorationLine": "none",
+      "width": 54
+    },
+    "sortPressed": {
+      "activeInside": true,
+      "backgroundColor": "rgb(243, 243, 243)",
+      "borderColor": "rgb(99, 99, 99)",
+      "borderTopWidth": "1px",
+      "borderVisible": true,
+      "boxShadow": "none",
+      "centerX": 606.609375,
+      "centerY": 301.7734375,
+      "color": "rgb(23, 23, 23)",
+      "expanded": false,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": 32.765625,
+      "inputModality": "pointer",
+      "outlineColor": "rgb(23, 23, 23)",
+      "outlineOffset": "0px",
+      "outlineVisible": false,
+      "rect": {
+        "bottom": 318.15625,
+        "left": 579.609375,
+        "right": 633.609375,
+        "top": 285.390625
+      },
+      "surfaceColor": "rgb(243, 243, 243)",
+      "textDecorationLine": "none",
+      "width": 54
+    },
+    "sortSelected": {
+      "activeInside": true,
+      "backgroundColor": "rgb(235, 235, 235)",
+      "borderColor": "rgb(23, 23, 23)",
+      "borderTopWidth": "1px",
+      "borderVisible": true,
+      "boxShadow": "none",
+      "centerX": 606.609375,
+      "centerY": 301.7734375,
+      "color": "rgb(23, 23, 23)",
+      "expanded": false,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": 32.765625,
+      "inputModality": "pointer",
+      "outlineColor": "rgb(23, 23, 23)",
+      "outlineOffset": "0px",
+      "outlineVisible": false,
+      "rect": {
+        "bottom": 318.15625,
+        "left": 579.609375,
+        "right": 633.609375,
+        "top": 285.390625
+      },
+      "surfaceColor": "rgb(235, 235, 235)",
+      "textDecorationLine": "none",
+      "width": 54,
+      "ariaSort": "descending"
+    },
+    "sortIconSelected": {
+      "activeInside": false,
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(0, 0, 0)",
+      "borderTopWidth": "0px",
+      "borderVisible": false,
+      "boxShadow": "none",
+      "centerX": 599.109375,
+      "centerY": 310.40625,
+      "color": "rgb(23, 23, 23)",
+      "expanded": false,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": 7.58331298828125,
+      "inputModality": "pointer",
+      "outlineColor": "rgb(23, 23, 23)",
+      "outlineOffset": "0px",
+      "outlineVisible": false,
+      "rect": {
+        "bottom": 314.1979064941406,
+        "left": 599.109375,
+        "right": 599.109375,
+        "top": 306.6145935058594
+      },
+      "surfaceColor": "rgb(235, 235, 235)",
+      "textDecorationLine": "none",
+      "width": 0
+    },
+    "sortKeyboard": {
+      "activeInside": true,
+      "backgroundColor": "rgb(235, 235, 235)",
+      "borderColor": "rgb(23, 23, 23)",
+      "borderTopWidth": "1px",
+      "borderVisible": true,
+      "boxShadow": "none",
+      "centerX": 606.609375,
+      "centerY": 301.7734375,
+      "color": "rgb(23, 23, 23)",
+      "expanded": false,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": 32.765625,
+      "inputModality": "keyboard",
+      "outlineColor": "rgb(23, 23, 23)",
+      "outlineOffset": "1px",
+      "outlineVisible": true,
+      "rect": {
+        "bottom": 318.15625,
+        "left": 579.609375,
+        "right": 633.609375,
+        "top": 285.390625
+      },
+      "surfaceColor": "rgb(235, 235, 235)",
+      "textDecorationLine": "none",
+      "width": 54
+    },
+    "sortKeyboardControl": {
+      "activeInside": true,
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(0, 0, 0)",
+      "borderTopWidth": "0px",
+      "borderVisible": false,
+      "boxShadow": "none",
+      "centerX": 606.609375,
+      "centerY": 302.15625,
+      "color": "rgb(255, 255, 255)",
+      "expanded": false,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": 30,
+      "inputModality": "keyboard",
+      "outlineColor": "rgb(255, 255, 255)",
+      "outlineOffset": "2px",
+      "outlineVisible": false,
+      "rect": {
+        "bottom": 317.15625,
+        "left": 580.609375,
+        "right": 632.609375,
+        "top": 287.15625
+      },
+      "surfaceColor": "rgb(235, 235, 235)",
+      "textDecorationLine": "none",
+      "width": 52
+    },
+    "sortKeyboardLabel": {
+      "activeInside": false,
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "borderColor": "rgb(0, 0, 0)",
+      "borderTopWidth": "0px",
+      "borderVisible": false,
+      "boxShadow": "none",
+      "centerX": 606.609375,
+      "centerY": 302.1484375,
+      "color": "rgb(23, 23, 23)",
+      "expanded": false,
+      "fontSize": "14px",
+      "fontWeight": "600",
+      "height": 29.515625,
+      "inputModality": "keyboard",
+      "outlineColor": "rgb(23, 23, 23)",
+      "outlineOffset": "0px",
+      "outlineVisible": false,
+      "rect": {
+        "bottom": 316.90625,
+        "left": 592.609375,
+        "right": 620.609375,
+        "top": 287.390625
+      },
+      "surfaceColor": "rgb(235, 235, 235)",
+      "textDecorationLine": "none",
+      "width": 28
+    },
+    "searchCollapsed": {
+      "form": {
+        "activeInside": false,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgba(0, 0, 0, 0)",
+        "borderTopWidth": "1px",
+        "borderVisible": false,
+        "boxShadow": "none",
+        "centerX": 1609,
+        "centerY": 253.390625,
+        "color": "rgb(0, 0, 0)",
+        "expanded": false,
+        "fontSize": "12.8px",
+        "fontWeight": "400",
+        "height": 30,
+        "inputModality": "keyboard",
+        "outlineColor": "rgb(0, 0, 0)",
+        "outlineOffset": "0px",
+        "outlineVisible": false,
+        "rect": {
+          "bottom": 268.390625,
+          "left": 1594,
+          "right": 1624,
+          "top": 238.390625
+        },
+        "surfaceColor": "rgb(255, 255, 255)",
+        "textDecorationLine": "none",
+        "width": 30
+      },
+      "trigger": {
+        "activeInside": false,
+        "backgroundColor": "rgba(0, 0, 0, 0)",
+        "borderColor": "rgb(0, 0, 0)",
+        "borderTopWidth": "1px",
+        "borderVisible": true,
+        "boxShadow": "none",
+        "centerX": 1609,
+        "centerY": 253.390625,
+        "color": "rgb(0, 0, 0)",
+        "expanded": false,
+        "fontSize": "12.8px",
+        "fontWeight": "400",
+        "height": 30,
+        "inputModality": "keyboard",
+        "outlineColor": "rgb(0, 0, 0)",
+        "outlineOffset": "0px",
+        "outlineVisible": false,
+        "rect": {
+          "bottom": 268.390625,
+          "left": 1594,
+          "right": 1624,
+          "top": 238.390625
+        },
+        "surfaceColor": "rgb(255, 255, 255)",
+        "textDecorationLine": "none",
+        "width": 30
+      }
+    },
+    "searchExpanded": {
+      "activeInside": true,
+      "backgroundColor": "rgb(255, 255, 255)",
+      "borderColor": "rgb(99, 99, 99)",
+      "borderTopWidth": "1px",
+      "borderVisible": true,
+      "boxShadow": "none",
+      "centerX": 1506.5,
+      "centerY": 253.390625,
+      "color": "rgb(0, 0, 0)",
+      "expanded": true,
+      "fontSize": "12.8px",
+      "fontWeight": "400",
+      "height": 30,
+      "inputModality": "pointer",
+      "outlineColor": "rgb(0, 0, 0)",
+      "outlineOffset": "0px",
+      "outlineVisible": false,
+      "rect": {
+        "bottom": 268.390625,
+        "left": 1389,
+        "right": 1624,
+        "top": 238.390625
+      },
+      "surfaceColor": "rgb(255, 255, 255)",
+      "textDecorationLine": "none",
+      "width": 235
+    },
+    "searchPointerFocus": {
+      "formOutlineVisible": false,
+      "formShadowVisible": false,
+      "inputModality": "pointer",
+      "inputOutlineVisible": false,
+      "inputShadowVisible": false
+    },
+    "filterComposer": {
+      "actions": [
+        {
+          "height": 32,
+          "label": "清除筛选",
+          "slot": "filter-clear",
+          "width": 102
+        },
+        {
+          "height": 32,
+          "label": "新增条件",
+          "slot": "filter-add",
+          "width": 102
+        },
+        {
+          "height": 32,
+          "label": "重置条件",
+          "slot": "filter-reset",
+          "width": 78
+        },
+        {
+          "height": 32,
+          "label": "应用筛选",
+          "slot": "filter-apply",
+          "width": 110
+        }
+      ],
+      "conditionRows": [
+        {
+          "state": "complete",
+          "text": "字段任务类型 任务类型操作符等于 等于值OCR OCRTTSASR文本分类"
+        }
+      ],
+      "rect": {
+        "bottom": 503,
+        "height": 215,
+        "left": 1237,
+        "right": 1895,
+        "top": 288,
+        "width": 658
+      },
+      "viewport": {
+        "height": 1080,
+        "width": 1920
+      }
+    },
+    "searchKeyboard": {
+      "formOutlineVisible": false,
+      "formShadowVisible": true,
+      "inputModality": "keyboard",
+      "inputOutlineVisible": false,
+      "inputShadowVisible": false
+    },
+    "contrast": {
+      "searchExpandedBorder": 6.007833612154428,
+      "sortHoverBorder": 5.414313168908146,
+      "sortIconDefault": 5.414313168908146,
+      "sortIconSelected": 15.038382524280774,
+      "sortPressedBorder": 5.414313168908146
+    },
+    "document": {
+      "clientWidth": 1920,
+      "scrollWidth": 1920
+    }
+  }
+}

@@ -16,24 +16,26 @@ test("Plan execution acknowledgement follows the accepted request", async ({ pag
   await expect(page.getByRole("heading", { name: "资源总览" })).toBeVisible();
   await page.screenshot({ path: join(evidenceDirectory, "overview-settled.png"), fullPage: true });
 
-  await page.locator('nav a[href="/datasets"]').click();
+  await page.locator('[data-slot="sidebar-item"][data-sidebar-key="/datasets"]').click();
   await expect(page).toHaveURL(/\/datasets$/);
   await expect(page.getByRole("heading", { name: "数据集与版本" }).first()).toBeVisible();
-  await page.locator('nav a[href="/runs"]').click();
+  await page.locator('[data-slot="sidebar-item"][data-sidebar-key="/runs"]').click();
   await expect(page).toHaveURL(/\/runs$/);
   await expect(page.getByRole("heading", { name: "运行与证据" }).first()).toBeVisible();
-  await expect(page.locator(".app-rail")).toBeVisible();
+  await expect(page.locator('[data-slot="sidebar"]')).toBeVisible();
   await page.screenshot({ path: join(evidenceDirectory, "runs-settled.png"), fullPage: true });
 
-  await page.locator('nav a[href="/plans"]').click();
+  await page.locator('[data-slot="sidebar-item"][data-sidebar-key="/plans"]').click();
   await expect(page).toHaveURL(/\/plans$/);
   await page.locator(".resource-name-button").first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.getByRole("dialog").getByRole("tab", { name: "执行与结果" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "执行计划", exact: true }).click();
-  const accepted = page.locator(".run-execution-arrival");
+  const accepted = page
+    .locator('[data-slot="alert"]')
+    .filter({ hasText: "执行请求已接受" });
   await expect(accepted).toBeVisible();
-  await expect(page.locator(".run-execution-arrival")).toContainText("Plan 执行已排入工作队列");
+  await expect(accepted).toContainText("Plan 执行已排入工作队列");
 });
 
 test("reduced motion renders complete content without an entrance delay", async ({ page }) => {
@@ -51,10 +53,10 @@ test("changing the motion preference while navigating lands on the real page", a
   await page.setViewportSize({ width: 1280, height: 900 });
   await mockWorkspace(page, true, { language: "en" });
   await page.goto("/overview");
-  await page.locator('nav a[href="/datasets"]').click();
+  await page.locator('[data-slot="sidebar-item"][data-sidebar-key="/datasets"]').click();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.getByRole("heading", { name: "Datasets and Versions" }).first()).toBeVisible();
-  await expect(page.locator(".app-rail")).toBeVisible();
+  await expect(page.locator('[data-slot="sidebar"]')).toBeVisible();
 });
 
 test("workbench sections enter in hierarchy and keyboard focus is immediate", async ({ page }) => {
@@ -68,11 +70,14 @@ test("workbench sections enter in hierarchy and keyboard focus is immediate", as
   const transforms = await Promise.all([header, section].map((node) => node.evaluate((element) => getComputedStyle(element).transform)));
   expect(transforms.some((value) => value !== "none")).toBeTruthy();
   await expect(page.locator(".overview-workflow .pipeline-step").first()).toHaveCSS("animation-name", "workflow-step-arrive");
-  await expect(page.locator(".app-navigation .nav-link").first()).toHaveCSS("animation-name", "rail-link-arrive");
+  await expect(page.locator('[data-slot="sidebar"]')).toHaveCSS("transition-property", "width");
   await page.keyboard.press("Tab");
   await expect(page.locator(".skip-link")).toBeFocused();
-  await page.locator('nav a[href="/datasets"]').focus();
-  await expect(page.locator('nav a[href="/datasets"]')).toHaveCSS("animation-name", "none");
+  const datasetsItem = page.locator(
+    '[data-slot="sidebar-item"][data-sidebar-key="/datasets"]'
+  );
+  await datasetsItem.focus();
+  await expect(datasetsItem).toHaveCSS("animation-name", "none");
   await page.screenshot({ path: join(evidenceDirectory, "overview-motion-midpoint.png"), fullPage: true });
   await expect(section).toHaveCSS("opacity", "1", { timeout: 2000 });
 });
@@ -82,7 +87,7 @@ test("navigation choreography remains interruptible across consecutive destinati
   await page.setViewportSize({ width: 1440, height: 900 });
   await mockWorkspace(page, true, { language: "en" });
   await page.goto("/overview");
-  await page.locator('nav a[href="/datasets"]').click();
+  await page.locator('[data-slot="sidebar-item"][data-sidebar-key="/datasets"]').click();
   await expect(page.getByRole("heading", { name: "Datasets and Versions" }).first()).toBeVisible();
   await searchTable(
     page.locator(".resource-data-table"),
@@ -90,7 +95,7 @@ test("navigation choreography remains interruptible across consecutive destinati
     "分类"
   );
   await expect(page.getByRole("row").filter({ hasText: "分类回归集" })).toBeVisible();
-  await page.locator('nav a[href="/runs"]').click();
+  await page.locator('[data-slot="sidebar-item"][data-sidebar-key="/runs"]').click();
   await expect(page.getByRole("heading", { name: "Runs and Evidence" }).first()).toBeVisible();
   await page.goBack();
   await expect(page.getByRole("heading", { name: "Datasets and Versions" }).first()).toBeVisible();
@@ -131,7 +136,7 @@ for (const viewport of [
         }).observe({ type: "longtask", buffered: false });
       });
 
-      await page.locator('nav a[href="/datasets"]').click();
+      await page.locator('[data-slot="sidebar-item"][data-sidebar-key="/datasets"]').click();
       await expect(page.getByRole("heading", { name: "Datasets and Versions" }).first()).toBeVisible();
       await page.waitForTimeout(800);
 
@@ -201,7 +206,7 @@ test("resource tables and plan detail groups use capped entrance choreography", 
   await expect(row).toHaveCSS("opacity", "1", { timeout: 2000 });
   const lastRow = page.locator(".resource-data-table [data-slot='table-row']").last();
   expect(await lastRow.evaluate((element) => Number(element.dataset.rowMotionIndex))).toBeLessThanOrEqual(8);
-  await page.locator('nav a[href="/plans"]').click();
+  await page.locator('[data-slot="sidebar-item"][data-sidebar-key="/plans"]').click();
   await expect(page.getByRole("heading", { name: "评测计划" }).first()).toBeVisible();
   await page.locator(".resource-name-button").first().click();
   await expect(page.getByRole("dialog")).toBeVisible();

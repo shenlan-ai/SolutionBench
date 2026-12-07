@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { mockWorkspace } from "./fixtures";
+import { routedEditor } from "./routed-editor";
 
 const resources = [
   { path: "/tasks/text-classification", save: ["另存 Task 修订", "Save Task revision"] },
@@ -24,7 +25,7 @@ for (const language of ["zh-CN", "en"] as const) {
       });
       for (const resource of resources) {
         await page.goto(resource.path);
-        const editor = page.getByRole("dialog").first();
+        const editor = routedEditor(page);
         const name = editor.getByRole("textbox", { name: resource.path.startsWith("/solutions/") ? english ? "Solution instance name" : "方案实例名称" : english ? "Name" : "名称", exact: true });
         const original = await name.inputValue();
         const steps = editor.locator('[data-editor-target] button');
@@ -59,7 +60,7 @@ test("JSON formatting and key order alone do not enable dataset or plan saves", 
   await mockWorkspace(page, true);
   for (const path of ["/datasets/data-1", "/plans/plan-1"]) {
     await page.goto(path);
-    const editor = page.getByRole("dialog");
+    const editor = routedEditor(page);
     await editor.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
     const json = editor.locator("textarea.code-editor, .code-editor textarea");
     const original = await json.inputValue();
@@ -76,8 +77,7 @@ test("new task creation still accepts its first valid configuration", async ({ p
   await mockWorkspace(page, true);
   await page.goto("/tasks");
   await page.getByRole("button", { name: "新建任务", exact: true }).click();
-  const editor = page.getByRole("dialog");
-  await editor.getByRole("textbox", { name: "唯一 ID", exact: true }).fill("new-task");
+  const editor = routedEditor(page);
   await editor.getByRole("textbox", { name: "名称", exact: true }).fill("新任务");
   await editor.getByRole("button", { name: "下一步", exact: true }).click();
   await expect(editor.getByRole("button", { name: "创建任务", exact: true })).toBeEnabled();

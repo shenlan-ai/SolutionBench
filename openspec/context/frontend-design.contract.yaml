@@ -1,11 +1,11 @@
-version: 2
+version: 4
 status: ready
 preset: existing-solutionbench-workbench
-updated: "2026-11-11"
+updated: "2026-11-18"
 
 brand_exceptions:
   - Monochrome workbench: use neutral grays for navigation, structure, tables and primary actions; reserve semantic colors for success, warning, danger and information.
-  - Document-like right-side Drawers and table-first resource catalogs are required product signatures.
+  - Routed resource editor pages, read-only right-side evidence Drawers and table-first resource catalogs are required product signatures.
   - Existing narrow-viewport code and tests remain compatibility coverage even though new work is desktop-only.
   - The historic one-by-one UI review ledger is evidence history; current frontend delivery follows the continuous-delivery rules in `AGENTS.md`.
 
@@ -214,6 +214,7 @@ geometry:
     disclosure_row: 44px
   row_sizes:
     table_row_minimum: 64px
+    editor_table_row: 44px
     table_header: 38px
     navigation_item: 36px
     toolbar: "52px-64px"
@@ -260,10 +261,13 @@ components:
     state_preservation: "Removing pointer focus decoration SHALL preserve rest, hover, selected, checked, pressed, disabled and pending visuals and SHALL NOT change control geometry."
     composite_controls: "Search, Select, Combobox and compound date fields SHALL draw at most one keyboard focus indicator at their outer visible boundary; pointer focus SHALL draw none."
   shared_wrappers:
-    table: "ResourceTable, EditableFieldList"
+    table: "ResourceTable for record collections only"
+    field_bubbles: "EditableFieldList, ContentDisclosure and dedicated parameter/metric editors using regular shared form controls"
+    configuration_disclosure: "Each parameter, metric, mapping or repeatable item SHALL use an independently collapsible bubble that defaults open; collapsing hides only the body and preserves draft, validation, name-editing and nested disclosure state."
     drawer: "Shared Sheet compatibility adapter backed by SlSheet"
     select: "LibrarySelect"
-    search: "LibrarySearchField"
+    combobox: "LibraryComboBox"
+    search: "SlSearchField owned by SlTable; no project search wrapper"
     checkbox: "Target SlCheckbox through the shared compatibility adapter"
     buttons: "src/ui.tsx Button and target SlButton/SlIconButton"
   icon_library: "Lucide React"
@@ -291,20 +295,20 @@ components:
     inline_inset: 11px
     icon_to_text: 7px
   exceptions:
-    - "Native hidden file input remains behind the localized FilePicker presentation."
     - "Mutation and dialog actions may pass a controlled pending boolean while Promise-returning shared Button handlers derive the same lifecycle automatically."
-    - "SearchField, TimeField, Accordion and cross-column editable detail rows use shared application adapters composed from @shenlan/ui public primitives because the target package has no direct single-component export."
+    - "File selection renders SlFileUpload directly; the application only translates File objects into its public value items and keeps business parsing outside the visual component."
+    - "TimeField, Accordion and collapsible configuration field bubbles use shared application adapters composed from @shenlan/ui public primitives because the target package has no direct single-component export."
     - "Resource editor Tabs use SlTabs for tab interaction and render persistent application-owned panels because SlTabs does not expose force-mounted panels and switching must preserve unsaved drafts."
     - "Risk confirmations based on SlDialog apply alertdialog semantics at the application boundary because the target dialog exposes role=dialog but the existing draft-loss contract requires an alert dialog."
 
 shell:
   navigation:
     pattern: "Left rail with expandable/collapsible navigation."
-    width: "200px expanded; 72px collapsed; existing narrow overlay is compatibility behavior."
+    width: "Native SlSidebar width tokens: 224px expanded; 56px collapsed; existing narrow overlay is compatibility behavior."
     grouping: "Product navigation with Lucide icons and localized labels."
   topbar:
     height: "52px-64px"
-    content: "Breadcrumb, connection state, language switch and refresh."
+    content: "Navigable breadcrumb with a linked parent catalog, connection state, language switch and refresh."
   content_width:
     preferred: "min(100%, 1200px)"
     axis: "Single left-aligned reading axis: page header -> primary actions/filters -> business sections -> content."
@@ -329,7 +333,7 @@ surfaces:
       code_and_json: "Scroll or wrap inside their own container."
       drawers: "Independent body scrolling with fixed action area."
     responsive:
-      desktop: "Persistent 200px rail; 72px collapsed rail."
+      desktop: "Persistent native SlSidebar 224px rail; 56px collapsed rail."
       legacy_narrow_860: "Rail becomes an overlay; retained for compatibility."
       legacy_narrow_620: "Full-width drawers and internal table scrolling; retained for compatibility."
     accessibility: "Visible keyboard focus, no pointer-added focus frame, focus return, reduced-motion parity, bilingual labels and no critical text clipping."
@@ -342,9 +346,12 @@ page_patterns:
     - id: table-first-catalog
       use: "Tasks, templates, datasets, Solutions, Plans, Schedules and Runs."
       source: "ResourceTable"
-    - id: routed-right-drawer
-      use: "Direct and catalog-opened details/editors with independent scrolling."
-      source: "Sheet and resource editor workspace"
+    - id: routed-editor-page
+      use: "Direct and catalog-opened resource create, import and edit flows with the stable application shell and navigable breadcrumb."
+      source: "Route components and ResourceEditorWorkspace"
+    - id: read-only-evidence-drawer
+      use: "Read-only run and result/evidence details that intentionally preserve list context."
+      source: "RunsPage, ResultsWorkspace and Sheet"
     - id: stepwise-editor
       use: "Multi-stage resource authoring with explicit navigation and one visible stage."
       source: "EditorOutline and EditorStepActions"
@@ -355,8 +362,11 @@ page_patterns:
       use: "Run summary, progress, case-result table and evidence Drawer."
       source: "RunsPage, ResultsWorkspace"
     - id: inline-structured-list
-      use: "Objects, arrays, metrics and parameter definitions through shared editable tables."
-      source: "EditableFieldList"
+      use: "Parameters, metrics, mappings, objects, arrays, string lists and recursive fields through independently collapsible regular-form bubbles."
+      source: "EditableFieldList, TemplateParameterEditor and MetricCalculationEditor"
+    - id: configuration-record-boundary
+      use: "Flexible configuration surfaces render no table, header, search, filter, sort, pagination, column structure or table frame. SlTable remains limited to record collections such as catalogs, cases, runs, evidence and reviews."
+      source: "ConfigurationEditor, TemplateParameterEditor, MetricCalculationEditor and SolutionOutputMapping"
     - id: modal-confirmation
       use: "Destructive, draft-loss and complex nested editing with focus management."
       source: "AlertDialog, Modal, HelpTooltip"
@@ -402,6 +412,7 @@ copy:
 forbidden_patterns:
   - Decorative gradients, gradient orbs, atmospheric bokeh and card-heavy marketing layouts.
   - Page-specific visible table, Drawer, Select or SearchField implementations.
+  - Authoring right-side Drawers for resource create, import or edit flows.
   - Visible native select or search controls.
   - Nested cards or repeated full-card borders used to express ordinary hierarchy.
   - Viewport-scaled typography, negative letter spacing or shrinking body text to avoid overflow.

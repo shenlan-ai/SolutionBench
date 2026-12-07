@@ -63,13 +63,13 @@ The Web application SHALL keep every visible search and selection control on sha
 
 #### Scenario: Add or edit a filter
 - **WHEN** a page adds a search or dropdown filter
-- **THEN** it SHALL use `LibrarySearchField` or `LibrarySelect`
-- **AND** both wrappers SHALL render `@shenlan/ui` controls with the workbench locale, theme and surface
+- **THEN** table search SHALL use the native `SlSearchField` owned by `SlTable`, fixed dropdowns SHALL use `LibrarySelect`, and long dynamic resource lists SHALL use `LibraryComboBox`
+- **AND** the controls SHALL render `@shenlan/ui` surfaces with the workbench locale, theme and surface
 - **AND** it SHALL NOT recreate a native or page-specific control
 
 #### Scenario: Add or edit authoring controls
 - **WHEN** a creation or review drawer adds a select field
-- **THEN** it SHALL use the `@shenlan/ui` select anatomy through the shared wrapper
+- **THEN** fixed enumerations SHALL use the `@shenlan/ui` select anatomy through `LibrarySelect`, and long dynamic resource references SHALL use `LibraryComboBox`
 - **AND** a missing compound capability SHALL be composed from `@shenlan/ui` primitives through one shared application adapter
 
 ### Requirement: Protected table and drawer model
@@ -306,6 +306,20 @@ Task detail SHALL render each contract group with a distinct heading and count, 
 - **THEN** the group name and field count SHALL be visually separated
 - **AND** each declared field SHALL expose its required or optional state without colliding with adjacent content
 - **AND** an empty schema SHALL show one localized empty value
+
+### Requirement: Task contracts use collapsible form bubbles
+Task create and edit SHALL render input, output, reference and asset contracts as four independently collapsible form bubbles, and each declared field SHALL be its own independently collapsible ordinary-form bubble. Input and output SHALL default open; reference and asset SHALL default closed. The contract surface SHALL NOT render `SlTable`, table headers, table search, filter, sort, pagination, column structure, a table frame or `table table`.
+
+#### Scenario: Inspect an editable Task data contract
+- **WHEN** a Task create or edit page renders input, output, reference or asset schemas in visual mode
+- **THEN** each contract SHALL be a separate form bubble with ordinary labelled fields
+- **AND** each declared field SHALL expose name, required state, type, title, unit, description, enum and advanced constraints through its own collapsible bubble
+- **AND** the surface SHALL contain no table structure or nested table at any depth
+
+#### Scenario: Edit a nested Task field
+- **WHEN** a Task field contains an object, array or string-list value
+- **THEN** the nested value SHALL render as recursive field bubbles rather than a table
+- **AND** unknown schema extensions, additional properties and unrelated contracts SHALL be preserved
 
 ### Requirement: Task authoring modes preserve the active draft
 The Task creation form SHALL keep field-form content and advanced JSON content synchronized when the user switches modes and SHALL block an invalid JSON mode switch from silently discarding the draft.
@@ -836,3 +850,45 @@ Native table controls SHALL retain readable text, stable geometry, pointer-focus
 - **THEN** focused unit and Playwright tests SHALL cover native search, filter, sort, clear, pagination, no-results, selection and editable-row preservation
 - **AND** real Chromium evidence SHALL cover the declared `web-workbench` desktop viewports
 - **AND** the evidence SHALL show no page-level horizontal overflow
+
+### Requirement: Sortable SlTable headers do not draw extra control frames
+
+The Web workbench SHALL render sortable `SlTable` column headers without an unintended border, background, shadow or second focus frame in the resting state, while preserving an approved hover, pressed, selected and keyboard-focus treatment.
+
+#### Scenario: Render a sortable table header
+
+- **WHEN** a business or structured-editor table renders a sortable column
+- **THEN** its resting sort control SHALL not display a visible rectangular box
+- **AND** the header SHALL retain a stable control box and single 1px border slot across resting, hover, pressed and selected states
+- **AND** the sort control SHALL retain its rendered label, direction icon, accessible name and sorting behavior
+
+#### Scenario: Focus a sortable table header
+
+- **WHEN** the user activates the sort control with a pointer or reaches it with keyboard navigation
+- **THEN** pointer activation SHALL NOT add an outline, focus ring, halo or duplicate border
+- **AND** keyboard navigation SHALL expose exactly one visible focus indicator
+- **AND** the control SHALL not shift its height, radius or label placement when the state changes
+
+### Requirement: Collapsed native table search has one circular visible boundary
+
+The Web workbench SHALL render the collapsed native `SlTable` search form as a transparent shell whose geometry matches the visible search trigger, and SHALL show one shared input boundary only after the search is expanded.
+
+#### Scenario: Render the collapsed native search
+
+- **WHEN** the native table search is closed
+- **THEN** its form shell SHALL NOT show a white rectangle, visible border or shadow behind the circular search trigger
+- **AND** the form and trigger SHALL share the same width, height and center within 1 CSS pixel
+- **AND** the search trigger SHALL remain visible and operable
+
+#### Scenario: Open and focus native search
+
+- **WHEN** the user opens the native table search with a pointer or keyboard
+- **THEN** the expanded form SHALL provide one shared input boundary
+- **AND** pointer focus SHALL NOT add a focus ring or second border
+- **AND** keyboard focus SHALL expose one visible focus indicator without clipping the input or changing the control geometry
+
+#### Scenario: Preserve table layout at supported workbench widths
+
+- **WHEN** the native table search is collapsed, expanded and focused at `1280x720`, `1440x900` and `1920x1080`
+- **THEN** the document SHALL NOT gain page-level horizontal overflow
+- **AND** the search, sort, filter and result rows SHALL remain reachable and visually separated

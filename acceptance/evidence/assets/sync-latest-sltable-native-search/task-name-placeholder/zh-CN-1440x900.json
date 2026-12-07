@@ -1,0 +1,14 @@
+{
+  "language": "zh-CN",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "value": "",
+  "placeholder": null,
+  "ariaLabel": "任务名称",
+  "ariaLabelledBy": "_r_d_-label",
+  "accessibleLabelText": "任务名称",
+  "visibleLabel": "任务名称",
+  "pageOverflow": false
+}

@@ -1,0 +1,14 @@
+
+> @solutionbench/web@0.1.0 dev D:\MyProject\shenlan-ai\SolutionBench\apps\web
+> vite "--" "--host" "127.0.0.1" "--port" "5173"
+
+
+  VITE v7.3.6  ready in 412 ms
+
+  ➜  Local:   http://127.0.0.1:5173/
+  ➜  press h + enter to show help
+11:39:03 [vite] (client) hmr update /src/styles.css, /src/components/resource-table.tsx
+11:41:29 [vite] (client) hmr update /src/styles.css, /src/components/resource-table.tsx
+11:46:00 [vite] (client) hmr update /src/styles.css, /src/components/resource-table.tsx
+12:01:39 [vite] (client) hmr update /src/styles.css
+ ELIFECYCLE  Command failed with exit code 4294967295.

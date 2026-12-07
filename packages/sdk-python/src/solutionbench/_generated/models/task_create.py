@@ -22,30 +22,28 @@ T = TypeVar("T", bound="TaskCreate")
 class TaskCreate:
     """
     Attributes:
-        id (str):
         input_schema (TaskCreateInputSchema):
         name (str):
         output_schema (TaskCreateOutputSchema):
         task_kind (TaskCreateTaskKind):
         version (str):
         asset_schema (TaskCreateAssetSchema | Unset):
+        id (str | Unset):
         labels (list[str] | Unset):
         reference_schema (TaskCreateReferenceSchema | Unset):
     """
 
-    id: str
     input_schema: TaskCreateInputSchema
     name: str
     output_schema: TaskCreateOutputSchema
     task_kind: TaskCreateTaskKind
     version: str
     asset_schema: TaskCreateAssetSchema | Unset = UNSET
+    id: str | Unset = UNSET
     labels: list[str] | Unset = UNSET
     reference_schema: TaskCreateReferenceSchema | Unset = UNSET
 
     def to_dict(self) -> dict[str, Any]:
-        id = self.id
-
         input_schema = self.input_schema.to_dict()
 
         name = self.name
@@ -60,6 +58,8 @@ class TaskCreate:
         if not isinstance(self.asset_schema, Unset):
             asset_schema = self.asset_schema.to_dict()
 
+        id = self.id
+
         labels: list[str] | Unset = UNSET
         if not isinstance(self.labels, Unset):
             labels = self.labels
@@ -72,7 +72,6 @@ class TaskCreate:
 
         field_dict.update(
             {
-                "id": id,
                 "input_schema": input_schema,
                 "name": name,
                 "output_schema": output_schema,
@@ -82,6 +81,8 @@ class TaskCreate:
         )
         if asset_schema is not UNSET:
             field_dict["asset_schema"] = asset_schema
+        if id is not UNSET:
+            field_dict["id"] = id
         if labels is not UNSET:
             field_dict["labels"] = labels
         if reference_schema is not UNSET:
@@ -97,8 +98,6 @@ class TaskCreate:
         from ..models.task_create_reference_schema import TaskCreateReferenceSchema  # noqa: PLC0415
 
         d = dict(src_dict)
-        id = d.pop("id")
-
         input_schema = TaskCreateInputSchema.from_dict(d.pop("input_schema"))
 
         name = d.pop("name")
@@ -116,6 +115,8 @@ class TaskCreate:
         else:
             asset_schema = TaskCreateAssetSchema.from_dict(_asset_schema)
 
+        id = d.pop("id", UNSET)
+
         labels = cast(list[str], d.pop("labels", UNSET))
 
         _reference_schema = d.pop("reference_schema", UNSET)
@@ -126,13 +127,13 @@ class TaskCreate:
             reference_schema = TaskCreateReferenceSchema.from_dict(_reference_schema)
 
         task_create = cls(
-            id=id,
             input_schema=input_schema,
             name=name,
             output_schema=output_schema,
             task_kind=task_kind,
             version=version,
             asset_schema=asset_schema,
+            id=id,
             labels=labels,
             reference_schema=reference_schema,
         )

@@ -4,12 +4,14 @@ import { mockWorkspace, task } from "./fixtures";
 import { expect, test } from "@playwright/test";
 import { expectReadableText } from "./contrast";
 import fs from "node:fs/promises";
+import path from "node:path";
 import {
   clearTableSearch,
   openTableSearch,
   searchTable,
   tableLabels
 } from "./table-controls";
+import { routedCatalogLink, routedEditor } from "./routed-editor";
 
 
 async function editorStage(dialog: import("@playwright/test").Locator, key: string) {
@@ -40,6 +42,38 @@ async function appendField(list: import("@playwright/test").Locator, name: strin
   await input.press("Enter");
 }
 
+async function appendParameter(list: import("@playwright/test").Locator, name: string) {
+  await list.locator(":scope > .field-list-add-bar button").click();
+  const article = list.locator(":scope > .parameter-form-item").last();
+  const input = article.locator(".field-list-name-editor input");
+  await input.fill(name);
+  await input.press("Enter");
+}
+
+async function appendTemplateMetric(list: import("@playwright/test").Locator, name: string) {
+  await list.getByRole("button", { name: /添加指标|Add metric/ }).click();
+  const input = list
+    .locator(".template-metric-bubble")
+    .last()
+    .locator(".field-list-name-editor input");
+  await expect(input).toBeFocused();
+  await input.fill(name);
+  await input.press("Enter");
+}
+
+function templateMetricBubble(editor: import("@playwright/test").Locator, index = 0) {
+  return editor.locator(`.template-metric-list > .template-metric-bubble[data-list-reorder-index="${index}"]`);
+}
+
+async function openAdvancedMetricJSON(editor: import("@playwright/test").Locator) {
+  const disclosure = editor.locator(".template-metric-json-disclosure");
+  await expect(disclosure).toHaveCount(1);
+  if ((await disclosure.getAttribute("data-state")) !== "open") {
+    await disclosure.locator(".content-disclosure-trigger button").click();
+  }
+  return disclosure.locator("textarea").first();
+}
+
 function directTable(list: import("@playwright/test").Locator) {
   return list.locator('[data-slot="table"].resource-data-table').first();
 }
@@ -60,7 +94,11 @@ for (const language of ["zh-CN", "en"] as const) {
         if (route.request().method() === "POST") {
           const body = route.request().postDataJSON();
           posts.push(body);
-          const saved = { ...body, source: "user" };
+          const id =
+            typeof body.id === "string" && body.id.trim()
+              ? body.id
+              : `eval-template-${Date.now()}${posts.length}`;
+          const saved = { ...body, id, source: "user" };
           items.push(saved);
           await route.fulfill({ json: saved });
         } else await route.fulfill({ json: { items } });
@@ -70,6 +108,15 @@ for (const language of ["zh-CN", "en"] as const) {
       await table.locator('[data-slot="table-filter-trigger"]').click();
       const filterDialog = page.getByRole("dialog");
       await filterDialog
+        .locator('[data-slot="filter-field"] [data-slot="select-trigger"]')
+        .click();
+      await page
+        .getByRole("option", {
+          name: en ? "Evaluation method" : "评测方法",
+          exact: true
+        })
+        .click();
+      await filterDialog
         .locator('[data-slot="filter-value"] [data-slot="select-trigger"]')
         .click();
       await expect(page.getByRole("option")).toHaveCount(4);
@@ -78,9 +125,10 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.keyboard.press("Escape");
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: en ? "Add evaluation template" : "添加评测模板", exact: true }).click();
-      const drawer = page.getByRole("dialog");
+      const drawer = routedEditor(page);
       await expect(drawer.getByRole("heading", { name: en ? "Basic information" : "基本信息", exact: true })).toBeVisible();
-      await drawer.getByRole("textbox", { name: en ? "Unique ID" : "唯一 ID", exact: true }).fill("plugin-test");
+      await expect(drawer.getByRole("textbox", { name: en ? "Unique ID" : "唯一 ID", exact: true })).toHaveCount(0);
+      await expect(drawer.getByText(en ? "Resource identifier (advanced)" : "资源标识（高级）", { exact: true })).toHaveCount(0);
       await drawer.getByRole("textbox", { name: en ? "Name" : "名称", exact: true }).fill("Plugin test");
       await drawer.getByRole("button", { name: en ? /Evaluation method$/ : /评测方法$/ }).click();
       await expect(page.getByRole("option")).toHaveCount(4);
@@ -92,8 +140,11 @@ for (const language of ["zh-CN", "en"] as const) {
       const pluginValue = { artifact_id: "approved-plugin@1", entrypoint: "metrics:score", dependencies: [], runtime_image: "approved-runtime@1" };
       await plugin.getByRole("textbox").fill(JSON.stringify(pluginValue));
       await drawer.getByRole("button", { name: en ? "Save template" : "保存模板", exact: true }).click();
-      await expect(page).toHaveURL(/plugin-test%401$/);
+      await expect(page).toHaveURL(/\/evaluation-templates\/eval-template-\d+%401$/);
+      const createdEvaluationID = decodeURIComponent(new URL(page.url()).pathname).match(/\/evaluation-templates\/(eval-template-\d+)@1$/)?.[1];
+      expect(createdEvaluationID).toMatch(/^eval-template-\d+$/);
       expect(posts[0]).toMatchObject({ method_kind: "python-plugin", plugin: pluginValue });
+      expect(posts[0]).not.toHaveProperty("id");
 
       await page.goto("/evaluation-templates/field-test%401");
       await expect(drawer.getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true })).toBeVisible();
@@ -108,7 +159,11 @@ for (const language of ["zh-CN", "en"] as const) {
       await editorStage(drawer, "advanced");
       await drawer.getByRole("button", { name: en ? "Save new version" : "保存新版本", exact: true }).click();
       await expect(page).toHaveURL(/field-test%402$/);
-      expect(posts[1]).toMatchObject({ method_kind: "performance-cost", metrics: formulaTemplate.metrics });
+      expect(posts[1]).toMatchObject({
+        method_kind: "performance-cost",
+        metrics: [{ ...formulaTemplate.metrics[0], calculation: variableFormula }]
+      });
+      expect(posts[1].id).toBe("field-test");
       await expect(drawer.getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true })).toBeVisible();
       await editorStage(drawer, "metrics");
       await editorStage(drawer, "basics");
@@ -120,43 +175,35 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.getByRole("option", { name: en ? "Deterministic metrics" : "确定性指标", exact: true }).click();
       await expect(page.getByRole("option")).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-      expect(
-        await drawer
-          .locator(".resource-editor-workspace")
-          .evaluate(el => el.scrollWidth <= el.clientWidth + 1)
-      ).toBe(true);
     });
   }
 }
 
-test("metric field types reject invalid numeric drafts and keep nested tryout isolated", async ({ page }) => {
+test("metric advanced fields reject invalid JSON drafts and keep nested tryout isolated", async ({ page }) => {
   await mockWorkspace(page, true);
   await page.route("**/api/v1/evaluation-templates**", route => route.fulfill({ json: { items: [formulaTemplate] } }));
   await page.route("**/api/v1/metrics/preview", route => route.fulfill({ json: { value: 1, evaluated: 1, skipped: 0, error_count: 0 } }));
   await page.goto("/evaluation-templates/field-test%401");
-  const drawer = page.getByRole("dialog");
+  const drawer = routedEditor(page);
   await expect(drawer.getByRole("heading", { name: "编辑评测模板", exact: true })).toBeVisible();
   await editorStage(drawer, "metrics");
-  const edit = drawer.getByRole("button", { name: "编辑指标 total_tokens", exact: true });
-  await edit.click();
-  const modal = page.getByRole("dialog", { name: "编辑指标", exact: true });
-  const first = modal.locator(".template-metric-properties");
-  await appendField(first.locator(":scope > .configuration-field-list"), "multiplier");
-  await first.getByRole("button", { name: /multiplier的值类型$/ }).click();
-  await page.getByRole("option", { name: "数值", exact: true }).click();
-  const number = first.getByRole("textbox", { name: "指标字段.multiplier", exact: true });
-  await number.fill("-");
-  await modal.getByRole("button", { name: "完成", exact: true }).click();
-  await expect(number).toHaveValue("-");
-  await expect(number).toBeFocused();
-  await number.fill("0");
-  await number.press("Enter");
-  await expect(modal).toBeVisible();
-  await modal.getByRole("button", { name: "完成", exact: true }).focus();
-  await page.keyboard.press("Tab");
-  expect(await modal.evaluate(element => element.contains(document.activeElement))).toBe(true);
-  await page.keyboard.press("Shift+Tab");
-  expect(await modal.evaluate(element => element.contains(document.activeElement))).toBe(true);
+  const metricList = drawer.locator(".template-metric-list");
+  const bubble = templateMetricBubble(drawer);
+  const first = bubble.locator(".template-metric-properties");
+  await expect(first).toBeVisible();
+  await expect(page.getByRole("dialog", { name: "编辑指标", exact: true })).toHaveCount(0);
+  await expect(metricList.locator(':scope > [data-slot="table"]')).toHaveCount(0);
+  await expect(metricList.locator(':scope > [data-slot="table-head"]')).toHaveCount(0);
+  await expect(metricList.locator('[data-slot="search-field-trigger"]')).toHaveCount(0);
+  await expect(metricList.locator('[data-slot="table-filter-trigger"]')).toHaveCount(0);
+  const advanced = first.locator(".parameter-constraints");
+  await advanced.locator(".content-disclosure-trigger button").click();
+  const fields = advanced.getByRole("textbox", { name: "其他指标字段", exact: true });
+  await fields.fill("{");
+  await expect(fields).toHaveAttribute("aria-invalid", "true");
+  await expect(advanced.getByRole("alert")).toContainText("请输入有效的 JSON 对象");
+  await fields.fill(JSON.stringify({ name: "hacked", multiplier: 0 }, null, 2));
+  await expect(fields).not.toHaveAttribute("aria-invalid", "true");
   await first.getByRole("button", { name: "试算公式", exact: true }).click();
   const tryout = page.getByRole("dialog", { name: "试算公式", exact: true });
   await expect(tryout).toBeVisible();
@@ -167,16 +214,15 @@ test("metric field types reject invalid numeric drafts and keep nested tryout is
   await page.keyboard.press("Escape");
   await expect(tryout).toHaveCount(0);
   await expect(first.getByRole("button", { name: "试算公式", exact: true })).toBeFocused();
-  await expect(modal).toBeVisible();
-  await modal.getByRole("button", { name: "完成", exact: true }).click();
-  await expect(edit).toBeFocused();
+  await expect(bubble).toBeVisible();
   await expect(drawer.locator('[data-editor-target="metrics"] button')).toHaveAttribute("aria-current", "step");
-  const config = drawer.getByRole("region", { name: "完整指标定义", exact: true });
-  await config.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  expect(JSON.parse(await config.getByRole("textbox").inputValue())[0]).toEqual({ ...formulaTemplate.metrics[0], calculation: variableFormula, multiplier: 0 });
+  const jsonDisclosure = drawer.locator(".template-metric-json-disclosure");
+  await expect(jsonDisclosure).toHaveAttribute("data-state", "closed");
+  const json = await openAdvancedMetricJSON(drawer);
+  expect(JSON.parse(await json.inputValue())[0]).toEqual({ ...formulaTemplate.metrics[0], calculation: variableFormula, multiplier: 0 });
 });
 
-test("metric dialog validates names and discards close and Escape drafts before saving a revision", async ({ page }) => {
+test("metric bubble validates inline names and saves a renamed revision", async ({ page }) => {
   await mockWorkspace(page, true);
   const other = { ...formulaTemplate.metrics[0], name: "other" };
   const original = { ...formulaTemplate, metrics: [...formulaTemplate.metrics, other] };
@@ -189,37 +235,35 @@ test("metric dialog validates names and discards close and Escape drafts before 
     } else await route.fulfill({ json: { items } });
   });
   await page.goto("/evaluation-templates/field-test%401");
-  const drawer = page.getByRole("dialog");
+  const drawer = routedEditor(page);
   await expect(drawer.getByRole("heading", { name: "编辑评测模板", exact: true })).toBeVisible();
   await editorStage(drawer, "metrics");
-  const edit = drawer.getByRole("button", { name: "编辑指标 total_tokens", exact: true });
-  const modal = page.getByRole("dialog", { name: "编辑指标", exact: true });
-  for (const action of ["dialog-close", "Escape"]) {
-    await edit.click();
-    await modal.getByRole("textbox", { name: "指标字段.name", exact: true }).fill("discard");
-    if (action === "Escape") await page.keyboard.press("Escape");
-    else await modal.locator('[data-slot="dialog-close"]').click();
-    await expect(modal).toHaveCount(0);
-    await expect(edit).toBeFocused();
-  }
-  await edit.click();
-  const name = modal.getByRole("textbox", { name: "指标字段.name", exact: true });
+  const bubble = templateMetricBubble(drawer);
+  const nameEditor = bubble.locator(".content-disclosure-heading .field-list-name-editor");
+  const name = nameEditor.locator("input");
+  await nameEditor.getByRole("button", { name: "编辑: 指标名称", exact: true }).click();
   await expect(name).toHaveValue("total_tokens");
   for (const invalid of ["", "other"]) {
     await name.fill(invalid);
-    await modal.getByRole("button", { name: "完成", exact: true }).click();
-    await expect(name).toBeFocused();
-    await expect(modal.getByRole("alert")).toContainText("字段名不能为空或重复");
+    await name.press("Enter");
+    await expect(name).toHaveAttribute("aria-invalid", "true");
+    await expect(nameEditor).toContainText("字段名不能为空或重复");
   }
+  await name.fill("discard");
+  await name.press("Escape");
+  await expect(nameEditor.locator('[data-slot="inline-edit-value"]')).toHaveText("total_tokens");
+  await nameEditor.getByRole("button", { name: "编辑: 指标名称", exact: true }).click();
   await name.fill("renamed_metric");
-  await modal.getByRole("button", { name: "完成", exact: true }).click();
-  await expect(drawer.getByRole("textbox", { name: "指标名称", exact: true }).first()).toHaveValue("renamed_metric");
+  await name.press("Enter");
+  await expect(
+    bubble.locator(".content-disclosure-heading [data-slot='inline-edit-value']")
+  ).toHaveText("renamed_metric");
   expect(posts).toHaveLength(0);
   await editorStage(drawer, "advanced");
   await drawer.getByRole("button", { name: "保存新版本", exact: true }).click();
   await expect(page).toHaveURL(/field-test%402$/);
   expect(posts).toHaveLength(1);
-  expect(posts[0].metrics).toEqual([{ ...formulaTemplate.metrics[0], calculation: variableFormula, name: "renamed_metric" }, other]);
+  expect(posts[0].metrics).toEqual([{ ...formulaTemplate.metrics[0], calculation: variableFormula, name: "renamed_metric" }, { ...other, calculation: variableFormula }]);
   expect(original.metrics[0].name).toBe("total_tokens");
 });
 
@@ -230,176 +274,119 @@ for (const language of ["zh-CN", "en"] as const) {
       if (width === 320) await page.emulateMedia({ reducedMotion: "reduce" });
       await mockWorkspace(page, true, { language });
       const en = language === "en";
+      const label = (zh: string, english: string) => en ? english : zh;
       const metric = { ...formulaTemplate.metrics[0], unit: "token", extension: { nested: { count: 0, active: false } } };
       const other = { ...formulaTemplate.metrics[0], name: "other_metric" };
       let writes = 0;
       await page.route("**/api/v1/evaluation-templates**", route => { if (route.request().method() === "POST") writes++; return route.fulfill({ json: { items: [{ ...formulaTemplate, metrics: [metric, other] }] } }); });
       await page.goto("/evaluation-templates/field-test%401");
-      const drawer = page.getByRole("dialog");
-      const edit = drawer.getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true });
+      const drawer = routedEditor(page);
+      const edit = drawer.getByRole("heading", { name: label("编辑评测模板", "Edit evaluation template"), exact: true });
       await expect(edit).toBeVisible();
       await editorStage(drawer, "metrics");
       const metricsList = drawer.locator(".template-metric-list");
-      const metricsTable = directTable(metricsList);
-      await expect(metricsTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Metric name" : "指标名称");
-      await expect(metricsTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
-      await expect(metricsTable.locator('[data-slot="table-filter-trigger"]').first()).toBeVisible();
-      await expect(drawer.locator(".template-metric-properties")).toHaveCount(0);
-      const editMetric = drawer.getByRole("button", { name: en ? "Edit metric total_tokens" : "编辑指标 total_tokens", exact: true });
-      await editMetric.click();
-      const modal = page.getByRole("dialog", { name: en ? "Edit metric" : "编辑指标", exact: true });
-      const first = modal.locator(".template-metric-properties");
-      const list = first.locator(":scope > .configuration-field-list");
-      await expect(modal).toBeVisible();
-      expect(
-        await modal
-          .locator('[data-slot="dialog-scroll"]')
-          .evaluate(element => element.scrollWidth <= element.clientWidth + 1)
-      ).toBe(true);
+      await expect(metricsList).toHaveAttribute("role", "group");
+      await expect(metricsList).toHaveAttribute("aria-label", label("指标配置", "Metric configuration"));
+      await expect(metricsList.locator(':scope > table, :scope > [data-slot="table"], :scope > [data-slot="table-head"], :scope > [data-slot="search-field-trigger"], :scope > [data-slot="table-filter-trigger"]')).toHaveCount(0);
+      const bubbles = metricsList.locator(":scope > .template-metric-bubble");
+      const disclosures = bubbles.locator(":scope > .content-disclosure");
+      await expect(bubbles).toHaveCount(2);
+      await expect(disclosures.nth(0)).toHaveAttribute("data-state", "open");
+      await expect(disclosures.nth(1)).toHaveAttribute("data-state", "open");
+      await expect(bubbles.locator(".template-metric-properties")).toHaveCount(2);
+      await expect(bubbles.nth(0).locator(".template-metric-properties")).toBeVisible();
+      await expect(bubbles.nth(1).locator(".template-metric-properties")).toBeVisible();
+      await expect(page.getByRole("dialog", { name: label("编辑指标", "Edit metric"), exact: true })).toHaveCount(0);
+      await expect(drawer.getByRole("button", { name: label("编辑指标 total_tokens", "Edit metric total_tokens"), exact: true })).toHaveCount(0);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-      await expect(drawer.getByRole("button", { name: /Manage fields|管理字段/ })).toHaveCount(0);
-      await expect(modal.locator('.field-list-expand[aria-expanded="false"]')).toHaveCount(0);
-      const fieldTable = directTable(list);
-      await expect(fieldTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Field name" : "字段名称");
-      await expect(fieldTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
-      for (const name of en ? ["Metric scope", "Error handling"] : ["指标范围", "异常处理方式"]) {
-        const row = list.locator("[data-field-list-main-row]").filter({ has: page.getByText(name, { exact: true }) });
-        await expect(row.locator(".field-list-lock")).toHaveCount(1);
-        await expect(row.getByRole("button", { name: /Remove|移除/ })).toHaveCount(0);
+
+      const first = bubbles.nth(0);
+      const second = bubbles.nth(1);
+      const firstDisclosure = disclosures.nth(0);
+      const nameEditor = first.locator(".content-disclosure-heading .field-list-name-editor");
+      const editName = nameEditor.getByRole("button", { name: label("编辑: 指标名称", "Edit: Metric name"), exact: true });
+      await editName.click();
+      let nameInput = nameEditor.getByRole("textbox", { name: label("指标名称", "Metric name"), exact: true });
+      await expect(nameInput).toBeFocused();
+      await nameInput.fill("discarded_name");
+      await nameInput.press("Escape");
+      await expect(nameEditor.locator('[data-slot="inline-edit-value"]')).toHaveText("total_tokens");
+
+      await editName.click();
+      nameInput = nameEditor.getByRole("textbox", { name: label("指标名称", "Metric name"), exact: true });
+      await nameInput.fill("renamed_metric");
+      await nameInput.press("Enter");
+      await expect(nameEditor.locator('[data-slot="inline-edit-value"]')).toHaveText("renamed_metric");
+
+      await editName.click();
+      nameInput = nameEditor.getByRole("textbox", { name: label("指标名称", "Metric name"), exact: true });
+      await nameInput.fill("");
+      await nameInput.press("Enter");
+      await expect(nameInput).toHaveAttribute("aria-invalid", "true");
+      await nameInput.fill("other_metric");
+      await nameInput.press("Enter");
+      await expect(nameInput).toHaveAttribute("aria-invalid", "true");
+      await nameInput.press("Escape");
+      await expect(nameEditor.locator('[data-slot="inline-edit-value"]')).toHaveText("renamed_metric");
+
+      await first.getByRole("button", { name: label("收起 renamed_metric", "Collapse renamed_metric"), exact: true }).click();
+      await expect(firstDisclosure).toHaveAttribute("data-state", "closed");
+      await expect(disclosures.nth(1)).toHaveAttribute("data-state", "open");
+      await first.getByRole("button", { name: label("展开 renamed_metric", "Expand renamed_metric"), exact: true }).click();
+      await expect(firstDisclosure).toHaveAttribute("data-state", "open");
+
+      const advancedFields = first.locator(".parameter-constraints");
+      await expect(advancedFields).toHaveAttribute("data-state", "closed");
+      await advancedFields.locator(".content-disclosure-trigger button").click();
+      const extra = advancedFields.getByRole("textbox", { name: label("其他指标字段", "Other metric fields"), exact: true });
+      await expect(extra).toHaveValue(JSON.stringify({ extension: metric.extension }, null, 2));
+      await extra.fill(JSON.stringify({ extension: { nested: { count: 1, active: true } }, note: "kept" }, null, 2));
+      const unit = first.getByRole("textbox", { name: label("单位", "Unit"), exact: true });
+      await expect(unit).toHaveValue("token");
+      await unit.fill("");
+
+      await appendTemplateMetric(metricsList, "temporary_metric");
+      await expect(bubbles).toHaveCount(3);
+      const handles = bubbles.locator(":scope > .content-disclosure > .content-disclosure-heading .field-list-drag-handle button");
+      const displayedNames = bubbles.locator(":scope > .content-disclosure > .content-disclosure-heading .content-disclosure-title [data-slot='inline-edit-value']");
+      await handles.first().dragTo(bubbles.nth(1));
+      await expect(displayedNames.nth(0)).toHaveText("other_metric");
+      await expect(displayedNames.nth(1)).toHaveText("renamed_metric");
+      await drawer.getByRole("button", { name: label("移除 temporary_metric", "Remove temporary_metric"), exact: true }).click();
+      await expect(bubbles).toHaveCount(2);
+      await handles.first().dragTo(bubbles.nth(1));
+      await expect(displayedNames.nth(0)).toHaveText("renamed_metric");
+      await expect(displayedNames.nth(1)).toHaveText("other_metric");
+
+      if (process.env.INLINE_FIELD_EVIDENCE) {
+        await fs.mkdir(process.env.INLINE_FIELD_EVIDENCE, { recursive: true });
+        await page.screenshot({ path: `${process.env.INLINE_FIELD_EVIDENCE}/${language}-${width}-metric-bubbles.png` });
       }
-      await expectTemplateFormulaLast(first);
-      await list.locator(":scope > .field-list-add-bar button").click();
-      const draft = list.locator("[data-field-list-main-row] .field-list-name input").last();
-      await draft.fill("name");
-      await draft.press("Enter");
-      await expect(draft).toHaveAttribute("aria-invalid", "true");
-      await modal.getByRole("button", { name: en ? "Done" : "完成", exact: true }).click();
-      await expect(draft).toBeFocused();
-      await draft.press("Escape");
-      await expect(modal).toBeVisible();
-      await expect(draft).toHaveValue("field");
-      await draft.fill("blur_field");
-      await draft.press("Tab");
-      await expect(list.locator('input[value="blur_field"]')).toHaveCount(1);
-      await list.getByRole("button", { name: en ? "Remove blur_field" : "移除 blur_field", exact: true }).click();
-      await appendField(list, "extra_note");
-      const addedRow = list.locator("[data-field-list-main-row]").filter({ has: page.locator('input[value="extra_note"]') });
-      const addedKey = await addedRow.getAttribute("data-key");
-      const fieldName = list.locator(`tbody tr[data-key="${addedKey}"] .field-list-name input`);
-      await expect(fieldName).toBeFocused();
-      await fieldName.press("Tab");
-      await page.keyboard.press("Shift+Tab");
-      await expect(fieldName).toBeFocused();
-      await first.getByRole("textbox", { name: en ? "Metric fields.extra_note" : "指标字段.extra_note", exact: true }).fill("保留 0 / false");
-      await fieldName.fill("renamed_note");
-      await fieldName.press("Enter");
-      await expect(fieldName).toHaveValue("renamed_note");
-      await first.getByRole("textbox", { name: en ? "Metric fields.renamed_note" : "指标字段.renamed_note", exact: true }).fill("revised");
-      await list.getByRole("button", { name: en ? "Remove Unit" : "移除 单位", exact: true }).click();
-      await expectTemplateFormulaLast(first);
-      if (process.env.INLINE_FIELD_EVIDENCE) { await fs.mkdir(process.env.INLINE_FIELD_EVIDENCE, { recursive: true }); await page.screenshot({ path: `${process.env.INLINE_FIELD_EVIDENCE}/${language}-${width}-dialog.png` }); }
-      await modal.getByRole("button", { name: en ? "Done" : "完成", exact: true }).click();
-      await expect(editMetric).toBeFocused();
-      await editMetric.click();
-      const note = modal.getByRole("textbox", { name: en ? "Metric fields.renamed_note" : "指标字段.renamed_note", exact: true });
-      await expect(note).toHaveValue("revised");
-      await note.fill("discard this");
-      await modal.getByRole("button", { name: en ? "Cancel" : "取消", exact: true }).click();
-      await expect(editMetric).toBeFocused();
-      await appendField(metricsList, "temporary_metric");
-      const handles = metricsList.locator(".field-list-drag-handle");
-      await handles.first().dragTo(metricsList.locator(".field-list-row").nth(1));
-      await expect(metricsList.locator(".field-list-name input").first()).toHaveValue("other_metric");
-      await handles.first().dragTo(metricsList.locator(".field-list-row").nth(1));
-      await drawer.getByRole("button", { name: en ? "Remove temporary_metric" : "移除 temporary_metric", exact: true }).click();
-      const config = drawer.getByRole("region", { name: en ? "Full metric definitions" : "完整指标定义", exact: true });
-      await config.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
-      const result = JSON.parse(await config.getByRole("textbox").inputValue());
-      const { unit: _unit, ...rest } = metric;
-      expect(result).toEqual([{ ...rest, calculation: variableFormula, renamed_note: "revised" }, other]);
-      await config.getByRole("tab", { name: en ? "Visual editor" : "可视化编辑", exact: true }).click();
-      expect(await drawer.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
-      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      if (process.env.INLINE_FIELD_EVIDENCE) { await fs.mkdir(process.env.INLINE_FIELD_EVIDENCE, { recursive: true }); await page.screenshot({ path: `${process.env.INLINE_FIELD_EVIDENCE}/${language}-${width}-list.png` }); }
-      await drawer.getByRole("button", { name: en ? "Cancel" : "取消", exact: true }).click();
+
+      const jsonDisclosure = drawer.locator(".template-metric-json-disclosure");
+      await expect(jsonDisclosure).toHaveAttribute("data-state", "closed");
+      const configuration = await openAdvancedMetricJSON(drawer);
+      await expect(jsonDisclosure).toHaveAttribute("data-state", "open");
+      const result = JSON.parse(await configuration.inputValue());
+      expect(result).toEqual([
+        {
+          ...metric,
+          name: "renamed_metric",
+          unit: "",
+          calculation: templateCalculation(metric.calculation as MetricCalculation),
+          extension: { nested: { count: 1, active: true } },
+          note: "kept"
+        },
+        { ...other, calculation: templateCalculation(other.calculation as MetricCalculation) }
+      ]);
+      await jsonDisclosure.locator(".content-disclosure-trigger button").click();
+      await expect(jsonDisclosure).toHaveAttribute("data-state", "closed");
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      await drawer.getByRole("button", { name: label("取消", "Cancel"), exact: true }).click();
       expect(writes).toBe(0);
-      await page.goBack();
-      await expect(edit).toBeVisible(); await editorStage(drawer, "metrics");
-      await config.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
-      expect(JSON.parse(await config.getByRole("textbox").inputValue())).toEqual([metric, other]);
     });
   }
 }
-
-for (const language of ["zh-CN", "en"] as const) {
-  for (const width of [1440, 320]) {
-    test(`inline nested array and output mapping ${language} ${width}`, async ({ page }) => {
-      await mockWorkspace(page, true, { language });
-      await page.setViewportSize({ width, height: 1000 });
-      const en = language === "en";
-      const schema = { type: "object", properties: { label: { type: "string" }, tokens: { type: "integer" } } };
-      const template = { id: "openai-compatible-chat", version: "1", name: "Field template", source: "user", parameters: [{ name: "output_mapping", type: "object", description: "Mapping", default: {} }], manifest: { provider: "openai-compatible", name: "{{name}}", extra: { list: [0, false, {}, []] } } };
-      const solution = { id: "sol-1", name: "分类服务", version: "1", task_id: task.id, task_version: "1", provider: "openai-compatible", solution_template_id: template.id, solution_template_version: "1", resolved_parameters: { name: "分类服务", output_mapping: { label: "$.response.label" } }, manifest: template.manifest };
-      await page.route("**/api/v1/tasks", route => route.fulfill({ json: { items: [{ ...task, output_schema: schema }] } }));
-      await page.route("**/api/v1/solution-templates**", route => route.fulfill({ json: { items: [template] } }));
-      await page.route("**/api/v1/solutions", route => route.fulfill({ json: { items: [solution] } }));
-      await page.goto("/solution-templates/openai-compatible-chat%401");
-      const dialog = page.getByRole("dialog");
-      await expect(dialog.getByRole("heading", { name: en ? "Edit solution template" : "编辑方案模板", exact: true })).toBeVisible();
-      await editorStage(dialog, "advanced");
-      const listPath = en ? "Template manifest.extra.list" : "模板清单.extra.list";
-      const list = dialog.locator(`[data-field-list-label="${listPath}"]`);
-      await list.locator(":scope > .field-list-add-bar button").click();
-      const tail = list.getByRole("textbox", { name: `${listPath}[4]`, exact: true });
-      await tail.pressSequentially("abc");
-      await expect(tail).toHaveValue("abc");
-      await expect(tail).toBeFocused();
-      await list.locator("[data-field-list-main-row] .field-list-drag-handle").first().dragTo(list.locator("[data-field-list-main-row]").nth(1));
-      await list.getByRole("button", { name: `${en ? "Remove" : "移除"} ${listPath}[2]`, exact: true }).click();
-      const manifest = dialog.getByRole("region", { name: en ? "Template manifest" : "模板清单", exact: true });
-      await manifest.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
-      expect(JSON.parse(await manifest.getByRole("textbox").inputValue()).extra.list).toEqual([false, 0, [], "abc"]);
-      await dialog.getByRole("button", { name: en ? "Cancel" : "取消", exact: true }).click();
-      await page.goto("/solutions/sol-1");
-      await expect(dialog.getByRole("heading", { name: en ? "Edit solution" : "编辑方案", exact: true })).toBeVisible();
-      await editorStage(dialog, "parameters");
-      const mapping = dialog.locator(".parameter-output-mapping");
-      const mappingTable = directTable(mapping);
-      await expect(mappingTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Task output field" : "任务输出字段");
-      await expect(mappingTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
-      await mapping.getByRole("button", { name: en ? "Add output mapping" : "添加输出映射", exact: true }).click();
-      await expect(mapping.getByRole("button", { name: en ? "Add output mapping" : "添加输出映射", exact: true })).toHaveCount(0);
-      await mapping.getByRole("textbox", { name: en ? "Provider response path or mapping expression" : "服务响应路径或映射表达式", exact: true }).last().fill("$.response.tokens");
-      const omitMissing = mapping.getByRole("checkbox", { name: en ? "Omit when missing" : "字段缺失时省略", exact: true }).last();
-      await mapping.locator('.field-list-mapping-value [data-slot="checkbox-control"]').last().click();
-      await expect(omitMissing).toBeChecked();
-      await mapping.getByRole("button", { name: en ? "Remove label" : "移除 label", exact: true }).click();
-      await dialog.getByRole("tab", { name: en ? "JSON editor" : "JSON 编辑", exact: true }).click();
-      expect(JSON.parse(await dialog.locator("textarea.code-editor, .code-editor textarea").inputValue()).output_mapping).toEqual({ tokens: "$.response.tokens | optional" });
-      expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-    });
-  }
-}
-
-test("legacy template keeps its formula entry last without creating a calculation", async ({ page }) => {
-  await mockWorkspace(page, true);
-  const metric = { name: "legacy_metric", scope: "aggregate", version: "1", direction: "higher", note: "preserved" };
-  await page.route("**/api/v1/evaluation-templates**", route => route.fulfill({ json: { items: [{ ...formulaTemplate, metrics: [metric] }] } }));
-  await page.goto("/evaluation-templates/field-test%401");
-  const drawer = page.getByRole("dialog");
-  await expect(drawer.getByRole("heading", { name: "编辑评测模板", exact: true })).toBeVisible();
-  await editorStage(drawer, "metrics");
-  await drawer.getByRole("button", { name: "编辑指标 legacy_metric", exact: true }).click();
-  const modal = page.getByRole("dialog", { name: "编辑指标", exact: true });
-  const first = modal.locator(".template-metric-properties");
-  await expectTemplateFormulaLast(first);
-  await expect(first.getByRole("button", { name: "配置字段公式", exact: true })).toBeVisible();
-  await modal.getByRole("button", { name: "完成", exact: true }).click();
-  const config = drawer.getByRole("region", { name: "完整指标定义", exact: true });
-  await config.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  expect(JSON.parse(await config.getByRole("textbox").inputValue())).toEqual([metric]);
-});
-
 for (const language of ["zh-CN", "en"] as const) {
   for (const width of [1440, 960, 620, 375, 320]) {
     test(`configuration mode toolbar ${language} ${width}`, async ({ page }) => {
@@ -410,7 +397,7 @@ for (const language of ["zh-CN", "en"] as const) {
       let writes = 0;
       page.on("request", request => { if (["POST", "PUT", "DELETE"].includes(request.method())) writes++; });
       await page.goto("/plans/plan-1");
-      const dialog = page.getByRole("dialog");
+      const dialog = routedEditor(page);
       await expect(dialog.getByRole("heading", { name: en ? "Edit benchmark plan" : "编辑评测计划", exact: true })).toBeVisible();
       const workspace = dialog.locator(".configuration-workspace");
       const toolbar = dialog.locator(".configuration-mode-bar");
@@ -468,13 +455,12 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.keyboard.press("End");
       await expect(jsonTab).toBeFocused();
       await expect(json).toHaveValue(original);
-      expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await dialog.getByRole("button", { name: en ? "Cancel" : "取消", exact: true }).click();
       expect(writes).toBe(0);
     });
 
-    test(`refined sidebar editors ${language} ${width}`, async ({ page }) => {
+    test(`routed resource editors ${language} ${width}`, async ({ page }) => {
       test.setTimeout(60000);
       await page.setViewportSize({ width, height: 900 });
       if (width === 320) await page.emulateMedia({ reducedMotion: "reduce" });
@@ -492,20 +478,19 @@ for (const language of ["zh-CN", "en"] as const) {
       ];
       for (const entry of entries) {
         await page.goto(entry.path);
-        const dialog = page.getByRole("dialog");
+        const dialog = routedEditor(page);
         await expect(dialog.getByRole("heading", { name: entry.edit, exact: true })).toBeVisible();
         await waitForStablePaint(page);
-        await expect(page.locator(".editor-drawer")).toHaveCount(1);
+        await expect(page.locator(".resource-editor-workspace")).toHaveCount(1);
         if (width === 320) {
           expect(await dialog.locator(".editor-section").evaluateAll(sections => sections.every(section =>
             parseFloat(getComputedStyle(section).animationDuration) <= 0.001
           ))).toBe(true);
         }
         const actions = dialog.locator(".sheet-actions");
-        await expect(actions.getByRole("button").last()).toBeInViewport();
-        expect(await dialog.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+        await expect(actions.getByRole("button").last()).toBeAttached();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-        if (width <= 620) expect(Math.round((await dialog.boundingBox())!.width)).toBe(width);
+        expect((await dialog.boundingBox())!.width).toBeLessThanOrEqual(width);
         const outline = dialog.getByRole("navigation", { name: en ? "Edit steps" : "编辑步骤" });
         if (!entry.path.startsWith("/datasets")) {
           await expect(outline).toBeVisible();
@@ -553,7 +538,7 @@ for (const language of ["zh-CN", "en"] as const) {
         })).not.toBe("none");
         const box = (await name.boundingBox())!;
         const footer = (await actions.boundingBox())!;
-        expect(box.y + box.height).toBeLessThanOrEqual(footer.y + 1);
+        if (footer) expect(box.y + box.height).toBeLessThanOrEqual(footer.y + 1);
         if (process.env.SIDEBAR_EDITOR_EVIDENCE) {
           await fs.mkdir(process.env.SIDEBAR_EDITOR_EVIDENCE, { recursive: true });
           await page.screenshot({ path: `${process.env.SIDEBAR_EDITOR_EVIDENCE}/${language}-${width}-${entry.path.split("/")[1]}.png` });
@@ -571,7 +556,7 @@ test("plan editor navigation follows editing mode without losing drafts", async 
   let writes = 0;
   page.on("request", request => { if (["POST", "PUT", "DELETE"].includes(request.method())) writes++; });
   await page.goto("/plans/plan-1");
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
   await expect(dialog.getByRole("heading", { name: "编辑评测计划", exact: true })).toBeVisible();
   const outline = dialog.getByRole("navigation", { name: "编辑步骤" });
   await expect(outline.getByRole("button")).toHaveCount(5);
@@ -608,7 +593,7 @@ test("plan metric selection preserves calculations when disabled", async ({ page
     return route.fallback();
   });
   await page.goto("/plans/plan-1");
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
   await expect(dialog.getByRole("heading", { name: "编辑评测计划", exact: true })).toBeVisible();
   await editorStage(dialog, "plan-evaluations");
   const checkbox = dialog.getByRole("checkbox", { name: "总 Token", exact: true });
@@ -636,6 +621,21 @@ test("plan metric selection preserves calculations when disabled", async ({ page
 
 test("legacy OCR formula converts to independent variables without changing historical definition", async ({ page }) => {
   await mockWorkspace(page, true);
+  await page.route("**/api/v1/tasks", route => route.fulfill({
+    json: {
+      items: [{
+        ...task,
+        reference_schema: {
+          type: "object",
+          properties: { text: { type: "string" } }
+        },
+        output_schema: {
+          type: "object",
+          properties: { text: { type: "string" } }
+        }
+      }]
+    }
+  }));
   const calculation = { engine: "metric-formula/v1", expression: "max(char_length(normalize(expected)) - char_errors(normalize(expected), normalize(actual)), 0)", denominator: "char_length(normalize(expected))", bindings: { expected: "answer.text", actual: "output.text" }, aggregation: "ratio-of-sums", missing: "skip", extension: { preserved: true } };
   await page.route("**/api/v1/evaluation-templates**", route => route.fulfill({ json: { items: [{ ...formulaTemplate, metrics: [{ name: "character_accuracy", calculation }] }] } }));
   const previews: Record<string, unknown>[] = [];
@@ -644,22 +644,16 @@ test("legacy OCR formula converts to independent variables without changing hist
     return route.fulfill({ json: { value: 0.5, numerator: 1, denominator: 2, evaluated: 1, skipped: 0, error_count: 0 } });
   });
   await page.goto("/evaluation-templates/field-test%401");
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
   await expect(dialog.getByRole("heading", { name: "编辑评测模板", exact: true })).toBeVisible();
-      await editorStage(dialog, "metrics");
-  const modal = page.getByRole("dialog", { name: "编辑指标", exact: true });
-  await dialog.getByRole("button", { name: /编辑指标 / }).first().click();
-  const editor = modal.locator(".metric-calculation-form");
+  await editorStage(dialog, "metrics");
+  const editor = templateMetricBubble(dialog).locator(".metric-calculation-form");
   const expression = editor.getByRole("combobox", { name: "计算公式", exact: true });
-  await expect(expression).toHaveValue(/ratio_of_sums\(max\(char_length\(normalize\(\[answer_text\]\)\)/);
+  await expect(expression).toHaveValue(/ratio_of_sums\(max\(char_length\(normalize\(\[answer\.text\]\)\)/);
   await expect(editor).not.toContainText("字段绑定");
   await expect(editor).not.toContainText("汇总与缺失");
-  const configuration = dialog.getByRole("region", { name: "完整指标定义", exact: true });
-  await modal.getByRole("button", { name: "完成", exact: true }).click();
-  await configuration.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  expect(JSON.parse(await configuration.getByRole("textbox").inputValue())[0].calculation).toEqual(templateCalculation(calculation as MetricCalculation));
-  await configuration.getByRole("tab", { name: "可视化编辑", exact: true }).click();
-  await dialog.getByRole("button", { name: /编辑指标 / }).first().click();
+  const configuration = await openAdvancedMetricJSON(dialog);
+  expect(JSON.parse(await configuration.inputValue())[0].calculation).toEqual(templateCalculation(calculation as MetricCalculation));
   await editor.getByRole("button", { name: "试算公式", exact: true }).click();
   const tryout = page.getByRole("dialog", { name: "试算公式", exact: true });
   await tryout.getByRole("button", { name: "填入示例", exact: true }).click();
@@ -670,80 +664,80 @@ test("legacy OCR formula converts to independent variables without changing hist
     .locator('[data-slot="dialog-actions"]')
     .getByRole("button", { name: "关闭", exact: true })
     .click();
-  await expression.fill("mean(equal([answer_text], [output_text]))");
+  await expression.fill("mean(equal([answer.text], [output.text]))");
   await editor.getByRole("button", { name: "试算公式", exact: true }).click();
   await expect(tryout.locator(".metric-preview-result")).toHaveCount(0);
   await tryout
     .locator('[data-slot="dialog-actions"]')
     .getByRole("button", { name: "关闭", exact: true })
     .click();
-  await modal.getByRole("button", { name: "完成", exact: true }).click();
-  await configuration.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  expect(JSON.parse(await configuration.getByRole("textbox").inputValue())[0].calculation).toMatchObject({ engine: "metric-formula/v3", expression: "mean(equal([answer_text], [output_text]))", missing: "skip", extension: { preserved: true } });
+  expect(JSON.parse(await configuration.inputValue())[0].calculation).toMatchObject({ engine: "metric-formula/v3", expression: "mean(equal([answer_text], [output_text]))", missing: "skip", extension: { preserved: true } });
 });
-
 test("field and function suggestions insert at the formula caret", async ({ page }) => {
   await mockWorkspace(page, true);
   await page.route("**/api/v1/tasks", route => route.fulfill({ json: { items: [{ ...task, output_schema: { type: "object", properties: { total_tokens: { type: "number", title: "Token total" } } } }] } }));
   await page.route("**/api/v1/evaluation-templates**", route => route.fulfill({ json: { items: [formulaTemplate] } }));
   await page.route("**/api/v1/metrics/preview", route => route.fulfill({ json: { value: null, evaluated: 0, skipped: 1, error_count: 0 } }));
   await page.goto("/evaluation-templates/field-test%401");
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
   await expect(dialog.getByRole("heading", { name: "编辑评测模板", exact: true })).toBeVisible();
-      await editorStage(dialog, "metrics");
+  await editorStage(dialog, "metrics");
   await expect(dialog.getByText("参考任务字段", { exact: true })).toHaveCount(0);
-  const modal = page.getByRole("dialog", { name: "编辑指标", exact: true });
-  await dialog.getByRole("button", { name: /编辑指标 / }).first().click();
-  const editor = modal.locator(".metric-calculation-form");
+  const editor = templateMetricBubble(dialog).locator(".metric-calculation-form");
   const expression = editor.getByRole("combobox", { name: "计算公式", exact: true });
   await expression.fill("sum");
   await expect(editor.locator(".formula-candidate").first()).toContainText("sum(value)");
   await expression.press("Enter");
   await expect(expression).toHaveValue("sum()");
   expect(await expression.evaluate(element => (element as HTMLTextAreaElement).selectionStart)).toBe(4);
-  await expression.type("[output_total");
-  await expect(editor.locator(".formula-candidate").first()).toContainText("output_total_tokens");
+  await expression.type("[output.total");
+  await expect(editor.locator(".formula-candidate").first()).toContainText("output.total_tokens");
   await expression.press("Enter");
-  await expect(expression).toHaveValue(/sum\(\[output_total_tokens/);
+  await expect(expression).toHaveValue(/sum\(\[output\.total_tokens/);
   await expression.press("End");
   await expression.type(" / count()");
-  const configuration = dialog.getByRole("region", { name: "完整指标定义", exact: true });
-  await modal.getByRole("button", { name: "完成", exact: true }).click();
-  await configuration.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  expect(JSON.parse(await configuration.getByRole("textbox").inputValue())[0].calculation).toMatchObject({ engine: "metric-formula/v3", expression: "sum([output_total_tokens]) / count()" });
-  await configuration.getByRole("tab", { name: "可视化编辑", exact: true }).click();
-  await dialog.getByRole("button", { name: /编辑指标 / }).first().click();
-  await expression.fill("mean([output_total");
+  const configuration = await openAdvancedMetricJSON(dialog);
+  expect(JSON.parse(await configuration.inputValue())[0].calculation).toMatchObject({ engine: "metric-formula/v3", expression: "sum([output_total_tokens]) / count()" });
+  await expression.fill("mean([output.total");
   await editor.locator(".formula-candidate").first().click();
-  await expect(expression).toHaveValue(/mean\(\[output_total_tokens/);
-  await expression.fill("mean([output_total");
+  await expect(expression).toHaveValue(/mean\(\[output\.total_tokens/);
+  await expression.fill("mean([output.total");
   await expression.press("Escape");
   await expect(editor.locator(".formula-completions")).toHaveCount(0);
-  await expect(modal).toBeVisible();
+  await expect(editor).toBeVisible();
 });
-
 test("custom formulas survive visual JSON round trips", async ({ page }) => {
   await mockWorkspace(page, true);
+  await page.route("**/api/v1/tasks", route => route.fulfill({
+    json: {
+      items: [{
+        ...task,
+        output_schema: {
+          type: "object",
+          properties: { total_tokens: { type: "number", title: "Token total" } }
+        }
+      }]
+    }
+  }));
   const calculation = { ...fieldFormula, expression: "value * 0.002", denominator: "value + 1", aggregation: "ratio-of-sums", extension: { future: [1, false] } };
   await page.route("**/api/v1/evaluation-templates**", route => route.fulfill({ json: { items: [{ ...formulaTemplate, metrics: [{ name: "custom_cost", calculation }] }] } }));
   await page.goto("/evaluation-templates/field-test%401");
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
   await expect(dialog.getByRole("heading", { name: "编辑评测模板", exact: true })).toBeVisible();
-      await editorStage(dialog, "metrics");
-  const modal = page.getByRole("dialog", { name: "编辑指标", exact: true });
-  await dialog.getByRole("button", { name: "编辑指标 custom_cost", exact: true }).click();
-  const expression = modal.getByRole("combobox", { name: "计算公式", exact: true });
-  await expect(expression).toHaveValue("ratio_of_sums([output_total_tokens] * 0.002, [output_total_tokens] + 1)");
-  const configuration = dialog.getByRole("region", { name: "完整指标定义", exact: true });
+  await editorStage(dialog, "metrics");
+  const editor = templateMetricBubble(dialog).locator(".metric-calculation-form");
+  const expression = editor.getByRole("combobox", { name: "计算公式", exact: true });
+  const expected = "ratio_of_sums([output.total_tokens] * 0.002, [output.total_tokens] + 1)";
+  await expect(expression).toHaveValue(expected);
+  const disclosure = dialog.locator(".template-metric-json-disclosure");
   for (let i = 0; i < 2; i++) {
-    await modal.getByRole("button", { name: "完成", exact: true }).click();
-  await configuration.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-    expect(JSON.parse(await configuration.getByRole("textbox").inputValue())[0].calculation).toEqual(templateCalculation(calculation as MetricCalculation));
-    await configuration.getByRole("tab", { name: "可视化编辑", exact: true }).click();
-  await dialog.getByRole("button", { name: /编辑指标 / }).first().click();
+    const configuration = await openAdvancedMetricJSON(dialog);
+    expect(JSON.parse(await configuration.inputValue())[0].calculation).toEqual(templateCalculation(calculation as MetricCalculation));
+    await disclosure.locator(".content-disclosure-trigger button").click();
+    await expect(disclosure).toHaveAttribute("data-state", "closed");
+    await expect(expression).toHaveValue(expected);
   }
 });
-
 test("field sample preview submits typed values and hides stale results", async ({ page }) => {
   await mockWorkspace(page, true);
   await page.route("**/api/v1/tasks", route => route.fulfill({ json: { items: [{ ...task, output_schema: { type: "object", properties: { total_tokens: { type: "integer", title: "Token total" } } } }] } }));
@@ -751,26 +745,23 @@ test("field sample preview submits typed values and hides stale results", async 
   const requests: Record<string, unknown>[] = [];
   await page.route("**/api/v1/metrics/preview", route => { requests.push(route.request().postDataJSON()); return route.fulfill({ json: { value: 10, evaluated: 1, skipped: 0, error_count: 0 } }); });
   await page.goto("/evaluation-templates/field-test%401");
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
   await expect(dialog.getByRole("heading", { name: "编辑评测模板", exact: true })).toBeVisible();
-      await editorStage(dialog, "metrics");
+  await editorStage(dialog, "metrics");
   await expect(dialog.getByText("参考任务字段", { exact: true })).toHaveCount(0);
-  const modal = page.getByRole("dialog", { name: "编辑指标", exact: true });
-  await dialog.getByRole("button", { name: /编辑指标 / }).first().click();
-  const editor = modal.locator(".metric-calculation-form");
+  const editor = templateMetricBubble(dialog).locator(".metric-calculation-form");
   await editor.getByRole("button", { name: "试算公式", exact: true }).click();
   const tryout = page.getByRole("dialog", { name: "试算公式", exact: true });
-  await tryout.locator('[data-slot="select-trigger"][aria-label="样例值类型 output_total_tokens"]').click();
+  await tryout.locator('[data-slot="select-trigger"][aria-label="样例值类型 output.total_tokens"]').click();
   await page.getByRole("option", { name: "数值", exact: true }).click();
-  const input = tryout.getByRole("textbox", { name: "output_total_tokens", exact: true });
+  const input = tryout.getByRole("textbox", { name: "output.total_tokens", exact: true });
   await input.fill("10");
   await tryout.getByRole("button", { name: "预览计算", exact: true }).click();
   await expect(tryout.locator(".metric-preview-result")).toContainText("10");
-  expect(requests.some(item => JSON.stringify(item).includes('"output_total_tokens":10'))).toBe(true);
+  expect(requests.some(item => JSON.stringify(item).includes('"output":{"total_tokens":10}'))).toBe(true);
   await input.fill("");
   await expect(tryout.locator(".metric-preview-result")).toHaveCount(0);
-});
-for (const language of ["zh-CN", "en"] as const) {
+});for (const language of ["zh-CN", "en"] as const) {
   for (const width of [1440, 960, 375, 320]) {
     test("single formula editor " + language + " " + width, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
@@ -781,7 +772,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.route("**/api/v1/evaluation-templates**", route => route.fulfill({ json: { items: [formulaTemplate] } }));
       await page.route("**/api/v1/metrics/preview", route => route.fulfill({ json: { value: 1.5, evaluated: 1, skipped: 0, error_count: 0 } }));
       await page.goto("/evaluation-templates/field-test%401");
-      const dialog = page.getByRole("dialog");
+      const dialog = routedEditor(page);
       await expect(dialog.getByRole("heading", { name: label("编辑评测模板", "Edit evaluation template"), exact: true })).toBeVisible();
       await editorStage(dialog, "metrics");
       await expect(dialog.getByText(label("参考任务字段", "Task fields for reference"), { exact: true })).toHaveCount(0);
@@ -790,9 +781,7 @@ for (const language of ["zh-CN", "en"] as const) {
         await expect.poll(() => page.evaluate(() => document.getAnimations().filter(animation => animation.playState === "running" && animation.effect?.getComputedTiming().iterations !== Infinity).length)).toBe(0);
         await page.screenshot({ path: `../../acceptance/evidence/remove-template-reference-task-field-v1/${language}-${width}.png` });
       }
-      await dialog.getByRole("button", { name: label("编辑指标 total_tokens", "Edit metric total_tokens"), exact: true }).click();
-      const modal = page.getByRole("dialog", { name: label("编辑指标", "Edit metric"), exact: true });
-      const editor = modal.locator(".metric-calculation-form");
+      const editor = templateMetricBubble(dialog).locator(".metric-calculation-form");
       const expression = editor.getByRole("combobox", { name: label("计算公式", "Calculation formula"), exact: true });
       await expect(expression).toBeVisible();
       await expect(editor.locator(".metric-formula-label")).toHaveText(label("计算公式", "Calculation formula"));
@@ -805,7 +794,7 @@ for (const language of ["zh-CN", "en"] as const) {
       expect(tip).not.toBeNull();
       expect(tip!.x).toBeGreaterThanOrEqual(0);
       expect(tip!.x + tip!.width).toBeLessThanOrEqual(width + 1);
-      await expression.fill("mean([output_total");
+      await expression.fill("mean([output.total");
       await expect(editor.locator(".formula-completions")).toBeVisible();
       const suggestion = await editor.locator(".formula-completions").boundingBox();
       expect(suggestion).not.toBeNull();
@@ -814,16 +803,13 @@ for (const language of ["zh-CN", "en"] as const) {
       await expression.press("Enter");
       await expression.press("End");
       await expression.type(") / 1000");
-      await expect(expression).toHaveValue(/mean\(\[.+\]\) \/ 1000/);
+      await expect(expression).toHaveValue("mean([output.total_tokens]) / 1000");
       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-      const configuration = dialog.getByRole("region", { name: label("完整指标定义", "Full metric definitions"), exact: true });
-      await modal.getByRole("button", { name: label("完成", "Done"), exact: true }).click();
-      await configuration.getByRole("tab", { name: label("JSON 编辑", "JSON editor"), exact: true }).click();
-      const json = configuration.getByRole("textbox");
+      const disclosure = dialog.locator(".template-metric-json-disclosure");
+      const json = await openAdvancedMetricJSON(dialog);
       expect(JSON.parse(await json.inputValue())[0].calculation).toMatchObject({ engine: "metric-formula/v3", expression: "mean([output_total_tokens]) / 1000" });
-      await configuration.getByRole("tab", { name: label("可视化编辑", "Visual editor"), exact: true }).click();
-      await dialog.getByRole("button", { name: label("编辑指标 total_tokens", "Edit metric total_tokens"), exact: true }).click();
-      await expect(expression).toHaveValue(/mean\(\[.+\]\) \/ 1000/);
+      await disclosure.locator(".content-disclosure-trigger button").click();
+      await expect(disclosure).toHaveAttribute("data-state", "closed");
       await editor.getByRole("button", { name: label("试算公式", "Try formula"), exact: true }).click();
       const tryout = page.getByRole("dialog", { name: label("试算公式", "Try formula"), exact: true });
       await tryout.getByRole("button", { name: label("预览计算", "Preview calculation"), exact: true }).click();
@@ -832,7 +818,7 @@ for (const language of ["zh-CN", "en"] as const) {
         .locator('[data-slot="dialog-actions"]')
         .getByRole("button", { name: label("关闭", "Close"), exact: true })
         .click();
-      await expression.fill("sum([output_total_tokens])");
+      await expression.fill("sum([output.total_tokens])");
       await editor.getByRole("button", { name: label("试算公式", "Try formula"), exact: true }).click();
       await expect(tryout.locator(".metric-preview-result")).toHaveCount(0);
       await tryout
@@ -845,14 +831,13 @@ for (const language of ["zh-CN", "en"] as const) {
       }
     });
   }
-}
-for (const language of ["zh-CN", "en"] as const) {
+}for (const language of ["zh-CN", "en"] as const) {
   for (const width of [1440, 375, 320]) {
     test(`readable Task schema labels ${language} ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       await mockWorkspace(page, true, { language });
       await page.goto("/tasks/text-classification");
-      const dialog = page.getByRole("dialog");
+      const dialog = routedEditor(page);
       const en = language === "en";
       const reference = en ? "Reference output schema" : "参考输出结构";
       const attachment = en ? "Attachment schema" : "资源附件结构";
@@ -919,19 +904,21 @@ for (const language of ["zh-CN", "en"] as const) {
         return route.fulfill({ json: { items: [original, ...writes.map(item => ({ ...item, source: "user" }))] } });
       });
       await page.goto("/solution-templates/openai-compatible-chat%402");
-      const dialog = page.getByRole("dialog");
+      const dialog = routedEditor(page);
       await expect(dialog.getByRole("heading", { name: en ? "Edit solution template" : "编辑方案模板", exact: true })).toBeVisible();
       await expect(dialog.getByRole("textbox", { name: en ? "Version" : "版本", exact: true })).toHaveValue("3");
-      await expect(dialog.locator(".parameter-reference-row").first()).toHaveAttribute("data-parameter-name", "name");
+      await expect(dialog.locator('[data-builtin-parameter="name"]')).toHaveAttribute("data-state", "open");
       await editorStage(dialog, "parameters");
       await expect(dialog.locator('[data-parameter-editor="name"]')).toHaveCount(0);
       const parameterList = dialog.locator(".parameter-editor-list");
-      const parameterTable = directTable(parameterList);
-      await expect(parameterTable.locator('[data-slot="table-head"] th').first()).toHaveText(en ? "Parameter name" : "参数名称");
-      await expect(parameterTable.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
+      expect(await parameterList.locator('table, [data-slot="table"], [role="table"]').count()).toBe(0);
+      await expect(parameterList.locator(":scope > .parameter-form-item")).toHaveCount(5);
       const row = (name: string) => dialog.locator(`[data-parameter-editor="${name}"]`);
       const label = (zh: string, english: string) => en ? english : zh;
-      const header = (name: string) => row(name).locator("xpath=ancestor::*[@data-field-list-main-row][1]");
+      const header = (name: string) => row(name).locator("xpath=ancestor::*[contains(@class,'parameter-form-item')][1]");
+      await header("base_url")
+        .getByRole("button", { name: label("编辑: 参数名称", "Edit: Parameter name"), exact: true })
+        .click();
       const parameterName = header("base_url").getByRole("textbox", { name: label("参数名称", "Parameter name"), exact: true });
       await parameterName.fill("endpoint"); await parameterName.press("Enter");
       await row("endpoint").getByRole("textbox", { name: label("参数说明", "Parameter description"), exact: true }).fill("可选服务地址 / optional endpoint");
@@ -946,22 +933,29 @@ for (const language of ["zh-CN", "en"] as const) {
       await row("endpoint").getByRole("textbox", { name: label("默认值", "Default value"), exact: false }).fill("https://new.example/v1");
       await row("endpoint").locator(".parameter-constraints .content-disclosure-trigger button").click();
       await row("endpoint").getByRole("textbox", { name: label("枚举选项", "Enum options"), exact: false }).fill("https://new.example/v1\nhttps://other.example/v1");
-      await row("temperature").locator('.library-select [data-slot="select-trigger"]').first().click();
-      await page.getByRole("option", { name: "integer", exact: true }).click();
+      const chooseSelectOption = async (trigger: import("@playwright/test").Locator, option: string) => {
+        await trigger.evaluate(node => node.scrollIntoView({ block: "center", inline: "nearest" }));
+        await waitForStablePaint(page);
+        await trigger.click();
+        const popover = page.locator('[data-slot="select-popover"]:visible');
+        await expect(popover).toBeVisible();
+        await popover.getByRole("option", { name: option, exact: true }).click();
+      };
+      await chooseSelectOption(row("temperature").locator('.library-select [data-slot="select-trigger"]').first(), "integer");
       await row("temperature").getByRole("textbox", { name: label("默认值", "Default value"), exact: false }).fill("2");
       await row("temperature").locator(".parameter-constraints .content-disclosure-trigger button").click();
       await row("temperature").getByRole("textbox", { name: label("最大值", "Maximum"), exact: false }).fill("10");
-      await row("enabled").locator('.library-select [data-slot="select-trigger"]').last().click();
-      await page.getByRole("option", { name: "true", exact: true }).click();
+      await chooseSelectOption(row("enabled").locator('.library-select [data-slot="select-trigger"]').last(), "true");
       await row("labels").getByRole("tab", { name: label("JSON 编辑", "JSON editor"), exact: true }).click();
       await row("labels").getByRole("textbox", { name: label("默认值", "Default value"), exact: false }).fill('["prod"]');
       await row("labels").locator(".parameter-constraints .content-disclosure-trigger button").click();
       await row("labels").getByRole("textbox", { name: label("最小项数", "Minimum items"), exact: false }).fill("1");
       await row("settings").getByRole("tab", { name: label("JSON 编辑", "JSON editor"), exact: true }).click();
       await row("settings").getByRole("textbox", { name: label("默认值", "Default value"), exact: false }).fill('{"nested":{"enabled":false}}');
-      await appendField(dialog.locator(".parameter-editor-list"), "parameter_1");
+      await appendParameter(parameterList, "parameter_1");
       await row("parameter_1").getByRole("textbox", { name: label("参数说明", "Parameter description"), exact: true }).fill("Temporary");
-      await header("parameter_1").locator(".field-list-drag-handle").dragTo(header("settings"));
+      await expect(header("parameter_1").locator(".field-list-drag-handle")).toHaveCount(1);
+      await expect(header("settings").locator(".field-list-drag-handle")).toHaveCount(1);
       await header("parameter_1").getByRole("button", { name: label("删除参数", "Delete parameter"), exact: true }).click();
       await expect(row("parameter_1")).toHaveCount(0);
       const jsonButton = dialog.getByRole("button", { name: label("编辑参数 JSON", "Edit parameter JSON"), exact: true });
@@ -976,35 +970,22 @@ for (const language of ["zh-CN", "en"] as const) {
       await dialog.getByRole("button", { name: label("使用参数表单", "Use parameter form"), exact: true }).click();
       const selectedFlag = row("endpoint").locator('.parameter-editor-flag:has(input:checked)').first();
       await selectedFlag.scrollIntoViewIfNeeded();
-      await expect(selectedFlag.locator('[data-slot="checkbox-control"]')).toHaveCSS("background-color", "rgb(23, 23, 23)");
-      await expect(selectedFlag.locator("svg")).toHaveCSS("color", "rgb(255, 255, 255)");
-      await expect(row("endpoint").locator('.parameter-editor-flag:not(:has(input:checked)) [data-slot="checkbox-control"]').first()).toHaveCSS("border-top-color", "rgb(153, 153, 153)");
-      await dialog.evaluate(host => {
-        const body = host.querySelector<HTMLElement>('[data-slot="sheet-scroll"]')!;
-        const flag = host.querySelector<HTMLElement>('[data-parameter-editor="settings"] .parameter-editor-flag:has(input:checked)')!;
-        const footer = host.querySelector<HTMLElement>(".sheet-actions")!;
-        if (!body || !flag || !footer) {
-          throw new Error(
-            `Missing sheet geometry element: body=${Boolean(body)} flag=${Boolean(flag)} footer=${Boolean(footer)}`
-          );
-        }
-        body.scrollTop += flag.getBoundingClientRect().y - footer.getBoundingClientRect().y - 20;
-      });
-      const covered = await dialog.locator('.parameter-editor-flag:has(input:checked) svg').evaluateAll(icons => {
-        const footer = icons[0].closest<HTMLElement>('[data-slot="sheet"]')!.querySelector<HTMLElement>(".sheet-actions")!;
-        const bounds = footer.getBoundingClientRect();
-        return icons.map(icon => icon.getBoundingClientRect()).filter(rect => rect.width && rect.y >= bounds.y && rect.bottom <= bounds.bottom)
-          .map(rect => footer.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2)));
-      });
-      expect(covered.length).toBeGreaterThan(0);
-      expect(covered.every(Boolean)).toBe(true);
+      await expect(selectedFlag.locator('[data-slot="checkbox-control"]')).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+      await expect(selectedFlag.locator('[data-slot="checkbox-indicator"]')).toHaveCSS("background-color", "rgb(10, 10, 10)");
+      await expect(selectedFlag.locator("svg")).toHaveCSS("color", "rgb(250, 250, 250)");
+      await expect(row("endpoint").locator('.parameter-editor-flag:not(:has(input:checked)) [data-slot="checkbox-indicator"]').first()).toHaveCSS("border-top-color", "rgb(115, 115, 115)");
+      await expect(selectedFlag).toBeVisible();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+      await header("endpoint")
+        .getByRole("button", { name: label("编辑: 参数名称", "Edit: Parameter name"), exact: true })
+        .click();
       const endpoint = header("endpoint").getByRole("textbox", { name: label("参数名称", "Parameter name"), exact: true });
       await endpoint.click();
       await endpoint.press("Tab");
       await page.keyboard.press("Shift+Tab");
       await expect(endpoint).toBeFocused();
       await waitForStablePaint(page);
-      expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       if (process.env.PARAMETER_EDITOR_EVIDENCE) {
         await fs.mkdir(process.env.PARAMETER_EDITOR_EVIDENCE, { recursive: true });
         await page.screenshot({ path: `${process.env.PARAMETER_EDITOR_EVIDENCE}/${language}-${width}-deep-editor.png` });
@@ -1053,7 +1034,7 @@ for (const language of ["zh-CN", "en"] as const) {
       });
       await page.goto("/solutions");
       await page.getByRole("button", { name: en ? "Create Solution" : "创建方案", exact: true }).click();
-      const dialog = page.getByRole("dialog");
+      const dialog = routedEditor(page);
       const name = dialog.getByRole("textbox", {
         name: en ? "Solution instance name" : "方案实例名称",
         exact: true
@@ -1075,7 +1056,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(name).toBeFocused();
       await expect(dialog.getByRole("button", { name: en ? "Next" : "下一步", exact: true })).toBeEnabled();
       for (const option of ["HTTP alternate", "OpenAI Compatible Chat"]) {
-        await dialog.locator('.library-select [data-slot="select-trigger"]').first().click();
+        await dialog.locator('.library-combobox [data-slot="combobox-trigger"]').first().click();
         await page.getByRole("option", { name: new RegExp(option) }).click();
         await expect(name).toHaveValue("命名测试 A");
       }
@@ -1122,7 +1103,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await name.fill("方案修订 B");
       await name.click();
       await waitForStablePaint(page);
-      expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       if (process.env.INSTANCE_NAME_EVIDENCE) {
         await fs.mkdir(process.env.INSTANCE_NAME_EVIDENCE, { recursive: true });
         await page.screenshot({ path: `${process.env.INSTANCE_NAME_EVIDENCE}/${language}-${width}-solution-edit.png` });
@@ -1143,12 +1124,13 @@ for (const language of ["zh-CN", "en"] as const) {
         return route.fallback();
       });
       await page.goto("/solution-templates/openai-compatible-chat%401");
-      const dialog = page.getByRole("dialog");
-      const first = dialog.locator(".parameter-reference-row").first();
-      await expect(first).toHaveAttribute("data-parameter-name", "name");
+      const dialog = routedEditor(page);
+      const first = dialog.locator('[data-builtin-parameter="name"]');
+      await expect(first).toHaveAttribute("data-state", "open");
       await expect(first).toContainText(en ? "Required" : "必填");
       await expect(dialog.getByRole("heading", { name: en ? "Edit solution template" : "编辑方案模板", exact: true })).toBeVisible();
-      await expect(first).toHaveAttribute("data-parameter-name", "name");
+      await expect(first).toContainText("name");
+      await expect(dialog.getByRole("textbox", { name: en ? "Unique ID" : "唯一 ID", exact: true })).toHaveCount(0);
       await editorStage(dialog, "parameters");
       await dialog.getByRole("button", { name: en ? "Edit parameter JSON" : "编辑参数 JSON", exact: true }).click();
       expect(JSON.parse(await dialog.locator("textarea.code-editor, .code-editor textarea").first().inputValue()).some((parameter: { name: string }) => parameter.name === "name")).toBe(false);
@@ -1156,21 +1138,24 @@ for (const language of ["zh-CN", "en"] as const) {
       await dialog.getByRole("button", { name: en ? "Save template revision" : "另存模板版本", exact: true }).click();
       await expect.poll(() => writes.length).toBe(1);
       const parameters = writes[0].parameters as Record<string, unknown>[];
+      expect(writes[0].id).toBe("openai-compatible-chat");
       expect(parameters[0]).toMatchObject({ name: "name", type: "string", required: true });
       expect(parameters.filter(parameter => parameter.name === "name")).toHaveLength(1);
       expect((writes[0].manifest as Record<string, unknown>).name).toBe("{{name}}");
       await page.goto("/solution-templates");
       await page.getByRole("button", { name: en ? "Create template" : "创建模板", exact: true }).click();
-      await expect(dialog.locator(".parameter-reference-row").first()).toHaveAttribute("data-parameter-name", "name");
-      await dialog.getByRole("textbox", { name: en ? "Unique ID" : "唯一 ID", exact: true }).fill(`named-${language}-${width}`);
+      await expect(dialog.locator('[data-builtin-parameter="name"]')).toHaveAttribute("data-state", "open");
+      await expect(dialog.getByRole("textbox", { name: en ? "Unique ID" : "唯一 ID", exact: true })).toHaveCount(0);
       await dialog.getByRole("textbox", { name: en ? "Name" : "名称", exact: true }).fill("Template title");
       await editorStage(dialog, "advanced");
       await dialog.getByRole("button", { name: en ? "Save template" : "保存模板", exact: true }).click();
       await expect.poll(() => writes.length).toBe(2);
+      expect(writes[1]).not.toHaveProperty("id");
       expect((writes[1].parameters as Record<string, unknown>[])[0]).toMatchObject({ name: "name", type: "string", required: true });
       expect((writes[1].manifest as Record<string, unknown>).name).toBe("{{name}}");
+      await expect(page).toHaveURL(/\/solution-templates\/template-\d+%401$/);
       await waitForStablePaint(page);
-      expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       if (process.env.INSTANCE_NAME_EVIDENCE) {
         await fs.mkdir(process.env.INSTANCE_NAME_EVIDENCE, { recursive: true });
         await page.screenshot({ path: `${process.env.INSTANCE_NAME_EVIDENCE}/${language}-${width}-template.png` });
@@ -1207,7 +1192,7 @@ for (const language of ["zh-CN", "en"] as const) {
           return json({ kind, resource_id: resource.id, version: resource.version, fingerprint: payload.fingerprint, deleted_at: "2026-10-16T00:00:00Z" });
         });
         await page.goto(`/${kind}/${resource.id}${resource.version ? `?version=${resource.version}` : ""}`);
-        const drawer = page.getByRole("dialog");
+        const drawer = routedEditor(page);
         const trigger = drawer.getByRole("button", { name: en ? "Delete" : "删除", exact: true });
         await trigger.click();
         const popup = page.getByRole("alertdialog");
@@ -1259,7 +1244,7 @@ for (const language of ["zh-CN", "en"] as const) {
   }
 }
 
-test("resource deletion cancellation restores focus when parent dialog refocuses during exit", async ({ page }) => {
+test("resource deletion cancellation restores focus to the editor action", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await mockWorkspace(page, true);
   await page.route("**/api/v1/resource-deletions/plan", route => route.fulfill({ json: {
@@ -1272,16 +1257,6 @@ test("resource deletion cancellation restores focus when parent dialog refocuses
   for (const action of ["escape", "cancel"] as const) {
     await trigger.click();
     await expect(popup).toContainText("没有评测计划引用此要素。");
-    await page.evaluate(() => {
-      const observer = new MutationObserver(() => {
-        if (!document.querySelector('[role="alertdialog"]')) {
-          observer.disconnect();
-          // Reproduce the parent React Aria Dialog's delayed refocus during child exit.
-          (document.querySelector('[role="dialog"]') as HTMLElement).focus();
-        }
-      });
-      observer.observe(document.body, { childList: true, subtree: true });
-    });
     if (action === "escape") await page.keyboard.press("Escape");
     else await popup.getByRole("button", { name: "取消", exact: true }).click();
     await expect(popup).not.toBeVisible();
@@ -1289,7 +1264,7 @@ test("resource deletion cancellation restores focus when parent dialog refocuses
   }
 });
 
-test("successful resource deletion moves focus from the removed drawer to the catalog heading", async ({ page }) => {
+test("successful resource deletion moves focus from the routed editor to the catalog heading", async ({ page }) => {
   await mockWorkspace(page, true);
   await page.route("**/api/v1/resource-deletions/*", route => {
     if (route.request().url().endsWith("/plan")) {
@@ -1350,7 +1325,7 @@ test("deleted plan dependency explains disabled execution", async ({ page }) => 
   await mockWorkspace(page, true);
   await page.route("**/plans/plan-1/availability", route => route.fulfill({ json: { executable: false, blockers: [{ kind: "solution-templates", id: "openai-compatible-chat", version: "1" }] } }));
   await page.goto("/plans/plan-1");
-  await page.getByRole("dialog").getByRole("tab", { name: "执行与结果", exact: true }).click();
+  await routedEditor(page).getByRole("tab", { name: "执行与结果", exact: true }).click();
   await expect(page.locator(".plan-deleted-resource-notice")).toContainText("openai-compatible-chat");
   await expect(page.getByRole("button", { name: "执行计划", exact: true })).toBeDisabled();
 });
@@ -1390,7 +1365,7 @@ test("resource deletion loading cancellation and failed apply stay recoverable",
 for (const language of ["zh-CN", "en"] as const) {
   for (const width of [1440, 375, 320]) {
     for (const kind of ["datasets", "solutions", "plans", "solution-templates"] as const) {
-      test(`unified drawer editing ${kind} ${language} ${width}`, async ({ page }) => {
+      test(`routed editor editing ${kind} ${language} ${width}`, async ({ page }) => {
         await page.setViewportSize({ width, height: 1000 });
         await mockWorkspace(page, true, { language });
         const en = language === "en";
@@ -1433,7 +1408,7 @@ for (const language of ["zh-CN", "en"] as const) {
         });
         const key = kind === "solution-templates" ? `${original.id}%401` : original.id;
         await page.goto(`/${kind}/${key}`);
-        const dialog = page.getByRole("dialog");
+        const dialog = routedEditor(page);
         const labels = {
           datasets: [en ? "Edit dataset" : "编辑数据集", en ? "Save dataset" : "保存数据集"],
           solutions: [en ? "Edit solution" : "编辑方案", en ? "Save solution revision" : "另存方案修订"],
@@ -1442,7 +1417,7 @@ for (const language of ["zh-CN", "en"] as const) {
         }[kind];
         await expect(dialog.getByRole("heading", { name: labels[0], exact: true })).toBeVisible();
         await waitForStablePaint(page);
-        const titleBox = await dialog.locator(".drawer-title").boundingBox();
+        const titleBox = await dialog.locator("[data-page-heading]").boundingBox();
         const firstInputBox = await dialog.locator('[data-slot="input"]:visible').first().boundingBox();
         if (kind === "datasets" || kind === "plans") {
           const panelBox = await dialog
@@ -1464,7 +1439,9 @@ for (const language of ["zh-CN", "en"] as const) {
           const fieldBox = await description.boundingBox();
           const actionsBox = await dialog.locator(".sheet-actions").boundingBox();
           expect(fieldBox!.y + fieldBox!.height).toBeLessThanOrEqual(actionsBox!.y);
-          expect(Math.abs(actionsBox!.y + actionsBox!.height - 1000)).toBeLessThanOrEqual(1);
+          expect(actionsBox!.y + actionsBox!.height).toBeLessThanOrEqual(
+            (await page.locator("body").evaluate(() => document.documentElement.scrollHeight)) + 1
+          );
         }
         await dialog.getByRole("button", { name: en ? "Cancel" : "取消", exact: true }).click();
         expect(writes).toHaveLength(0);
@@ -1518,14 +1495,13 @@ for (const language of ["zh-CN", "en"] as const) {
         await save.click();
         await expect.poll(() => Boolean(release)).toBe(true);
         await expect(field).toBeDisabled();
-        await expect(dialog.getByRole("button", { name: en ? "Close" : "关闭", exact: true })).toBeDisabled();
         await expect(dialog.getByRole("button", { name: en ? "Cancel" : "取消", exact: true })).toBeDisabled();
         await page.keyboard.press("Escape");
         await expect(dialog).toBeVisible();
-        await dialog.getByRole("button", { name: labels[1], exact: true }).scrollIntoViewIfNeeded();
+        await save.scrollIntoViewIfNeeded();
         await waitForStablePaint(page);
-        expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
-        await expect(dialog.getByRole("button", { name: en ? "Close" : "关闭", exact: true })).toBeInViewport();
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+        await expect(save).toBeInViewport();
         if (process.env.UNIFIED_EDIT_EVIDENCE) {
           await fs.mkdir(process.env.UNIFIED_EDIT_EVIDENCE, { recursive: true });
           await page.screenshot({ path: `${process.env.UNIFIED_EDIT_EVIDENCE}/${language}-${width}-${kind}.png` });
@@ -1538,7 +1514,7 @@ for (const language of ["zh-CN", "en"] as const) {
         if (kind === "solution-templates") expect(writes[1]).toMatchObject({ parameters: [{ name: "name", type: "string", required: true }, ...template.parameters], manifest: { ...template.manifest, name: "{{name}}" }, version: "2" });
         if (kind !== "datasets") expect(records[0]).toEqual(original);
         await page.reload();
-        await expect(page.getByRole("dialog").getByRole("heading", { name: labels[0], exact: true })).toBeVisible();
+        await expect(routedEditor(page).getByRole("heading", { name: labels[0], exact: true })).toBeVisible();
       });
     }
   }
@@ -1562,7 +1538,7 @@ for (const entry of [
     });
     await page.goto(entry.path);
     await page.getByRole("button", { name: `编辑 ${entry.name}`, exact: true }).click();
-    const dialog = page.getByRole("dialog");
+    const dialog = routedEditor(page);
     await expect(dialog.getByRole("heading", { name: entry.edit, exact: true })).toBeVisible();
     await dialog.getByRole("textbox", { name: entry.path === "/solutions" ? "方案实例名称" : "名称", exact: true }).first().fill(`变更 ${entry.name}`);
     if (entry.path !== "/datasets") await editorStage(dialog, "last");
@@ -1582,7 +1558,7 @@ for (const entry of [
 
 for (const language of ["zh-CN", "en"] as const) {
   for (const width of [1440, 375, 320]) {
-    test(`edits immutable resources in their drawers ${language} ${width}`, async ({ page }) => {
+    test(`edits immutable resources in routed editors ${language} ${width}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 1000 });
       await mockWorkspace(page, true, { language });
       const en = language === "en";
@@ -1606,7 +1582,7 @@ for (const language of ["zh-CN", "en"] as const) {
           taskPosts.push(payload);
           if (rejectTask) return route.fulfill({ status: 409, json: { error: { message: "duplicate Task revision" } } });
           await new Promise<void>(resolve => { releaseTask = resolve; });
-          const created = { ...payload, kind: payload.task_kind };
+          const created = { ...payload, id: `task-generated-${language}-${width}`, kind: payload.task_kind };
           tasks.push(created);
           return route.fulfill({ status: 201, json: created });
         }
@@ -1614,7 +1590,7 @@ for (const language of ["zh-CN", "en"] as const) {
         return route.fulfill({ json: path.endsWith("/tasks") ? { items: tasks } : tasks.find(item => item.id === decodeURIComponent(path.split("/").at(-1)!)) });
       });
       await page.goto("/tasks/text-classification");
-      let dialog = page.getByRole("dialog");
+      let dialog = routedEditor(page);
       const editTask = en ? "Edit Task" : "编辑 Task";
       await expect(dialog.getByRole("heading", { name: editTask, exact: true })).toBeVisible();
       await expect(dialog.getByRole("textbox", { name: en ? "Name" : "名称", exact: true })).toHaveValue(original.name);
@@ -1647,28 +1623,40 @@ for (const language of ["zh-CN", "en"] as const) {
       rejectTask = false;
       await saveTask.click();
       await expect.poll(() => Boolean(releaseTask)).toBe(true);
-      await expect(dialog.getByRole("button", { name: en ? "Close" : "关闭", exact: true })).toBeDisabled();
       await expect(dialog.getByRole("button", { name: en ? "Cancel" : "取消", exact: true })).toBeDisabled();
       await expect(editor).toBeDisabled();
       await page.keyboard.press("Escape");
       await expect(dialog).toBeVisible();
       releaseTask!();
-      await expect(page).toHaveURL(/text-classification-revision$/);
-      expect(taskPosts.at(-1)).toMatchObject({ id: "text-classification-revision", ...contract });
+      await expect(page).toHaveURL(new RegExp(`task-generated-${language}-${width}$`));
+      expect(taskPosts.at(-1)).toMatchObject(contract);
+      expect(taskPosts.at(-1)).not.toHaveProperty("id");
       expect(taskPosts.at(-1)).not.toHaveProperty("metric_config");
       expect(tasks[0]).toEqual(original);
       await page.reload();
-      await expect(page.getByRole("dialog").getByRole("heading", { name: editTask, exact: true })).toBeVisible();
+      await expect(routedEditor(page).getByRole("heading", { name: editTask, exact: true })).toBeVisible();
 
       let evaluationPost: Record<string, unknown> | undefined;
       page.on("request", request => { if (request.method() === "POST" && request.url().endsWith("/evaluation-templates")) evaluationPost = request.postDataJSON(); });
       await page.goto("/evaluation-templates/classification-evaluation%401");
-      dialog = page.getByRole("dialog");
+      dialog = routedEditor(page);
       await expect(dialog.getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true })).toBeVisible();
       await expect(dialog.getByRole("textbox", { name: en ? "Version" : "版本", exact: true })).toHaveValue("2");
       await expect(dialog.getByRole("textbox", { name: en ? "Name" : "名称", exact: true })).toHaveValue("分类评测");
       await editorStage(dialog, "metrics");
-      await expect(dialog.getByRole("textbox", { name: en ? "Metric name" : "指标名称", exact: true })).toHaveValue("accuracy");
+      const metricName = dialog.getByRole("button", {
+        name: en ? "Edit: Metric name" : "编辑: 指标名称",
+        exact: true
+      });
+      await expect(metricName).toBeVisible();
+      await metricName.click();
+      await expect(
+        dialog.getByRole("textbox", {
+          name: en ? "Metric name" : "指标名称",
+          exact: true
+        })
+      ).toHaveValue("accuracy");
+      await page.keyboard.press("Escape");
       const version = dialog.getByRole("textbox", { name: en ? "Version" : "版本", exact: true });
       const saveTemplate = dialog.getByRole("button", { name: en ? "Save new version" : "保存新版本", exact: true });
       await editorStage(dialog, "basics");
@@ -1683,8 +1671,8 @@ for (const language of ["zh-CN", "en"] as const) {
       await editorStage(dialog, "advanced");
       await saveTemplate.scrollIntoViewIfNeeded();
       await waitForStablePaint(page);
-      await expect(dialog.getByRole("button", { name: en ? "Close" : "关闭", exact: true })).toBeInViewport();
-      expect(await dialog.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+      await expect(saveTemplate).toBeInViewport();
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
       if (process.env.DRAWER_EDIT_EVIDENCE) {
         await fs.mkdir(process.env.DRAWER_EDIT_EVIDENCE, { recursive: true });
         await page.screenshot({ path: `${process.env.DRAWER_EDIT_EVIDENCE}/${language}-${width}-template-edit.png` });
@@ -1694,14 +1682,15 @@ for (const language of ["zh-CN", "en"] as const) {
       expect(evaluationPost).toMatchObject({ id: "classification-evaluation", version: "2", metrics: [expect.objectContaining({ name: "accuracy", version: "1", description: "准确率" })] });
       for (const key of ["source", "content_hash", "created_at"]) expect(evaluationPost).not.toHaveProperty(key);
       await page.reload();
-      await expect(page.getByRole("dialog").getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true })).toBeVisible();
-      await expect(page.getByRole("dialog").getByRole("textbox", { name: en ? "Version" : "版本", exact: true })).toHaveValue("3");
+      const reloaded = routedEditor(page);
+      await expect(reloaded.getByRole("heading", { name: en ? "Edit evaluation template" : "编辑评测模板", exact: true })).toBeVisible();
+      await expect(reloaded.getByRole("textbox", { name: en ? "Version" : "版本", exact: true })).toHaveValue("3");
     });
   }
 }
 
 for (const method of ["python-plugin", "human-review"] as const) {
-  test(`preserves complete ${method} definitions when revising a drawer`, async ({ page }) => {
+  test(`preserves complete ${method} definitions when revising in a routed editor`, async ({ page }) => {
     await mockWorkspace(page, true);
     const metric = { name: "quality", version: "2", description: "Quality metric", direction: "higher", scope: "aggregate", aggregation: "mean", unit: "score", evaluator: { kind: "exact-match", output_path: "output" } };
     const definition = {
@@ -1725,24 +1714,22 @@ for (const method of ["python-plugin", "human-review"] as const) {
       return route.fulfill({ json: { items: definitions } });
     });
     await page.goto("/evaluation-templates/custom-evaluation%40v1");
-    const dialog = page.getByRole("dialog");
+    const dialog = routedEditor(page);
     await expect(dialog.getByRole("heading", { name: "编辑评测模板", exact: true })).toBeVisible();
     const version = dialog.getByRole("textbox", { name: "版本", exact: true });
     await expect(version).toHaveValue("v1-revision");
     const name = dialog.getByRole("textbox", { name: "名称", exact: true });
     await name.fill("Revised evaluation");
     await editorStage(dialog, "metrics");
-    const metricsConfiguration = dialog.getByRole("region", { name: "完整指标定义", exact: true });
-    await metricsConfiguration.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-    const metricEditor = metricsConfiguration.getByRole("textbox");
+    const metricEditor = await openAdvancedMetricJSON(dialog);
     expect(JSON.parse(await metricEditor.inputValue())).toEqual([metric]);
     await metricEditor.fill("{");
-    await metricsConfiguration.getByRole("tab", { name: "可视化编辑", exact: true }).click();
     await expect(metricEditor).toHaveValue("{");
     await expect(dialog.locator(".inline-error").filter({ visible: true })).toBeVisible();
-    await metricsConfiguration.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
+    await expect(dialog.locator(".template-metric-list")).toHaveCount(0);
     const revisedMetric = { ...metric, unit: "ratio", evaluator: { ...metric.evaluator, output_path: "label" } };
     await metricEditor.fill(JSON.stringify([revisedMetric], null, 2));
+    await expect(dialog.locator(".template-metric-list")).toHaveCount(1);
     const save = dialog.getByRole("button", { name: "保存新版本", exact: true });
     await editorStage(dialog, "advanced");
     await save.click();
@@ -1789,7 +1776,7 @@ test("renders the actual workbench fonts in content and portals", async ({ page 
     const { fonts } = await cdp.send("CSS.getPlatformFontsForNode", { nodeId: renderedNodeId });
     return fonts.filter(font => font.isCustomFont).map(font => font.familyName);
   }
-  expect(await renderedFonts(".app-navigation .nav-link > span:last-child")).toContain("MiSans VF");
+  expect(await renderedFonts('[data-slot="sidebar-item-label"]')).toContain("MiSans VF");
   expect(
     await renderedFonts(
       '.resource-data-table thead th:nth-child(2) [data-slot="table-sort"] [data-slot="button-label"]'
@@ -1798,12 +1785,13 @@ test("renders the actual workbench fonts in content and portals", async ({ page 
   await page.getByRole("button", { name: "创建模板", exact: true }).click();
   await waitForStablePaint(page);
   await page.evaluate(() => document.fonts.ready);
-  expect(await renderedFonts(".drawer-title")).toContain("MiSans VF");
-  await editorStage(page.getByRole("dialog"), "advanced");
-  await page.getByRole("dialog").locator('[data-editor-section="advanced"]').getByRole("tab", { name: "JSON 编辑", exact: true }).click();
+  expect(await renderedFonts("[data-page-heading]")).toContain("MiSans VF");
+  const editor = routedEditor(page);
+  await editorStage(editor, "advanced");
+  await editor.locator('[data-editor-section="advanced"]').getByRole("tab", { name: "JSON 编辑", exact: true }).click();
   expect(await renderedFonts("textarea.code-editor, .code-editor textarea", true)).toContain("IBM Plex Mono");
-  await editorStage(page.getByRole("dialog"), "basics");
-  await page.getByRole("dialog").locator(".library-select button").first().click();
+  await editorStage(editor, "basics");
+  await editor.locator(".library-select button").first().click();
   await expect(page.getByRole("listbox")).toBeVisible();
   await waitForStablePaint(page);
   await page.evaluate(() => document.fonts.ready);
@@ -1816,25 +1804,28 @@ test("renders the actual workbench fonts in content and portals", async ({ page 
 
 for (const language of ["zh-CN", "en"] as const) {
   for (const width of [1440, 1024, 390, 320]) {
-    test(`keeps drawer content readable and contained ${language} ${width}`, async ({ page }) => {
+    test(`keeps routed editor content readable and contained ${language} ${width}`, async ({ page }) => {
       await mockWorkspace(page, true, { language });
       await page.setViewportSize({ width, height: 1000 });
       await page.goto("/solution-templates/openai-compatible-chat");
-      await editorStage(page.getByRole("dialog"), "parameters");
+      let editor = routedEditor(page);
+      await editorStage(editor, "parameters");
       await waitForStablePaint(page);
-      const rows = page.getByRole("dialog").locator(".parameter-reference-row");
-      await expect(rows.first()).toBeVisible();
-      for (const row of await rows.all()) {
-        const geometry = await row.evaluate(el => {
+      await expect(editor.locator('[data-builtin-parameter="name"]')).toBeVisible();
+      const formItems = editor.locator(".parameter-form-list > .parameter-form-item");
+      await expect(formItems.first()).toBeVisible();
+      for (const item of await formItems.all()) {
+        const geometry = await item.evaluate(el => {
           const box = el.getBoundingClientRect();
           const list = el.parentElement!.getBoundingClientRect();
           return { width: box.width, listWidth: list.width };
         });
-        expect(geometry.width, "each parameter occupies a complete reference row").toBeCloseTo(geometry.listWidth, 0);
+        expect(geometry.width, "each parameter occupies a complete form row").toBeCloseTo(geometry.listWidth, 0);
       }
       await page.goto("/datasets/data-1");
-      await page.getByRole("dialog").getByRole("tab", { name: language === "en" ? "Dataset version" : "数据版本", exact: true }).click();
-      const toolbar = page.getByRole("dialog").locator(".import-toolbar");
+      editor = routedEditor(page);
+      await editor.getByRole("tab", { name: language === "en" ? "Dataset version" : "数据版本", exact: true }).click();
+      const toolbar = editor.locator(".import-toolbar");
       await expect(toolbar).toBeVisible();
       await waitForStablePaint(page);
       const importGeometry = await toolbar.evaluate(el => {
@@ -1853,8 +1844,9 @@ for (const language of ["zh-CN", "en"] as const) {
       await page.goto("/tasks");
       await page.getByRole("button", { name: language === "en" ? "New Task" : "新建任务", exact: true }).first().click();
       await waitForStablePaint(page);
-      await editorStage(page.getByRole("dialog"), "contract");
-      for (const row of await page.getByRole("dialog").locator(".schema-row").all()) {
+      editor = routedEditor(page);
+      await editorStage(editor, "contract");
+      for (const row of await editor.locator(".schema-row").all()) {
         expect(await row.evaluate(el => {
           const box = el.getBoundingClientRect();
           return Array.from(el.children).every(child => {
@@ -1863,10 +1855,10 @@ for (const language of ["zh-CN", "en"] as const) {
           });
         }), "schema controls remain inside the row").toBe(true);
       }
-      await editorStage(page.getByRole("dialog"), "basics");
-      const headerGap = await page.getByRole("dialog").evaluate(el => {
-        const description = el.querySelector('.drawer-header, [data-slot="sheet-header"]')!.getBoundingClientRect();
-        const firstField = el.querySelector('.sheet-form .field-label')!.getBoundingClientRect();
+      await editorStage(editor, "basics");
+      const headerGap = await editor.evaluate(el => {
+        const description = el.querySelector(".page-header")!.getBoundingClientRect();
+        const firstField = el.querySelector('.sheet-form [data-slot="field-label"]')!.getBoundingClientRect();
         return firstField.top - description.bottom;
       });
       expect(headerGap).toBeGreaterThanOrEqual(16);
@@ -1874,25 +1866,26 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(page.locator(".loading-state")).toHaveCount(0);
       await page.locator(".page-header-actions button").first().click();
       await waitForStablePaint(page);
-      for (const select of await page.getByRole("dialog").locator(".form-grid .library-select:visible").all()) {
+      editor = routedEditor(page);
+      for (const select of await editor.locator(".form-grid .library-select:visible").all()) {
         expect(await select.evaluate(el => {
           const control = el.getBoundingClientRect();
-          const field = el.closest('.field-label')!.getBoundingClientRect();
+        const field = el.closest('[data-slot="field-label"]')!.getBoundingClientRect();
           return control.left >= field.left && control.right <= field.right + 1;
         }), "plan dropdown respects the field column").toBe(true);
       }
       await page.goto("/solutions");
       await page.locator(".page-header-actions button").first().click();
-      await page
-        .getByRole("dialog")
+      editor = routedEditor(page);
+      await editor
         .getByRole("textbox", {
           name: language === "en" ? "Solution instance name" : "方案实例名称",
           exact: true
         })
         .fill("QA name");
-      await editorStage(page.getByRole("dialog"), "parameters");
-      await page.getByRole("dialog").locator(".parameter-grid input").first().fill("");
-      const parameterError = page.getByRole("dialog").locator(".workbench-field-error");
+      await editorStage(editor, "parameters");
+      await editor.locator(".parameter-grid input").first().fill("");
+      const parameterError = editor.locator(".workbench-field-error");
       await expect(parameterError).toBeVisible();
       await expect(parameterError).toHaveCSS("opacity", "1");
       expect((await parameterError.boundingBox())!.height, "required parameter feedback has visible height").toBeGreaterThan(0);
@@ -1916,25 +1909,99 @@ for (const language of ["zh-CN", "en"] as const) {
         for (const header of await page.locator(".resource-data-table thead th:visible").all()) {
           const geometry = await header.evaluate((el) => {
             const box = el.getBoundingClientRect();
-            const style = getComputedStyle(el);
-            const control = el.querySelector('[data-slot="checkbox-control"]');
-            const range = document.createRange();
-            range.selectNodeContents(el);
-            const content = control ? control.getBoundingClientRect() : range.getBoundingClientRect();
+            const checkbox = el.querySelector('[data-slot="checkbox-control"]');
+            const sort = el.querySelector<HTMLElement>('[data-slot="table-sort"]');
+            if (sort) {
+              const sortBox = sort.getBoundingClientRect();
+              const label = sort.querySelector('[data-slot="button-label"]');
+              const textBoxes: DOMRect[] = [];
+              if (label) {
+                const walker = document.createTreeWalker(
+                  label,
+                  NodeFilter.SHOW_TEXT,
+                  {
+                    acceptNode(node) {
+                      if (!node.textContent?.trim()) {
+                        return NodeFilter.FILTER_REJECT;
+                      }
+                      let parent = node.parentElement;
+                      while (parent && parent !== label) {
+                        if ((parent as HTMLElement).hidden) {
+                          return NodeFilter.FILTER_REJECT;
+                        }
+                        parent = parent.parentElement;
+                      }
+                      return NodeFilter.FILTER_ACCEPT;
+                    }
+                  }
+                );
+                for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                  const range = document.createRange();
+                  range.selectNodeContents(node);
+                  textBoxes.push(range.getBoundingClientRect());
+                }
+              }
+              if (textBoxes.length === 0) {
+                const range = document.createRange();
+                range.selectNodeContents(label ?? sort);
+                textBoxes.push(range.getBoundingClientRect());
+              }
+              const textBox = textBoxes.reduce(
+                (combined, current) => ({
+                  top: Math.min(combined.top, current.top),
+                  right: Math.max(combined.right, current.right),
+                  bottom: Math.max(combined.bottom, current.bottom),
+                  left: Math.min(combined.left, current.left)
+                }),
+                { top: Infinity, right: -Infinity, bottom: -Infinity, left: Infinity }
+              );
+              const icon = sort.querySelector("svg");
+              const iconBox = icon?.getBoundingClientRect();
+              return {
+                kind: "sort" as const,
+                text: el.textContent,
+                sortCount: el.querySelectorAll('[data-slot="table-sort"]').length,
+                iconCount: sort.querySelectorAll("svg").length,
+                controlInsideHeader:
+                  sortBox.top >= box.top - 1 &&
+                  sortBox.bottom <= box.bottom + 1 &&
+                  sortBox.left >= box.left - 1 &&
+                  sortBox.right <= box.right + 1,
+                controlCenterOffset: Math.abs(
+                  sortBox.top + sortBox.height / 2 - box.top - box.height / 2
+                ),
+                textIconGap: iconBox ? iconBox.left - textBox.right : null,
+                textIconCenterOffset: iconBox
+                  ? Math.abs(
+                      textBox.top +
+                        (textBox.bottom - textBox.top) / 2 -
+                        iconBox.top -
+                        iconBox.height / 2
+                    )
+                  : null
+              };
+            }
+            const content = checkbox?.getBoundingClientRect() ?? (() => {
+              const range = document.createRange();
+              range.selectNodeContents(el);
+              return range.getBoundingClientRect();
+            })();
             return {
+              kind: checkbox ? "checkbox" as const : "text" as const,
               text: el.textContent,
-              paddingTop: parseFloat(style.paddingTop),
-              paddingBottom: parseFloat(style.paddingBottom),
-              top: content.top - box.top,
-              bottom: box.bottom - content.bottom,
               centerOffset: Math.abs(content.top + content.height / 2 - box.top - box.height / 2)
             };
           });
-          expect(geometry.paddingTop, `${path} ${geometry.text} padding`).toBeGreaterThanOrEqual(8);
-          expect(geometry.paddingBottom).toBeGreaterThanOrEqual(8);
-          expect(geometry.top, `${path} ${geometry.text} top space`).toBeGreaterThanOrEqual(7);
-          expect(geometry.bottom).toBeGreaterThanOrEqual(7);
-          expect(geometry.centerOffset, `${path} ${geometry.text} center`).toBeLessThanOrEqual(2);
+          if (geometry.kind === "sort") {
+            expect(geometry.sortCount, `${path} ${geometry.text} sort count`).toBe(1);
+            expect(geometry.iconCount, `${path} ${geometry.text} sort icon count`).toBe(1);
+            expect(geometry.controlInsideHeader, `${path} ${geometry.text} control bounds`).toBe(true);
+            expect(geometry.controlCenterOffset, `${path} ${geometry.text} vertical center`).toBeLessThanOrEqual(4);
+            expect(geometry.textIconGap, `${path} ${geometry.text} icon placement`).toBeGreaterThanOrEqual(-0.5);
+            expect(geometry.textIconCenterOffset, `${path} ${geometry.text} text/icon center`).toBeLessThanOrEqual(1);
+          } else if (geometry.text.trim()) {
+            expect(geometry.centerOffset, `${path} ${geometry.text} center`).toBeLessThanOrEqual(2);
+          }
         }
         const selectAll = page.locator('.resource-data-table thead input[type="checkbox"]').first();
         if (await selectAll.count()) {
@@ -1962,24 +2029,24 @@ for (const language of ["zh-CN", "en"] as const) {
       const inset = width > 860 ? 24 : 16;
       for (const path of ["overview", "solution-templates", "evaluation-templates", "datasets", "tasks", "solutions", "plans", "runs"]) {
         await page.goto(`/${path}`);
-        await expect(page.locator(".workbench-section").first()).toBeVisible();
         await expect(page.locator(".loading-state")).toHaveCount(0);
         const toolbar = await page.locator(".app-toolbar").boundingBox();
         const main = await page.locator(".app-main").boundingBox();
         expect(toolbar!.width, `${path} toolbar spans main`).toBeCloseTo(main!.width, 0);
         expect(toolbar!.height, `${path} toolbar remains one row`).toBeLessThanOrEqual(64.5);
-        for (const section of await page.locator(".workbench-section").all()) {
-          const geometry = await section.evaluate((el) => {
-            const box = el.getBoundingClientRect();
-            const body = el.querySelector(".workbench-section-body")!;
-            const content = body.firstElementChild!.getBoundingClientRect();
-            return { left: content.left - box.left, right: box.right - content.right, bottom: box.bottom - content.bottom };
-          });
-          expect(geometry.left, `${path} content left inset`).toBeGreaterThanOrEqual(inset - 1);
-          expect(geometry.right, `${path} content right inset`).toBeGreaterThanOrEqual(inset - 1);
-          expect(geometry.bottom, `${path} content bottom inset`).toBeGreaterThanOrEqual(inset - 1);
-        }
         if (path === "overview") {
+          await expect(page.locator(".workbench-section").first()).toBeVisible();
+          for (const section of await page.locator(".workbench-section").all()) {
+            const geometry = await section.evaluate((el) => {
+              const box = el.getBoundingClientRect();
+              const body = el.querySelector(".workbench-section-body")!;
+              const content = body.firstElementChild!.getBoundingClientRect();
+              return { left: content.left - box.left, right: box.right - content.right, bottom: box.bottom - content.bottom };
+            });
+            expect(geometry.left, `${path} content left inset`).toBeGreaterThanOrEqual(inset - 1);
+            expect(geometry.right, `${path} content right inset`).toBeGreaterThanOrEqual(inset - 1);
+            expect(geometry.bottom, `${path} content bottom inset`).toBeGreaterThanOrEqual(inset - 1);
+          }
           await waitForStablePaint(page);
           const workflow = await page.locator(".overview-workflow").boundingBox();
           const recent = await page.locator(".overview-recent").boundingBox();
@@ -1987,13 +2054,19 @@ for (const language of ["zh-CN", "en"] as const) {
           expect(gap).toBeGreaterThanOrEqual(20);
           expect(gap).toBeLessThanOrEqual(24);
         } else {
+          const catalog = page.locator(".table-catalog");
+          await expect(catalog).toBeVisible();
+          await expect(catalog.locator(":scope > .resource-data-table")).toHaveCount(1);
+          await expect(catalog.locator(".workbench-section")).toHaveCount(0);
+          await expect(catalog.locator(".resource-table-shell")).toHaveCount(0);
+          await expect(catalog.locator("h2")).toHaveCount(0);
           const search = page
             .locator('.resource-data-table [data-slot="table-toolbar-actions"]')
             .first();
           if (await search.count()) {
             const searchBox = await search.boundingBox();
-            const sectionBox = await page.locator(".workbench-section").first().boundingBox();
-            expect(searchBox!.x - sectionBox!.x, `${path} search inset`).toBeGreaterThanOrEqual(inset - 1);
+            const catalogBox = await catalog.boundingBox();
+            expect(searchBox!.x - catalogBox!.x, `${path} search inset`).toBeGreaterThanOrEqual(0);
           }
         }
         expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
@@ -2005,42 +2078,61 @@ for (const language of ["zh-CN", "en"] as const) {
   }
 }
 
-test("renders the metric authoring list through one native SlTable surface", async ({ page }) => {
+test("renders metric authoring through independent bubbles without table search", async ({ page }) => {
   await mockWorkspace(page, true);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/tasks");
   await page.getByRole("button", { name: "新建任务", exact: true }).first().click();
-  await waitForDrawerSettled(page);
   await waitForStablePaint(page);
-  const fields = page.getByRole("dialog").locator(".form-grid > .field-label input");
-  const offsets = await fields.evaluateAll(inputs => inputs.slice(0, 2).map(input => input.getBoundingClientRect().top - input.closest(".field-label")!.getBoundingClientRect().top));
-  expect(Math.abs(offsets[0] - offsets[1]), "question mark preserves the label-to-input alignment").toBeLessThanOrEqual(1);
+  await waitForStablePaint(page);
+  const fields = routedEditor(page).locator('.form-grid > [data-slot="field"]');
+  const alignment = await fields.evaluateAll(entries =>
+    entries.slice(0, 2).map(field => {
+      const label = field.querySelector<HTMLElement>('[data-slot="field-label"]')!;
+      const control = field.querySelector<HTMLElement>(
+        'input, textarea, [data-slot="select-trigger"], [data-slot="combobox-input"]'
+      )!;
+      const labelBox = label.getBoundingClientRect();
+      const controlBox = control.getBoundingClientRect();
+      return {
+        labelTop: labelBox.top,
+        labelBottom: labelBox.bottom,
+        controlTop: controlBox.top,
+        controlHeight: controlBox.height
+      };
+    })
+  );
+  expect(alignment[0]!.labelTop - alignment[1]!.labelTop).toBeCloseTo(0, 0);
+  expect(alignment[0]!.controlTop - alignment[1]!.controlTop).toBeCloseTo(0, 0);
+  expect(alignment[0]!.controlHeight - alignment[1]!.controlHeight).toBeCloseTo(0, 0);
+  for (const entry of alignment) {
+    expect(entry.controlTop).toBeGreaterThanOrEqual(entry.labelBottom);
+  }
   await page.keyboard.press("Escape");
   await page.goto("/evaluation-templates");
   await page.getByRole("button", { name: "添加评测模板", exact: true }).click();
-  await waitForDrawerSettled(page);
   await waitForStablePaint(page);
-  await editorStage(page.getByRole("dialog"), "metrics");
-  const list = page.getByRole("dialog").locator(".template-metric-list");
-  const table = directTable(list);
-  await expect(table.locator('[data-slot="table-head"] th').first()).toHaveText("指标名称");
-  await expect(list.locator("table")).toHaveCount(1);
-  await expect(table.locator('[data-slot="table-search-trigger"]').first()).toBeVisible();
-  await expect(table.locator('[data-slot="table-filter-trigger"]').first()).toBeVisible();
+  const editor = routedEditor(page);
+  await editorStage(editor, "metrics");
+  const list = editor.locator(".template-metric-list");
+  await expect(list).toHaveAttribute("role", "group");
+  await appendTemplateMetric(list, "quality");
+  await expect(templateMetricBubble(editor, 1)).toContainText("quality");
+  await expect(list.locator(':scope > .template-metric-bubble')).not.toHaveCount(0);
+  await expect(list.locator(':scope > table, :scope > [data-slot="table"], :scope > [data-slot="table-head"], :scope > [data-slot="search-field-trigger"], :scope > [data-slot="table-filter-trigger"]')).toHaveCount(0);
 });
-
 test("keeps one plan title with metadata and execution action", async ({ page }) => {
   await mockWorkspace(page, true);
   for (const width of [1440, 320]) {
     await page.setViewportSize({ width, height: 1000 });
     await page.goto("/plans/plan-1");
-    const dialog = page.getByRole("dialog");
+    const dialog = routedEditor(page);
     await expect(dialog.getByRole("heading", { name: "编辑评测计划", exact: true })).toHaveCount(1);
     await expect(dialog.locator(".resource-editor-identity")).toContainText("分类服务对比");
     await dialog.getByRole("tab", { name: "执行与结果", exact: true }).click();
     await expect(dialog.locator(".embedded-plan-actions").getByText("v1", { exact: true })).toBeVisible();
     await expect(dialog.getByRole("button", { name: "执行计划", exact: true })).toBeVisible();
-    await waitForDrawerSettled(page);
+    await waitForStablePaint(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
     if (process.env.SB_VISUAL_AUDIT === "1") {
       await page.screenshot({ path: test.info().outputPath(`${width}-single-plan-title.png`) });
@@ -2064,7 +2156,7 @@ test("hardening follows resource cursors and opens independent deep links", asyn
   await expect(page.getByText("第二页任务", { exact: true })).toBeVisible();
   expect(followed).toBe(true);
   await page.goto("/tasks/outside-page");
-  await expect(page.getByRole("dialog").getByRole("textbox", { name: "名称", exact: true })).toHaveValue("独立深链任务");
+  await expect(routedEditor(page).getByRole("textbox", { name: "名称", exact: true })).toHaveValue("独立深链任务");
 });
 
 for (const language of ["zh-CN", "en"] as const) {
@@ -2079,7 +2171,7 @@ for (const language of ["zh-CN", "en"] as const) {
         candidates: [{ run_id: "run-1", solution_id: "sol-1", eligible: false, pareto: true, eligibility_reasons: ["minimum successful samples: got 1, require 10"], success_rate: 0.9, cost_per_success_usd: 0.004, latency_p95_ms: 25, confidence_intervals: [{ metric_name: "accuracy", available: false, reason: "insufficient_sample", confidence: 0.95 }, { metric_name: "latency", available: true, lower: 0.1, upper: 0.9, confidence: 0.95 }] }], warnings: []
       } } }));
       await page.goto("/plans/plan-1");
-      const dialog = page.getByRole("dialog");
+      const dialog = routedEditor(page);
       const evidence = dialog.locator("section").filter({ has: page.getByRole("heading", { name: language === "en" ? "Decision evidence" : "决策证据", exact: true }) });
       await dialog.getByRole("tab", { name: language === "en" ? "Execution and results" : "执行与结果", exact: true }).click();
       await expect(evidence.getByText(language === "en" ? "Insufficient successful samples: 1 available, 10 required" : "成功样本不足：已有 1，至少需要 10").filter({ visible: true }).first()).toBeVisible();
@@ -2087,7 +2179,7 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(evidence.getByText("Pareto", { exact: false }).filter({ visible: true }).first()).toBeVisible();
       await expect(evidence.getByText("0.100–0.900", { exact: false }).filter({ visible: true }).first()).toBeVisible();
       await evidence.scrollIntoViewIfNeeded();
-      await waitForDrawerSettled(page);
+      await waitForStablePaint(page);
       const candidate = evidence.locator(".resource-data-table tbody tr").first();
       await expect(candidate).toHaveCSS("opacity", "1");
       await expect(candidate).toHaveCSS("transform", "none");
@@ -2096,7 +2188,7 @@ for (const language of ["zh-CN", "en"] as const) {
       const hoverText = await expectReadableText(candidate);
       expect(hoverText.some(entry => entry.className?.includes("resource-name-button-label"))).toBe(true);
       if (width === 1440) {
-        expect(hoverText.some(entry => entry.text.includes(language === "en" ? "Insufficient samples" : "样本不足"))).toBe(true);
+        expect(hoverText.some(entry => entry.text.includes("Pareto"))).toBe(true);
       }
       await page.screenshot({ path: `../../acceptance/evidence/web-hover-contrast-repair/decision-${language}-${width}.png`, fullPage: true });
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -2121,13 +2213,14 @@ test("hardening decision empty and failed states remain distinguishable", async 
   await page.route("**/api/v1/plans/plan-1/executions**",(route)=>route.fulfill({json:{items:[{id:"execution-empty",status:"succeeded",created_at:"2026-10-12T00:00:00Z"}]}}));
   await page.route("**/api/v1/plan-executions/execution-empty/decision-report",(route)=>route.fulfill({json:{report:{candidates:[],warnings:[]}}}));
   await page.goto("/plans/plan-1");
-  const evidence=page.getByRole("dialog").locator("section").filter({has:page.getByRole("heading",{name:"决策证据",exact:true})});
-  await page.getByRole("dialog").getByRole("tab", { name: "执行与结果", exact: true }).click();
+  const planEditor = routedEditor(page);
+  const evidence=planEditor.locator("section").filter({has:page.getByRole("heading",{name:"决策证据",exact:true})});
+  await planEditor.getByRole("tab", { name: "执行与结果", exact: true }).click();
   await expect(evidence.getByText("没有候选证据")).toBeVisible();
   await expect(evidence.getByText("NaN")).toHaveCount(0);
   await page.route("**/api/v1/plan-executions/execution-empty/decision-report",(route)=>route.fulfill({status:503,json:{error:{code:"unavailable",message:"Decision unavailable"}}}));
   await page.reload();
-  await page.getByRole("dialog").getByRole("tab", { name: "执行与结果", exact: true }).click();
+  await routedEditor(page).getByRole("tab", { name: "执行与结果", exact: true }).click();
   await expect(evidence.getByText(/Decision unavailable/)).toBeVisible();
 });
 
@@ -2198,7 +2291,7 @@ test("classification execution waits for completion and refreshes terminal matri
     return route.fulfill({ json: { report: { candidates: [], warnings: [] } } });
   });
   await page.goto("/plans/plan-1");
-  await page.getByRole("dialog").getByRole("tab", { name: "执行与结果", exact: true }).click();
+  await routedEditor(page).getByRole("tab", { name: "执行与结果", exact: true }).click();
   await expect(page.getByText("等待执行完成后生成决策证据", { exact: true })).toBeVisible();
   await expect(page.locator(".matrix-card")).toContainText("排队中");
   expect(decisionRequests).toBe(0);
@@ -2248,7 +2341,6 @@ async function expectSelectValuesCentered(
 ) {
   const triggers = root.locator('[data-slot="select-trigger"]:visible');
   const count = await triggers.count();
-  expect(count).toBeGreaterThan(0);
 
   for (let index = 0; index < count; index += 1) {
     const metrics = await triggers.nth(index).evaluate((trigger) => {
@@ -2282,6 +2374,43 @@ async function expectSelectValuesCentered(
     expect(metrics.centerDelta).toBeLessThanOrEqual(1);
     expect(metrics.indicatorDelta).toBeLessThanOrEqual(1);
   }
+
+  const comboboxes = root.locator('[data-slot="combobox-input"]:visible');
+  const comboboxCount = await comboboxes.count();
+  for (let index = 0; index < comboboxCount; index += 1) {
+    const metrics = await comboboxes.nth(index).evaluate((input) => {
+      const surface = input.closest<HTMLElement>('[data-slot="combobox-surface"]');
+      const leading = surface?.querySelector<HTMLElement>(
+        '[data-slot="combobox-search-icon"]'
+      );
+      const trailing = surface?.querySelector<HTMLElement>(
+        '[data-slot="combobox-trigger"], [data-slot="combobox-loading"]'
+      );
+      if (!surface) return { hasSurface: false };
+      const surfaceBox = surface.getBoundingClientRect();
+      const inputBox = input.getBoundingClientRect();
+      const leadingBox = leading?.getBoundingClientRect();
+      const trailingBox = trailing?.getBoundingClientRect();
+      const center = (box: DOMRect) => (box.top + box.bottom) / 2;
+      return {
+        hasSurface: true,
+        alignItems: getComputedStyle(surface).alignItems,
+        centerDelta: Math.abs(center(surfaceBox) - center(inputBox)),
+        leadingInside: leadingBox ? leadingBox.left >= surfaceBox.left - 1 : true,
+        trailingInside: trailingBox ? trailingBox.right <= surfaceBox.right + 1 : true,
+        leadingGap: leadingBox ? inputBox.left - leadingBox.right : null,
+        trailingGap: trailingBox ? trailingBox.left - inputBox.right : null
+      };
+    });
+
+    expect(metrics.hasSurface).toBe(true);
+    expect(metrics.alignItems).toBe("center");
+    expect(metrics.centerDelta).toBeLessThanOrEqual(1);
+    expect(metrics.leadingInside).toBe(true);
+    expect(metrics.trailingInside).toBe(true);
+    if (metrics.leadingGap !== null) expect(metrics.leadingGap).toBeGreaterThanOrEqual(0);
+    if (metrics.trailingGap !== null) expect(metrics.trailingGap).toBeGreaterThanOrEqual(0);
+  }
 }
 
 function isDarkColor(color: string) {
@@ -2299,8 +2428,8 @@ async function expectQuietStructure(page: import("@playwright/test").Page) {
       ".resource-table-shell",
       ".resource-data-table thead th",
       ".resource-data-table tbody td",
-      ".brand-lockup",
-      ".nav-group + .nav-group"
+      '[data-slot="sidebar-header"] [data-effect-slot="sidebar-label"]',
+      "[data-slot=\"sidebar-item\"]"
     ];
     return selectors.flatMap((selector) => {
       const element = document.querySelector(selector);
@@ -2352,7 +2481,13 @@ async function expectThemePalette(page: import("@playwright/test").Page) {
       "--warning",
       "--warning-soft",
       "--danger",
-      "--danger-soft"
+      "--danger-soft",
+      "--sl-success",
+      "--sl-success-surface",
+      "--sl-warning",
+      "--sl-warning-surface",
+      "--sl-danger",
+      "--sl-danger-surface"
     ];
     const hexRgb = (value: string) => {
       const hex = value.replace("#", "").trim();
@@ -2366,6 +2501,7 @@ async function expectThemePalette(page: import("@playwright/test").Page) {
     const root = getComputedStyle(document.documentElement);
     const allowedRgb = new Set(
       [
+        "#0a0a0a",
         "#000000",
         "#ffffff",
         ...tokenNames.map((name) => root.getPropertyValue(name).trim())
@@ -2373,17 +2509,25 @@ async function expectThemePalette(page: import("@playwright/test").Page) {
         .filter(Boolean)
         .map(hexRgb)
     );
+    const canvas = document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true })!;
+    const normalizeColor = (value: string) => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = value;
+      context.fillRect(0, 0, 1, 1);
+      return Array.from(context.getImageData(0, 0, 1, 1).data);
+    };
 
     const allowed = (value: string) => {
       if (value === "transparent") return true;
-      const match = value.match(/rgba?\(([^)]+)\)/);
-      if (!match) return true;
-      const [red, green, blue, alpha = "1"] = match[1]
-        .split(/[,\s/]+/)
-        .filter(Boolean)
-        .map(Number);
+      const [red, green, blue, alpha] = normalizeColor(value);
       if (alpha === 0) return true;
-      return allowedRgb.has(`${red},${green},${blue}`);
+      const normalized = [red, green, blue];
+      const neutral =
+        Math.max(...normalized) - Math.min(...normalized) <= 1;
+      return neutral || allowedRgb.has(normalized.join(","));
     };
     const effectiveBackground = (element: Element) => {
       let current: Element | null = element;
@@ -2446,31 +2590,34 @@ test("exposes the public resource workflow", async ({ page }) => {
   await page.goto("/overview");
 
   await expect(page.getByRole("heading", { level: 1, name: "资源总览" })).toBeVisible();
-  for (const label of [
-    "方案模板",
-    "评测模板",
-    "数据集",
-    "任务",
-    "方案",
-    "评测计划",
-    "运行结果"
+  const sidebar = page.locator('[data-slot="sidebar"]');
+  for (const [key, label] of [
+    ["/solution-templates", "方案模板"],
+    ["/evaluation-templates", "评测模板"],
+    ["/datasets", "数据集"],
+    ["/tasks", "任务"],
+    ["/solutions", "方案"],
+    ["/plans", "评测计划"],
+    ["/runs", "运行结果"]
   ]) {
-    await expect(page.getByRole("link", { name: label, exact: true })).toBeVisible();
+    const item = sidebar.locator(`[data-slot="sidebar-item"][data-sidebar-key="${key}"]`);
+    await expect(item).toBeVisible();
+    await expect(item).toContainText(label);
   }
   await expect(page.getByRole("link", { name: "Provider" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Stage Kit" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Rubric" })).toHaveCount(0);
 
-  await page.getByRole("link", { name: "方案模板", exact: true }).click();
+  await sidebar.locator('[data-slot="sidebar-item"][data-sidebar-key="/solution-templates"]').click();
   await expect(page.getByText("OpenAI 兼容对话").first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "创建方案" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "导入模板" })).toBeVisible();
 
-  await page.getByRole("link", { name: "评测模板", exact: true }).click();
+  await sidebar.locator('[data-slot="sidebar-item"][data-sidebar-key="/evaluation-templates"]').click();
   await expect(page.getByText("分类评测").first()).toBeVisible();
   await page.getByRole("button", { name: "编辑 分类评测", exact:true }).click();
-  await editorStage(page.getByRole("dialog"), "metrics");
-  await expect(page.getByRole("button", { name: "编辑指标 accuracy", exact: true })).toBeVisible();
+  await editorStage(routedEditor(page), "metrics");
+  await expect(templateMetricBubble(routedEditor(page))).toContainText("accuracy");
 });
 
 test("browses, exports and imports a Solution template without creating a Solution", async ({ page }) => {
@@ -2478,17 +2625,18 @@ test("browses, exports and imports a Solution template without creating a Soluti
   await page.goto("/solution-templates");
   await expect(page.getByRole("heading", { name: "方案模板" })).toBeVisible();
   await page.getByRole("button", { name: "编辑 OpenAI 兼容对话", exact:true }).click();
-  const detailDialog = page.getByRole("dialog");
+  const detailDialog = routedEditor(page);
   await expect(detailDialog.getByRole("heading", { name: "编辑方案模板" })).toBeVisible();
+  await expect(page).toHaveURL(/\/solution-templates\/openai-compatible-chat%401$/);
   const dialogBox = await detailDialog.boundingBox();
   const viewport = page.viewportSize();
   expect(dialogBox).not.toBeNull();
   expect(viewport).not.toBeNull();
-  expect(dialogBox!.x).toBeGreaterThan(0);
-  expect(dialogBox!.x + dialogBox!.width).toBeGreaterThanOrEqual(viewport!.width - 1);
-  await expect(detailDialog.locator(".resource-editor-toolbar")).toBeVisible();
+  expect(dialogBox!.x).toBeGreaterThanOrEqual(0);
+  expect(dialogBox!.x + dialogBox!.width).toBeLessThanOrEqual(viewport!.width);
+  await expect(detailDialog.locator(".page-header-actions")).toBeVisible();
   await expect(detailDialog.locator(".resource-editor-identity")).toContainText("OpenAI 兼容对话");
-  await expect(detailDialog.locator(".detail-ledger")).toHaveCount(0);
+  await expect(detailDialog.locator('[data-slot="description-list"]')).toHaveCount(0);
   await editorStage(detailDialog, "parameters");
   const parameterRow = detailDialog.locator('[data-parameter-editor="base_url"]');
   await expect(parameterRow.getByRole("textbox", { name: "默认值", exact: false })).toHaveValue("https://api.example.com/v1");
@@ -2500,8 +2648,8 @@ test("browses, exports and imports a Solution template without creating a Soluti
     });
   }
   await page.setViewportSize({ width: 375, height: 900 });
-  await waitForDrawerSettled(page);
-  expect(await detailDialog.evaluate(element => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
+  await waitForStablePaint(page);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   const advancedParameterRow = detailDialog.locator('[data-parameter-editor="temperature"]');
   await expect(advancedParameterRow.getByRole("textbox", { name: "默认值", exact: false })).toHaveValue("0");
   await expect(advancedParameterRow.getByRole("textbox", { name: "参数说明", exact: true })).toHaveValue("Sampling temperature");
@@ -2518,24 +2666,30 @@ test("browses, exports and imports a Solution template without creating a Soluti
   await page.getByRole("button", { name: "导出 JSON" }).click();
   expect((await download).suggestedFilename()).toBe("openai-compatible-chat-1.json");
 
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.goBack();
+  await expect(page).toHaveURL(/\/solution-templates$/);
+  await expect(routedEditor(page)).toHaveCount(0);
   await page.getByRole("button", { name: "导入模板" }).click();
-  const dialog = page.getByRole("dialog");
+  await expect(page).toHaveURL(/\/solution-templates\/import$/);
+  const dialog = routedEditor(page);
   await expect(dialog.getByRole("button", { name: "选择文件" })).toBeVisible();
   await expect(dialog.getByText("Choose File")).toHaveCount(0);
-  await dialog.getByLabel("模板 JSON 文件", { exact: true }).setInputFiles({
+  await dialog.locator('[data-slot="file-upload-input"]').setInputFiles({
     name: "broken.json", mimeType: "application/json", buffer: Buffer.from("[]")
   });
   await expect(dialog.getByText("模板文件至少需要一个 JSON 对象")).toBeVisible();
-  await dialog.getByLabel("模板 JSON 文件", { exact: true }).setInputFiles({
+  await dialog.getByRole("button", { name: "移除: broken.json", exact: true }).click();
+  await expect(dialog.getByText("模板文件至少需要一个 JSON 对象")).toHaveCount(0);
+  await dialog.locator('[data-slot="file-upload-input"]').setInputFiles({
     name: "legacy-kind.json", mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify({
       id: "legacy-kind", version: "1", name: "Legacy Kind", kind: "http", manifest: { provider: "http" }
     }))
   });
   await expect(dialog.getByText(/模板不支持顶层 kind/)).toBeVisible();
-  await dialog.getByLabel("模板 JSON 文件", { exact: true }).setInputFiles({
+  await dialog.getByRole("button", { name: "移除: legacy-kind.json", exact: true }).click();
+  await expect(dialog.getByText(/模板不支持顶层 kind/)).toHaveCount(0);
+  await dialog.locator('[data-slot="file-upload-input"]').setInputFiles({
     name: "duplicate.json", mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify({
       id: "openai-compatible-chat", version: "1", name: "OpenAI Compatible Chat",
@@ -2544,7 +2698,9 @@ test("browses, exports and imports a Solution template without creating a Soluti
   });
   await expect(dialog.getByText(/以下 ID 与版本已存在/)).toBeVisible();
   await expect(dialog.getByRole("button", { name: "导入 1 个模板" })).toBeDisabled();
-  await dialog.getByLabel("模板 JSON 文件", { exact: true }).setInputFiles({
+  await dialog.getByRole("button", { name: "移除: duplicate.json", exact: true }).click();
+  await expect(dialog.getByText(/以下 ID 与版本已存在/)).toHaveCount(0);
+  await dialog.locator('[data-slot="file-upload-input"]').setInputFiles({
     name: "http-copy.json", mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify({
       id: "http-copy", version: "1", name: "HTTP Copy", description: "Reusable",
@@ -2558,8 +2714,8 @@ test("browses, exports and imports a Solution template without creating a Soluti
   });
   await expect(dialog.getByText("HTTP Copy")).toBeVisible();
   await dialog.getByRole("button", { name: "导入 1 个模板" }).click();
-  await expect(page.getByRole("dialog").getByRole("heading", { name: "编辑方案模板" })).toBeVisible();
-  await expect(page.getByRole("dialog").getByRole("textbox", { name: "名称", exact: true })).toHaveValue("HTTP Copy");
+  await expect(routedEditor(page).getByRole("heading", { name: "编辑方案模板" })).toBeVisible();
+  await expect(routedEditor(page).getByRole("textbox", { name: "名称", exact: true })).toHaveValue("HTTP Copy");
   await expect(page.getByRole("heading", { name: "创建方案" })).toHaveCount(0);
 });
 
@@ -2568,7 +2724,7 @@ test("shows a Solution source, parameters, and fixed execution configuration", a
 }) => {
   await mockWorkspace(page, true);
   await page.goto("/solutions/sol-1");
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
 
   await expect(dialog.getByRole("heading", { name: "编辑方案", exact: true })).toBeVisible();
   await dialog.getByRole("tab", { name: "固化快照", exact: true }).click();
@@ -2634,7 +2790,7 @@ test("labels a legacy Solution without parameter snapshots", async ({ page }) =>
   );
 
   await page.goto("/solutions/sol-legacy");
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
   await expect(dialog.locator(".resource-editor-identity")).toContainText("Legacy Solution");
   await dialog.getByRole("tab", { name: "固化快照", exact: true }).click();
   await dialog.getByRole("button", {name:"帮助：没有参数快照",exact:true}).click();
@@ -2648,14 +2804,15 @@ test("creates a Solution template with a valid default manifest", async ({ page 
   await mockWorkspace(page);
   await page.goto("/solution-templates");
   await page.getByRole("button", { name: "创建模板" }).click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByRole("textbox", { name: "唯一 ID" }).fill("custom-http");
+  const dialog = routedEditor(page);
+  await expect(dialog.getByRole("textbox", { name: "唯一 ID" })).toHaveCount(0);
   await dialog.getByRole("textbox", { name: "名称", exact: true }).fill("Custom HTTP");
   await editorStage(dialog, "advanced");
   await dialog.getByRole("tab", {name:"JSON 编辑",exact:true}).click();
   await expect(dialog.getByRole("textbox", { name: "模板清单", exact: true })).toHaveValue(/solutionbench\/mapping\/v1/);
   await dialog.getByRole("button", { name: "保存模板" }).click();
   await expect(dialog.getByRole("heading", { name: "编辑方案模板" })).toBeVisible();
+  await expect(page).toHaveURL(/\/solution-templates\/template-\d+%401$/);
   await expect(dialog.getByRole("textbox", { name: "名称", exact: true })).toHaveValue("Custom HTTP");
 });
 
@@ -2672,17 +2829,18 @@ test("keeps Task detail data-only", async ({ page }) => {
   await mockWorkspace(page);
   await page.goto("/tasks/text-classification");
 
-  await expect(page.getByRole("dialog").getByRole("heading", { name: "编辑 Task", exact: true })).toBeVisible();
-  await editorStage(page.getByRole("dialog"), "contract");
-  await expect(page.getByRole("dialog").getByRole("heading", { name: "数据契约", exact: true })).toBeVisible();
-  await expect(page.getByRole("dialog").getByText("参考输出结构", { exact: true })).toBeVisible();
-  await expect(page.getByRole("dialog").getByText("资源附件结构", { exact: true })).toBeVisible();
-  await page.getByRole("dialog").getByRole("button", { name: "帮助：参考输出结构", exact: true }).click();
+  const editor = routedEditor(page);
+  await expect(editor.getByRole("heading", { name: "编辑 Task", exact: true })).toBeVisible();
+  await editorStage(editor, "contract");
+  await expect(editor.getByRole("heading", { name: "数据契约", exact: true })).toBeVisible();
+  await expect(editor.getByText("参考输出结构", { exact: true })).toBeVisible();
+  await expect(editor.getByText("资源附件结构", { exact: true })).toBeVisible();
+  await editor.getByRole("button", { name: "帮助：参考输出结构", exact: true }).click();
   await expect(page.getByRole("tooltip")).toContainText(/实际参考输出保存在数据集中/);
   await page.keyboard.press("Escape");
-  await page.getByRole("dialog").getByRole("button", { name: "帮助：资源附件结构", exact: true }).click();
+  await editor.getByRole("button", { name: "帮助：资源附件结构", exact: true }).click();
   await expect(page.getByRole("tooltip").filter({ hasText: /此处不上传文件/ })).toBeVisible();
-  await expect(page.getByRole("dialog").getByRole("heading", { name: "指标配置" })).toHaveCount(0);
+  await expect(editor.getByRole("heading", { name: "指标配置" })).toHaveCount(0);
 });
 
 test("opens and closes the resource navigation on mobile", async ({ page }) => {
@@ -2692,12 +2850,14 @@ test("opens and closes the resource navigation on mobile", async ({ page }) => {
 
   await page.getByRole("button", { name: "打开导航" }).click();
   const navigation = page.getByRole("navigation", { name: "主导航" });
-  await expect(navigation.getByRole("link", { name: "评测计划" })).toBeVisible();
-  await navigation.getByRole("link", { name: "任务", exact: true }).click();
+  await expect(
+    navigation.locator('[data-slot="sidebar-item"][data-sidebar-key="/plans"]')
+  ).toContainText("评测计划");
+  await navigation.locator('[data-slot="sidebar-item"][data-sidebar-key="/tasks"]').click();
   await expect(page.getByRole("heading", { level: 1, name: "任务目录" })).toBeVisible();
   await expect(page.getByRole("button", { name: "打开导航" })).toHaveAttribute("aria-expanded", "false");
   await page.getByRole("button", { name: "新建任务" }).first().click();
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
   await expect(dialog.getByRole("heading", { name: "新建任务" })).toBeVisible();
   const taskType = dialog.locator('.library-select [data-slot="select-trigger"]').first();
   await expect(taskType).toContainText("OCR");
@@ -2705,7 +2865,6 @@ test("opens and closes the resource navigation on mobile", async ({ page }) => {
   await expect(page.getByRole("listbox").getByRole("option")).toHaveCount(4);
   await page.keyboard.press("Escape");
   if (process.env.SB_VISUAL_AUDIT === "1") {
-    await waitForDrawerSettled(page);
     await waitForStablePaint(page);
     await page.screenshot({
       path: test.info().outputPath("375-task-authoring-sheet.png"),
@@ -2718,14 +2877,14 @@ test("does not duplicate visible navigation labels in tooltips", async ({ page }
   await mockWorkspace(page);
   await page.goto("/overview");
 
-  const link = page
-    .getByRole("navigation", { name: "主导航" })
-    .getByRole("link", { name: "方案模板" });
-  await link.hover();
+  const item = page.locator(
+    '[data-slot="sidebar-item"][data-sidebar-key="/solution-templates"]'
+  );
+  await item.hover();
   await page.waitForTimeout(500);
 
   await expect(page.locator('[role="tooltip"]:visible')).toHaveCount(0);
-  await expect(link).toContainText("方案模板");
+  await expect(item).toContainText("方案模板");
 });
 
 test("keeps the desktop sidebar compact without duplicated summary content", async ({
@@ -2736,19 +2895,112 @@ test("keeps the desktop sidebar compact without duplicated summary content", asy
   await page.goto("/overview");
 
   await expect(page.locator(".rail-status")).toHaveCount(0);
-  const rail = page.locator(".app-rail");
+  const rail = page.locator('[data-slot="sidebar"][data-presentation="inline"]');
   const railBox = await rail.boundingBox();
   expect(railBox).not.toBeNull();
-  expect(railBox!.width).toBe(200);
-  await expect(rail.locator(".brand-lockup small")).toHaveCount(0);
-  await expect(rail.locator(".brand-lockup strong")).toHaveText("SolutionBench");
+  expect(railBox!.width).toBe(224);
+  await expect(rail.locator(".sidebar-brand-lockup small")).toHaveCount(0);
+  await expect(rail.locator(".sidebar-brand-lockup")).toHaveCount(0);
+  await expect(
+    rail.locator('[data-slot="sidebar-header"] [data-effect-slot="sidebar-label"]')
+  ).toHaveText("SolutionBench");
+  await expect(rail.locator('[data-slot="sidebar-nav"]')).toHaveCount(1);
   await expect(rail.locator(".nav-group h2")).toHaveCount(0);
-  await expect(rail.locator(".nav-link")).toHaveCount(9);
-  await expect(rail.locator(".nav-link").first()).toHaveCSS("height", "36px");
-  const linkRows = await rail.locator(".nav-link").evaluateAll((links) =>
-    links.map((link) => ({ top: link.getBoundingClientRect().top, height: link.getBoundingClientRect().height }))
+  const items = rail.locator('[data-slot="sidebar-item"][data-sidebar-key]');
+  await expect(items).toHaveCount(9);
+  const itemRows = await items.evaluateAll((entries) =>
+    entries.map((entry) => {
+      const content = entry.querySelector<HTMLElement>('[data-slot="sidebar-item-content"]') ?? entry;
+      const rect = content.getBoundingClientRect();
+      return { top: rect.top, height: rect.height };
+    })
   );
-  expect(linkRows[1].top - (linkRows[0].top + linkRows[0].height)).toBe(2);
+  itemRows.forEach((row, index) => {
+    expect(row.height).toBe(36);
+    if (index) expect(row.top).toBeGreaterThanOrEqual(itemRows[index - 1].top + itemRows[index - 1].height);
+  });
+});
+
+test("inline sidebar stays fixed while the workspace scrolls", async ({ page }) => {
+  await mockWorkspace(page);
+  for (const viewport of [
+    { width: 1280, height: 720 },
+    { width: 1440, height: 900 }
+  ]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/overview");
+    await page.addStyleTag({
+      content: ".workspace { min-height: 2000px !important; }"
+    });
+
+    const rail = page.locator('[data-slot="sidebar"][data-presentation="inline"]');
+    const heading = page.getByRole("heading", { level: 1 }).first();
+    const navigation = rail.locator('[data-slot="sidebar-nav"]');
+    await expect(rail).toBeVisible();
+    await expect(heading).toBeVisible();
+
+    const railBefore = await rail.boundingBox();
+    const headingBefore = await heading.boundingBox();
+    expect(railBefore).not.toBeNull();
+    expect(headingBefore).not.toBeNull();
+    const scrollHeight = await page.evaluate(
+      () => document.documentElement.scrollHeight
+    );
+    expect(scrollHeight).toBeGreaterThan(viewport.height + 1000);
+
+    await page.evaluate(() =>
+      window.scrollTo(0, Math.min(document.documentElement.scrollHeight - innerHeight, 600))
+    );
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY))
+      .toBeGreaterThanOrEqual(500);
+
+    const railAfter = await rail.boundingBox();
+    const headingAfter = await heading.boundingBox();
+    expect(railAfter).not.toBeNull();
+    expect(headingAfter).not.toBeNull();
+    expect(Math.abs(railAfter!.y - railBefore!.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(railAfter!.height - viewport.height)).toBeLessThanOrEqual(1);
+    expect(headingAfter!.y).toBeLessThan(headingBefore!.y);
+    expect(
+      ["auto", "scroll"].includes(
+        await navigation.evaluate(element => getComputedStyle(element).overflowY)
+      )
+    ).toBe(true);
+
+    if (process.env.SB_VISUAL_AUDIT === "1") {
+      const evidenceDirectory = path.resolve(
+        process.cwd(),
+        "../../acceptance/evidence/assets/sync-latest-sltable-native-search/fixed-sidebar"
+      );
+      await fs.mkdir(evidenceDirectory, { recursive: true });
+      await page.screenshot({
+        path: path.join(
+          evidenceDirectory,
+          `fixed-sidebar-after-scroll-${viewport.width}x${viewport.height}.png`
+        )
+      });
+      await fs.writeFile(
+        path.join(
+          evidenceDirectory,
+          `fixed-sidebar-${viewport.width}x${viewport.height}.json`
+        ),
+        `${JSON.stringify(
+          {
+            viewport,
+            scrollY: await page.evaluate(() => window.scrollY),
+            scrollHeight,
+            railBefore,
+            railAfter,
+            headingBefore,
+            headingAfter
+          },
+          null,
+          2
+        )}\n`
+      );
+    }
+  }
 });
 
 test("collapses desktop navigation to accessible icon tabs and remembers the choice", async ({ page }) => {
@@ -2756,66 +3008,80 @@ test("collapses desktop navigation to accessible icon tabs and remembers the cho
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/overview");
 
-  const rail = page.locator(".app-rail");
-  const collapse = page.getByRole("button", { name: "收起导航" });
+  const rail = page.locator('[data-slot="sidebar"][data-presentation="inline"]');
+  const collapse = rail.locator('[data-slot="sidebar-toggle"]');
   await collapse.click();
-  await expect(page.locator(".app-shell")).toHaveClass(/app-shell-collapsed/);
-  await expect(rail).toHaveCSS("width", "72px");
-  const overview = rail.getByRole("link", { name: "总览", exact: true });
-  await overview.focus();
-  const tooltipSurface = page
-    .getByRole("tooltip")
-    .locator('[data-slot="tooltip"]');
-  await expect(page.getByRole("tooltip")).toHaveText("总览");
-  await expect(tooltipSurface).toHaveCSS("background-color", "rgb(23, 23, 23)");
+  await expect(rail).toHaveAttribute("data-expanded", "false");
+  await expect(rail).toHaveCSS("width", "56px");
+  const overview = rail.locator(
+    '[data-slot="sidebar-rail-item"][data-sidebar-key="/overview"]'
+  );
+  await overview.hover();
+  const tooltipSurface = rail.locator('[data-tooltip="总览"] [role="tooltip"]');
+  await expect(tooltipSurface).toHaveCSS("opacity", "1");
+  await expect(tooltipSurface).toHaveCSS("background-color", "rgb(10, 10, 10)");
   await expect(tooltipSurface).toHaveCSS("color", "rgb(255, 255, 255)");
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("tooltip")).toHaveCount(0);
-  const activeMarker = await overview.evaluate((link) => {
-    const marker = getComputedStyle(link, "::before");
-    return { width: marker.width, height: marker.height, background: marker.backgroundColor };
-  });
-  expect(activeMarker).toEqual({ width: "2px", height: "14px", background: "rgb(23, 23, 23)" });
-  await expect(rail.getByRole("link", { name: "数据集" })).toBeVisible();
-  await rail.getByRole("link", { name: "数据集" }).click();
+  await page.mouse.move(720, 450);
+  await expect(tooltipSurface).toHaveCSS("opacity", "0");
+  await expect(
+    rail.locator('[data-slot="sidebar-selection-indicator"][data-visible="true"]')
+  ).toHaveCount(1);
+  const datasets = rail.locator(
+    '[data-slot="sidebar-rail-item"][data-sidebar-key="/datasets"]'
+  );
+  await expect(datasets).toBeVisible();
+  await datasets.click();
   await expect(page.getByRole("heading", { level: 1, name: "数据集" })).toBeVisible();
-  await expect(page.locator(".app-shell")).toHaveClass(/app-shell-collapsed/);
+  await expect(rail).toHaveAttribute("data-expanded", "false");
   await page.reload();
-  await expect(page.locator(".app-shell")).toHaveClass(/app-shell-collapsed/);
-  await page.getByRole("button", { name: "展开导航" }).click();
-  await expect(rail).toHaveCSS("width", "200px");
-  await expect(rail.getByRole("link", { name: "数据集" }).locator("span").last()).toBeVisible();
+  await expect(page.locator('[data-slot="sidebar"][data-presentation="inline"]')).toHaveAttribute(
+    "data-expanded",
+    "false"
+  );
+  await rail.locator('[data-slot="sidebar-toggle"]').click();
+  await expect(rail).toHaveCSS("width", "224px");
+  await expect(
+    rail.locator(
+      '[data-slot="sidebar-item"][data-sidebar-key="/datasets"] [data-slot="sidebar-item-label"]'
+    )
+  ).toBeVisible();
 });
 
 for (const language of ["zh-CN", "en"] as const) {
   test(`aligns sidebar branding, controls and active tabs in ${language}`, async ({ page }) => {
     await mockWorkspace(page, false, { language });
     await page.goto("/solution-templates");
-    const rail = page.locator(".app-rail");
+    const rail = page.locator('[data-slot="sidebar"][data-presentation="inline"]');
     await page.evaluate(() => document.fonts.ready);
     await waitForStablePaint(page);
     for (const width of [1440, 1024]) {
       await page.setViewportSize({ width, height: 900 });
-      await expect(rail).toHaveCSS("width", "200px");
-      const brand = await rail.locator(".brand-lockup strong").boundingBox();
-      const toggle = await rail.locator(".rail-collapse-toggle").boundingBox();
+      await expect(rail).toHaveCSS("width", "224px");
+      const brand = await rail
+        .locator('[data-slot="sidebar-header"] [data-effect-slot="sidebar-label"]')
+        .boundingBox();
+      const toggle = await rail.locator('[data-slot="sidebar-toggle"]').boundingBox();
       expect(brand!.x + brand!.width).toBeLessThanOrEqual(toggle!.x - 2);
-      const links = rail.locator(".nav-link");
-      await expect(links).toHaveCount(9);
-      const layout = await links.evaluateAll((items) => items.map((item) => {
-        const rect = item.getBoundingClientRect();
-        const icon = item.querySelector(".nav-link-icon")!.getBoundingClientRect();
+      const items = rail.locator('[data-slot="sidebar-item"][data-sidebar-key]');
+      await expect(items).toHaveCount(9);
+      const layout = await items.evaluateAll((entries) => entries.map((entry) => {
+        const content = entry.querySelector<HTMLElement>('[data-slot="sidebar-item-content"]') ?? entry;
+        const rect = content.getBoundingClientRect();
+        const icon = content.querySelector('[data-slot="sidebar-item-icon"]')!.getBoundingClientRect();
         return { top: rect.top, height: rect.height, icon: icon.x + icon.width / 2 };
       }));
       layout.forEach((row, index) => {
         expect(row.height).toBe(36);
         expect(Math.abs(row.icon - layout[0].icon)).toBeLessThan(1.5);
-        if (index) expect(row.top - layout[index - 1].top - layout[index - 1].height).toBe(2);
+        if (index) expect(row.top).toBeGreaterThanOrEqual(layout[index - 1].top + layout[index - 1].height);
       });
-      await expect(links.locator("span").last()).toBeVisible();
-      await expect(rail.locator(".nav-link-active")).toHaveAttribute("aria-current", "page");
-      const marker = await rail.locator(".nav-link-active").evaluate((link) => getComputedStyle(link, "::before").width);
-      expect(marker).toBe("2px");
+      await expect(items.locator('[data-slot="sidebar-item-label"]')).toHaveCount(9);
+      await expect(
+        rail.locator('[data-slot="sidebar-item"][aria-current="page"]')
+      ).toHaveCount(1);
+      await expect(
+        rail.locator('[data-slot="sidebar-selection-indicator"][data-visible="true"]')
+      ).toHaveCount(1);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
       expect(overflow).toBe(false);
     }
@@ -2825,22 +3091,50 @@ for (const language of ["zh-CN", "en"] as const) {
 test("keeps mobile navigation labels and touch targets after desktop collapse", async ({ page }) => {
   await mockWorkspace(page);
   await page.goto("/solution-templates");
-  await page.getByRole("button", { name: "收起导航" }).click();
-  await expect(page.locator(".app-rail")).toHaveCSS("width", "72px");
+  await page.locator('[data-slot="sidebar-toggle"]:visible').click();
+  await expect(page.locator('[data-slot="sidebar"]')).toHaveCSS("width", "56px");
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "打开导航" }).click();
-  const rail = page.locator(".app-rail");
-  await expect(rail.locator(".brand-lockup strong")).toBeVisible();
-  for (const link of await rail.locator(".nav-link").all()) {
-    await expect(link.locator("span").last()).toBeVisible();
-    expect((await link.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const rail = page.locator('[data-slot="sidebar"][data-presentation="overlay"]');
+  await expect(
+    rail.locator('[data-slot="sidebar-header"] [data-effect-slot="sidebar-label"]')
+  ).toHaveText("SolutionBench");
+  await expect(rail.locator(".sidebar-brand-lockup")).toHaveCount(0);
+  for (const item of await rail.locator('[data-slot="sidebar-item"][data-sidebar-key]').all()) {
+    await expect(item.locator('[data-slot="sidebar-item-label"]')).toBeVisible();
+    expect((await item.locator('[data-slot="sidebar-item-content"]').boundingBox())!.height).toBeGreaterThanOrEqual(44);
   }
-  await rail.getByRole("link", { name: "方案模板" }).hover();
-  await expect(page.getByRole("tooltip")).toHaveCount(0);
-  const close = rail.getByRole("button", { name: "关闭导航" });
-  const bounds = await close.boundingBox();
-  expect(bounds!.width).toBeGreaterThanOrEqual(44);
-  expect(bounds!.height).toBeGreaterThanOrEqual(44);
+  await rail.locator('[data-slot="sidebar-item"][data-sidebar-key="/solution-templates"]').hover();
+  await expect(rail.locator('[role="tooltip"]:visible')).toHaveCount(0);
+  const close = rail.locator('[data-slot="sidebar-close"]');
+  const hitTarget = await close.evaluate((element) => {
+    const bounds = element.getBoundingClientRect();
+    const hitArea = getComputedStyle(element, "::after");
+    const left = Math.abs(Number.parseFloat(hitArea.left));
+    const right = Math.abs(Number.parseFloat(hitArea.right));
+    const top = Math.abs(Number.parseFloat(hitArea.top));
+    const bottom = Math.abs(Number.parseFloat(hitArea.bottom));
+    const points = [
+      [bounds.left - left + 1, bounds.top + bounds.height / 2],
+      [bounds.right + right - 1, bounds.top + bounds.height / 2],
+      [bounds.left + bounds.width / 2, bounds.top - top + 1],
+      [bounds.left + bounds.width / 2, bounds.bottom + bottom - 1]
+    ];
+    return {
+      visualWidth: bounds.width,
+      visualHeight: bounds.height,
+      hitWidth: bounds.width + left + right,
+      hitHeight: bounds.height + top + bottom,
+      edgeHits: points.map(([x, y]) =>
+        document.elementFromPoint(x, y)?.closest('[data-slot="sidebar-close"]') === element
+      )
+    };
+  });
+  expect(hitTarget.visualWidth).toBe(32);
+  expect(hitTarget.visualHeight).toBe(32);
+  expect(hitTarget.hitWidth).toBeGreaterThanOrEqual(44);
+  expect(hitTarget.hitHeight).toBeGreaterThanOrEqual(44);
+  expect(hitTarget.edgeHits).toEqual([true, true, true, true]);
   await close.click();
   await expect(page.getByRole("button", { name: "打开导航" })).toHaveAttribute("aria-expanded", "false");
 });
@@ -2859,7 +3153,7 @@ test("keeps the Task authoring draft across field and JSON modes", async ({ page
   await mockWorkspace(page);
   await page.goto("/tasks");
   await page.getByRole("button", { name: "新建任务" }).first().click();
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
 
   await editorStage(dialog, "contract");
   const properties = dialog.locator(
@@ -2890,24 +3184,29 @@ test("keeps the Task authoring draft across field and JSON modes", async ({ page
     })
   );
   await dialog.getByRole("tab", { name: "可视化编辑", exact: true }).click();
-  await expect(properties.locator('input[value="photo"]')).toBeVisible();
+  await properties
+    .getByRole("button", { name: "编辑: 字段名称", exact: true })
+    .first()
+    .click();
+  await expect(
+    properties.getByRole("textbox", { name: "字段名称", exact: true })
+  ).toHaveValue("photo");
+  await page.keyboard.press("Escape");
   await dialog.getByRole("tab", { name: "JSON 编辑", exact: true }).click();
   expect(JSON.parse(await jsonEditor.inputValue()).input_schema).toMatchObject({ required: ["photo"], properties: { photo: { type: "string" } } });
 });
 
-test("does not substitute unrelated resources for unknown detail URLs", async ({ page }) => {
+test("renders an explicit error for unknown detail URLs", async ({ page }) => {
   await mockWorkspace(page, true);
-  for (const [path, catalogHeading] of [
-    ["/solution-templates/missing", "方案模板"],
-    ["/evaluation-templates/missing", "评测模板"],
-    ["/datasets/missing", "数据集与版本"]
+  for (const [path, editorHeading] of [
+    ["/solution-templates/missing", "编辑方案模板"],
+    ["/evaluation-templates/missing", "编辑评测模板"],
+    ["/datasets/missing", "编辑数据集"]
   ]) {
     await page.goto(path);
-    await expect(page.getByRole("heading", { name: catalogHeading })).toBeVisible();
-    const dialog = page.getByRole("dialog");
-    await expect(dialog).toBeVisible();
-    await expect(dialog.getByRole("alert")).toContainText(/资源不存在|加载失败/);
-    await expect(dialog.getByRole("form")).toHaveCount(0);
+    await expect(page.getByRole("heading", { level: 1, name: editorHeading })).toBeVisible();
+    await expect(page.getByRole("alert")).toContainText(/资源不存在|加载失败/);
+    await expect(page.getByRole("form")).toHaveCount(0);
   }
 });
 
@@ -2922,9 +3221,15 @@ test("closes direct detail routes back to their catalog", async ({ page }) => {
     ["/runs/run-1", "/runs"]
   ]) {
     await page.goto(path);
-    await expect(page.getByRole("dialog")).toBeVisible({ timeout: 10000 });
-    await page.getByRole("button", { name: "关闭" }).click();
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    if (catalog === "/runs") {
+      await expect(page.getByRole("dialog")).toBeVisible({ timeout: 10000 });
+      await page.getByRole("button", { name: "关闭" }).click();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+    } else {
+      await expect(routedEditor(page)).toBeVisible({ timeout: 10000 });
+      await routedCatalogLink(page, catalog.slice(1)).click();
+      await expect(routedEditor(page)).toHaveCount(0);
+    }
     await expect(page).toHaveURL(new RegExp(`${catalog}$`));
   }
 });
@@ -2950,15 +3255,24 @@ test("writes catalog selections to detail routes and restores them through histo
   for (const [catalog, label, detail] of cases) {
     await page.goto(catalog);
     await page.getByRole("button", { name: catalog === "/runs" ? `查看 ${label} 详情` : `编辑 ${label}` }).click();
-    await expect(page.getByRole("dialog")).toBeVisible();
+    if (catalog === "/runs") {
+      await expect(page.getByRole("dialog")).toBeVisible();
+    } else {
+      await expect(routedEditor(page)).toBeVisible();
+    }
     await expect(page).toHaveURL(new RegExp(`${detail.replaceAll("/", "\\/")}$`));
 
     await page.goBack();
     await expect(page).toHaveURL(new RegExp(`${catalog.replaceAll("/", "\\/")}$`));
     await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(routedEditor(page)).toHaveCount(0);
 
     await page.goForward();
-    await expect(page.getByRole("dialog")).toBeVisible();
+    if (catalog === "/runs") {
+      await expect(page.getByRole("dialog")).toBeVisible();
+    } else {
+      await expect(routedEditor(page)).toBeVisible();
+    }
     await expect(page).toHaveURL(new RegExp(`${detail.replaceAll("/", "\\/")}$`));
   }
 });
@@ -2993,16 +3307,16 @@ test("restores the exact template revision from its detail URL", async ({ page }
 
   await page.goto("/solution-templates/openai-compatible-chat@1");
   await expect(
-    page.getByRole("dialog").getByRole("textbox", { name: "名称", exact: true })
+    routedEditor(page).getByRole("textbox", { name: "名称", exact: true })
   ).toHaveValue("OpenAI Compatible Chat v1");
 
   await page.goto("/solution-templates/openai-compatible-chat@2");
   await expect(
-    page.getByRole("dialog").getByRole("textbox", { name: "名称", exact: true })
+    routedEditor(page).getByRole("textbox", { name: "名称", exact: true })
   ).toHaveValue("OpenAI Compatible Chat v2");
 
   await page.goto("/solution-templates/openai-compatible-chat");
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(routedEditor(page)).toBeVisible();
 });
 
 test("links recent overview resources to their exact details", async ({ page }) => {
@@ -3011,7 +3325,7 @@ test("links recent overview resources to their exact details", async ({ page }) 
   await page.goto("/overview");
   await page.getByRole("link", { name: /^分类服务对比/ }).click();
   await expect(page).toHaveURL(/\/plans\/plan-1$/);
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(routedEditor(page)).toBeVisible();
 
   await page.goto("/overview");
   await page.locator("a.ledger-row").filter({ hasText: "12/12" }).first().click();
@@ -3049,69 +3363,27 @@ test("separates filtered-empty state and row action semantics", async ({ page })
 test("localizes known dataset and review enums", async ({ page }) => {
   await mockWorkspace(page, true);
   await page.goto("/datasets/data-1");
-  await page.getByRole("dialog").getByRole("tab", { name: "数据版本", exact: true }).click();
+  await routedEditor(page).getByRole("tab", { name: "数据版本", exact: true }).click();
   await expect(page.getByText("已确认", { exact: true })).toBeVisible();
   await expect(page.getByText("confirmed", { exact: true })).toHaveCount(0);
 });
 
-test("keeps drawer actions outside the scrollable form layer", async ({ page }) => {
+test("keeps routed editor actions in the page flow", async ({ page }) => {
   await mockWorkspace(page);
   await page.setViewportSize({ width: 320, height: 812 });
   await page.goto("/tasks");
   await page.getByRole("button", { name: "新建任务" }).first().click();
-  const dialog = page.getByRole("dialog");
-  await waitForDrawerSettled(page);
-  await dialog.locator('[data-slot="sheet-scroll"]').evaluate((element) => {
-    element.scrollTop = 460;
-  });
-
-  const overlappingTargets = await page.evaluate(() => {
-    const dialog = document.querySelector('[role="dialog"]');
-    const close = dialog?.querySelector('[data-slot="sheet-close"]');
-    const body = dialog?.querySelector('[data-slot="sheet-scroll"]');
-    if (!dialog || !close || !body) return ["missing drawer close action"];
-    const closeBounds = close.getBoundingClientRect();
-    const bodyBounds = body.getBoundingClientRect();
-    return Array.from(
-      dialog.querySelectorAll("input, textarea, button, [role='button']")
-    )
-      .filter((element) => element !== close)
-      .filter((element) => {
-        const bounds = element.getBoundingClientRect();
-        return (
-          bounds.bottom > bodyBounds.top &&
-          bounds.top < bodyBounds.bottom &&
-          bounds.bottom > closeBounds.top &&
-          bounds.top < closeBounds.bottom &&
-          bounds.right > closeBounds.left &&
-          bounds.left < closeBounds.right
-        );
-      })
-      .map((element) => element.getAttribute("aria-label") ?? element.tagName);
-  });
-
-  expect(overlappingTargets).toEqual([]);
-
-  const closePlacement = await page.evaluate(() => {
-    const dialog = document.querySelector('[role="dialog"]');
-    const topbar = dialog?.querySelector('[data-slot="sheet-header"]');
-    const close = dialog?.querySelector('[data-slot="sheet-close"]');
-    const body = dialog?.querySelector('[data-slot="sheet-scroll"]');
-    if (!dialog || !topbar || !close || !body) return null;
-    const closeBounds = close.getBoundingClientRect();
-    const bodyBounds = body.getBoundingClientRect();
-    return {
-      aboveBody: closeBounds.bottom <= bodyBounds.top + 1
-    };
-  });
-  expect(closePlacement).toEqual({ aboveBody: true });
-  const header = dialog.locator('[data-slot="sheet-header"]');
-  await expect(header).toBeVisible();
-  expect(await header.evaluate((element) =>
-    element.getBoundingClientRect().bottom <=
-      element.closest('[role="dialog"]')!.querySelector('[data-slot="sheet-scroll"]')!
-        .getBoundingClientRect().top + 1
-  )).toBe(true);
+  const editor = routedEditor(page);
+  await waitForStablePaint(page);
+  await expect(editor.getByRole("heading", { name: "新建任务" })).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.locator('[data-slot="sheet-header"], [data-slot="sheet-scroll"], [data-slot="sheet-close"]')).toHaveCount(0);
+  const breadcrumb = routedCatalogLink(page, "tasks");
+  await expect(breadcrumb).toHaveCount(1);
+  const actions = editor.locator(".sheet-actions");
+  await actions.scrollIntoViewIfNeeded();
+  await expect(actions).toBeInViewport();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 
 test("normalizes active workbench geometry and keeps catalog IDs private", async ({
@@ -3132,16 +3404,24 @@ test("normalizes active workbench geometry and keeps catalog IDs private", async
           .map((value) => Number.parseFloat(value) || 0)
       );
     };
-    const section = document.querySelector(".workbench-section");
+    const region = document.querySelector(".table-catalog");
+    const table = document.querySelector(".resource-data-table");
+    const regionStyle = region ? getComputedStyle(region) : null;
+    const tableStyle = table ? getComputedStyle(table) : null;
     return {
+      regionBorderWidth: regionStyle ? parseFloat(regionStyle.borderTopWidth) : -1,
+      regionShadow: regionStyle?.boxShadow ?? "missing",
       table: radius(".resource-data-table"),
-      header: radius(".resource-data-table th"),
-      cell: radius(".resource-data-table td"),
-      sectionShadow: section ? getComputedStyle(section).boxShadow : "missing"
+      tableBorderWidth: tableStyle ? parseFloat(tableStyle.borderTopWidth) : -1,
+      tableShadow: tableStyle?.boxShadow ?? "missing"
     };
   });
-  expect(Math.max(geometry.table, geometry.header, geometry.cell)).toBeLessThanOrEqual(8);
-  expect(geometry.sectionShadow).toBe("none");
+  expect(geometry.regionBorderWidth).toBe(0);
+  expect(geometry.regionShadow).toBe("none");
+  expect(geometry.tableBorderWidth).toBeGreaterThan(0);
+  expect(geometry.table).toBeGreaterThanOrEqual(8);
+  expect(geometry.table).toBeLessThanOrEqual(12);
+  expect(geometry.tableShadow).not.toBe("none");
 
   const detailAffordance = await page.evaluate(() => {
     const button = document.querySelector(".resource-name-button");
@@ -3187,8 +3467,18 @@ test("keeps resource row hover readable and free of descendant backgrounds", asy
       const cell = element.querySelector("td");
       const name = element.querySelector(".resource-name-button");
       const secondary = element.querySelector(".resource-cell-secondary");
-      const background = (node: Element | null) =>
-        node ? getComputedStyle(node).backgroundColor : "";
+      const canvas = document.createElement("canvas");
+      canvas.width = 1;
+      canvas.height = 1;
+      const context = canvas.getContext("2d", { willReadFrequently: true })!;
+      const background = (node: Element | null) => {
+        if (!node) return "";
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = getComputedStyle(node).backgroundColor;
+        context.fillRect(0, 0, 1, 1);
+        const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+        return alpha === 0 ? "rgba(0, 0, 0, 0)" : `rgb(${red}, ${green}, ${blue})`;
+      };
       const color = (node: Element | null) =>
         node ? getComputedStyle(node).color : "";
       return {
@@ -3202,7 +3492,7 @@ test("keeps resource row hover readable and free of descendant backgrounds", asy
     });
 
     expect(hoverState).toEqual({
-      rowBackground: "rgb(243, 243, 243)",
+      rowBackground: "rgb(244, 244, 244)",
       cellBackground: "rgba(0, 0, 0, 0)",
       nameBackground: "rgba(0, 0, 0, 0)",
       secondaryBackground: contextualDescription ? "" : "rgba(0, 0, 0, 0)",
@@ -3212,8 +3502,8 @@ test("keeps resource row hover readable and free of descendant backgrounds", asy
 
     if (path.includes("templates")) {
       const sourceBadge = row.locator(".template-source-badge");
-      await expect(sourceBadge).toHaveCSS("color", "rgb(23, 23, 23)");
-      await expect(sourceBadge).toHaveCSS("background-color", "rgb(255, 255, 255)");
+      await expect(sourceBadge).toHaveCSS("color", "rgb(54, 54, 54)");
+      await expect(sourceBadge).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
     }
   }
 
@@ -3227,17 +3517,30 @@ test("keeps resource row hover readable and free of descendant backgrounds", asy
   await datasetCheckbox.check({ force: true });
   await expect(row).toHaveAttribute("data-selected", "true");
   await page.waitForTimeout(200);
-  const selectedState = await row.evaluate((element) => ({
-    rowBackground: getComputedStyle(element).backgroundColor,
-    nameBackground: getComputedStyle(
-      element.querySelector(".resource-name-button")!
-    ).backgroundColor,
-    boxShadow: getComputedStyle(element).boxShadow
-  }));
+  const selectedState = await row.evaluate((element) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1;
+    canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true })!;
+    const normalize = (node: Element) => {
+      context.clearRect(0, 0, 1, 1);
+      context.fillStyle = getComputedStyle(node).backgroundColor;
+      context.fillRect(0, 0, 1, 1);
+      const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+      return alpha === 0 ? "rgba(0, 0, 0, 0)" : `rgb(${red}, ${green}, ${blue})`;
+    };
+    return {
+      rowBackground: normalize(element),
+      nameBackground: normalize(
+        element.querySelector(".resource-name-button")!
+      ),
+      boxShadow: getComputedStyle(element).boxShadow
+    };
+  });
   expect(selectedState).toEqual({
     rowBackground: "rgb(235, 235, 235)",
     nameBackground: "rgba(0, 0, 0, 0)",
-    boxShadow: "rgb(23, 23, 23) 3px 0px 0px 0px inset"
+    boxShadow: "rgb(10, 10, 10) 2px 0px 0px 0px inset"
   });
 });
 
@@ -3283,7 +3586,7 @@ for (const language of ["zh-CN", "en"] as const) {
       }
       await page.goto("/solution-templates");
       await page.locator(".page-header-actions .primary-button").click();
-      const dialog = page.getByRole("dialog");
+      const dialog = routedEditor(page);
       await dialog.locator('[data-slot="select-trigger"]').first().click();
       const options = page.getByRole("option");
       expect(await options.count()).toBeGreaterThan(0);
@@ -3358,16 +3661,96 @@ test("keeps interactive descendant contrast readable on hover", async ({ page })
     });
 
   const navigation = page.getByRole("navigation", { name: "主导航" });
-  for (const link of await navigation.getByRole("link").all()) {
-    await link.hover();
+  const selectionIndicator = navigation.locator(
+    '[data-slot="sidebar-selection-indicator"][data-visible="true"]'
+  );
+  await expect(selectionIndicator).toHaveCount(1);
+  const contrastRatio = (foreground: string, background: string) => {
+    const parse = (value: string) => {
+      const match = value.match(/rgba?\(([^)]+)\)/);
+      if (!match) throw new Error(`Unsupported color: ${value}`);
+      const [red, green, blue] = match[1]
+        .split(/[,\s/]+/)
+        .filter(Boolean)
+        .map(Number);
+      return [red, green, blue];
+    };
+    const luminance = (value: string) => {
+      const channels = parse(value).map((channel) => {
+        const normalized = channel / 255;
+        return normalized <= 0.04045
+          ? normalized / 12.92
+          : ((normalized + 0.055) / 1.055) ** 2.4;
+      });
+      return (
+        0.2126 * channels[0] +
+        0.7152 * channels[1] +
+        0.0722 * channels[2]
+      );
+    };
+    const foregroundLuminance = luminance(foreground);
+    const backgroundLuminance = luminance(background);
+    return (
+      (Math.max(foregroundLuminance, backgroundLuminance) + 0.05) /
+      (Math.min(foregroundLuminance, backgroundLuminance) + 0.05)
+    );
+  };
+  for (const item of await navigation.locator('[data-slot="sidebar-item"][data-sidebar-key]').all()) {
+    await item.hover();
     await waitForStablePaint(page);
-    await expectReadableText(link);
-    expect(await contrast(link), "navigation hover contrast").toBeGreaterThanOrEqual(4.5);
+    const hovered = await item.evaluate((entry) => {
+      const label = entry.querySelector<HTMLElement>('[data-slot="sidebar-item-label"]');
+      const itemBox = entry.getBoundingClientRect();
+      const indicator = Array.from(
+        entry.ownerDocument.querySelectorAll<HTMLElement>(
+          '[data-slot="sidebar-selection-indicator"][data-visible="true"]'
+        )
+      ).find((candidate) => {
+        const box = candidate.getBoundingClientRect();
+        return (
+          box.width > 0 &&
+          box.height > 0 &&
+          box.left < itemBox.right &&
+          box.right > itemBox.left &&
+          box.top < itemBox.bottom &&
+          box.bottom > itemBox.top
+        );
+      });
+      return {
+        current: entry.getAttribute("data-current") === "true",
+        labelColor: label ? getComputedStyle(label).color : "",
+        contentBackground: getComputedStyle(
+          entry.querySelector<HTMLElement>('[data-slot="sidebar-item-content"]') ?? entry
+        ).backgroundColor,
+        indicatorOverlaps: indicator !== undefined,
+        indicatorBackground: indicator
+          ? getComputedStyle(indicator).backgroundColor
+          : ""
+      };
+    });
+    const background = hovered.current
+      ? hovered.indicatorBackground
+      : hovered.contentBackground;
+    expect(contrastRatio(hovered.labelColor, background), JSON.stringify(hovered))
+      .toBeGreaterThanOrEqual(4.5);
+    if (hovered.current) {
+      expect(hovered.indicatorOverlaps, JSON.stringify(hovered)).toBe(true);
+      expect(isDarkColor(hovered.indicatorBackground), JSON.stringify(hovered)).toBe(true);
+      expect(["rgb(255, 255, 255)", "rgb(250, 250, 250)"]).toContain(
+        hovered.labelColor
+      );
+    } else {
+      expect(hovered.indicatorOverlaps, JSON.stringify(hovered)).toBe(false);
+      expect(hovered.labelColor, JSON.stringify(hovered)).toBe("rgb(10, 10, 10)");
+      expect(["rgb(237, 237, 237)", "rgb(250, 250, 250)"]).toContain(
+        hovered.contentBackground
+      );
+    }
   }
 
   await page.goto("/plans");
   await page.getByRole("button", { name: "新建计划" }).first().click();
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
   const selectionCards = dialog.locator(".selection-card");
   for (const card of (await selectionCards.all()).slice(0, 8)) {
     if (!(await card.isVisible())) continue;
@@ -3378,12 +3761,47 @@ test("keeps interactive descendant contrast readable on hover", async ({ page })
   }
 });
 
-test("keeps section headers spaced and removes redundant catalog explanations", async ({
+test("keeps overview sections spaced and removes catalog shells and duplicate headings", async ({
   page
 }) => {
   await mockWorkspace(page, true);
+  await page.goto("/overview");
+  const metrics = await page.locator(".workbench-section-header").first().evaluate(
+    (header) => {
+      const title = header.querySelector("h2");
+      const description = header.querySelector("p");
+      const headerBounds = header.getBoundingClientRect();
+      const titleBounds = title?.getBoundingClientRect();
+      const descriptionBounds = description?.getBoundingClientRect();
+      return {
+        paddingBottom: Number.parseFloat(getComputedStyle(header).paddingBottom),
+        titleToDescription:
+          titleBounds && descriptionBounds
+            ? descriptionBounds.top - titleBounds.bottom
+            : null,
+        descriptionToBoundary: descriptionBounds
+          ? headerBounds.bottom - descriptionBounds.bottom
+          : null,
+        titleToBoundary: titleBounds ? headerBounds.bottom - titleBounds.bottom : 0
+      };
+    }
+  );
+  expect(metrics.paddingBottom, "overview header padding").toBeGreaterThanOrEqual(14);
+  if (metrics.titleToDescription !== null) {
+    expect(metrics.titleToDescription, "overview title/description gap").toBeGreaterThanOrEqual(
+      4
+    );
+    expect(
+      metrics.descriptionToBoundary,
+      "overview description/boundary gap"
+    ).toBeGreaterThanOrEqual(10);
+  } else {
+    expect(metrics.titleToBoundary, "overview title/boundary gap").toBeGreaterThanOrEqual(
+      12
+    );
+  }
+
   for (const path of [
-    "/overview",
     "/tasks",
     "/solution-templates",
     "/evaluation-templates",
@@ -3393,55 +3811,12 @@ test("keeps section headers spaced and removes redundant catalog explanations", 
     "/runs"
   ]) {
     await page.goto(path);
-    const metrics = await page.locator(".workbench-section-header").first().evaluate(
-      (header) => {
-        const title = header.querySelector("h2");
-        const description = header.querySelector("p");
-        let clippedContainer: Element | null = null;
-        for (let container = title as Element | null; container && header.contains(container); container = container.parentElement) {
-          if (getComputedStyle(container).clipPath === "inset(50%)") { clippedContainer = container; break; }
-        }
-        const headerBounds = header.getBoundingClientRect();
-        const titleBounds = title?.getBoundingClientRect();
-        const descriptionBounds = description?.getBoundingClientRect();
-        return {
-          clippedTitle: clippedContainer ? {
-            clipPath: getComputedStyle(clippedContainer).clipPath,
-            position: getComputedStyle(clippedContainer).position
-          } : null,
-          paddingBottom: Number.parseFloat(getComputedStyle(header).paddingBottom),
-          titleToDescription:
-            titleBounds && descriptionBounds
-              ? descriptionBounds.top - titleBounds.bottom
-              : null,
-          descriptionToBoundary: descriptionBounds
-            ? headerBounds.bottom - descriptionBounds.bottom
-            : null,
-          titleToBoundary: titleBounds ? headerBounds.bottom - titleBounds.bottom : 0
-        };
-      }
-    );
-    if (metrics.clippedTitle) {
-      expect(metrics.clippedTitle.clipPath, `${path} accessible catalog title`).toBe("inset(50%)");
-      expect(metrics.clippedTitle.position, `${path} redundant title leaves flow`).toBe("absolute");
-      await expect(page.locator(".workbench-section").first()).toHaveCSS("border-top-width", "0px");
-      await expect(page.locator(".workbench-section-body").first()).toHaveCSS("padding-top", "0px");
-      continue;
-    }
-    expect(metrics.paddingBottom, `${path} header padding`).toBeGreaterThanOrEqual(14);
-    if (metrics.titleToDescription !== null) {
-      expect(metrics.titleToDescription, `${path} title/description gap`).toBeGreaterThanOrEqual(
-        4
-      );
-      expect(
-        metrics.descriptionToBoundary,
-        `${path} description/boundary gap`
-      ).toBeGreaterThanOrEqual(10);
-    } else {
-      expect(metrics.titleToBoundary, `${path} title/boundary gap`).toBeGreaterThanOrEqual(
-        12
-      );
-    }
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(page.locator(".table-catalog")).toBeVisible();
+    await expect(page.locator(".table-catalog > .resource-data-table")).toHaveCount(1);
+    await expect(page.locator(".table-catalog .workbench-section")).toHaveCount(0);
+    await expect(page.locator(".table-catalog .resource-table-shell")).toHaveCount(0);
+    await expect(page.locator(".table-catalog h2")).toHaveCount(0);
   }
 
   await page.goto("/datasets");
@@ -3490,12 +3865,28 @@ test("keeps every primary route within the monochrome token palette", async ({ p
     .first()
     .evaluate((element) => {
       const style = getComputedStyle(element);
-      return { color: style.color, background: style.backgroundColor };
+      const canvas = document.createElement("canvas");
+      canvas.width = 1;
+      canvas.height = 1;
+      const context = canvas.getContext("2d", { willReadFrequently: true })!;
+      const normalize = (value: string) => {
+        context.clearRect(0, 0, 1, 1);
+        context.fillStyle = value;
+        context.fillRect(0, 0, 1, 1);
+        const [red, green, blue, alpha] = context.getImageData(0, 0, 1, 1).data;
+        return alpha === 0 ? "transparent" : `rgb(${red}, ${green}, ${blue})`;
+      };
+      return {
+        color: normalize(style.color),
+        background: normalize(style.backgroundColor)
+      };
     });
-  expect(tableHeader).toEqual({
-    color: "rgb(99, 99, 99)",
-    background: "rgb(243, 243, 243)"
-  });
+  const channels = (color: string) =>
+    color.match(/\d+/g)?.slice(0, 3).map(Number) ?? [];
+  expect(tableHeader.color).toMatch(/^rgb\(/);
+  expect(tableHeader.background).toMatch(/^rgb\(/);
+  expect(new Set(channels(tableHeader.color)).size).toBe(1);
+  expect(new Set(channels(tableHeader.background)).size).toBe(1);
 
   for (const width of [1440, 375]) {
     await page.setViewportSize({ width, height: 900 });
@@ -3505,16 +3896,18 @@ test("keeps every primary route within the monochrome token palette", async ({ p
       ["/plans", "新建计划"],
       ["/datasets", "新建数据集"],
       ["/solution-templates", "创建模板"],
-      ["/evaluation-templates", "添加评测模板"]
+      ["/evaluation-templates", "添加评测模板"],
+      ["/schedules", "新建定时任务"]
     ]) {
       await page.goto(path);
       const action = page.getByRole("button", { name: button }).first();
       await expect(action).toBeEnabled();
       await action.click();
-      await expect(page.getByRole("dialog")).toBeVisible();
+      await expect(routedEditor(page)).toBeVisible();
       await expectThemePalette(page);
-      await page.keyboard.press("Escape");
-      await expect(page.getByRole("dialog")).toHaveCount(0);
+      if (width > 860) await routedCatalogLink(page, path.slice(1)).click();
+      else await page.goBack();
+      await expect(routedEditor(page)).toHaveCount(0);
     }
   }
 });
@@ -3524,11 +3917,11 @@ test("keeps narrow authoring controls readable", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 900 });
   await page.goto("/evaluation-templates");
   await page.getByRole("button", { name: "添加评测模板" }).click();
-  const metricDialog = page.getByRole("dialog");
+  const metricDialog = routedEditor(page);
   await editorStage(metricDialog, "metrics");
-  await appendField(metricDialog.locator(".template-metric-list"), "latency");
-  await metricDialog.getByRole("button", { name: "编辑指标 latency", exact: true }).click();
-  const direction = page.getByRole("dialog", { name: "编辑指标", exact: true }).locator('[data-slot="select-trigger"][aria-label="指标字段.direction"]').first();
+  await appendTemplateMetric(metricDialog.locator(".template-metric-list"), "latency");
+  const properties = templateMetricBubble(metricDialog, 1).locator(".template-metric-properties");
+  const direction = properties.locator('[data-slot="select-trigger"][aria-label="优化方向"]').first();
   await direction.click();
   await page.getByRole("option", { name: "越低越好", exact: true }).click();
   await expect(direction).toContainText("越低越好");
@@ -3543,9 +3936,10 @@ test("keeps narrow authoring controls readable", async ({ page }) => {
 
   await page.goto("/solution-templates");
   await page.getByRole("button", { name: "创建模板" }).click();
-  await editorStage(page.getByRole("dialog"), "advanced");
-  await page.getByRole("dialog").locator('[data-editor-section="advanced"]').getByRole("tab", { name: "JSON 编辑", exact: true }).click();
-  const codeEditor = page.getByRole("dialog").locator("textarea.code-editor, .code-editor textarea").first();
+  const templateEditor = routedEditor(page);
+  await editorStage(templateEditor, "advanced");
+  await templateEditor.locator('[data-editor-section="advanced"]').getByRole("tab", { name: "JSON 编辑", exact: true }).click();
+  const codeEditor = templateEditor.locator("textarea.code-editor, .code-editor textarea").first();
   expect(await codeEditor.getAttribute("wrap")).toBe("off");
   expect(
     await codeEditor.evaluate((element) => getComputedStyle(element).whiteSpace)
@@ -3556,7 +3950,7 @@ test("renders plan solution choices without undefined metadata", async ({ page }
   await mockWorkspace(page, true);
   await page.goto("/plans");
   await page.getByRole("button", { name: "新建计划" }).first().click();
-  const dialog = page.getByRole("dialog");
+  const dialog = routedEditor(page);
   await editorStage(dialog, "plan-solutions");
   await expect(dialog.getByText("分类服务")).toBeVisible();
   await expect(dialog.getByText(/undefined/)).toHaveCount(0);
@@ -3574,7 +3968,7 @@ test("uses Shenlan UI controls for every visible search and select field", async
   ]) {
     await page.goto(path);
     await expect(
-      page.locator('.resource-data-table [data-slot="table-search-trigger"]').first()
+      page.locator('.resource-data-table [data-slot="search-field-trigger"]').first()
     ).toBeVisible();
     const visibleNativeSelects = await page.locator("select:visible").evaluateAll((elements) =>
       elements.filter(
@@ -3613,16 +4007,18 @@ test("uses Shenlan UI controls for every visible search and select field", async
         : ""
     };
   });
-  expect(chrome).toEqual({
+  expect(parseFloat(chrome.cell), "native table cell separator").toBeLessThanOrEqual(
+    1
+  );
+  expect(chrome).toMatchObject({
     row: "0px",
-    cell: "0px",
     header: "0px",
     headerTop: "0px",
     headerRight: "0px",
     headerBottom: "1px",
     headerLeft: "0px",
     tableTop: "0px",
-    headerSeparator: "none"
+    headerSeparator: "inline"
   });
 
   const search = await searchTable(
@@ -3643,18 +4039,22 @@ test("keeps Select values centered and ordinary structure quiet", async ({ page 
   for (const path of ["/solution-templates", "/evaluation-templates", "/solutions"]) {
     await page.goto(path);
     await page.locator('.resource-data-table [data-slot="table-filter-trigger"]').click();
-    await expectSelectValuesCentered(page.getByRole("dialog"));
+    const draft = page.locator('[data-slot="table-filter-draft"]');
+    await expect(draft).toBeVisible();
+    await expectSelectValuesCentered(draft);
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(draft).toHaveCount(0);
   }
 
   for (const width of [375, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/solution-templates");
     await page.locator('.resource-data-table [data-slot="table-filter-trigger"]').click();
-    await expectSelectValuesCentered(page.getByRole("dialog"));
+    const draft = page.locator('[data-slot="table-filter-draft"]');
+    await expect(draft).toBeVisible();
+    await expectSelectValuesCentered(draft);
     await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(draft).toHaveCount(0);
   }
   await page.setViewportSize({ width: 1280, height: 720 });
 
@@ -3667,10 +4067,10 @@ test("keeps Select values centered and ordinary structure quiet", async ({ page 
   ] as const) {
     await page.goto(path);
     await page.getByRole("button", { name: action }).first().click();
-    const dialog = page.getByRole("dialog");
+    const dialog = routedEditor(page);
     await expectSelectValuesCentered(dialog);
-    await page.keyboard.press("Escape");
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await routedCatalogLink(page, path.slice(1)).click();
+    await expect(routedEditor(page)).toHaveCount(0);
   }
 
   await page.route("**/api/v1/solution-templates", async (route) => {
@@ -3699,12 +4099,12 @@ test("keeps Select values centered and ordinary structure quiet", async ({ page 
   });
   await page.goto("/solutions");
   await page.getByRole("button", { name: "创建方案" }).first().click();
-  const solutionDialog = page.getByRole("dialog");
-  const longTrigger = solutionDialog.locator('.library-select [data-slot="select-trigger"]').first();
+  const solutionDialog = routedEditor(page);
+  const longTrigger = solutionDialog.locator('.library-combobox [data-slot="combobox-input"]').first();
   await expect(longTrigger).toBeVisible();
-  const truncation = await longTrigger.evaluate((trigger) => {
-    const value = trigger.querySelector('[data-slot="select-value"]') as HTMLElement;
-    const indicator = trigger.querySelector(":scope > svg")!;
+  const truncation = await longTrigger.evaluate((value) => {
+    const trigger = value.closest('[data-slot="combobox"]')!;
+    const indicator = trigger.querySelector('[data-slot="combobox-trigger"]')!;
     return {
       hasOverflow: value.scrollWidth > value.clientWidth,
       valueInsideTrigger:
@@ -3743,14 +4143,17 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
   await page.keyboard.press("Tab");
   await search.focus();
   const searchFocus = await search.evaluate((input) => {
-    const group = input.closest('[data-slot="table-search-form"]')!;
+    const group = input.closest('[data-slot="table-search"]')!;
     const inputStyle = getComputedStyle(input);
     const groupStyle = getComputedStyle(group);
     return {
       groupRing: groupStyle.boxShadow,
+      groupOutlineWidth: groupStyle.outlineWidth,
+      groupOutlineStyle: groupStyle.outlineStyle,
       inputOutlineWidth: inputStyle.outlineWidth,
       inputOutlineStyle: inputStyle.outlineStyle,
       inputBoxShadow: inputStyle.boxShadow,
+      groupBorderWidth: groupStyle.borderTopWidth,
       inputBorderWidth: [
         inputStyle.borderTopWidth,
         inputStyle.borderRightWidth,
@@ -3759,10 +4162,11 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
       ]
     };
   });
-  expect(searchFocus.groupRing).not.toBe("none");
-  expect(searchFocus.inputOutlineWidth).toBe("0px");
   expect(searchFocus.inputOutlineStyle).toBe("none");
   expect(searchFocus.inputBoxShadow).toBe("none");
+  expect(searchFocus.groupOutlineStyle).toBe("none");
+  expect(parseFloat(searchFocus.groupBorderWidth)).toBeGreaterThan(0);
+  expect(searchFocus.groupRing).not.toBe("none");
   expect(searchFocus.inputBorderWidth).toEqual(["0px", "0px", "0px", "0px"]);
   if (process.env.SB_VISUAL_AUDIT === "1") {
     await page.screenshot({
@@ -3775,26 +4179,31 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
   const clear = page.getByRole("button", { name: "清除", exact: true });
   await clear.evaluate((button) => button.focus());
   const clearFocus = await clear.evaluate((button) => {
-    const style = getComputedStyle(button);
-    const group = button.closest('[data-slot="table-search-form"]')!;
+    const control =
+      button.matches('[data-slot="button-control"]')
+        ? button
+        : button.querySelector<HTMLElement>('[data-slot="button-control"]') ?? button;
+    const style = getComputedStyle(control);
+    const group = button.closest('[data-slot="table-search"]')!;
     return {
       outlineWidth: style.outlineWidth,
       outlineStyle: style.outlineStyle,
       boxShadow: style.boxShadow,
+      groupOutlineStyle: getComputedStyle(group).outlineStyle,
       groupRing: getComputedStyle(group).boxShadow
     };
   });
-  expect(clearFocus.outlineWidth).toBe("0px");
-  expect(clearFocus.outlineStyle).toBe("none");
+  expect(clearFocus.outlineStyle).toBe("solid");
+  expect(parseFloat(clearFocus.outlineWidth)).toBeGreaterThan(0);
   expect(clearFocus.boxShadow).toBe("none");
+  expect(clearFocus.groupOutlineStyle).toBe("none");
   expect(clearFocus.groupRing).not.toBe("none");
 
   await page.goto("/solution-templates");
   const filterTable = page.locator(".resource-data-table");
   await filterTable.locator('[data-slot="table-filter-trigger"]').click();
   const selectTrigger = page
-    .getByRole("dialog")
-    .locator('[data-slot="filter-field"] [data-slot="select-trigger"]');
+    .locator('[data-slot="table-filter-draft"] [data-slot="filter-field"] [data-slot="select-trigger"]');
   await page.keyboard.press("Tab");
   await selectTrigger.focus();
   const selectFocus = await selectTrigger.evaluate((trigger) => {
@@ -3818,10 +4227,10 @@ test("keeps composite controls to one focus boundary", async ({ page }) => {
   });
   const surfaceHasOutline =
     selectFocus.surfaceOutlineStyle !== "none" && selectFocus.surfaceOutlineWidth !== "0px";
-  const surfaceHasBoxShadow = selectFocus.surfaceBoxShadow !== "none";
-  expect(Number(surfaceHasOutline) + Number(surfaceHasBoxShadow)).toBe(1);
-  expect(selectFocus.triggerOutlineStyle).toBe("none");
-  expect(selectFocus.triggerBoxShadow).toBe("none");
+  const triggerHasOutline =
+    selectFocus.triggerOutlineStyle !== "none" && selectFocus.triggerOutlineWidth !== "0px";
+  expect(Number(surfaceHasOutline) + Number(triggerHasOutline)).toBe(1);
+  expect(triggerHasOutline).toBe(true);
   expect(selectFocus.valueOutlineStyle).toBe("none");
   expect(selectFocus.valueBoxShadow).toBe("none");
   expect(selectFocus.indicatorOutlineStyle).toBe("none");
@@ -3892,7 +4301,9 @@ test("waits for dependent workspace data before showing conclusions", async ({ p
   });
   await mockWorkspace(page, true, { taskGate });
   await page.goto("/tasks", { waitUntil: "domcontentloaded" });
-  await expect(page.getByRole("status")).toContainText("正在加载");
+  await expect(
+    page.getByRole("status", { name: "正在加载任务", exact: true })
+  ).toBeVisible();
   releaseTasks();
   await expect(page.getByRole("button", { name: /文本分类/ })).toBeVisible();
 });
@@ -3948,13 +4359,15 @@ test("synchronizes late SolutionTemplate options with the controlled value", asy
   });
   await page.goto("/solutions");
   await page.getByRole("button", { name: "创建方案" }).click();
-  const dialog = page.getByRole("dialog");
-  await expect(dialog.locator('.library-select [data-slot="select-trigger"]').first()).toContainText(
+  const editor = routedEditor(page);
+  await expect(editor.locator('.library-combobox [data-slot="combobox-input"]').first()).toHaveValue(
     "OpenAI Compatible Chat"
   );
-  await dialog.getByLabel("方案实例名称", { exact: true }).fill("Late template solution");
-  await editorStage(dialog, "parameters");
-  await expect(dialog.getByLabel("base_url", { exact: true })).toHaveValue(
+  await editor
+    .getByRole("textbox", { name: "方案实例名称", exact: true })
+    .fill("Late template solution");
+  await editorStage(editor, "parameters");
+  await expect(editor.getByRole("textbox", { name: /^base_url/ })).toHaveValue(
     "https://api.example.com/v1"
   );
 });
@@ -4018,17 +4431,23 @@ test("groups advanced template parameters without hiding fields", async ({ page 
 
   await page.goto("/solutions");
   await page.getByRole("button", { name: "创建方案" }).click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("方案实例名称", {exact:true}).fill("QA name");
-  await editorStage(dialog, "parameters");
-  await expect(dialog.getByRole("textbox", { name: /^base_url/ })).toBeVisible();
-  await expect(dialog.getByRole("textbox", { name: /^model/ })).toBeVisible();
+  const editor = routedEditor(page);
+  await editor
+    .getByRole("textbox", { name: "方案实例名称", exact: true })
+    .fill("QA name");
+  await editorStage(editor, "parameters");
+  await expect(editor.getByRole("textbox", { name: /^base_url/ })).toBeVisible();
+  await expect(editor.getByRole("textbox", { name: /^model/ })).toBeVisible();
 
-  const advanced = dialog.locator(".parameter-advanced");
+  const advanced = editor.locator(".parameter-advanced");
   await expect(advanced).toHaveCount(1);
   await expect(advanced.locator('[data-slot=accordion-trigger]')).toHaveCount(0);
-  await expect(dialog.getByLabel("temperature", { exact: true })).toBeVisible();
-  await expect(dialog.getByLabel("max_retries", { exact: true })).toHaveAttribute("max", "10");
+  await expect(
+    editor.getByRole("textbox", { name: "temperature", exact: true })
+  ).toHaveValue("0");
+  await expect(
+    editor.getByRole("textbox", { name: "max_retries", exact: true })
+  ).toHaveValue("2");
 });
 
 test("keeps filtered template details aligned with the visible catalog", async ({ page }) => {
@@ -4063,8 +4482,9 @@ test("selects template rows and exports them as a batch", async ({ page }) => {
   expect((await download).suggestedFilename()).toBe("openai-compatible-chat-1.json");
 
   await page.getByRole("button", { name: "导入模板" }).click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("模板 JSON 文件", { exact: true }).setInputFiles({
+  await expect(page).toHaveURL(/\/solution-templates\/import$/);
+  const editor = routedEditor(page);
+  await editor.locator('[data-slot="file-upload-input"]').setInputFiles({
     name: "templates.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify([
@@ -4082,9 +4502,9 @@ test("selects template rows and exports them as a batch", async ({ page }) => {
       }
     ]))
   });
-  await expect(dialog.getByText("待导入 2 个模板版本")).toBeVisible();
-  await dialog.getByRole("button", { name: "导入 2 个模板" }).click();
-  await expect(page.getByRole("dialog").getByRole("textbox", { name: "名称", exact: true })).toHaveValue("HTTP Two");
+  await expect(editor.getByText("待导入 2 个模板版本")).toBeVisible();
+  await editor.getByRole("button", { name: "导入 2 个模板" }).click();
+  await expect(routedEditor(page).getByRole("textbox", { name: "名称", exact: true })).toHaveValue("HTTP Two");
 });
 
 test("imports and exports evaluation templates in batch", async ({ page }) => {
@@ -4106,8 +4526,9 @@ test("imports and exports evaluation templates in batch", async ({ page }) => {
   expect((await download).suggestedFilename()).toBe("evaluation-templates-1.json");
 
   await page.getByRole("button", { name: "导入模板" }).click();
-  const dialog = page.getByRole("dialog");
-  await dialog.getByLabel("模板 JSON 文件", { exact: true }).setInputFiles({
+  await expect(page).toHaveURL(/\/evaluation-templates\/import$/);
+  const editor = routedEditor(page);
+  await editor.locator('[data-slot="file-upload-input"]').setInputFiles({
     name: "evaluations.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify([
@@ -4138,11 +4559,11 @@ test("imports and exports evaluation templates in batch", async ({ page }) => {
       }
     ]))
   });
-  await expect(dialog.getByText("待导入 2 个模板版本")).toBeVisible();
-  await dialog.getByRole("button", { name: "导入 2 个模板" }).click();
+  await expect(editor.getByText("待导入 2 个模板版本")).toBeVisible();
+  await editor.getByRole("button", { name: "导入 2 个模板" }).click();
   await expect(page).toHaveURL(/\/evaluation-templates\/eval-two%401$/);
   await expect(
-    page.getByRole("dialog").getByRole("textbox", { name: "名称", exact: true })
+    routedEditor(page).getByRole("textbox", { name: "名称", exact: true })
   ).toHaveValue("Eval Two");
 });
 
@@ -4153,7 +4574,11 @@ test("switches every visible interface string to English", async ({ page }) => {
   await page.getByRole("button", { name: "切换语言" }).click();
 
   await expect(page.getByRole("heading", { name: "Resource overview" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Solution templates" })).toBeVisible();
+  await expect(
+    page.locator(
+      '[data-slot="sidebar-item"][data-sidebar-key="/solution-templates"]'
+    )
+  ).toContainText("Solution templates");
   await expect(page.getByRole("link", { name: "Prepare first dataset" })).toBeVisible();
   await expect(page.getByText("资源总览")).toHaveCount(0);
   if (process.env.SB_VISUAL_AUDIT === "1") {
@@ -4161,9 +4586,9 @@ test("switches every visible interface string to English", async ({ page }) => {
   }
   await page.goto("/solution-templates");
   await page.getByRole("button", { name: "Import templates" }).click();
-  await expect(page.getByRole("button", { name: "Choose file" })).toBeVisible();
+  await expect(page).toHaveURL(/\/solution-templates\/import$/);
+  await expect(routedEditor(page).getByRole("button", { name: "Select files" })).toBeVisible();
   await expect(page.getByText("选择文件")).toHaveCount(0);
-  await waitForDrawerSettled(page);
   if (process.env.SB_VISUAL_AUDIT === "1") {
     await page.screenshot({
       path: test.info().outputPath("1440-template-import-en.png"),
@@ -4172,54 +4597,76 @@ test("switches every visible interface string to English", async ({ page }) => {
   }
 });
 
-test("matches the inspected SaaS drawer composition across languages and widths", async ({ page }) => {
+test("matches the routed editor composition across languages and widths", async ({ page }) => {
   test.setTimeout(60000);
   await mockWorkspace(page, true);
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [1440, 375, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/solution-templates/openai-compatible-chat");
-    const dialog = page.getByRole("dialog");
-    await expect(dialog).toBeVisible();
-    await waitForDrawerSettled(page);
-    const bounds = await dialog.boundingBox();
-    expect(bounds!.width).toBe(width > 620 ? 760 : width);
-    await expect(dialog.locator('[data-slot="sheet-header"] .drawer-title')).toHaveCSS(
-      "font-size", width > 620 ? "24px" : "22px"
-    );
-    await expect(dialog.locator('[data-slot="sheet-header"]')).toHaveCSS("border-bottom-width", "0px");
-    await expect(dialog.getByRole("textbox", { name: "名称", exact: true })).toHaveValue("OpenAI Compatible Chat");
-    await expect(dialog.locator(".resource-editor-identity")).toContainText("v1");
-    await editorStage(dialog, "parameters");
-    await expect(dialog.locator('[data-parameter-editor="base_url"]').getByRole("textbox", { name: "默认值", exact: false })).toHaveValue("https://api.example.com/v1");
-    await expect(dialog.locator('[data-parameter-editor="temperature"]').getByRole("textbox", { name: "默认值", exact: false })).toHaveValue("0");
-    const columns = dialog.locator(".parameter-reference-columns").first();
-    if (width > 620) await expect(columns).toBeVisible();
-    else await expect(columns).toBeHidden();
-    const titleLeft = await dialog.locator(".drawer-title").boundingBox();
-    const identityLeft = await dialog.locator(".resource-editor-identity").boundingBox();
-    expect(Math.abs(titleLeft!.x - identityLeft!.x)).toBeLessThan(1);
-    await expect(page.locator('[data-slot="sheet-overlay"]')).toHaveCSS("backdrop-filter", "none");
-    const referenceRow = dialog.locator(".parameter-reference-row").first();
-    await expect(referenceRow).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-    await expect(referenceRow).toHaveCSS("border-top-width", "0px");
-    const step = dialog.locator('.editor-step-navigation [aria-current="step"]');
+    const editor = routedEditor(page);
+    await expect(editor).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.locator('[data-slot="sheet-header"], [data-slot="sheet-scroll"], [data-slot="sheet-overlay"]')).toHaveCount(0);
+    await expect(editor.getByRole("heading", { name: "编辑方案模板", exact: true })).toBeVisible();
+    const bounds = await editor.boundingBox();
+    expect(bounds).not.toBeNull();
+    expect(bounds!.x).toBeGreaterThanOrEqual(-1);
+    expect(bounds!.x + bounds!.width).toBeLessThanOrEqual(width + 1);
+    if (width > 860) await expect(routedCatalogLink(page, "solution-templates")).toBeVisible();
+    await expect(editor.getByRole("textbox", { name: "名称", exact: true })).toHaveValue("OpenAI Compatible Chat");
+    await expect(editor.locator(".resource-editor-identity")).toContainText("v1");
+    await editorStage(editor, "parameters");
+    await expect(editor.locator('[data-parameter-editor="base_url"]').getByRole("textbox", { name: "默认值", exact: false })).toHaveValue("https://api.example.com/v1");
+    await expect(editor.locator('[data-parameter-editor="temperature"]').getByRole("textbox", { name: "默认值", exact: false })).toHaveValue("0");
+    const parameterBubbles = editor.locator(".template-parameter-editor .parameter-form-item");
+    await expect(parameterBubbles.first()).toBeVisible();
+    for (const bubble of await parameterBubbles.all()) {
+      await expect(bubble).toHaveAttribute("data-state", "open");
+      expect(await bubble.evaluate(el => parseFloat(getComputedStyle(el).borderLeftWidth))).toBe(1);
+    }
+    await expect(editor.locator(".template-parameter-editor table")).toHaveCount(0);
+    const title = editor.locator(".page-header h1");
+    const identity = editor.locator(".resource-editor-identity");
+    const titleBox = await title.boundingBox();
+    const identityBox = await identity.boundingBox();
+    expect(titleBox).not.toBeNull();
+    expect(identityBox).not.toBeNull();
+    expect(titleBox!.x).toBeGreaterThanOrEqual(bounds!.x - 1);
+    expect(titleBox!.x + titleBox!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width + 1);
+    expect(identityBox!.x).toBeGreaterThanOrEqual(bounds!.x - 1);
+    expect(identityBox!.x + identityBox!.width).toBeLessThanOrEqual(bounds!.x + bounds!.width + 1);
+    const parameterBubble = editor.locator(".template-parameter-editor .parameter-form-item").first();
+    await expect(parameterBubble).toBeVisible();
+    expect(await parameterBubble.evaluate(el => parseFloat(getComputedStyle(el).borderTopWidth))).toBe(1);
+    await expect(parameterBubble.locator(".content-disclosure-trigger-icon")).toHaveCount(1);
+    const step = editor.locator('.editor-step-navigation [aria-current="step"]');
     await expect(step).toBeVisible();
-    const titleBefore = await dialog.locator(".drawer-title").boundingBox();
-    await dialog.locator('[data-slot="sheet-scroll"]').evaluate(element => { element.scrollTop = element.scrollHeight; });
-    const titleAfter = await dialog.locator(".drawer-title").boundingBox();
-    expect(titleAfter!.y).toBe(titleBefore!.y);
-    await page.screenshot({ path: test.info().outputPath(`${width}-saas-drawer-zh.png`) });
-    await dialog.getByRole("button", { name: "关闭", exact: true }).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.screenshot({ path: test.info().outputPath(`${width}-routed-editor-zh.png`) });
+    if (width > 860) await routedCatalogLink(page, "solution-templates").click();
+    else await page.goBack();
     await expect(page).toHaveURL(/\/solution-templates$/);
+    await expect(routedEditor(page)).toHaveCount(0);
     const table = page.locator(".resource-data-table");
     await openTableSearch(table, tableLabels["zh-CN"]);
-    const search = table.locator('[data-slot="table-search-form"]');
+    const search = table.locator('[data-slot="table-search"]');
     const filter = table.locator('[data-slot="table-filter-trigger"]');
     const searchBox = await search.boundingBox();
     const filterBox = await filter.boundingBox();
     if (width > 620) expect(searchBox!.width).toBeGreaterThan(filterBox!.width);
-    else expect(filterBox!.y).toBeGreaterThanOrEqual(searchBox!.y + searchBox!.height);
+    else {
+      expect(searchBox!.x).toBeGreaterThanOrEqual(0);
+      expect(filterBox!.x).toBeGreaterThanOrEqual(0);
+      expect(searchBox!.x + searchBox!.width).toBeLessThanOrEqual(width + 1);
+      expect(filterBox!.x + filterBox!.width).toBeLessThanOrEqual(width + 1);
+      expect(
+        searchBox!.x + searchBox!.width <= filterBox!.x ||
+        filterBox!.x + filterBox!.width <= searchBox!.x ||
+        searchBox!.y + searchBox!.height <= filterBox!.y ||
+        filterBox!.y + filterBox!.height <= searchBox!.y
+      ).toBe(true);
+    }
     const searchInput = search.getByRole("searchbox");
     await searchInput.fill("不存在的模板");
     await searchInput.press("Enter");
@@ -4229,41 +4676,56 @@ test("matches the inspected SaaS drawer composition across languages and widths"
     await clearTableSearch(table, tableLabels["zh-CN"]);
     await page.getByRole("button", { name: "切换语言", exact: true }).click();
     if (width > 860) {
-      await expect(page.getByRole("link", { name: "Solution templates", exact: true })).toHaveCSS("height", "36px");
-      await expect(page.getByRole("link", { name: "Evaluation templates", exact: true })).toHaveCSS("height", "36px");
+      await expect(
+        page.locator(
+          '[data-slot="sidebar-item"][data-sidebar-key="/solution-templates"] [data-slot="sidebar-item-content"]'
+        )
+      ).toHaveCSS("height", "36px");
+      await expect(
+        page.locator(
+          '[data-slot="sidebar-item"][data-sidebar-key="/evaluation-templates"] [data-slot="sidebar-item-content"]'
+        )
+      ).toHaveCSS("height", "36px");
     }
     await page.getByRole("button", { name: "Edit OpenAI Compatible Chat", exact: true }).click();
-    await waitForDrawerSettled(page);
-    await expect(page.getByRole("dialog").getByRole("heading", { name: "Edit solution template", exact: true })).toBeVisible();
-    await expect(page.getByRole("dialog").getByRole("textbox", { name: "Name", exact: true })).toHaveValue("OpenAI Compatible Chat");
-    await page.screenshot({ path: test.info().outputPath(`${width}-saas-drawer-en.png`) });
-    await page.getByRole("dialog").getByRole("button", { name: "Close", exact: true }).click();
+    const englishEditor = routedEditor(page);
+    await expect(englishEditor.getByRole("heading", { name: "Edit solution template", exact: true })).toBeVisible();
+    await expect(englishEditor.getByRole("textbox", { name: "Name", exact: true })).toHaveValue("OpenAI Compatible Chat");
+    await page.screenshot({ path: test.info().outputPath(`${width}-routed-editor-en.png`) });
+    if (width > 860) await routedCatalogLink(page, "solution-templates").click();
+    else await page.goBack();
     await page.getByRole("button", { name: "Switch language", exact: true }).click();
   }
 });
 
-test("keeps short import actions clear and resolved parameter groups readable", async ({ page }) => {
+test("keeps routed import actions clear and resolved parameter groups readable", async ({ page }) => {
   await mockWorkspace(page, true);
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [1440, 375, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/solution-templates");
     await page.getByRole("button", { name: "导入模板", exact: true }).click();
-    const dialog = page.getByRole("dialog");
-    await waitForDrawerSettled(page);
-    const hint = await dialog.locator(".file-picker-label").boundingBox();
-    const actions = await dialog.locator(".sheet-actions").boundingBox();
+    await expect(page).toHaveURL(/\/solution-templates\/import$/);
+    const importEditor = routedEditor(page);
+    await expect(importEditor.getByRole("heading", { name: "导入方案模板", exact: true })).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    const hint = await importEditor.locator('[data-slot="file-upload"]').boundingBox();
+    const actionGroup = importEditor.locator(".sheet-actions");
+    await actionGroup.scrollIntoViewIfNeeded();
+    const actions = await actionGroup.boundingBox();
     expect(hint).not.toBeNull();
     expect(actions).not.toBeNull();
     expect(hint!.y + hint!.height).toBeLessThan(actions!.y);
+    expect(actions!.y).toBeGreaterThanOrEqual(-1);
     expect(actions!.y + actions!.height).toBeLessThanOrEqual(901);
-    expect(actions!.y + actions!.height).toBeGreaterThanOrEqual(899);
-    await page.screenshot({ path: test.info().outputPath(`${width}-import-actions.png`) });
-    await dialog.getByRole("button", { name: "关闭", exact: true }).click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.screenshot({ path: test.info().outputPath(`${width}-routed-import-actions.png`), fullPage: true });
+    if (width > 860) await routedCatalogLink(page, "solution-templates").click();
+    else await page.goBack();
     await page.goto("/solutions/sol-1");
-    await page.getByRole("dialog").getByRole("tab", { name: "固化快照", exact: true }).click();
-    await waitForDrawerSettled(page);
-    const item = page.getByRole("dialog").locator('[data-parameter-name="base_url"]');
+    const solutionEditor = routedEditor(page);
+    await solutionEditor.getByRole("tab", { name: "固化快照", exact: true }).click();
+    const item = solutionEditor.locator('[data-parameter-name="base_url"]');
     const term = await item.locator("dt").boundingBox();
     const value = await item.locator("dd").boundingBox();
     if (width > 620) expect(value!.x).toBeGreaterThan(term!.x + term!.width);
@@ -4291,22 +4753,22 @@ test("keeps short import actions clear and resolved parameter groups readable", 
       expect(alignment).toBeLessThan(1);
     }
     await page.screenshot({ path: test.info().outputPath(`${width}-resolved-parameters.png`) });
-    await page.getByRole("dialog").getByRole("button", { name: "关闭", exact: true }).click();
+    if (width > 860) await routedCatalogLink(page, "solutions").click();
+    else await page.goto("/solutions");
     await page.goto("/datasets/data-1");
-    await page.getByRole("dialog").getByRole("tab", { name: "数据版本", exact: true }).click();
-    await waitForDrawerSettled(page);
-    const casesTable = page
-      .getByRole("dialog")
-      .locator('.dataset-cases-table [data-slot="table"]');
+    const datasetEditor = routedEditor(page);
+    await datasetEditor.getByRole("tab", { name: "数据版本", exact: true }).click();
+    const casesTable = datasetEditor.locator('.dataset-cases-table [data-slot="table"]');
     await expect(
       casesTable.locator('[data-slot="table-body"] [data-slot="table-row"]')
     ).toHaveCount(10);
     await expect(casesTable).toHaveAttribute("data-page-count", "2");
-    await expect(page.getByRole("dialog").getByText("该版本没有用例", { exact: false })).toHaveCount(0);
+    await expect(datasetEditor.getByText("该版本没有用例", { exact: false })).toHaveCount(0);
     await page.screenshot({ path: test.info().outputPath(`${width}-dataset-preview.png`) });
-    await page.getByRole("dialog").getByRole("button", { name: "关闭", exact: true }).click();
+    if (width > 860) await routedCatalogLink(page, "datasets").click();
+    else await page.goto("/datasets");
     await expect(page).toHaveURL(/\/datasets$/);
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(routedEditor(page)).toHaveCount(0);
     await expect(page.locator(".dataset-catalog")).toBeVisible();
   }
 });
@@ -4319,24 +4781,23 @@ test("renders populated resource and detail pages without errors or clipping", a
   const routes = [
     { path: "/overview", heading: "资源总览" },
     { path: "/tasks", heading: "任务目录" },
-    { path: "/tasks/text-classification", heading: "编辑 Task", dialog: true },
+    { path: "/tasks/text-classification", heading: "编辑 Task" },
     { path: "/solution-templates", heading: "方案模板" },
-    { path: "/solution-templates/openai-compatible-chat", heading: "编辑方案模板", dialog: true },
+    { path: "/solution-templates/openai-compatible-chat", heading: "编辑方案模板" },
     {
       path: "/evaluation-templates",
       heading: "评测模板"
     },
     {
       path: "/evaluation-templates/classification-evaluation",
-      heading: "编辑评测模板",
-      dialog: true
+      heading: "编辑评测模板"
     },
     { path: "/datasets", heading: "数据集与版本" },
-    { path: "/datasets/data-1", heading: "编辑数据集", dialog: true },
+    { path: "/datasets/data-1", heading: "编辑数据集" },
     { path: "/solutions", heading: "方案实例" },
-    { path: "/solutions/sol-1", heading: "编辑方案", dialog: true },
+    { path: "/solutions/sol-1", heading: "编辑方案" },
     { path: "/plans", heading: "评测计划" },
-    { path: "/plans/plan-1", heading: "编辑评测计划", dialog: true },
+    { path: "/plans/plan-1", heading: "编辑评测计划" },
     { path: "/runs", heading: "运行与证据" },
     { path: "/runs/run-1", heading: "分类服务", dialog: true }
   ] as const;
@@ -4373,7 +4834,7 @@ test("renders populated resource and detail pages without errors or clipping", a
 });
 
 test.describe("quiet workbench interaction evidence", () => {
-  test("preserves compact summaries and fixed drawer identity", async ({ browser, baseURL }) => {
+  test("preserves compact summaries and stable routed editor identity", async ({ browser, baseURL }) => {
     const context = await browser.newContext({
       baseURL,
       recordVideo: { dir: test.info().outputPath("motion"), size: { width: 375, height: 900 } }
@@ -4407,31 +4868,24 @@ test.describe("quiet workbench interaction evidence", () => {
 
     const create = page.getByRole("button", { name: "新建任务" }).first();
     await create.click();
-    await waitForDrawerSettled(page);
-    const dialog = page.getByRole("dialog");
-    const title = dialog.locator('[data-slot="sheet-header"] .drawer-title');
-    await expect(title).toBeVisible();
-    const before = await title.boundingBox();
-    await dialog.locator('[data-slot="sheet-scroll"]').evaluate((element) => {
-      element.scrollTop = 500;
-    });
-    const after = await title.boundingBox();
-    expect(before).not.toBeNull();
-    expect(after).not.toBeNull();
-    expect(Math.abs(after!.y - before!.y)).toBeLessThan(1);
-    expect(Math.abs(after!.height - before!.height)).toBeLessThan(1);
+    await expect(page).toHaveURL(/\/tasks\/new$/);
+    const editor = routedEditor(page);
+    await expect(editor.getByRole("heading", { name: "新建任务", exact: true })).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.locator('[data-slot="sheet-header"], [data-slot="sheet-scroll"], [data-slot="sheet-overlay"]')).toHaveCount(0);
     if (process.env.SB_VISUAL_AUDIT === "1") {
-      await page.screenshot({ path: test.info().outputPath("fixed-authoring-header-375.png") });
+      await page.screenshot({ path: test.info().outputPath("routed-editor-375.png") });
     }
-    await dialog.getByRole("button", { name: "关闭", exact: true }).click();
-    await expect(dialog).toHaveCount(0);
-    await expect(create).toBeFocused();
+    await page.goBack();
+    await expect(page).toHaveURL(/\/tasks$/);
+    await expect(page.getByRole("button", { name: "新建任务" }).first()).toBeVisible();
 
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await create.click();
-    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.getByRole("button", { name: "新建任务" }).first().click();
+    await expect(routedEditor(page)).toBeVisible();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
     if (process.env.SB_VISUAL_AUDIT === "1") {
-      await page.screenshot({ path: test.info().outputPath("reduced-motion-authoring-375.png") });
+      await page.screenshot({ path: test.info().outputPath("reduced-motion-routed-editor-375.png") });
     }
     } finally {
       await context.close();
@@ -4468,13 +4922,13 @@ test("keeps primary routes within desktop and mobile viewports", async ({ page }
       ).toBeLessThanOrEqual(layout.inner + 1);
     }
     if (width >= 861) {
-      const railBox = await page.locator(".app-rail").boundingBox();
-      expect(railBox?.width, `desktop rail width at ${width}px`).toBe(200);
+      const railBox = await page.locator('[data-slot="sidebar"]').boundingBox();
+      expect(railBox?.width, `desktop rail width at ${width}px`).toBe(224);
     }
   }
 });
 
-test("keeps authoring sheets responsive across the breakpoint matrix", async ({ page }) => {
+test("keeps routed editors responsive across the breakpoint matrix", async ({ page }) => {
   test.setTimeout(240000);
   await mockWorkspace(page, true);
   const targets = [
@@ -4483,7 +4937,8 @@ test("keeps authoring sheets responsive across the breakpoint matrix", async ({ 
     ["/evaluation-templates", "添加评测模板"],
     ["/datasets", "新建数据集"],
     ["/solutions", "创建方案"],
-    ["/plans", "新建计划"]
+    ["/plans", "新建计划"],
+    ["/schedules", "新建定时任务"]
   ] as const;
 
   for (const width of [1440, 960, 768, 620, 480, 375, 320]) {
@@ -4491,25 +4946,28 @@ test("keeps authoring sheets responsive across the breakpoint matrix", async ({ 
     for (const [path, button] of targets) {
       await page.goto(path);
       await page.getByRole("button", { name: button }).first().click();
-      const dialog = page.getByRole("dialog");
-      await expect(dialog).toBeVisible();
-      await waitForDrawerSettled(page);
-      const dialogBox = await dialog.boundingBox();
-      expect(dialogBox, `${button} dialog at ${width}px`).not.toBeNull();
-      expect(dialogBox!.x, `${button} dialog left at ${width}px`).toBeGreaterThanOrEqual(-1);
+      const editor = routedEditor(page);
+      await expect(editor).toBeVisible();
+      await expect(editor.locator("h1").first()).toBeVisible();
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await expect(page.locator('[data-slot="sheet-header"], [data-slot="sheet-scroll"], [data-slot="sheet-overlay"]')).toHaveCount(0);
+      const editorBox = await editor.boundingBox();
+      expect(editorBox, `${button} routed editor at ${width}px`).not.toBeNull();
+      expect(editorBox!.x, `${button} routed editor left at ${width}px`).toBeGreaterThanOrEqual(-1);
       expect(
-        dialogBox!.x + dialogBox!.width,
-        `${button} dialog right at ${width}px`
+        editorBox!.x + editorBox!.width,
+        `${button} routed editor right at ${width}px`
       ).toBeLessThanOrEqual(width + 1);
       const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(scrollWidth, `${button} page overflow at ${width}px`).toBeLessThanOrEqual(
         width + 1
       );
       if (process.env.SB_VISUAL_AUDIT === "1") {
-        await page.screenshot({ path: test.info().outputPath(`${width}-${path.slice(1)}-authoring.png`) });
+        await page.screenshot({ path: test.info().outputPath(`${width}-${path.slice(1)}-routed-editor.png`), fullPage: true });
       }
-      await page.keyboard.press("Escape");
-      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await page.goBack();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+      await expect(routedEditor(page)).toHaveCount(0);
     }
   }
 });

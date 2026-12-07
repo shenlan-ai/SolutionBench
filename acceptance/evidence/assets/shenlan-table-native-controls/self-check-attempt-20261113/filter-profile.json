@@ -1,0 +1,248 @@
+{
+  "output": "D:\\MyProject\\shenlan-ai\\SolutionBench\\acceptance\\evidence\\assets\\shenlan-table-native-controls\\self-check-attempt-20261113\\filter-profile.json",
+  "startTime": 690031455862,
+  "endTime": 690032003889,
+  "durationMs": 548.027,
+  "summary": [
+    {
+      "functionName": "(idle)",
+      "url": "",
+      "line": 0,
+      "hitCount": 687
+    },
+    {
+      "functionName": "(program)",
+      "url": "",
+      "line": 0,
+      "hitCount": 54
+    },
+    {
+      "functionName": "getBoundingClientRect",
+      "url": "",
+      "line": 0,
+      "hitCount": 26
+    },
+    {
+      "functionName": "(anonymous)",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 33,
+      "hitCount": 25
+    },
+    {
+      "functionName": "elementsFromPoint",
+      "url": "",
+      "line": 0,
+      "hitCount": 19
+    },
+    {
+      "functionName": "checkVisibility",
+      "url": "",
+      "line": 0,
+      "hitCount": 10
+    },
+    {
+      "functionName": "ix",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 8,
+      "hitCount": 4
+    },
+    {
+      "functionName": "Fi",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 33,
+      "hitCount": 4
+    },
+    {
+      "functionName": "Ae",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 22,
+      "hitCount": 4
+    },
+    {
+      "functionName": "_ee",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 22,
+      "hitCount": 4
+    },
+    {
+      "functionName": "vf",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 8,
+      "hitCount": 4
+    },
+    {
+      "functionName": "getElementComputedStyle",
+      "url": "",
+      "line": 3133,
+      "hitCount": 3
+    },
+    {
+      "functionName": "(anonymous)",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 22,
+      "hitCount": 3
+    },
+    {
+      "functionName": "useMemo",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 8,
+      "hitCount": 3
+    },
+    {
+      "functionName": "FJ",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 22,
+      "hitCount": 3
+    },
+    {
+      "functionName": "Ni",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 8,
+      "hitCount": 3
+    },
+    {
+      "functionName": "uo",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 8,
+      "hitCount": 3
+    },
+    {
+      "functionName": "(garbage collector)",
+      "url": "",
+      "line": 0,
+      "hitCount": 3
+    },
+    {
+      "functionName": "getTextAlternativeInternal",
+      "url": "",
+      "line": 3807,
+      "hitCount": 2
+    },
+    {
+      "functionName": "Tee",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 22,
+      "hitCount": 2
+    },
+    {
+      "functionName": "vee",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 22,
+      "hitCount": 2
+    },
+    {
+      "functionName": "(anonymous)",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 28,
+      "hitCount": 2
+    },
+    {
+      "functionName": "createElement",
+      "url": "",
+      "line": 0,
+      "hitCount": 2
+    },
+    {
+      "functionName": "GH",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 9,
+      "hitCount": 2
+    },
+    {
+      "functionName": "Yse",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 33,
+      "hitCount": 2
+    },
+    {
+      "functionName": "evaluate",
+      "url": "",
+      "line": 305,
+      "hitCount": 1
+    },
+    {
+      "functionName": "readIdentifier",
+      "url": "",
+      "line": 2057,
+      "hitCount": 1
+    },
+    {
+      "functionName": "getImplicitAriaRole",
+      "url": "",
+      "line": 3411,
+      "hitCount": 1
+    },
+    {
+      "functionName": "query",
+      "url": "",
+      "line": 5719,
+      "hitCount": 1
+    },
+    {
+      "functionName": "serialize",
+      "url": "",
+      "line": 175,
+      "hitCount": 1
+    },
+    {
+      "functionName": "(anonymous)",
+      "url": "",
+      "line": 0,
+      "hitCount": 1
+    },
+    {
+      "functionName": "fS",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 8,
+      "hitCount": 1
+    },
+    {
+      "functionName": "Tf",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 8,
+      "hitCount": 1
+    },
+    {
+      "functionName": "o",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 8,
+      "hitCount": 1
+    },
+    {
+      "functionName": "setCurrent",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 22,
+      "hitCount": 1
+    },
+    {
+      "functionName": "U_",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 22,
+      "hitCount": 1
+    },
+    {
+      "functionName": "O.onPointerUp",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 22,
+      "hitCount": 1
+    },
+    {
+      "functionName": "TH",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 8,
+      "hitCount": 1
+    },
+    {
+      "functionName": "$s",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 28,
+      "hitCount": 1
+    },
+    {
+      "functionName": "w8",
+      "url": "http://127.0.0.1:4188/assets/index-JwMUttGM.js",
+      "line": 22,
+      "hitCount": 1
+    }
+  ]
+}

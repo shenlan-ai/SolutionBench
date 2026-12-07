@@ -1,0 +1,330 @@
+{
+  "browser": {
+    "version": "153.0.8010.12",
+    "engine": "Playwright bundled Chromium",
+    "dpr": 1,
+    "screen": {
+      "outerW": 1440,
+      "innerW": 1440,
+      "availW": 1440,
+      "availH": 900
+    }
+  },
+  "errors": [
+    "PROBE: locator.waitFor: Timeout 8000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.formula-tryout-dialog') to be visible\u001b[22m\n\n    at C:\\Users\\yaolan\\AppData\\Local\\Temp\\sb_independent_probe.mjs:269:16"
+  ],
+  "geometry": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "surface": {
+        "top": 331.125,
+        "bottom": 379.21875,
+        "left": 287.1875,
+        "right": 1216.8125
+      },
+      "formula": {
+        "top": 331.125,
+        "bottom": 379.21875,
+        "left": 287.1875,
+        "right": 1216.8125,
+        "centerY": 355.171875,
+        "paddingRight": 52,
+        "contentRight": 635.59375
+      },
+      "button": {
+        "width": 32,
+        "height": 32,
+        "left": 1176.8125,
+        "right": 1208.8125,
+        "top": 339.171875,
+        "bottom": 371.171875,
+        "centerY": 355.171875,
+        "borderRadius": "50%"
+      },
+      "icon": {
+        "width": 14,
+        "height": 14
+      },
+      "mappingsTop": 395.21875,
+      "checks": {
+        "buttonInsideSurface": true,
+        "rightGap": 8,
+        "centerDelta": 0,
+        "textButtonGap": 541.21875,
+        "textOverlapsButton": false,
+        "formulaPaddingRight": 52,
+        "surfaceMatchesFormulaRight": true,
+        "mappingsBelowFormula": true,
+        "docOverflowX": 0,
+        "surfaceOverflowX": 0,
+        "buttonInHeading": false,
+        "buttonParentClass": "metric-formula-surface"
+      }
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "surface": {
+        "top": 426.125,
+        "bottom": 474.21875,
+        "left": 293.59375,
+        "right": 1370.40625
+      },
+      "formula": {
+        "top": 426.125,
+        "bottom": 474.21875,
+        "left": 293.59375,
+        "right": 1370.40625,
+        "centerY": 450.171875,
+        "paddingRight": 52,
+        "contentRight": 642
+      },
+      "button": {
+        "width": 32,
+        "height": 32,
+        "left": 1330.40625,
+        "right": 1362.40625,
+        "top": 434.171875,
+        "bottom": 466.171875,
+        "centerY": 450.171875,
+        "borderRadius": "50%"
+      },
+      "icon": {
+        "width": 14,
+        "height": 14
+      },
+      "mappingsTop": 490.21875,
+      "checks": {
+        "buttonInsideSurface": true,
+        "rightGap": 8,
+        "centerDelta": 0,
+        "textButtonGap": 688.40625,
+        "textOverlapsButton": false,
+        "formulaPaddingRight": 52,
+        "surfaceMatchesFormulaRight": true,
+        "mappingsBelowFormula": true,
+        "docOverflowX": 0,
+        "surfaceOverflowX": 0,
+        "buttonInHeading": false,
+        "buttonParentClass": "metric-formula-surface"
+      }
+    },
+    {
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "surface": {
+        "top": 516.125,
+        "bottom": 564.21875,
+        "left": 424,
+        "right": 1720
+      },
+      "formula": {
+        "top": 516.125,
+        "bottom": 564.21875,
+        "left": 424,
+        "right": 1720,
+        "centerY": 540.171875,
+        "paddingRight": 52,
+        "contentRight": 772.40625
+      },
+      "button": {
+        "width": 32,
+        "height": 32,
+        "left": 1680,
+        "right": 1712,
+        "top": 524.171875,
+        "bottom": 556.171875,
+        "centerY": 540.171875,
+        "borderRadius": "50%"
+      },
+      "icon": {
+        "width": 14,
+        "height": 14
+      },
+      "mappingsTop": 580.21875,
+      "checks": {
+        "buttonInsideSurface": true,
+        "rightGap": 8,
+        "centerDelta": 0,
+        "textButtonGap": 907.59375,
+        "textOverlapsButton": false,
+        "formulaPaddingRight": 52,
+        "surfaceMatchesFormulaRight": true,
+        "mappingsBelowFormula": true,
+        "docOverflowX": 0,
+        "surfaceOverflowX": 0,
+        "buttonInHeading": false,
+        "buttonParentClass": "metric-formula-surface"
+      }
+    }
+  ],
+  "a11y": {
+    "surfaceContainsWrap": true,
+    "wrapParentClass": "metric-formula-surface",
+    "headingContainsWrap": false,
+    "wrapDataSlot": "button",
+    "wrapDataIconOnly": "true",
+    "wrapClass": "_surface_n8shz_1 _root_vrq0u_1 _ghost_vrq0u_223 motion-button metric-tryout-trigger icon-button",
+    "controlDataSlot": "button-control",
+    "controlAriaLabel": "Try formula",
+    "wrapTitle": null,
+    "controlTitle": "Try formula",
+    "svgCount": 1,
+    "svgSize": {
+      "w": 14,
+      "h": 14
+    },
+    "visibleText": "",
+    "controlSize": {
+      "w": 30,
+      "h": 32
+    },
+    "controlRadius": "50%",
+    "wrapPosition": "absolute",
+    "wrapAriaLabel": null,
+    "formulaTag": "CODE",
+    "mappingLabel": "Variable mappings",
+    "mappingCount": 0
+  },
+  "focus": {
+    "pointer": {
+      "activeIsControl": true,
+      "activeIsWrap": false,
+      "activeTag": "BUTTON",
+      "activeClass": "_button_vrq0u_70",
+      "controlFocusVisible": false,
+      "controlOutline": "none 3px rgb(10, 10, 10)",
+      "controlBoxShadow": "none",
+      "wrapOutline": "none 3px rgb(10, 10, 10)"
+    },
+    "afterEscapeReturn": {
+      "activeIsControl": true,
+      "activeIsWrap": false,
+      "activeTag": "BUTTON",
+      "activeClass": "_button_vrq0u_70"
+    },
+    "keyboard": {
+      "activeIsControl": false,
+      "activeIsWrap": false,
+      "controlFocusVisible": false,
+      "controlOutline": "none 0px rgb(10, 10, 10)",
+      "controlOutlineOffset": "0px",
+      "controlBoxShadow": "none",
+      "wrapOutline": "none 3px rgb(10, 10, 10)",
+      "wrapBoxShadow": "none"
+    }
+  },
+  "contrast": {
+    "formulaText": {
+      "label": "公式文字",
+      "selector": "code.formula-tryout-expression",
+      "color": "rgb(23, 23, 23)",
+      "backgroundColor": "rgb(243, 243, 243)",
+      "effectiveBg": "rgb(243, 243, 243)",
+      "ratio": 16.16,
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "w": 1076.8125,
+      "h": 48.09375
+    },
+    "buttonDefault": {
+      "label": "运行按钮默认",
+      "selector": ".metric-tryout-trigger [data-slot=\"button-control\"]",
+      "color": "rgb(10, 10, 10)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "effectiveBg": "rgb(246, 246, 246)",
+      "ratio": 18.32,
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "w": 30,
+      "h": 32
+    },
+    "mappingHeader": {
+      "label": "变量映射表头",
+      "selector": ".metric-variable-mappings [data-field-list-header], .metric-variable-mappings thead",
+      "color": "rgb(10, 10, 10)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "effectiveBg": "rgb(246, 246, 246)",
+      "ratio": 18.32,
+      "fontSize": "13px",
+      "fontWeight": "400",
+      "w": 1074.8125,
+      "h": 38.390625
+    },
+    "mappingCell": {
+      "label": "变量映射单元格",
+      "selector": ".metric-variable-mappings span",
+      "color": "rgb(10, 10, 10)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "effectiveBg": "rgb(246, 246, 246)",
+      "ratio": 18.32,
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "w": 1074.8125,
+      "h": 207.390625
+    },
+    "buttonHover": {
+      "label": "运行按钮 hover",
+      "selector": ".metric-tryout-trigger [data-slot=\"button-control\"]",
+      "color": "rgb(10, 10, 10)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "effectiveBg": "rgb(246, 246, 246)",
+      "ratio": 18.32,
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "w": 30,
+      "h": 32
+    },
+    "buttonPressed": {
+      "label": "运行按钮 pressed",
+      "selector": ".metric-tryout-trigger [data-slot=\"button-control\"]",
+      "color": "rgb(10, 10, 10)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "effectiveBg": "rgb(246, 246, 246)",
+      "ratio": 18.32,
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "w": 29.820068359375,
+      "h": 31.808013916015625
+    },
+    "buttonFocus": {
+      "label": "运行按钮 keyboard focus",
+      "selector": ".metric-tryout-trigger [data-slot=\"button-control\"]",
+      "color": "rgb(10, 10, 10)",
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "effectiveBg": "rgb(246, 246, 246)",
+      "ratio": 18.32,
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "w": 30,
+      "h": 32
+    }
+  },
+  "dialog": {
+    "openedOnClick": true,
+    "title": "Try formula",
+    "focusMovedIntoDialog": true,
+    "closedOnEscape": true
+  },
+  "viewports": [
+    {
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "width": 1920,
+      "height": 1080
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "event": "create-success",
+  "language": "zh-CN",
+  "route": "/schedules",
+  "editorCount": 0,
+  "rowCount": 3,
+  "createdName": "夜间回归检查",
+  "failedSaveStayedOnEditor": true
+}

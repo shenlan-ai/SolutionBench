@@ -1,4 +1,4 @@
 interface:
   display_name: "frontend-acceptance"
-  short_description: "按设计合同和 Design Freeze 验收 SaaS 全页面文字对比度、状态、响应式与真实交互"
-  default_prompt: "使用 $frontend-acceptance，读取 AGENTS.md、项目设计合同、Design Freeze 和全部前端端面，建立整页文字与交互态覆盖矩阵，基于真实运行界面、截图和播放证据写出 verification.md。"
+  short_description: "按设计合同和 Design Freeze 验收 SaaS 的文字、交互、分层动效、性能与端面"
+  default_prompt: "使用 $frontend-acceptance，读取 AGENTS.md、项目设计合同、Design Freeze 和全部前端端面，核对每个 change 唯一 delivery commit 的绑定要求，按风险建立文字、交互态、motion recipes、打断、reduced motion 和性能覆盖矩阵，复用有效代表证据并覆盖差异项，再基于真实运行界面、截图、录屏和运行时采样写出 verification.md。"

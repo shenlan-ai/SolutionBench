@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { mockWorkspace, task } from "./fixtures";
+import { routedEditor } from "./routed-editor";
 
 const plan = (id: string, name: string, created_at?: string) => ({
   id, name, created_at, version: "1", task_id: task.id, task_version: "1",
@@ -41,9 +42,10 @@ for (const language of ["zh-CN", "en"] as const) {
       await expect(links.first()).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(page).toHaveURL(/\/plans\/newest$/);
-      const editor = page.getByRole("dialog");
+      const editor = routedEditor(page);
       await expect(editor.getByRole("textbox", { name: language === "en" ? "Name" : "名称", exact: true })).toHaveValue("最新计划 · 中文名称");
-      await editor.getByRole("button", { name: language === "en" ? "Close" : "关闭", exact: true }).click();
+      await editor.getByRole("button", { name: language === "en" ? "Cancel" : "取消", exact: true }).click();
+      await expect(page).toHaveURL(/\/plans$/);
       await expect(page.locator(".resource-name-button .resource-cell-primary")).toHaveText(unorderedPlans.map(plan => plan.name));
       await page.locator('nav a[href="/overview"]').click();
       await viewAll.click();

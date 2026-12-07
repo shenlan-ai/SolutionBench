@@ -2,6 +2,7 @@ import { ContentSection } from "./components/content-section";
 import { ContentDisclosure } from "./components/content-disclosure";
 import { HelpTooltip } from "./components/help-tooltip";
 import { SolutionOutputMapping } from "./components/solution-output-mapping";
+import { SlNumberField } from "@shenlan/ui";
 /* eslint-disable react-refresh/only-export-components */
 import { t } from "@/i18n";
 import { Check } from "lucide-react";
@@ -114,6 +115,26 @@ export function WorkbenchSection({
         {action ? <div className="workbench-section-action">{action}</div> : null}
       </header>
       <div className="workbench-section-body">{children}</div>
+    </section>
+  );
+}
+
+export function TableCatalog({
+  label,
+  children,
+  className = ""
+}: {
+  label: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section
+      className={`table-catalog ${className}`.trim()}
+      data-page-region="table-catalog"
+      data-catalog-label={label}
+    >
+      {children}
     </section>
   );
 }
@@ -449,11 +470,26 @@ function ParameterInput({
   onChange: (value: unknown) => void;
   structured?: boolean;
 }) {
-  if (structured && ["object", "string-list", "number", "integer"].includes(parameter.type)) {
+  if (structured && (parameter.type === "number" || parameter.type === "integer")) {
+    return (
+      <SlNumberField
+        className="field-size-compact"
+        label={`${parameter.name}${parameter.required ? ` · ${t("必填")}` : ""}`}
+        description={parameter.description}
+        required={parameter.required}
+        value={typeof value === "number" ? value : undefined}
+        {...(parameter.minimum !== undefined ? { minValue: parameter.minimum } : {})}
+        {...(parameter.maximum !== undefined ? { maxValue: parameter.maximum } : {})}
+        step={parameter.type === "integer" ? 1 : 0.01}
+        onValueChange={onChange}
+      />
+    );
+  }
+  if (structured && ["object", "string-list"].includes(parameter.type)) {
     const initial = parameter.type === "object" ? {} : parameter.type === "string-list" ? [] : 0;
-    return <div className={`configuration-parameter ${parameter.type === "number" || parameter.type === "integer" ? "field-size-compact" : "field-wide field-size-full"}`}>
+    return <div className={`configuration-parameter ${parameter.type === "number" || parameter.type === "integer" ? "field-size-compact" : "field-wide field-size-full"}`} data-configuration-parameter={parameter.name}>
       <div className="help-heading"><strong>{parameter.name}</strong>{parameter.required ? <em>{t("必填")}</em> : null}{parameter.description ? <HelpTooltip label={parameter.name}>{parameter.description}</HelpTooltip> : null}</div>
-      <StructuredValueEditor value={value ?? parameter.default ?? initial} onChange={onChange} path={parameter.name}
+      <StructuredValueEditor value={value ?? parameter.default ?? initial} onChange={onChange} path={parameter.name} title={null}
         definition={parameter.type === "string-list" ? { item: { type: "string", fixed: true } } : {}} />
     </div>;
   }
@@ -517,27 +553,33 @@ function ParameterInput({
     );
   }
 
+  if (parameter.type === "number" || parameter.type === "integer") {
+    return (
+      <SlNumberField
+        className="field-size-compact"
+        label={`${parameter.name}${parameter.required ? ` · ${t("必填")}` : ""}`}
+        description={parameter.description}
+        required={parameter.required}
+        value={typeof value === "number" ? value : undefined}
+        {...(parameter.minimum !== undefined ? { minValue: parameter.minimum } : {})}
+        {...(parameter.maximum !== undefined ? { maxValue: parameter.maximum } : {})}
+        step={parameter.type === "integer" ? 1 : 0.01}
+        onValueChange={onChange}
+      />
+    );
+  }
+
   return (
     <Field
       label={`${parameter.name}${parameter.required ? ` · ${t("必填")}` : ""}`}
       hint={parameter.description}
-      width={parameter.type === "number" || parameter.type === "integer" ? "compact" : "standard"}
+      width="standard"
     >
       <Input
         aria-label={parameter.name}
-        type={parameter.type === "number" || parameter.type === "integer" ? "number" : "text"}
-        min={parameter.type === "number" || parameter.type === "integer" ? parameter.minimum : undefined}
-        max={parameter.type === "number" || parameter.type === "integer" ? parameter.maximum : undefined}
+        type="text"
         value={value === undefined || value === null ? "" : String(value)}
-        onChange={(event) =>
-          onChange(
-            parameter.type === "number" || parameter.type === "integer"
-              ? event.target.value === ""
-                ? undefined
-                : Number(event.target.value)
-              : event.target.value
-          )
-        }
+        onChange={(event) => onChange(event.target.value)}
       />
     </Field>
   );

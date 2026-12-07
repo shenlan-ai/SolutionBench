@@ -34,7 +34,7 @@
 
 ## 减少动态
 
-除 [动效可靠性](motion-design.md#可靠性与减少动态) 外，还要检查 loading、自动聚焦、错误提示和页面转场在 reduced motion 下直接呈现完整可操作状态。
+除 [动效系统](motion-design.md#reduced-motion) 外，还要检查初始和运行时 `prefers-reduced-motion` 切换。位移、缩放、弹簧、错峰、数字插值和大幅页面转场直接呈现完整最终状态；loading、自动聚焦、错误、成功和页面转场不能因动画延迟可操作内容。
 
 ## 实现自检
 

@@ -1,0 +1,37 @@
+
+Running 27 tests using 2 workers
+
+(node:48880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39100) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\sltable-control-surfaces.spec.ts:13:1 › sortable headers preserve the native surface and horizontal icon at 750x413 (2.3s)
+  ok  3 [chromium] › e2e\sltable-control-surfaces.spec.ts:53:1 › row selection exposes one native checkbox surface at 750x413 (1.9s)
+  ok  4 [chromium] › e2e\sltable-control-surfaces.spec.ts:116:3 › latest native SlTable search and surfaces at 1280x720 (5.2s)
+  ok  2 [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1280x720 (12.5s)
+  ok  5 [chromium] › e2e\sltable-control-surfaces.spec.ts:116:3 › latest native SlTable search and surfaces at 1440x900 (5.3s)
+  ok  7 [chromium] › e2e\sltable-control-surfaces.spec.ts:116:3 › latest native SlTable search and surfaces at 1920x1080 (5.2s)
+  ok  6 [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1440x900 (12.0s)
+  ok  8 [chromium] › e2e\table-catalog-layout.spec.ts:31:3 › primary catalogs use the full native table workspace 1280x720 (10.0s)
+  ok  9 [chromium] › e2e\frontend-design-conformance.spec.ts:62:3 › compact design conformance at 1920x1080 (12.3s)
+  ok 11 [chromium] › e2e\frontend-design-conformance.spec.ts:93:1 › representative drawer, tabs, fields and states retain compact geometry (2.6s)
+  ok 10 [chromium] › e2e\table-catalog-layout.spec.ts:31:3 › primary catalogs use the full native table workspace 1440x900 (9.8s)
+  ok 12 [chromium] › e2e\frontend-design-conformance.spec.ts:134:1 › shared fields and actions preserve compact control heights (3.5s)
+  ok 13 [chromium] › e2e\table-catalog-layout.spec.ts:31:3 › primary catalogs use the full native table workspace 1920x1080 (11.8s)
+  ok 14 [chromium] › e2e\frontend-design-conformance.spec.ts:201:1 › pointer focus adds no frame while keyboard focus remains visible (14.5s)
+  ok 16 [chromium] › e2e\frontend-design-conformance.spec.ts:366:1 › icon actions remain circular and labels remain inside compact actions while pending (4.0s)
+  ok 15 [chromium] › e2e\table-catalog-layout.spec.ts:41:1 › primary catalogs use the full native table workspace in English (12.8s)
+  ok 17 [chromium] › e2e\frontend-design-conformance.spec.ts:426:1 › results cancellation and report exports use the shared pending lifecycle (3.8s)
+  ok 18 [chromium] › e2e\frontend-design-conformance.spec.ts:503:1 › retry, refresh and deletion recheck actions preserve pending state (10.6s)
+  ok 19 [chromium] › e2e\frontend-design-conformance.spec.ts:631:3 › six resource editors retain field, slot and action geometry at 1280x720 (13.1s)
+  ok 20 [chromium] › e2e\frontend-design-conformance.spec.ts:631:3 › six resource editors retain field, slot and action geometry at 1440x900 (12.3s)
+  ok 21 [chromium] › e2e\frontend-design-conformance.spec.ts:631:3 › six resource editors retain field, slot and action geometry at 1920x1080 (11.9s)
+  ok 22 [chromium] › e2e\frontend-design-conformance.spec.ts:679:1 › search, select, input and tabs expose stable content slots and readable states (8.9s)
+  ok 23 [chromium] › e2e\frontend-design-conformance.spec.ts:748:1 › hover, pressed and selected states preserve readable foregrounds (3.5s)
+  ok 24 [chromium] › e2e\frontend-design-conformance.spec.ts:793:1 › result evidence, review, formula and risk dialogs retain conformance (8.3s)
+  ok 25 [chromium] › e2e\frontend-design-conformance.spec.ts:1026:1 › decision evidence remains contained and readable (3.3s)
+  ok 26 [chromium] › e2e\frontend-design-conformance.spec.ts:1118:1 › retained compatibility widths keep routes and editors reachable (57.8s)
+  ok 27 [chromium] › e2e\frontend-design-conformance.spec.ts:1155:1 › reduced motion reaches the complete editor and overlay state immediately (2.9s)
+
+  27 passed (3.3m)
+EXIT_CODE=0

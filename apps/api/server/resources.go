@@ -66,8 +66,12 @@ func (app *App) createTask(context *gin.Context) {
 	if labels == nil {
 		labels = []string{}
 	}
+	id := request.ID
+	if strings.TrimSpace(id) == "" {
+		id = common.NewKebabID("task")
+	}
 	task := model.Task{
-		ID:              request.ID,
+		ID:              id,
 		Name:            request.Name,
 		Version:         request.Version,
 		Kind:            request.TaskKind,

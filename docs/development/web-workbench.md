@@ -9,6 +9,7 @@
 - 鼠标、触控笔或触摸点击任何可聚焦组件后，组件不得新增 outline、focus ring、halo、内嵌焦点框或第二层边框；覆盖按钮、图标按钮、链接、导航、Tabs、Checkbox、Input、Textarea、Select、Search、表格行操作和 Drawer/Dialog 自动聚焦。
 - 键盘 Tab、Shift+Tab 与等价导航必须保留一个清楚可见的焦点指示。指针规则不得通过全局隐藏焦点或降低键盘焦点对比度实现。
 - 应用在焦点发生前按最新 `pointerdown` / `keydown` 记录输入模态。Chromium 可能在鼠标点击文本输入后仍匹配 `:focus-visible`，因此该伪类不能单独作为输入方式判断。
+- `keydown` 只有在焦点位于值输入控件之外，或按键为 `Tab`/`Shift+Tab` 时才恢复键盘模态；指针聚焦输入框后的打字、光标移动、编辑快捷键与 IME 组合输入保持指针模态，不得重新出现深色焦点框。
 - Search、Select、Combobox 和复合日期字段的键盘焦点只在最外层可见边界绘制一次；指针聚焦时内部值与外层外壳均不得叠加焦点环。
 - 回归同时检查 `html[data-input-modality]`、实际 active element、computed outline/box-shadow、控件尺寸与后续 Tab 焦点可见性。指针抑制不得覆盖 hover、selected、checked、pressed、disabled 或 pending 业务状态。
 
@@ -16,15 +17,25 @@
 
 页头和业务区块按阅读层级进入；资源目录仅在初次进入时编排行，筛选与背景刷新不重播整页，长列表错峰延迟必须封顶。Drawer 的焦点、关闭与 URL 行为由 `@shenlan/ui` 与 Router 接管；异步成功或错误只能由真实请求状态触发结果接续。Chromium 证据和实际未覆盖范围记录在 [`workbench-motion-experience-2026-10-24`](../../acceptance/evidence/workbench-motion-experience-2026-10-24.md)。
 
+### 全局提示 Alert 回归
+
+- 全局成功、警告、信息和失败操作反馈统一进入应用级右上角 `SlAlertStack`；同一 Provider 位于 Router 之外，跨页面导航不得重挂消息或队列。
+- 每条 Alert 默认显示 `5000ms`；鼠标悬停、键盘聚焦或展开消息栈时暂停计时，解除后继续。队列按新到旧排列并最多保留 5 条，第 6 条到达时自动移除最早消息。
+- 多条消息在悬停、焦点或触控展开时显示完整内容；展开区域受视口高度约束并在内部滚动，关闭控件始终可达。
+- 活动 Drawer 或 Dialog 打开时，同一个 Alert Stack Portal 到该 `role="dialog"` 内，避免 React Aria 将模态外内容设为 `inert`；只切换渲染目标，队列、计时和跨路由状态仍由 `AlertProvider` 持有。
+- Alert 使用 `liquid-glass` 材质、语义 tone、16px 通知圆角和右上角安全区定位。标题、说明、图标与关闭动作必须在实际玻璃表面上保持可读；指针焦点不新增边框，键盘焦点保留一个可见指示。
+- 字段校验、内容加载失败、详情缺失和不可执行阻塞仍留在原因附近，不改为自动消失的全局消息。平台连接失败、Plan 执行结果及定时任务停用、立即运行和操作失败属于全局反馈，必须迁移到共享 Alert。
+- 回归入口为 `src/alerts.test.tsx` 与 `e2e/alerts.spec.ts`，并保留 `e2e/workbench-motion.spec.ts`。证据至少覆盖 1280x720、1440x900、1920x1080、五条消息上限、失败长文、Drawer Portal、reduced motion 和无页面横向溢出。
+
 ## 系统执行统计回归
 
-第 05 项已通过并保留：Task、Dataset、SolutionTemplate、EvaluationTemplate、Solution、Plan、Run 的深链接在右侧栏显示加载/不存在/失败/就绪；仅 HTTP 404（兼容旧无状态 APIError 的 not_found）视为不存在，网络、权限、5xx、返回标识或模板版本不符视为失败，不显示内部错误。复查重试加载时禁用、返回目录、关闭/Escape、历史刷新及旧请求晚到不覆盖当前资源。入口 `resource-detail-state.spec.ts`；正常流程回归沿用 `direct-editors`、`task-draft-guard`、`resource-save-dirty` 与 `run-progress-outcome`，不能删改旧断言以迁就新状态。
+第 05 项已通过并保留：Task、Dataset、SolutionTemplate、EvaluationTemplate、Solution、Plan 的深链接在独立编辑页面显示加载/不存在/失败/就绪，Run 继续使用只读详情抽屉；仅 HTTP 404（兼容旧无状态 APIError 的 not_found）视为不存在，网络、权限、5xx、返回标识或模板版本不符视为失败，不显示内部错误。复查重试加载时禁用、返回目录、Escape、历史刷新及旧请求晚到不覆盖当前资源。入口 `resource-detail-state.spec.ts`；正常流程回归沿用 `direct-editors`、`task-draft-guard`、`resource-save-dirty` 与 `run-progress-outcome`，不能删改旧断言以迁就新状态。
 
-第 04 项已通过并保留：完成进度必须有可见标签及无障碍名称；全失败但 Run succeeded 时同时显示完成 100% 与系统成功率 0%。运行目录应标明已完成个案数及运行状态，解释使用共享问号，键盘 Escape 先关闭问号不关闭右侧栏。入口 `run-progress-outcome.spec.ts` 覆盖双语 1280/1440/1920px、部分完成、排队、零个案、取消/失败中止、历史缺少统计与轮询结束；不得改后端计数语义或用用户指标替代系统成功率。
+第 04 项已通过并保留：完成进度必须有可见标签及无障碍名称；全失败但 Run succeeded 时同时显示完成 100% 与系统成功率 0%。运行目录应标明已完成个案数及运行状态，解释使用共享问号，键盘 Escape 先关闭问号而不关闭只读运行详情抽屉。入口 `run-progress-outcome.spec.ts` 覆盖双语 1280/1440/1920px、部分完成、排队、零个案、取消/失败中止、历史缺少统计与轮询结束；不得改后端计数语义或用用户指标替代系统成功率。
 
 运行目录与摘要使用 `summary.execution`，不从用户指标名称推断统计。核对成功率分母仅含最终 succeeded/failed 个案、全失败但 Run succeeded 时为 0%、空结果为破折号、真实零毫秒保留、平均耗时包含失败且排除排队；系统统计不展示 P95。运行耗时使用 started_at/completed_at，不包含初始排队。复查中英1440/960/320px、问号悬停/键盘、列表居中、窄屏成功率与平均耗时、打开和关闭摘要及 reduced motion；不得新增折叠表格或说明小字。回归入口 `run-system-statistics.spec.ts`。
 
-全站设计入口：[前端视觉系统](../design/frontend-visual-system.md)与根目录 [AGENTS.md](../../AGENTS.md)。字体使用 Outfit Variable、MiSans VF、IBM Plex Mono 及共享语义字号 token；页面采用统一左对齐阅读轴和稳定空间节奏。多阶段右侧编辑必须按钮切换并只显示当前阶段；滚动不得切换步骤。长文本标题按语义递减字号；说明解释只放相邻共享问号（14px图标、24px目标、2px间距）。错误、状态、业务数据及删除后果直接显示。
+全站设计入口：[前端视觉系统](../design/frontend-visual-system.md)与根目录 [AGENTS.md](../../AGENTS.md)。字体使用 Outfit Variable、MiSans VF、IBM Plex Mono 及共享语义字号 token；页面采用统一左对齐阅读轴和稳定空间节奏。多阶段编辑页面必须按钮切换并只显示当前阶段；滚动不得切换步骤。长文本标题按语义递减字号；说明解释只放相邻共享问号（14px图标、24px目标、2px间距）。错误、状态、业务数据及删除后果直接显示。
 
 > 当前公开导航和资源流程以 [公开资源流程](public-process.md) 与
 > `openspec/specs/web-evaluation-workbench/spec.md` 为准。本文中的 Provider、
@@ -35,7 +46,13 @@ Web 是本地部署后的主要操作入口。用户不需要手写 Project 文�
 
 界面以本地 `@shenlan/ui@0.1.0-alpha.0` 为 Button、Input、Textarea、Checkbox、Select、Table、Sheet、Dialog、Tabs、Tooltip、Progress 和反馈控件的主实现来源，并由 `apps/web/src/components/shenlan-controls.tsx`、`library-controls.tsx` 与 `ui.tsx` 提供共享适配。搜索、时间输入、内容折叠、持久 Tabs、危险操作 `alertdialog` 语义和跨列字段列表属于应用组合，只复用目标库公开控件与语义结构。页面不得重新实现等价控件，也不得重新引入可见的原生 `select`、自定义搜索输入或第二套组件皮肤。动画只用于解释状态变化，并遵循 `prefers-reduced-motion`。
 
-视觉语言采用 Graphite Ledger：近黑文字、白色表面、中性灰背景、黑色主操作和独立语义状态色。主配色使用黑白与中性灰，状态色只进入状态、验证和进度。按钮、输入、搜索、选择器、Tabs、导航和紧凑筛选使用 5-8px 的紧凑矩形边界，仅关闭、帮助、侧栏工具等纯图标动作使用正圆；表格、面板、编辑器、Drawer、Dialog 和代码/数据表面保留 4-12px 的紧凑内容圆角，Checkbox 保留方形语义。避免多层卡片、装饰性渐变和光晕；密集创建表单优先使用 Sheet 或 Accordion 逐步展开。
+当前 Web 消费的组件库稳定提交为 `0399e9edce7dc6255670e92445827e35749e3a2c`（上一个同步提交为 `c21d1bb`）。`SlFileUpload`、`SlSearchField`、`SlSpinner`、`SlSkeleton`、`SlDescriptionList`、`SlField` 家族、`SlNumberField`、`SlForm`/`SlFormSection`、`SlDatePicker`、`SlComboBox`、`SlInlineEdit`、`SlDot`、`SlSidebar` 和 `SlTable`/`SlFilterBar` 分别持有对应语义控件的可见标签、表面、状态和指示器。项目适配器只翻译业务值、事件、焦点与路由，不再绘制同名外壳；同一语义控件不得同时出现项目组件与组件库组件的两套可见结构。
+
+`0399e9e` 为 `SlTable` 新增了列对齐、单元格编辑与列拖拽重排，并将 `SlNumberField` 收敛为紧凑默认尺寸。Web 只消费这些原生默认视觉：`ResourceTable` 对每一列显式使用组件库的居中对齐，不再保留项目级 `start`/`end` 列覆盖，因此目录、证据和结果等记录集合的表头与单元格默认居中。配置编辑不使用 `SlTable`：每个参数、指标、变量映射、对象字段和数组项对应一个独立、默认展开且可单独收起的气泡，内部使用常规表单字段和共享控件；配置区不得渲染表头、表格搜索、筛选、排序、分页、列结构或表格外框。未启用单元格编辑和列拖拽重排，后续启用须单独创建并批准 OpenSpec change。记录表格仍保持每张只有一个原生 caption 标题、每行主内容单行。组件库产物与安装哈希证据见 `acceptance/evidence/assets/sync-latest-sltable-native-search/library-sync-0399e9e/`。
+
+主壳直接使用原生 `SlSidebar`：展开宽度为组件库的 `224px`，收起后为 `56px`。项目只传入路由项、本地化标签、图标、当前路由和持久化展开状态；品牌锁头、导航项、选中指示、收起按钮、收起轨和覆盖层均由组件库绘制。内联桌面侧栏固定在视口顶部，工作区滚动时不随页面移动；侧栏保持 `100dvh` 高度，内部导航独立滚动。`860px` 以下的 overlay 抽屉行为不变。
+
+视觉语言采用 Graphite Ledger：近黑文字、白色表面、中性灰背景、黑色主操作和独立语义状态色。主配色使用黑白与中性灰，状态色只进入状态、验证和进度。按钮、输入、搜索、选择器、Tabs、导航和紧凑筛选使用 5-8px 的紧凑矩形边界，仅关闭、帮助、侧栏工具等纯图标动作使用正圆；表格、面板、编辑器、Drawer、Dialog 和代码/数据表面保留 4-12px 的紧凑内容圆角，Checkbox 保留方形语义。避免多层卡片、装饰性渐变和光晕；密集创建表单使用独立路由页面或 Accordion 逐步展开。
 
 普通页面只显示用户可理解的名称、版本、时间、状态和业务 Case 标识。数据库资源 ID、配置 Hash、环境 Hash 和内部 Case ID 不进入主视图；需要原值时可使用 JSON 高级编辑、API 或导出报告。
 
@@ -43,23 +60,35 @@ Web 是本地部署后的主要操作入口。用户不需要手写 Project 文�
 
 ## 当前前端防回归基线
 
-- 六类可写资源统一默认打开编辑器，无查看/编辑切换；取消/关闭返回目录。业务页签保留配置草稿和步骤，隐藏内容不可聚焦。数据导入、方案快照、计划执行/矩阵/报告与模板导出仍可用；保存与删除的原有语义不变。相关回归见 `apps/web/e2e/direct-editors.spec.ts`。
+- Task、Dataset、Solution、BenchmarkPlan、Schedule、Solution Template 和 Evaluation Template 的可写入口统一导航到独立编辑、创建或导入页面，无查看/编辑切换；取消或面包屑返回目录。业务页签保留配置草稿和步骤，隐藏内容不可聚焦。数据导入、方案快照、计划执行/矩阵/报告与模板导出仍可用；保存与删除的原有语义不变。相关回归见 `apps/web/e2e/direct-editors.spec.ts`、`resource-detail-state.spec.ts` 与 `shenlan-ui-regressions.spec.ts`。
+- 路由编辑页在保留的 `621px` 到 `860px` 紧凑桌面范围内必须保持顶部工具栏和 `配置 / 上下文` Tabs 吸顶，面包屑仍可见，工作区左右内边距不得小于 `24px`。横向承载使用不会创建第二滚动容器的裁剪方式，使吸顶定位有效且不产生整页横向溢出；回归入口为 `shenlan-ui-regressions.spec.ts` 的 `compact routed editors` 用例。
 
 后续任何前端实现、视觉、交互、文案或文档修改都必须先创建或更新 OpenSpec change，并在实现前后检查以下基线：
 
 完整设计和回归流程见 [前端设计与回归检查清单](frontend-review-checklist.md)。
 
-- 所有搜索框使用 `@shenlan/ui` `SlInput` 组合的共享 `LibrarySearchField` 封装，包含搜索图标和清除按钮。
-- 所有可见下拉框使用 `@shenlan/ui` `SlSelect` 的共享 `LibrarySelect` 封装；不得重新添加原生 `<select>`。
-- `LibrarySelect` 的当前值和 placeholder 必须在触发框内垂直居中；长值只能在触发器内部截断，不得拉伸控件或推走指示图标。
-- `LibrarySearchField` 和 `LibrarySelect` 在键盘聚焦时只能在最外层可见边界绘制一次焦点环；内部 input、value、icon 和清除按钮不得绘制第二套 outline、border 或 focus shadow。鼠标或触控笔点击时，最外层和内部控件均不得新增焦点环。
-- 资源目录使用 `@shenlan/ui` `SlTable` 的共享 `ResourceTable`，点击名称打开右侧 `SlSheet`；不得把详情长期放回表格下方。
-- 资源表格表头不得显示列间竖线或伪元素分隔线；表头使用浅中性表面，数据行使用轻量分隔线、留白、对齐、字重和 hover/selected 状态区分。
+- 所有表格搜索必须直接使用最新 `SlTable` 内置的 `SlSearchField`，不得保留或另加项目级搜索控件包装；当前页面没有第二套搜索框外观。
+- 固定短枚举使用 `@shenlan/ui` `SlSelect` 的共享 `LibrarySelect` 封装；Task、Dataset、版本、模板、方案和时区等长动态资源列表使用 `SlComboBox` 的共享 `LibraryComboBox` 封装；不得重新添加原生 `<select>` 或页面级搜索下拉。
+- `LibrarySelect` 的当前值和 placeholder 必须在触发框内垂直居中；长值只能在触发器内部截断，不得拉伸控件或推走指示图标。`LibraryComboBox` 必须保留原生可见标签、可搜索输入、弹出列表、加载和禁用状态，外层不得再包同名 `Field` 标签。
+- `SlSearchField`、`LibrarySelect` 和 `LibraryComboBox` 在键盘聚焦时只能在最外层可见边界绘制一次焦点环；内部 input、value、icon 和清除按钮不得绘制第二套 outline、border 或 focus shadow。鼠标或触控笔点击时，最外层和内部控件均不得新增焦点环。
+- `SlNumberField` 的加号与减号圆形视觉、hover 背景、pressed 缩放、disabled 颜色和键盘焦点均由组件库持有。项目级原生控件皮肤必须排除带 `data-slot` 的组件子树；边界值禁用减号不得出现项目灰底或虚线框，可用步进按钮只能在真实指针悬停时显示圆形背景，移出后恢复透明。
+- 资源目录使用 `@shenlan/ui` `SlTable` 的共享 `ResourceTable`，点击名称导航到对应资源编辑页面；不得把作者表单重新放回右侧 `SlSheet`，也不得把详情长期放回表格下方。
+- 资源表格表头、排序按钮、数据行、单元格、hover、selected 和分隔线外观由最新 `@shenlan/ui` `SlTable` 原生实现决定；项目样式只负责业务列宽、行内容和局部滚动，不得重新绘制表头框、排序状态、行背景或第二层 table frame。
+- 每张表格只能有一个可见标题，且该标题 SHALL 由原生 `SlTable` caption（通过 `ResourceTable.title`）负责；`selectAllLabel` 只用于全选和行选择。表格外不得再渲染同名 `h2`、`h3`、`h4`、`strong` 标题或帮助触发器。若外层页面、编辑器或区块标题已经命名该表格，则表格只隐藏可见 caption，并保留可访问 caption、工具栏、搜索、筛选、排序、行操作和分页。
+- 表格每一行的主内容必须保持单行：文本、状态、次要元数据和选择值不得换行，输入框、复选框、选择器等同一单元格内的组合控件不得上下堆叠；超出宽度的内容在行内省略或局部滚动，行高不得因换行或控件堆叠而增加。对象、数组和参数等嵌套编辑面板是主行下方的独立详情区，不属于行内文字。
+- 记录集合表格的每个数据列必须对应一个非空表头，表头数量必须与每行单元格数量一致；不得出现一个表头覆盖多组行内控件。该规则只适用于目录、结果、证据、评审等 `ResourceTable` 集合，不适用于配置气泡。配置中的输出映射、对象字段、数组项、指标和变量映射必须使用常规表单布局，不得为了列对齐引入表格。
+- 表单中直接嵌入的宽 `ResourceTable` 必须独占整行并占满父级表单宽度；配置气泡列表同样独占整行，但使用普通表单网格和局部换行，不创建表格列、表头、外框或横向滚动表壳。相邻标量字段继续使用各自的 compact/standard 宽度。
+- 同一排可见表单字段必须共享一条控件基线：标签顶部、控件顶部和普通单行控件高度偏差都不得超过 `1px`；标签换行或中英文文案长度变化不得把同排控件推下。多行 Textarea 只参与控件顶部对齐，不参与普通控件高度比较；不得通过隐藏或截断必要标签文案规避换行。全项目回归见 `apps/web/e2e/form-row-alignment.spec.ts` 与 `apps/web/e2e/field-alignment.ts`。
+- 八个一级资源目录必须把主 `ResourceTable` 直接放进全宽 `TableCatalog`。该区域只负责布局和状态间距，不得绘制白色面板、外框、圆角、阴影或内缩表格壳；`PageHeader` 是唯一可见的页面级标题，目录名称只保留为可访问区域名称。
+- 可排序表头必须保留原生 `table-sort` 外框、圆角、背景、颜色和交互状态；内部列名与恰好一个 Lucide 排序方向图标必须同一水平线居中，图标位于文字右侧，不得因共享 Button 标签槽的块级布局而上下堆叠。
+- 表格列头只显示列名和可排序时的原生排序控件，不得出现问号、`HelpTooltip` 触发器、`headerHelp` 文案或 portal 注入的表头说明。页面说明、表单帮助、主字段行内帮助和侧栏 Tooltip 不属于表头，应保持原行为。
+- 可选行表头与数据行必须只显示一个原生 `SlCheckbox` `checkbox-indicator`。交互用 `checkbox-control` 外层必须透明且无边框、背景或 inset shadow，不得再绘制第二个圆角框；选择列只负责宽度和居中，checked、indeterminate、hover、指针焦点与键盘焦点均由共享组件持有。
+- 折叠态与展开态 `SlTable` 搜索的宽高、边框、背景、阴影、动作位置和 disclosure 动效全部由组件库持有；项目样式不得为 `table-search` 或 `search-field-*` 槽位增加尺寸、皮肤或焦点覆盖。指针点击不得新增焦点框，键盘导航必须保留组件原生的一个可见焦点指示。
 - WorkbenchSection 标题、可选说明、分隔线和正文必须保持稳定间距；标题、表头或当前状态已经表达清楚的固定解释文案不得重复显示。
-- Drawer 的定位容器必须保持全视口宽度，`detail-drawer` / form sheet 类只能约束内部 dialog；桌面详情不得因宽度覆盖而从左边缘展开。
-- Drawer 关闭控件必须位于对话框自身的固定顶部区域，不得悬浮在正文滚动层上或在窄屏脱离对话框边界。
+- 只读运行详情与个案证据抽屉的定位容器必须保持全视口宽度，`detail-drawer` 类只能约束内部 dialog；桌面详情不得因宽度覆盖而从左边缘展开。
+- 只读抽屉关闭控件必须位于对话框自身的固定顶部区域，不得悬浮在正文滚动层上或在窄屏脱离对话框边界。作者创建、导入和编辑表单不得再使用抽屉。
 - 目录页头计数必须等待其主查询和依赖查询落定；加载期间显示本地化加载文案，不得短暂显示权威的 `0`。
-- 模板导入和数据集上传使用共享本地化文件选择控件；不得暴露浏览器原生的英文文件选择文案。
+- 模板导入和数据集上传直接使用 `SlFileUpload`；文件名、选择按钮、列表、空态、移除和拒绝反馈均由组件库持有，不得暴露浏览器原生的英文文件选择文案或再包一层文件选择控件。
 - 目录主字段点击必须写入对应详情 URL；刷新、浏览器后退和前进必须恢复同一详情，关闭后返回目录。
 - SolutionTemplate 和 EvaluationTemplate 点击必须写入具体 revision；无版本 ID 的历史详情链接继续兼容。
 - Overview 的最近计划与最近运行必须进入各自详情，不得只返回目录。
@@ -68,42 +97,43 @@ Web 是本地部署后的主要操作入口。用户不需要手写 Project 文�
 - 数据集版本、评审会话、评审模式、可见性、裁决和事件状态必须通过共享标签映射显示。
 - 运行详情只保留一个标题区域；本地化指标说明与指标名相同时不得重复显示。
 - Task 字段表单与完整 JSON Schema 模式切换必须携带当前草稿；无效 JSON 不得静默切回并丢失编辑。
-- Solution 创建抽屉在模板晚到时必须同时同步模板选择与模板默认参数草稿。
+- Solution 创建页面在模板晚到时必须同时同步模板选择与模板默认参数草稿。
 - Solution 实例详情必须按“来源模板、目标任务、模板参数、执行配置、使用情况”展示；有 `resolved_parameters` 时展示参数名和值，旧实例未记录参数时明确提示并展示固化后的 `manifest.config`。
-- 模板参数区分基础与高级，所有组与嵌套表格始终显示；`allow_network` 这类安全边界只出现在高级层，并保留“直接使用 JSON 参数”覆盖入口。
-- 模板编辑侧栏不得重复模板标题或身份属性栅格；资源名称、原修订、导出和删除动作收束在身份工具栏中，其余参数与执行定义直接通过编辑器查看和修改。
-- 模板参数引用列表必须使用“术语 / 说明”两列行式布局；Solution 模板按基础参数和高级参数分组，620px 及以下折叠为单列。
+- 模板参数区分基础与高级；每个参数气泡默认展开并可独立收起，折叠期间保留值、校验状态和嵌套草稿。`allow_network` 这类安全边界只出现在高级层，并保留“直接使用 JSON 参数”覆盖入口。
+- 模板编辑页面不得重复模板标题或身份属性栅格；资源名称、原修订、导出和删除动作收束在身份工具栏中，其余参数与执行定义直接通过编辑器查看和修改。
+- 模板参数引用和说明使用常规表单气泡，不以“术语 / 说明”表格列结构承载；Solution 模板按基础参数和高级参数分组，620px 及以下使用单列兼容布局。
 - SolutionTemplate 不再暴露顶层 `kind`；目录筛选、表格、详情和创建表单必须以 `manifest.provider` 为唯一执行类型来源，模板 JSON 规范化导出不得包含 `kind`，导入遇到顶层 `kind` 时必须拒绝并提示迁移。
-- 抽屉关闭动作必须位于滚动内容之外；375px/320px 滚动长表单时不得覆盖输入、下拉或操作按钮。
-- 交互控件使用共享 5-8px 紧凑矩形 token；仅图标动作使用正圆，多行 Textarea 保留 6px 内容圆角，代码表面保留 8px 圆角。活跃表格、面板、编辑器和空态圆角保持在 4-12px，Checkbox 继续使用 4px 方形语义；工作台区块不使用装饰性阴影。Drawer 通过边界分离，Popover 和模态层允许克制的分离阴影。
+- 只读抽屉关闭动作必须位于滚动内容之外；保留的 375px/320px 兼容测试中，长内容滚动不得覆盖操作按钮。作者页面使用路由返回和页面级操作栏。
+- 交互控件使用共享 5-8px 紧凑矩形 token；仅图标动作使用正圆，多行 Textarea 保留 6px 内容圆角，代码表面保留 8px 圆角。活跃表格、面板、编辑器和空态圆角保持在 4-12px，Checkbox 继续使用 4px 方形语义；工作台区块不使用装饰性阴影。只读 Drawer 通过边界分离，Popover 和模态层允许克制的分离阴影。
 - Dataset 目录不得展示内部数据库 UUID；技术标识仅通过 API、导出或高级详情查看。
 - 指标编辑器在窄屏必须保持方向、范围标签单行可读，不得压缩成竖排或多行文字。
 - JSON、Manifest、Schema 和对象参数编辑器必须保留源码行结构，使用内部横向滚动而不是软换行。
+- 结构化小对象参数（例如 `response_format`）在参数表单中使用可折叠字段气泡，显示字段名称、类型和值，不嵌套 `SlTable`、搜索、排序、过滤或表格外框；数组、指标集合、变量映射和 Schema 属性集合使用同一递归气泡表单，不使用表格。
 - 资源主字段的详情箭头必须紧邻名称，整行点击行为保持不变。
 - 所有可见颜色必须来自 `theme.css` 的共享 token；组件不得散落任意十六进制值。
-- 桌面侧栏按无类别标题的连续页签呈现，行高 36px、间距 2px；860px 以下导航抽屉保留至少 44px 触屏目标。侧栏可以主动收起，折叠图标保留标签名称和可访问名称。
+- 桌面侧栏按无类别标题的连续页签呈现，行高 36px、行间距沿用组件库当前 4px；860px 以下导航抽屉保留至少 44px 触屏目标。侧栏可以主动收起，折叠图标保留标签名称和可访问名称。
 - 普通内容使用 paper/surface/ink 层级；主操作使用 accent，状态只使用 success、warning 和 danger。
 - 层级和重点通过字重、字号、间距、表面层级、强调色和边界线型表达。
 - hover、selected、disabled、focus 和状态差异可以使用颜色，但仍必须提供文字、图标或线型线索。
 - 工作台壳层参考现代 API 管理后台的空间层级：左栏保持稳定宽度并强化分组导航，主内容使用更宽松的页头和区块间距，目录与详情使用轻量白色表面而不是连续硬边线。
 - Drawer 和模态层可以使用中性遮罩、克制的背景模糊和分离阴影。
-- 编辑类 Drawer 统一添加 `editor-drawer` 标识，表单使用 `editor-form` 骨架。编辑表单按基本信息、主要配置和高级设置分步，每次只显示当前阶段，底部提供上一步/下一步；底部操作栏使用 sticky 结构，正文仍由 Drawer body 独立滚动。
-- 低频 JSON、Manifest、扩展字段和策略必须默认弱化或折叠；资源 ID 只放在“资源标识（高级）”，资源关联优先使用 `LibrarySelect`。窄屏编辑表单必须单列，操作栏不能覆盖输入控件。
-- 直接打开详情 URL 时，关闭抽屉必须返回对应目录路由，不能保留 URL 后重新打开抽屉。
+- 编辑页面保留现有 `editor-form` 业务骨架，但不再挂载在 `Sheet` 中。编辑表单按基本信息、主要配置和高级设置分步，每次只显示当前阶段，底部提供上一步/下一步。必需桌面宽度下动作栏位于正常文档流，不能覆盖可见字段；仅在保留的 `621px` 到 `860px` 紧凑兼容范围使用吸底动作层。
+- 低频 JSON、Manifest、扩展字段和策略必须默认弱化或折叠；任务创建和修订请求都省略 `id`，由服务端生成新的 `task-<snowflake>`；方案模板创建时省略 `id`，修订时在请求内部沿用原 `template.id`；评测模板创建时同样省略 `id`，修订时沿用原 `id`。三类资源都不显示“唯一 ID”或“资源标识（高级）”。长动态资源关联使用 `LibraryComboBox`，固定短枚举使用 `LibrarySelect`。窄屏编辑表单必须单列，操作栏不能覆盖输入控件。
+- 直接打开编辑 URL 时，页面面包屑和浏览器 Back/Forward 必须返回对应目录或历史页面；不得保留 URL 后重新打开作者抽屉。只读运行与证据 URL 继续遵循各自抽屉的关闭路由。
 - 英文和标题使用 Outfit，代码使用 IBM Plex Mono，中文使用系统 CJK 栈；页面标题保持桌面 32px、移动端 24px，不使用 viewport 缩放字号或负字距。
 - 正文、辅助文字和步骤编号对比度至少为 WCAG AA 4.5:1；大号文字至少 3:1。
 - 线条分为强结构线、普通边界线和轻量辅助线，同一位置只保留一级线。
 - 需要结构线的位置使用 `--divider` 或 `--border`；`--ink` 不作为普通结构线颜色。目录页头、资源数据行和抽屉固定标题不加分隔线，资源表不得在 WorkbenchSection 内再套一层外框。
 - 表格主字段 14px、次字段 12px；目录数据行使用留白、对齐和行状态区分。
 - 资源行 hover 使用浅冷灰行背景，selected 使用 accent-soft 和左侧强调线；行内子元素不得获得独立深色背景。
-- 620px 以下表格只保留选择列和主字段，显示在页面宽度内；详情和创建抽屉占满视口。
+- 620px 以下表格只保留选择列和主字段，显示在页面宽度内；编辑页面使用单列兼容布局，作者表单不再以抽屉占满视口。
 - 中英文切换必须覆盖全部静态文案和内置目录元数据；用户输入的数据保持原文。
 - 语言切换不得重建整个路由树；当前路由和页面内搜索、筛选及编辑状态必须保留。
 - 模板页只能翻译 `source=builtin` 的已知元数据；用户模板名称、说明、参数名称、参数说明和指标名称保持原文。
 - 搜索框的清除控件必须保留本地化可访问名称和可访问树状态，不得用 `aria-hidden` 隐藏可聚焦控件。
 - 人工评审表格必须保持稳定列宽，长 JSON 限制行数，不能让判定、评分下拉框发生竖排或溢出。
 - 每次前端改动至少运行 `node scripts/check-web-i18n.mjs`、`pnpm --dir apps/web test -- --run`、`pnpm --dir apps/web typecheck`、`pnpm --dir apps/web lint`、`pnpm --dir apps/web test:e2e` 和 `pnpm --dir apps/web build`；提交前运行 `go run ./packages/dev/cmd/solutionbench-dev verify`。
-- 截图和浏览器操作是必要证据。至少检查 1440px、375px 和 320px；涉及表格、抽屉或复杂表单时，先用内置浏览器逐页交互，再保存截图证据。
+- 截图和浏览器操作是必要证据。桌面至少检查 `1280x720`、`1440x900` 和 `1920x1080`；保留的 375px/320px 兼容测试继续运行。涉及表格、只读抽屉或复杂表单时，先用内置浏览器逐页交互，再保存截图证据。
 
 ## 指标计算编辑基线
 
@@ -111,7 +141,7 @@ Web 是本地部署后的主要操作入口。用户不需要手写 Project 文�
 
 - 评测模板编辑标题下不重复显示模板说明，表单直接从编辑导航开始；模板新建与编辑均不显示“编辑提示”区域。说明输入、详情说明与保存值保持可用。
 - 模板和计划编辑使用“指标配置”，方法及插件配置使用“指标插件”，英文分别为“Metric configuration”和“Metric plugin”。方法筛选与新方法仅提供确定性指标、大模型评审、人工评审、指标插件。旧 performance-cost 编辑时正确显示为禁用的当前值并保留原始保存语义；显式切换后不可重新选择。协议枚举与插件隔离运行时不变。
-- 计划指标使用常显语义标题，模板指标使用业务列表与独立参数弹窗；Checkbox和问号独立交互，禁用指标不隐藏变量列表。步骤h3为20px、方法h4为18px、指标h5为16px、字段正文14px。检查启停后草稿、320px与reduced motion，任何表格及父组不提供折叠入口。
+- 计划指标使用常显语义标题，模板指标使用独立可折叠气泡；Checkbox和问号独立交互，禁用指标不隐藏变量列表。步骤h3为20px、方法h4为18px、指标h5为16px、字段正文14px。检查启停后草稿、320px与reduced motion；记录表格及父组不提供折叠入口，配置气泡可独立折叠。
 - 计划方法常显，标题显示名称、模板版本和启用指标数；新增聚焦标题，复制深拷贝完整绑定和扩展字段、生成唯一名称并插在原项之后。排序保持稳定UI key及草稿，切步和保存校验未提交数值。手机方法动作换行，五步目录及分段JSON不变。历史[方法与指标折叠记录](../../acceptance/evidence/collapsible-evaluation-methods-2026-10-20.md)的折叠行为已被当前常显规则替代。
 - 每个指标默认展示一条完整公式。字段引用、运算及 `mean()`、`sum()` 等汇总直接写在公式中，不出现独立变量绑定或汇总选择。
 - 输入字段名或 `[` 时按业务名称联想字段，输入函数名时显示签名；光标处插入不得覆盖公式其余内容。鼠标、方向键与 Enter 可选择，Escape 只关闭联想，中文输入法合成期间不提交。
@@ -140,21 +170,25 @@ docker compose -f infra/compose.yaml --env-file infra/.env.example up -d --build
 
 侧边栏仅显示连续页签，不显示分类标题。顺序为：总览、方案模板、评测模板、数据集、任务、方案、评测计划、定时任务、运行结果。品牌与收起按钮在同一布局行中对齐；收起后保留图标轴、当前页标记与 hover/focus 提示。窄屏导航抽屉始终显示完整页签文字，不继承桌面的文字隐藏状态。
 
-资源目录使用 TanStack Router。列表页为 `/solution-templates`、`/evaluation-templates`、`/datasets`、`/tasks`、`/solutions`、`/plans`、`/schedules` 和 `/runs`；详情 URL 在对应列表路由后追加资源 ID。详情和创建表单都在右侧 Drawer 中打开，关闭详情 URL 时返回目录路由。
+资源目录使用 TanStack Router。列表页为 `/solution-templates`、`/evaluation-templates`、`/datasets`、`/tasks`、`/solutions`、`/plans`、`/schedules` 和 `/runs`。Task、Dataset、Solution、BenchmarkPlan、Schedule、Solution Template 与 Evaluation Template 使用 `/new`、`/import` 或资源详情路径渲染独立页面；顶部面包屑提供“本地工作台”和父目录链接，浏览器 Back/Forward 恢复对应页面。Run 与个案证据的只读详情继续使用路由控制的右侧 Drawer。
 
 普通页面不显示内部数据库 ID、配置 Hash、环境 Hash 或内部 Case ID。需要原值时使用导出报告或明确的高级 JSON 区域。
 
 ### 定时任务与运行筛选
 
-定时任务目录以表格列出名称、Benchmark Plan、周期、下次运行、启停状态和通知策略。创建与编辑复用 `@shenlan/ui` `SlSelect`、共享日期/时间 `SlInput` 适配、选择控件和 `SlSheet`；编辑时 Plan 只读，周期仅支持每小时、每日和每周。停用保留任务，立即运行直接展示服务端 `executed/reused` 结果，不显示虚构的历史执行信息。浏览器回归入口为 `apps/web/e2e/schedules-and-run-sorting.spec.ts`，覆盖中英文 1440px 编辑与 1280/1440/1920px 运行目录。
+定时任务目录以表格列出名称、Benchmark Plan、周期、下次运行、启停状态和通知策略。创建与编辑在独立页面中复用 `@shenlan/ui` `SlForm`、`SlFormSection`、`SlSelect`、`SlComboBox`、`SlDatePicker` 和 `SlNumberField`；编辑时 Plan 只读，周期仅支持每小时、每日和每周。任务名称字段仅使用可见字段标签，不在输入框内重复示例文案；必填校验、保存失败后的草稿保留与焦点行为保持不变。保存成功后先刷新目录再返回 `/schedules`；保存失败时停留在当前创建或编辑页并保留草稿与错误。停用保留任务，立即运行直接展示服务端 `executed/reused` 结果，不显示虚构的历史执行信息。浏览器回归入口为 `apps/web/e2e/schedules-and-run-sorting.spec.ts` 和 `apps/web/e2e/task-name-placeholder.spec.ts`，覆盖中英文 1440px 编辑、任务名称三档桌面视口与 1280/1440/1920px 运行目录。
+
+表单中的 `SlSelect`、`SlComboBox`、`SlDatePicker`、`SlPopover`、`SlHoverCard`、`SlMenu` 与折叠侧栏 flyout 使用非模态浮层，打开时不得在 `html` 或 `body` 上锁定滚动；固定内联侧栏、品牌头、首个导航项和顶部工具栏必须在浮层打开、选择和关闭前后保持同一视口位置。业务 `SlDialog`、`SlDrawer` 与 `CommandMenu` 仍保持模态。浏览器回归入口为 `apps/web/e2e/sidebar-popover-stability.spec.ts`，覆盖中英文、`1280x720`、`1440x900`、`1920x1080`，并包含 Plan 变量映射 Select 在用户复现尺寸 `1062x611` 的固定侧栏验证。
+
+`@shenlan/ui` 通过 `file:` 依赖接入。组件库 `dist` 重建后，旧 Vite 进程可能继续提供过期的优化依赖，使 Select 暂时退回模态 Popover 并让固定侧栏随滚动位移。出现该现象时先停止旧前端进程，并用 `pnpm exec vite --force` 重新启动开发服务，确认服务端已加载新的组件库预构建产物后再排查业务布局。
 
 运行结果目录提供 Plan 筛选、搜索和五种排序。默认创建时间最新在前；运行耗时、执行成功率和平均调用耗时排序均将缺失值放在最后，同值使用创建时间与 ID 稳定回退。Plan 筛选包含全部、已加载运行涉及的计划、未关联计划和不可用计划，切换筛选时保留搜索与排序。已验证范围为 Chromium 桌面视口和该页面的 mock API 闭环；真实部署数据、通知实际投递与跨浏览器行为不在本页自动化证据范围内。
 
 ## 当前资源流程
 
-六类资源点击即打开预填编辑侧栏，取消不写入，保存失败保留草稿；保存期间锁定重复提交、关闭、Esc、遮罩关闭、业务页签和删除。浏览器后退或切换资源后，旧保存响应不得改变当前路由。
+七类可写资源点击即导航到预填编辑页面，取消不写入，保存失败保留草稿；保存期间锁定重复提交、返回、业务页签和删除。浏览器后退或切换资源后，旧保存响应不得改变当前路由。
 
-Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保留 ID 与数据版本，重复提交相同值不更新时间；内容变更继续导入新版本。Task 使用新唯一 ID；SolutionTemplate/EvaluationTemplate 使用新 version；Solution 按来源模板和完整参数再实例化；Plan 保存新 ID 的不可变快照。方案和模板的新修订需要在新计划中显式选择才生效，保存计划不会执行运行。
+Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保留 ID 与数据版本，重复提交相同值不更新时间；内容变更继续导入新版本。Task 保存时由 API 生成新的 `task-<snowflake>`；SolutionTemplate/EvaluationTemplate 保留原 ID 并创建新 version；Solution 按来源模板和完整参数再实例化；Plan 保存新 ID 的不可变快照。方案和模板的新修订需要在新计划中显式选择才生效，保存计划不会执行运行。
 
 方案编辑复用基础/高级参数表单并提供完整 JSON 切换，无效 JSON 不得静默切回；未修改的未知嵌套参数必须保留。缺少历史参数快照的旧方案明确提示从模板重建。计划完整配置编辑保留精确方案版本、binding、切片、随机种子和执行策略；旧计划保留原候选引用与旧策略，不假造方案版本。
 
@@ -163,7 +197,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 进入“数据集”：
 
 1. 新建 Dataset。
-2. 打开右侧 Drawer，选择 CSV、JSON、JSONL 或 Parquet 文件。
+2. 进入新建或编辑页面，选择 CSV、JSON、JSONL 或 Parquet 文件。
 3. 确认 Case 主键、标签字段、参考字段、保留天数与敏感字段。
 4. 上传后检查推断字段与预览行。
 5. 确认导入，生成不可变 DatasetVersion。
@@ -177,7 +211,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 - 当前首版创建范围固定为 OCR、ASR、TTS 和文本分类。
 - Task 定义输入、输出、参考输出结构和资源附件结构，不包含指标或评测方法。参考输出结构描述分类标签、正确转写等标准答案；资源附件结构描述图片、音频、PDF 等附件引用。这里定义格式，实际内容由数据集提供；API 和完整 JSON 仍使用 `reference_schema`、`asset_schema`。
 - Task revision 创建后不可修改。
-- 点击 Task 直接打开预填编辑侧栏，默认使用完整契约的可视化编辑并保留 JSON 模式；嵌套、枚举和校验规则均保持原值。保存时另存新的唯一 ID，原 Task 不覆盖。新 Task 必须创建兼容的 Solution，并在新 Plan 中选择。
+- 点击 Task 直接进入预填编辑页面，默认使用完整契约的可视化编辑并保留 JSON 模式；嵌套、枚举和校验规则均保持原值。保存时服务端生成新的 `task-<snowflake>`，原 Task 不覆盖，界面不显示 ID 控件。新 Task 必须创建兼容的 Solution，并在新 Plan 中选择。
 
 ### 3. 选择执行模板与创建方案
 
@@ -186,7 +220,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 - 当前内置执行模板为 HTTP JSON、OpenAI Compatible Chat 和隔离 Python Code。
 - 模板使用 JSON 导入和导出，修订由 `(id, version)` 唯一标识。
 - 模板参数默认值以只读 `output` 展示。空字符串显示“默认为空字符串”（英文为“Defaults to an empty string”），可访问名称表达相同含义；模板数据仍为 `""`。未定义默认值不显示该区域，其他默认值保留原格式。
-- 模板创建和编辑抽屉提供三列参数列表、行下方完整定义及参数 JSON 切换，可编辑名称、类型、必填、说明、默认值、高级分组、枚举、数值范围及列表最小长度，并支持增删和排序。系统 `name` 不可编辑、删除或移动；JSON 模式只编辑其他参数。
+- 模板创建和编辑页面提供三列参数列表、行下方完整定义及参数 JSON 切换，可编辑名称、类型、必填、说明、默认值、高级分组、枚举、数值范围及列表最小长度，并支持增删和排序。系统 `name` 不可编辑、删除或移动；JSON 模式只编辑其他参数。
 - 编辑模板默认版本加 1（点分数字版本递增最后一段），跳过同 ID 已占用版本；保存新版本后旧版本和原有方案继续生效。参数改名同步更新合法 Manifest 中的匹配占位符；仍有未定义引用、无效默认值或约束时阻止保存并保留草稿。
 
 进入“方案”：
@@ -202,7 +236,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 - 内置目录包含 OCR、ASR、TTS、分类四个任务专用确定性评测模板。
 - 所有核心任务共享一个 `human-review` 人工评审模板。
-- 点击评测模板直接打开预填编辑侧栏，保留原 ID 并保存新 version，或者指定新 ID。可视化与 JSON 均可编辑完整指标的 evaluator、版本、单位与聚合方式；仅修改名称不等于修改评分算法。原模板和已有 Plan 快照不变，新建 Plan 时显式绑定新版本才生效。
+- 点击评测模板直接进入预填编辑页面，保留原 ID 并保存新 version。可视化与 JSON 均可编辑完整指标的 evaluator、版本、单位与聚合方式；仅修改名称不等于修改评分算法。原模板和已有 Plan 快照不变，新建 Plan 时显式绑定新版本才生效。
 - 分类、OCR/ASR 的 `@2` 与字段公式模板支持受限表达式；计划可选择指标并覆盖字段、计算和聚合，预览不调用服务。旧 `@1` 与 TTS 旧模板保持原有算法；LLM Judge/Python Plugin 继续需要相应执行器。详见[指标公式](../user-guide/metric-formulas.md)。
 
 ### 5. 创建并执行评测计划
@@ -213,7 +247,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 2. 绑定一个或多个 EvaluationTemplate，并填写参数。
 3. 设置重复次数、随机种子、并发、重试和超时。
 4. 创建不可变 Plan snapshot。
-5. 在 Plan 右侧栏切换“执行与结果”，执行已保存的 Plan。
+5. 在 Plan 编辑页面切换“执行与结果”，执行已保存的 Plan。
 
 ### 6. 检查结果与人工评审
 
@@ -231,7 +265,7 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 计划执行设置统一使用固定字段表单，集中显示重复次数、随机种子、策略版本、并发度、请求超时、重试上限、每秒请求上限、预热次数、题目上限、冷启动及允许单题失败。策略版本只读，其他字段只修改值，无新增、删除、类型切换及排序入口。缺省值只展示，修改一个字段不补写其他缺省字段，也不移除历史扩展数据。不显示“切片与高级策略”区域，相关历史配置保留。回归见 `apps/web/e2e/plan-execution-fields.spec.ts`。
 
-六类要素详情的编辑默认可视化，复杂配置统一使用 `ConfigurationEditor` 和递归 `StructuredValueEditor`，保留 JSON 页签；方案模板参数继续使用专用 `TemplateParameterEditor`。详见[用户编辑指南](../user-guide/editing-resources.md)。
+七类可写资源的编辑默认可视化，复杂配置统一使用 `ConfigurationEditor` 和递归 `StructuredValueEditor`，保留 JSON 页签；方案模板参数继续使用专用 `TemplateParameterEditor`。结构化对象参数、数组、字段列表和变量映射均采用递归表单气泡，每个业务项独立折叠；不使用 `SlTable` 承载配置。气泡标题行把拖动、名称、展开和删除控件保持在同一条水平线上。详见[用户编辑指南](../user-guide/editing-resources.md)。
 
 - Plan 可视化使用业务表单：任务/数据、参评方案、评测方法、执行设置；执行设置仅展示固定字段。资源通过名称和版本选择，任务与方案版本联动；不可用引用保留草稿并提示，保存前校验。数据集切换不隐式选首版本，需显式确认数据版本。
 - 固定字段只编辑值，动态字段通过共享列表增删；桌面共享标签轴、移动单列，不叠加深层左缩进。Schema required 从 properties 获取选项，评测路径从 Task 契约获取选项。只变更明确编辑的路径，不能静默删掉扩展参数或阈值。
@@ -241,14 +275,14 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 - Solution 保留基础/高级分组，object 和 string-list 参数可以逐项编辑；来源模板之外的参数保留在扩展区。
 - 双模式共用原始文本草稿。无效 JSON、根类型错误和未完成数值输入不能通过切换丢弃，也不能提交旧有效值。
 - 后续回归应覆盖六类默认模式、空对象新增、列表增删排序、扩展字段与 0/false/空值往返、错误后修正、失败保留和取消无写入；检查键盘、英文和 375/320px。未执行的检查必须在证据中标记。
-- 控件复用 `@shenlan/ui` Tabs、Button、Input、Textarea、Select、Checkbox 与 Sheet 的共享适配；层级结构使用应用语义容器。不引入第二套组件皮肤，不持久化或备份草稿。
+- 控件复用 `@shenlan/ui` Tabs、Button、Input、Textarea、Select、Checkbox 与 shared form primitives 的共享适配；`Table` 只用于记录集合，不用于配置字段。层级结构使用应用语义容器。作者表单不再使用 Sheet，只读证据抽屉保留共享 Sheet。不引入第二套组件皮肤，不持久化或备份草稿。
 
 
 ## 当前边界
 
 - 不提供账户、租户、权限或模板市场。
-- 六类评测要素支持影响预览与确认软删除，保留历史运行、结果和报告；受影响计划仍可阅读但不能新执行。Dataset 可原地更新名称与说明，数据内容与其他资源使用不可变版本或修订。
-- Task 当前存储以 ID 唯一，修订使用新 ID；评测模板以 (id, version) 唯一。抽屉中的编辑是预填并创建不可变修订，不自动迁移关联资源。
+- 七类可写资源支持影响预览与确认软删除，保留历史运行、结果和报告；受影响计划仍可阅读但不能新执行。Dataset 可原地更新名称与说明，数据内容与其他资源使用不可变版本或修订。
+- Task 当前存储以 ID 唯一，修订使用 API 生成的新 ID；评测模板以 (id, version) 唯一。编辑页面中的保存是预填并创建不可变修订，不自动迁移关联资源。
 - 不动态加载 Go 代码或注册核心类型。
 - Web 不直接访问 PostgreSQL、Redis、MinIO 或 Runner 内部。
 - 实时 WebSocket ASR/TTS 流仍不在通用 HTTP Provider 范围内。
@@ -285,10 +319,10 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 ## 最新设计稿还原回归（2026-10-14）
 
-- 侧栏密度更新：移除分组标题和分组留白，桌面仅显示连续页签，行高 36px、行间距 2px；手机抽屉行高至少 44px。活动项沿用浅灰底与加粗字重，折叠模式保留可访问名称。新增 Playwright 断言检查页签数量、密度、折叠持久化和路由状态。
+- 侧栏密度更新：移除分组标题和分组留白，桌面仅显示连续页签，行高 36px、行间距沿用组件库当前 4px；手机抽屉行高至少 44px。活动项沿用浅灰底与加粗字重，折叠模式保留可访问名称。新增 Playwright 断言检查页签数量、密度、折叠持久化和路由状态。
 
-- 以 `monochrome/catalog-drawer.png` 为参考，同为 1536×1024、DPR 1 的候选与测量记录位于 `acceptance/evidence/web-saas-design-refresh-v1/fidelity/round-04/`。保留 200px 导航、640px 详情、720px 创建、真实品牌和实际字段数量。
-- 桌面全局语言、刷新和数据状态移到左栏底部，手机保留顶部入口。目录不重复显示区块标题，搜索与筛选占据完整内容宽度；加载和筛选空态保持同一轴。无筛选栏的数据集目录也移除外框和重复标题，标题语义仍可访问。
+- 以 `monochrome/catalog-drawer.png` 为参考，同为 1536×1024、DPR 1 的候选与测量记录位于 `acceptance/evidence/web-saas-design-refresh-v1/fidelity/round-04/`。当时保留 200px 导航、640px 详情、720px 创建、真实品牌和实际字段数量；该导航宽度属于历史记录，当前主壳以原生 `SlSidebar` 的 `224px`/`56px` 为准。
+- 桌面全局语言、刷新和数据状态移到左栏底部，手机保留顶部入口。目录不重复显示区块标题，搜索与筛选占据完整内容宽度；加载和筛选空态保持同一轴。八个一级目录都通过透明 `TableCatalog` 让原生 `SlTable` 直接占满页面内容宽度，不再保留外层面板、表格内缩壳或重复标题。
 - 抽屉标题为桌面 30px、手机 24px，说明 16px，固定标题区不画横线；目标 Sheet 正文由共享桥接统一归零内边距，标题、元数据、页签和参数共用 32px 阅读轴。遮罩为 1% 中性黑，不模糊、不加侧边阴影。
 - 模板身份信息使用普通来源、执行方式、v 版本、数量及导出动作；参数组使用 20px 标题、相邻灰色计数、16px 参数名和两列列标题。默认值使用 `output`，字符串原文、0 和 false 保留；手机为单列。
 - 方案实例章节与模板保持同一层级，高级计数紧邻标题；英文模板导航自然单行。聚焦检查覆盖字号、计数表面、只读语义、两列对齐、空态筛选位置和抽屉关闭路由。
@@ -317,11 +351,11 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 输入框右下角显示绿色 CircleCheck / 红色 CircleX，hover/focus/点击 Tooltip 显示语法有效/无效；校验中或服务不可用使用中性 Circle。300ms 防抖并隔离旧响应，不用样例计算失败或网络错误判断语法无效。移除旧的常显成功文字，保留错误原因与 `aria-invalid`、状态关联；底部预留空白，不遮住光标、末行或 resize 手柄。检查有效→无效→有效、空值、候选列表与提示焦点、320px 长公式换行，以及计划/评测模板共用入口。证据见[公式状态记录](../../acceptance/evidence/formula-input-feedback-2026-10-20.md)。
 
-2026-10-20 起，新建指标使用单公式 v2：输入字段名或 `[` 后选择业务字段，输入函数名可选择带参数签名的函数；方向键、Enter、Escape、鼠标、中文输入法与光标中途插入都需复查。`mean([record.latency_ms]) / 1000` 和 `sum([output.cost]) / count()` 分别覆盖函数内汇总与多聚合运算。常显语法错误、弹窗试算和过期预览隐藏需检查；旧 v1 打开不改写，编辑后转 v2，JSON 往返保留。320/375/960/1440px、中英文、焦点框与候选项层级需在实际抽屉检查。
+2026-10-20 起，新建指标使用单公式 v2：输入字段名或 `[` 后选择业务字段，输入函数名可选择带参数签名的函数；方向键、Enter、Escape、鼠标、中文输入法与光标中途插入都需复查。`mean([record.latency_ms]) / 1000` 和 `sum([output.cost]) / count()` 分别覆盖函数内汇总与多聚合运算。常显语法错误、弹窗试算和过期预览隐藏需检查；旧 v1 打开不改写，编辑后转 v2，JSON 往返保留。320/375/960/1440px、中英文、焦点框与候选项层级需在实际编辑页面检查。
 
 检查新建和编辑计划的指标勾选、单公式与字段/函数联想、直接可见的异常处理选择、预览成功/失败、无效 JSON 保留、模板新修订、完整输出映射；各宽度不溢出。英文切换覆盖字段标签，用户公式保留原文。旧计划另存不自动运行，旧模板与 Hash 不改写。
 
-公式示例已移除。“计算公式”标题右侧的试算按钮打开 `@shenlan/ui` `SlDialog`，与父 Sheet 共用目标库浮层管理；按字段/JSON 样例、结果与具体错误均在弹窗内。复查菜单层级、滚动正文与固定操作区、关闭/Escape 只退出弹窗并归还按钮焦点、Tab/Shift+Tab 焦点约束、重开保留内存样例、修改后隐藏旧结果以及关闭/卸载后的旧响应隔离。证据见[公式试算弹窗记录](../../acceptance/evidence/formula-tryout-dialog-2026-10-20.md)。
+公式示例已移除。“计算公式”标题右侧的试算按钮打开 `@shenlan/ui` `SlDialog`，在编辑页面中继续使用目标库浮层管理；按字段/JSON 样例、结果与具体错误均在弹窗内。复查菜单层级、滚动正文与固定操作区、关闭/Escape 只退出弹窗并归还按钮焦点、Tab/Shift+Tab 焦点约束、重开保留内存样例、修改后隐藏旧结果以及关闭/卸载后的旧响应隔离。证据见[公式试算弹窗记录](../../acceptance/evidence/formula-tryout-dialog-2026-10-20.md)。
 
 ## 历史公式引导（已替代）
 
@@ -329,12 +363,14 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 ## 右侧编辑抽屉第二轮精修
 
-- 六类编辑器保持单一阅读轴；字段宽度和并排布局以文末“表单组件比例”规则为准，高级内容使用独立阶段；阶段内不含表格的次要分组仍可折叠，表格及其祖先分组常显。
-- 阶段导航使用按钮、当前项带 aria-current=step；每次仅展示当前阶段，切换后正文归顶且标题获得焦点，滚动不切换步骤。
+> 历史记录：本节记录 2026-10-20 的抽屉实现。作者创建、导入和编辑现已成为独立路由页面；保留本节仅用于追踪编辑阶段、焦点、字段布局与弹窗行为的历史来由。
+
+- 六类编辑器保持单一阅读轴；字段宽度和并排布局以文末“表单组件比例”规则为准，高级内容使用独立阶段；配置气泡可独立折叠，记录集合表格及其祖先分组常显。
+- 阶段导航使用共享 `@shenlan/ui` Button，当前原生按钮带 aria-current=step，其公开 Button 根节点持续显示黑底白字选中态：`--accent` 背景与边框、`--surface` 文字，序号、标签和尾部箭头都保持白色，文字对比度至少 4.5:1；hover 不抹除选中态，键盘焦点与选中态分离。每次仅展示当前阶段，切换后正文归顶且标题获得焦点，滚动不切换步骤。
 - 全部多阶段资源编辑与新建统一使用按钮分步，正文滚动不改变当前阶段。
 - 计划切换 JSON 后保持相同五步目录和当前步骤，只显示本步字段；无效 JSON 阻止返回本步可视化，跨步时保留原文。
 - 编辑抽屉 Input/Textarea 在键盘聚焦时采用贴合边界的单个可见焦点指示；鼠标或触控笔点击后不新增外框、外圈或阴影。不得叠加独立外圈和阴影。
-- ConfigurationEditor 的模式栏、活动正文及切换错误必须放入同一个10px圆角、1px边框容器：模式栏浅灰、正文白底、同轴16px内边距（手机12px）。两者直接连接，中间无解释小字、重复面板标题、横线或独立正文气泡。模板参数/字段结构专用切换复用该容器，保留其解析规则。计划通用“计划配置”标题仅保留可访问名称，避免与当前业务标题重复。选中项黑底白字，模式项与次要文字动作至少32px高。检查中英 1440/960/620/375/320px、aria-selected/controls/labelledby、方向键/Home/End、Tab及无效JSON保留；不重新引入已移除说明的aria-describedby。当前变更证据见[编辑容器与方法层级](../../acceptance/evidence/cohesive-evaluation-editor-2026-10-20.md)。
+- 路由编辑页中的资源上下文 Tabs、`ConfigurationEditor` 模式栏、活动正文及切换错误直接位于应用画布，不再绘制页面级或配置级白色卡片、容器边框、圆角、阴影或额外内嵌内边距；上下文 Tabs 仅保留用于表达页签关系的单条底部分隔线，Input、Select、Table 等控件继续使用组件库原生命面。模式栏、正文与错误保持同一阅读轴，中间无解释小字、重复面板标题、横线或独立正文气泡。模板参数/字段结构专用切换复用该规则，保留解析规则。计划通用“计划配置”标题仅保留可访问名称，避免与当前业务标题重复。选中项黑底白字，模式项与次要文字动作至少32px高。桌面动作栏不得覆盖字段；吸底动作层只保留在紧凑兼容范围。检查中英 1440/960/620/375/320px、aria-selected/controls/labelledby、方向键/Home/End、Tab及无效JSON保留；不重新引入已移除说明的aria-describedby。旧连续容器规则仅保留为历史证据，当前画布外观由路由编辑回归和截图验证。
 
 ## 计划编辑分步导航
 
@@ -355,6 +391,8 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 图标统一14×14px、stroke 2，点击目标24×24px，文字组布局间距2px（按钮内部另有5px留白）。使用共享尺寸token，不继承标题字号，不使用hover/tap缩放或负边距定位。`Field`标签行统一最小24px；并排带帮助与不带帮助的输入顶端应一致。页面标题和问号组成同一组，计数保持独立间距；参数、公式签名、文件标签和结构化配置名称同样垂直居中。检查实际computed display，避免旧规则将flex文字组改回inline排版；长名称允许换行，问号不可缩小或单独换行。记录见[紧凑帮助对齐](../../acceptance/evidence/compact-help-alignment-2026-10-20.md)。
 
+说明浮层只使用一个原生 `SlTooltip` 表面：白色 `--surface` 背景、`--ink` 深色文字、组件原生圆角和中性边界。`help-tooltip-content` 只负责长文内部滚动，背景透明且不加第二层边框或内边距；不得再次出现“深色内板 + 白色外框”的嵌套外观。收起侧边栏的导航提示继续使用组件库自己的深色轨道样式，不继承帮助说明皮肤。
+
 复查悬停、Tab 聚焦、点击保持/关闭、Escape 不关闭父层、焦点返回、触屏点击，以及中英 1440/960/320px。提示门户放在最近 dialog 内，碰撞边界同属该 dialog，避免屏幕阅读器将其隔离或内容越出抽屉被裁切；正文长文须换行，reduced motion 关闭浮层动画。字段帮助不得切换 Checkbox、打开文件选择器或提交表单。证据见[上下文帮助记录](../../acceptance/evidence/contextual-help-2026-10-20.md)。
 
 ## 复杂内容两级分界
@@ -370,17 +408,19 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 ### 统一内容折叠
 
-所有内容折叠复用 `ContentDisclosure` 或共享 Accordion：20/18/16px语义标题（最低16px）、整行至少44px、右侧18px箭头。不得新增原生 `details/summary` 或小字目录。该折叠规则仅适用于不含表格的内容。所有表格、字段详情及其父组始终可见，禁止收成单行摘要；含表格的高级参数、扩展配置、方法和指标组使用共享 `ContentSection` 语义标题，禁用指标也保留变量表格。问号、Checkbox及编辑、排序、删除操作独立。
+所有配置折叠复用 `ContentDisclosure` 或共享 Accordion：20/18/16px语义标题（最低16px）、整行至少44px、右侧18px箭头。不得新增原生 `details/summary` 或小字目录。每个参数、指标、变量映射、对象字段和数组项对应一个独立气泡，默认展开且可单独收起，收起后保留草稿与校验状态。记录集合表格、其行及其父组始终可见，禁止把表格收成单行摘要。问号、Checkbox及编辑、排序、删除操作独立。
 
 检查原默认开关、独立展开、重渲染保留、收起内容不可聚焦、JSON原文与嵌套草稿；错误必须阻止关闭，最终校验须揭示步骤和所有折叠祖先并聚焦。展开态overflow可见，选择器与公式候选不裁切。实际检查鼠标、Tab/Shift+Tab、Enter/Space、快速往返、reduced motion及中英1440/960/320px。回归位于 `disclosure.spec.ts`、`contentDisclosure.test.tsx` 和原工作台回归；记录见[统一内容折叠](../../acceptance/evidence/unified-content-disclosure-2026-10-21.md)。
 
-所有支持字段增删改查的结构化编辑统一复用 `EditableFieldList`（应用语义表格 + `@shenlan/ui` 输入、选择、复选框和按钮）：名称、值、删除列，底部仅加号按钮新增并聚焦新行，不显示空白尾行或管理按钮；支持排序时在左侧附六点手柄，以鼠标/触屏拖动或键盘选取、方向键定位和确认排序。对象/数组、Task契约、模板Manifest/参数、指标参数/插件/人工评审、方案嵌套参数/输出映射、Plan切片/扩展均经过共享列表。复杂值与参数完整定义在行下方跨三列全宽常显，不提供折叠开关。评测模板的指标业务列表例外：名称、编辑、删除列，底部加号新增、名称行内改、左侧六点拖拽排序，参数只通过编辑按钮打开单指标弹窗；弹窗内部仍使用普通字段列表。固定资源表单及方案/评测方法选择保留业务流程；参评方案和评测方法底部加号新增，评测方法六点拖拽排序。
+所有支持字段增删改查的配置统一复用常规表单气泡和共享控件：每个对象字段、数组项、指标、模板参数或变量映射对应一个独立气泡，标题行提供拖动、名称、展开和删除动作，正文使用标签、输入、选择、复选框和按钮组成的表单网格，底部加号新增并聚焦新项，不显示空白尾行或管理按钮。支持排序时在左侧附六点手柄，以鼠标/触屏拖动或键盘选取、方向键定位和确认排序。复杂值作为同一气泡内的递归字段/数组气泡，不创建表格、列、表头或表格外框。评测模板指标同样使用单指标气泡承载名称和全部配置，不通过编辑按钮打开参数弹窗。固定资源表单及方案/评测方法选择保留业务流程；参评方案和评测方法底部加号新增，评测方法六点拖拽排序。
+
+纯图标新增、删除、编辑和排序动作必须把 Lucide 图标传入共享 `Button` 的 `iconStart` 槽，不得把 SVG 直接放进可见 `children`；后者会生成 `button-label`、压扁图标并留下无法辨认的方框。纯图标调用不得继承项目文字按钮的 `.primary-button`、`.quiet-button`、`.danger-button` 或 `.ghost-button` 皮肤类，动作尺寸由组件库 `size="md"` 的 32px 圆形 token 决定。公开 root 为 32×32px，原生内层 `button-control` 必须收在约 30×30px 的内容盒内且不得向下溢出；键盘聚焦时只保留组件库外层的一圈可见指示，内层不得再绘制 outline、border、shadow 或 halo。删除动作使用原生 ghost 图标按钮，保留本地化 `aria-label` 与 `title`，显示一个 14px 垃圾桶图标、透明静止背景且不显示文字槽；共享字段列表的新增和拖动图标同样固定为 14px。
 
 公式（含旧无公式指标的配置入口）位于该指标全部普通/扩展字段及异常处理之后、独占整行。检查内置保护、点击加号新增并自动聚焦、无空白尾行、嵌套拖拽隔离、名称改名/空白/重复/保留键、类型变化、数组排序、数值校验、0/false/空对象/空数组/扩展及旧公式JSON往返、参数Manifest联动、输出映射optional、取消零写入。检查鼠标、Tab/Shift+Tab、错误聚焦、嵌套与试算返回焦点、中英1440/960/620/375/320px及reduced motion。规范见[全站设计](../../design.md)，证据见[三列字段列表](../../acceptance/evidence/inline-field-list-2026-10-21.md)。
 
-### 模板指标参数弹窗回归
+### 模板指标气泡回归
 
-检查列表不混入具体参数、编辑与删除独立、内置属性保护、公式置底、底部加号新增、六点拖拽及JSON往返。弹窗独立草稿完成后合入模板草稿，取消/关闭/Escape恢复打开前状态，返回编辑按钮；数值与名称无效阻止完成并定位。Enter不切外层步骤，Tab/Shift+Tab保持顶层焦点，试算关闭只返回参数弹窗。检查旧无公式不自动创建计算、0/false/扩展及原公式保留、中英1440/960/620/375/320px、reduced motion、最终保存新修订和模板取消零写入。证据见[指标参数弹窗](../../acceptance/evidence/template-metric-parameter-dialog-2026-10-21.md)。
+检查每个指标气泡不混入其他指标字段、编辑与删除独立、内置属性保护、公式置底、底部加号新增、六点拖拽及JSON往返。气泡默认展开，可单独收起并保留草稿；名称或数值无效时阻止收起/保存并定位。Enter不切外层步骤，Tab/Shift+Tab保持顶层焦点，试算关闭只返回原指标气泡。检查旧无公式不自动创建计算、0/false/扩展及原公式保留、中英1440/960/620/375/320px、reduced motion、最终保存新修订和模板取消零写入。回归见 `e2e/template-bubble-evidence.spec.ts` 与 `e2e/plan-metric-bubbles.spec.ts`。
 
 ### 全局列表新增与排序回归
 
@@ -388,25 +428,72 @@ Dataset 通过 `PUT /api/v1/datasets/{datasetId}` 更新 name/description，保�
 
 ### 模板公式变量与计划映射
 
+- Plan 指标 SHALL 先展示只读“模板公式”标题与公式，再展示变量映射气泡；变量映射区域外不保留重复的“变量映射”标题或问号。
+- 只读公式框内最右侧 SHALL 停靠一个 32px 的共享 ghost 图标 Button，通过原生 `iconStart` 图标槽和 `size="md"` 仅显示 14px 播放图标；按钮不得留在“模板公式”标题行。可访问名称和 title 仍为“试算公式”，点击后打开原试算 Dialog，关闭后焦点返回该按钮。公式须预留尾部内边距，正文不得被按钮遮挡；按钮距公式右内缘 8px 并垂直居中。项目样式只能恢复工作台通用按钮规则影响下的原生圆形和高度，不得重绘该控件的默认、hover、focus、pressed 或 pending 外观。
+- 每个公式变量 SHALL 对应一个独立变量映射气泡，保留“变量映射”可访问名称及每个变量旁的说明问号。气泡正文使用“公式变量”和“真实变量”两个常规表单字段，真实变量使用运行字段选择器；该映射没有删除动作，因此不得显示“操作”字段或内置字段锁。共享字段列表中的锁图标继续表示“内置字段不可删除”，只应在确实提供删除动作的列表中显示。
+
+### 评测方法行操作
+
+- 计划评测方法行的复制与删除 SHALL 使用同一 ghost `size="md"` 共享图标 Button、原生 `iconStart` 图标槽和 14px Lucide 图标，且不渲染可见文字或 `button-label`。
+- 复制动作的可访问名称与 title SHALL 保持“复制评测方法 {index}” / “Duplicate evaluation method {index}”，并与删除动作并排位于行标题右侧动作组。
+- 两个动作的渲染宽高 SHALL 相差不超过 1px，行标题与动作 SHALL 保持单行，页面不得产生横向溢出。回归见 `e2e/plan-evaluation-method-actions.spec.ts`，覆盖中英文 `1280x720`、`1440x900`、`1920x1080`。
+
+### 评测方法指标气泡
+
+- 计划评测方法中的每个指标 SHALL 位于独立气泡表面内，使用 `@shenlan/ui` 的 `--sl-line`、`--sl-radius-lg`、`--sl-surface-raised` 与 `--sl-space-4`；不得以页面级横向分隔线代替指标分组。
+- 展开态与收起态气泡 SHALL 保持一致：均保留 1px 四边边界、至少 10px 圆角、raised 背景与轻微阴影，确保每个指标始终是独立气泡。相邻指标间距不得小于 16px，标题文字保持单行，各气泡左右边缘与宽度对齐。
+- 指标标题区 SHALL 使用透明背景且不得再叠加标题阴影或灰色标题带；展开时在标题与配置内容之间绘制一条贯穿气泡内部宽度的 1px 横线，收起时该横线消失。标题区与配置区 SHALL 各自保留至少 16px 横向内边距，配置区保留至少 16px 纵向内边距。
+- 启停勾选框 SHALL 位于指标名称左侧，并相对标题区标准内边距左移约 `4px`，与名称之间保留约 `8px` 的清晰间隔；指标名称 SHALL 以纯文本单行显示，不得包在按钮、焦点框或额外边框中。其右侧 SHALL 使用共享 `ContentDisclosure` 的 `triggerMode="icon"` 渲染独立 ghost 图标 Button：约 `32px × 32px`、仅含原生 chevron 图标槽、无可见文字或 `button-label`，并通过 `ariaLabel` 提供“展开 {name}” / “Expand {name}”与“收起 {name}” / “Collapse {name}”可访问名称；该按钮不得占据整行标题作为点击区域。收起后 SHALL 只显示启停勾选框、指标名称和图标伸缩按钮；公式、变量映射气泡、帮助气泡及配置内容隐藏，勾选框仍可操作，再次展开恢复原值与焦点行为。
+- 指标内的模板公式、变量映射气泡、启停、试算、焦点与校验行为 SHALL 保持一致；变量映射与指标均不渲染 table。回归见 `e2e/plan-metric-bubbles.spec.ts`，覆盖中英文 `1280x720`、`1440x900`、`1920x1080`。
+
 ### 保存状态与表格回归
 
 个案结果复用 ResourceTable，仅含表格、筛选/分页与状态。检查显示序号不冒充外部名称、内部ID隐藏、空音频列隐藏、0/false与长输出保持准确；窄屏仅表格内部横向滚动。点击或键盘激活行才加载独立 Sheet 用例详情，检查四段完整证据、加载和错误、换用例无旧数据；关闭或 Escape 不关闭运行侧栏，焦点返回入口且筛选/分页/滚动保留。回归见 `case-results.spec.ts` 和 `workspace.spec.ts` 分类证据场景。
 
 已有模板无实际修改时“保存新版本”必须禁用；编辑后启用，恢复原配置后重新禁用。回归需覆盖 JSON 语义相等、桌面与窄屏。
 
-资源目录、可编辑字段列表、结果、评审和数据集预览表统一检查表头、单元格、复选框、拖动手柄与操作按钮的居中对齐，以及窄屏滚动和输入焦点。
+资源目录、结果、评审和数据集预览等记录集合统一检查表头、单元格、复选框、拖动手柄与操作按钮的居中对齐，以及窄屏滚动和输入焦点。配置气泡单独检查标题行对齐、正文表单间距、字段可访问名称、折叠草稿和无表格结构。
 
-- 模板指标弹窗：变量名称/说明列表底部加号、六点排序、删除、改名同步引用；公式最后，取消零写入。
+- 模板指标气泡：变量名称/说明气泡底部加号、六点排序、删除、改名同步引用；公式最后，取消零写入。
 - 计划：全部指标默认展开，变量只读且逐项选择实际字段；无公式/异常处理编辑器，缺少映射阻止保存，禁用可略过，切模板清空旧绑定。
 - v1/v2 旧计划不改写，模板编辑仅创建 v3 新修订；模板及计划试算、保存后的快照与执行结果分别验收。
 
-### 表格始终展开的回归
+### 记录表格常显与配置气泡独立折叠的回归
 
-所有目录、编辑列表及嵌套行不得折叠为单行。`design-rules.spec.ts` 在六类编辑器各阶段检查表格不属于 Accordion 内容、无字段折叠开关；`editable-lists.spec.ts` 检查嵌套拖动、键盘、新增与草稿，`disclosure.spec.ts` 保留非表格折叠并检查表格常显。中英1440/960/620/375/320px及 reduced motion，实际浏览器检查方案参数和指标配置。历史方法/指标折叠记录仅代表当时行为，当前规则以[表格常显验收](../../acceptance/evidence/always-expanded-tables-2026-10-22.md)为准。
+目录、结果、证据、评审等记录集合表格及其嵌套行不得折叠为单行；配置参数、指标、变量映射、对象字段和数组项必须各自位于可独立折叠的气泡中。`configuration-surface-tables.spec.ts` 在 `26` 条路由、全部编辑步骤与展开区域中检查配置区无 table、表头、搜索、筛选、排序、分页、列结构或表格外框，并检查页面级无 `table table`；`design-rules.spec.ts` 检查记录表格仍常显，`editable-lists.spec.ts` 检查气泡拖动、键盘、新增与草稿。中英 `1280x720`、`1440x900`、`1920x1080` 及 reduced motion 均须覆盖。历史方法/指标折叠记录仅代表当时行为。
+
+### SlTable 原生搜索与本地组件库刷新
+
+表格搜索、筛选、排序和分页由最新 `@shenlan/ui` `SlTable` 自己持有。折叠态使用原生 `search-field-trigger`，展开态由 `SlSearchField` 生成输入区，提交和清除分别使用 `search-field-submit` 与 `search-field-clear`。页面级主题不得恢复退役的 `table-search-form` 外壳，也不得为原生搜索另加宽高、边框、背景、阴影、过渡或焦点框。回归见 `e2e/sltable-control-surfaces.spec.ts` 和 `src/components/resource-table.test.tsx`。
+
+路由编辑页在保留的 `621px` 至 `860px` 紧凑宽度中保留至少 `24px` 横向内边距，并让工具栏、`配置 / 关联资源` 编辑方式页签和底部操作区保持可达。操作区使用不透明表面且层级高于原生 Select 内部内容；与其相交的字段不得透出或接收穿透点击，用户滚动后仍可完整操作该字段。`712x550` 回归同时检查几何、命中测试、方向键切换和页面级横向溢出。
+
+路由资源编辑页的页头 SHALL 从保留的 `574px` 兼容宽度到桌面宽度保持标题与动作组同一水平行。标题区域可以压缩，删除等动作按钮 SHALL 保持固有宽度，图标与“删除 / Delete”标签 SHALL 单行显示，不得换成上下两行；全局窄屏页头的纵向规则不得作用于 `.routed-resource-editor > .page-header`。回归见 `e2e/routed-editor-header-actions.spec.ts`，覆盖中英文 `574x900`、`621x900`、`860x900`、`1280x900`、`1440x900` 与 `1920x900`，并检查无页面级横向溢出。
+
+本项目通过 `file:` 依赖消费本地 `@shenlan/ui`。同名版本号不能证明源码或 `dist` 已更新：先从目标源码提交构建组件库，再以 `pnpm install --force` 刷新 Web 消费者，并比较 `styles.css`、`components/Data/Table.js`、`components/Forms/SearchField.js`、`components/Workflow/FilterBar.js` 的源包与安装包哈希。Playwright 开发服务器使用 Vite `--force`，避免旧依赖预构建缓存继续提供退役的表格动作。
+
+最新原生过滤组合使用 `filter-add`、`filter-reset` 与 `filter-apply`；表格不再恢复旧的 `table-filter-apply` / `table-filter-clear` 自有动作。页面级主题只保留共享 token、输入模态、记录表业务列宽、记录行内容和局部滚动，组件库负责表头、行、单元格、排序、筛选、搜索和分页表面；配置气泡不参与表格列布局。
+
+一级目录的 `TableCatalog` 与根 `ResourceTable` 必须保持相同左右边界和宽度。目录外层背景透明、无边框和无阴影；原生 `SlTable` 根节点保留组件自己的 `1px` 边框、约 `10px` 圆角、阴影和 `overflow: hidden`。回归见 `e2e/table-catalog-layout.spec.ts`，覆盖八个目录、`1280x720`、`1440x900`、`1920x1080` 以及英文 1440 宽度。
+
+表头完整性由 `e2e/table-catalog-layout.spec.ts` 只对目录、结果、证据、评审等记录集合检查：表头均为非空文本、表头数量与首行单元格数量一致、每行列数相等。可编辑字段列表、输出映射、参数、指标和变量映射不是表格，不渲染表头或列结构；其表单字段由配置气泡回归检查。记录表证据记录在 `acceptance/evidence/assets/sync-latest-sltable-native-search/table-header-audit/`。
+
+实际渲染的每张记录集合 `SlTable` 标题只由原生 caption 负责：`ResourceTable` 用显式 `title` 生成工具栏可见标题与原生表格 caption；`title={null}` 只隐藏工具栏可见标题，原生 caption 仍供辅助技术读取。该规则适用于目录、结果、证据和评审记录表，不适用于配置气泡。方案模板参数、评测模板指标、变量映射、输出映射、对象字段、数组项和字符串列表均使用普通表单气泡，不拥有 caption、表头或表格外框。回归见 `src/components/resource-table.test.tsx`、`e2e/table-catalog-layout.spec.ts`、`e2e/template-variable-bindings.spec.ts`、`e2e/template-parameter-bubbles.spec.ts` 与 `e2e/evaluation-template-metric-bubbles.spec.ts`。
+
+模板参数定义区域使用可折叠气泡而非表格：每个参数对应一个独立 ContentDisclosure 气泡，默认展开，可单独收起/恢复，并在折叠期间保留值、校验状态和嵌套区域状态；标题行提供拖动排序、内联改名、展开按钮和删除，正文提供类型、说明、必填/高级/默认值标记、默认值和更多约束。参数内部的 object/string-list 默认值编辑器使用同一递归字段气泡表单，不得渲染 SlTable、表头、表格搜索、筛选、排序、分页、列结构或表格外框。评测模板指标配置采用同一气泡规则，每个指标气泡承载名称、范围、版本、方向、单位、聚合、说明、公式、变量、执行器和高级字段；变量映射与执行器集合也使用普通表单气泡。配置区不渲染 table，SlTable 仅用于目录、结果、评审和证据等记录集合。
+
+Task 创建与编辑页的“数据契约”使用四个纵向契约气泡：输入契约和输出契约默认展开，参考输出结构和资源附件结构默认收起。每个声明字段都是一个独立的可折叠普通表单气泡，标题行保留拖动、改名、展开和删除，正文提供数据类型、必填、标题、单位、说明、枚举和高级约束；对象、数组和字符串列表递归使用字段气泡。配置区在任意深度都不得出现 `table`、表头、表格搜索、筛选、排序、分页、列结构、表格外框或 `table table`，编辑单个字段时还必须保留未知 Schema 扩展和其他契约。回归见 `src/configurationEditor.test.tsx`、`e2e/task-contract-form.spec.ts` 与 `e2e/task-contract-form-real.spec.ts`，证据记录在 `acceptance/evidence/assets/sync-latest-sltable-native-search/task-contract-form/` 和 `task-contract-form-real/`；聚焦 Chromium 命令为 `D:\Devtools\pnpm\pnpm.cmd --dir apps/web exec playwright test e2e/task-contract-form.spec.ts e2e/task-contract-form-real.spec.ts --project=chromium --workers=1`。
+
+表单字段的行内对齐由共享字段槽位和统一控件高度保证，不由页面逐项微调。同排字段按标签垂直重叠分组，标签顶部、控件顶部和普通单行控件高度的几何偏差都不得超过 `1px`；`SlDatePicker` 外框复用 `--sl-density-control-height`，不得比其他单行控件高。回归遍历 `26` 条路由、所有编辑步骤和可见折叠区域，覆盖中英文与 `1280x720`、`1440x900`、`1920x1080`，证据记录在 `acceptance/evidence/assets/sync-latest-sltable-native-search/form-row-alignment/`。
+
+`SlFilterBar` 的弹层、条件行、字段与操作符选择器、值输入、删除动作和底部按钮全部由组件库原生组合。项目级 `input`、`textarea`、`select`、`button`、role-button 与 aria-disabled 皮肤必须排除整个资源表格与表格筛选子树，包括自身没有 `data-slot` 的原生后代；不得向筛选子树追加尺寸、边框、背景、圆角、阴影、disabled 材质或第二套控件。回归同时检查禁用值输入保持透明无边框、正常编辑态无灰底或虚线框，以及字段、操作符、值、添加、重置和应用动作均来自原生槽位。
+
+性能回归使用生产构建 preview 和 `e2e/native-search-performance.spec.ts`，在 1280x720、1440x900 与 1920x1080 各执行三次真实鼠标打开搜索。每次采样要求原生输入立即聚焦、主转换无超过 `50ms` 的长任务，且 CLS 不超过 `0.1`；结果写入 `acceptance/evidence/assets/sync-latest-sltable-native-search/`。未提供 `PLAYWRIGHT_BASE_URL` 时该测试跳过，Vite 开发服务器数据不能替代生产性能结论。
 
 
 ### 数据集目录重做回归（待审核）
 
-第 06 项首版已否决并精确回退，当前为重做候选。检查目录区域标题可见且大于正文、右侧搜索宽度按用途分配、表头不小于正文，长名称完整换行；表格及单元格仍居中、不增加折叠或行分隔线。搜索、表格、重试与清除操作复用 `@shenlan/ui` 共享适配，统一问号保持图标 14px、目标 24px、标签间距 2px。
+第 06 项首版已否决并精确回退，当前为重做候选。检查目录区域标题可见且大于正文、右侧搜索宽度按用途分配、表头不小于正文，长名称完整换行；表格及单元格仍居中、不增加折叠或行分隔线。搜索、表格、重试与清除操作复用 `@shenlan/ui` 共享适配；表头不显示问号，主字段行内帮助仍保持图标 14px、目标 24px 和标签间距 2px。
 
-运行 dataset-catalog.spec.ts：双语 × 1280/1440/1920、搜索名称/说明与无匹配、键盘进入搜索和表头问号、Escape、版本全分页数字最大值、不累加、加载/单行失败/重试中禁用及恢复、无版本与真实零、筛选选中/导出、晚到响应身份、mock 新建/保存/导入失效刷新。结合真实只读 API 截图与 CDP 实际字体核验，不用 computed family 代替真实字体。保留原编辑器与资源状态回归；写入场景完全 mock，不运行真实评测。动态记录和未验证范围见[本项验收](../../acceptance/evidence/dataset-catalog-review-2026-10-23.md)。
+运行 dataset-catalog.spec.ts：双语 × 1280/1440/1920、搜索名称/说明与无匹配、键盘进入搜索、表头无帮助触发器、共享上下文帮助回归、版本全分页数字最大值、不累加、加载/单行失败/重试中禁用及恢复、无版本与真实零、筛选选中/导出、晚到响应身份、mock 新建/保存/导入失效刷新。结合真实只读 API 截图与 CDP 实际字体核验，不用 computed family 代替真实字体。保留原编辑器与资源状态回归；写入场景完全 mock，不运行真实评测。动态记录和未验证范围见[本项验收](../../acceptance/evidence/dataset-catalog-review-2026-10-23.md)。
+

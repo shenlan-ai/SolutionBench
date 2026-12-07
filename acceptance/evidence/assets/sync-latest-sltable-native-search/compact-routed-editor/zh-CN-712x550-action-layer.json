@@ -1,0 +1,141 @@
+{
+  "initial": {
+    "route": "/tasks/text-classification-formulas",
+    "viewport": {
+      "width": 712,
+      "height": 550
+    },
+    "scrollY": 0,
+    "actions": {
+      "rect": {
+        "x": 28.46875,
+        "y": 479,
+        "width": 655.0625,
+        "height": 71,
+        "top": 479,
+        "right": 683.53125,
+        "bottom": 550,
+        "left": 28.46875
+      },
+      "position": "sticky",
+      "zIndex": "12",
+      "background": "rgb(255, 255, 255)",
+      "isolation": "isolate"
+    },
+    "taskKindField": {
+      "x": 28.46875,
+      "y": 479.609375,
+      "width": 384,
+      "height": 61.546875,
+      "top": 479.609375,
+      "right": 412.46875,
+      "bottom": 541.15625,
+      "left": 28.46875
+    },
+    "taskKindTrigger": {
+      "x": 35.46875,
+      "y": 506.15625,
+      "width": 368,
+      "height": 34,
+      "top": 506.15625,
+      "right": 403.46875,
+      "bottom": 540.15625,
+      "left": 35.46875
+    },
+    "overlapHeight": 34,
+    "hitTargets": [
+      {
+        "x": 159.48125000000002,
+        "y": 523.15625,
+        "tag": "DIV",
+        "slot": null,
+        "insideActions": true
+      },
+      {
+        "x": 257.740625,
+        "y": 523.15625,
+        "tag": "DIV",
+        "slot": null,
+        "insideActions": true
+      },
+      {
+        "x": 356,
+        "y": 523.15625,
+        "tag": "DIV",
+        "slot": null,
+        "insideActions": true
+      }
+    ],
+    "tabs": {
+      "x": 28.46875,
+      "y": 186.3125,
+      "width": 655.0625,
+      "height": 57.75,
+      "top": 186.3125,
+      "right": 683.53125,
+      "bottom": 244.0625,
+      "left": 28.46875
+    },
+    "workspacePadding": [
+      "28.48px",
+      "28.48px"
+    ],
+    "pageOverflow": 0
+  },
+  "blockedState": {
+    "taskKindFocused": false,
+    "listboxCount": 0
+  },
+  "keyboardTabs": {
+    "rightState": {
+      "focused": true,
+      "selected": "true"
+    },
+    "leftState": {
+      "focused": true,
+      "selected": "true"
+    }
+  },
+  "scrolled": {
+    "scrollY": 300,
+    "toolbar": {
+      "x": 0,
+      "y": 0,
+      "width": 712,
+      "height": 58,
+      "top": 0,
+      "right": 712,
+      "bottom": 58,
+      "left": 0
+    },
+    "breadcrumb": {
+      "x": 72,
+      "y": 19.09375,
+      "width": 481.953125,
+      "height": 18.796875,
+      "top": 19.09375,
+      "right": 553.953125,
+      "bottom": 37.890625,
+      "left": 72
+    },
+    "tabs": {
+      "x": 28.46875,
+      "y": 58,
+      "width": 655.0625,
+      "height": 57.75,
+      "top": 58,
+      "right": 683.53125,
+      "bottom": 115.75,
+      "left": 28.46875
+    },
+    "tabsPosition": "sticky",
+    "workspacePadding": [
+      "28.48px",
+      "28.48px"
+    ],
+    "pageOverflow": 0,
+    "selectedTabs": [
+      "配置"
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "language": "zh-CN",
+  "url": "http://127.0.0.1:5173/solutions/solution_7cb7a124-ef17-476a-9397-844821b0a94f",
+  "tables": [
+    {
+      "caption": "完整输出映射",
+      "headers": [
+        {
+          "text": "任务输出字段",
+          "checkbox": "",
+          "column": "field"
+        },
+        {
+          "text": "响应路径或表达式",
+          "checkbox": "",
+          "column": "value"
+        },
+        {
+          "text": "字段缺失时省略",
+          "checkbox": "",
+          "column": "flag"
+        },
+        {
+          "text": "操作",
+          "checkbox": "",
+          "column": "action"
+        }
+      ],
+      "rowCellCounts": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    }
+  ]
+}

@@ -7,22 +7,26 @@ import {
 } from "@tanstack/react-router";
 
 import { AppShell } from "./AppShell";
-import { DatasetsPage } from "./pages/DatasetsPage";
+import { DatasetCreatePage, DatasetsPage } from "./pages/DatasetsPage";
 import {
+  EvaluationTemplateCreatePage,
   EvaluationTemplateDetailPage,
+  EvaluationTemplateImportPage,
   EvaluationTemplatesPage
 } from "./pages/EvaluationTemplatesPage";
 import { OverviewPage } from "./pages/OverviewPage";
-import { PlanDetailPage, PlansPage } from "./pages/PlansPage";
+import { PlanCreatePage, PlanDetailPage, PlansPage } from "./pages/PlansPage";
 import { RunsPage } from "./pages/RunsPage";
-import { SchedulesPage } from "./pages/SchedulesPage";
+import { ScheduleCreatePage, SchedulesPage } from "./pages/SchedulesPage";
 import {
   SolutionTemplateDetailPage,
+  SolutionTemplateCreatePage,
+  SolutionTemplateImportPage,
   SolutionTemplatesPage
 } from "./pages/SolutionTemplatesPage";
-import { SolutionDetailPage, SolutionsPage } from "./pages/SolutionsPage";
+import { SolutionCreatePage, SolutionDetailPage, SolutionsPage } from "./pages/SolutionsPage";
 import { TaskDetailPage } from "./pages/TaskDetailPage";
-import { TasksPage } from "./pages/TasksPage";
+import { TaskCreatePage, TasksPage } from "./pages/TasksPage";
 
 function buildRouteTree() {
   const rootRoute = createRootRoute({
@@ -46,6 +50,11 @@ function buildRouteTree() {
     path: "/tasks",
     component: TasksPage
   });
+  const taskCreateRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/tasks/new",
+    component: TaskCreatePage
+  });
   const taskDetailRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: "/tasks/$taskId",
@@ -55,6 +64,16 @@ function buildRouteTree() {
     getParentRoute: () => rootRoute,
     path: "/solution-templates",
     component: SolutionTemplatesPage
+  });
+  const solutionTemplateCreateRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/solution-templates/new",
+    component: SolutionTemplateCreatePage
+  });
+  const solutionTemplateImportRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/solution-templates/import",
+    component: SolutionTemplateImportPage
   });
   const solutionTemplateDetailRoute = createRoute({
     getParentRoute: () => rootRoute,
@@ -66,6 +85,16 @@ function buildRouteTree() {
     path: "/evaluation-templates",
     component: EvaluationTemplatesPage
   });
+  const evaluationTemplateCreateRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/evaluation-templates/new",
+    component: EvaluationTemplateCreatePage
+  });
+  const evaluationTemplateImportRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/evaluation-templates/import",
+    component: EvaluationTemplateImportPage
+  });
   const evaluationTemplateDetailRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: "/evaluation-templates/$templateId",
@@ -75,6 +104,11 @@ function buildRouteTree() {
     getParentRoute: () => rootRoute,
     path: "/datasets",
     component: DatasetsPage
+  });
+  const datasetCreateRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/datasets/new",
+    component: DatasetCreatePage
   });
   const datasetDetailRoute = createRoute({
     getParentRoute: () => rootRoute,
@@ -86,6 +120,11 @@ function buildRouteTree() {
     path: "/solutions",
     component: SolutionsPage
   });
+  const solutionCreateRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/solutions/new",
+    component: SolutionCreatePage
+  });
   const solutionDetailRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: "/solutions/$solutionId",
@@ -95,6 +134,11 @@ function buildRouteTree() {
     getParentRoute: () => rootRoute,
     path: "/plans",
     component: PlansPage
+  });
+  const planCreateRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/plans/new",
+    component: PlanCreatePage
   });
   const planDetailRoute = createRoute({
     getParentRoute: () => rootRoute,
@@ -116,6 +160,11 @@ function buildRouteTree() {
     path: "/schedules",
     component: SchedulesPage
   });
+  const scheduleCreateRoute = createRoute({
+    getParentRoute: () => rootRoute,
+    path: "/schedules/new",
+    component: ScheduleCreatePage
+  });
   const scheduleDetailRoute = createRoute({
     getParentRoute: () => rootRoute,
     path: "/schedules/$scheduleId",
@@ -126,20 +175,29 @@ function buildRouteTree() {
     indexRoute,
     overviewRoute,
     tasksRoute,
+    taskCreateRoute,
     taskDetailRoute,
     solutionTemplatesRoute,
+    solutionTemplateCreateRoute,
+    solutionTemplateImportRoute,
     solutionTemplateDetailRoute,
     evaluationTemplatesRoute,
+    evaluationTemplateCreateRoute,
+    evaluationTemplateImportRoute,
     evaluationTemplateDetailRoute,
     datasetsRoute,
+    datasetCreateRoute,
     datasetDetailRoute,
     solutionsRoute,
+    solutionCreateRoute,
     solutionDetailRoute,
     plansRoute,
+    planCreateRoute,
     planDetailRoute,
     runsRoute,
     runDetailRoute,
     schedulesRoute,
+    scheduleCreateRoute,
     scheduleDetailRoute
   ]);
 }

@@ -15,21 +15,14 @@ import { EditorSection, EditorForm, EditorStepActions, EditorFinalAction } from 
 import { SolutionInstanceNameField } from "../components/solution-instance-name";
 import { solutionTemplateParameters, validateInstanceName } from "../solutionInstanceName";
 import { useResourceEditing } from "../useResourceEditing";
-import { LibrarySelect } from "../components/library-controls";
+import { LibraryComboBox } from "../components/library-controls";
 import { ResourceTable } from "../components/resource-table";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle
-} from "../components/shenlan-controls";
 import { t, useI18n } from "../i18n";
 import { localizedTemplateValue } from "../labels";
 import type { Solution, SolutionTemplate, Task, TemplateParameter } from "../types";
 import {
   Button,
   EmptyState,
-  Field,
   formatDate,
   formatError,
   InlineError,
@@ -42,7 +35,7 @@ import {
   PageHeader,
   ParameterFields,
   SelectionActionBar,
-  WorkbenchSection,
+  TableCatalog,
   missingRequiredParameters
 } from "../workbench";
 import { useWorkspaceData } from "../WorkspaceContext";
@@ -56,7 +49,6 @@ export function SolutionsPage({ selectedId }: { selectedId?: string }) {
     queryKey: ["solution-templates"],
     queryFn: () => api.solutionTemplates()
   });
-  const [createOpen, setCreateOpen] = useState(false);
   const editor = useResourceEditing(selectedId);
   const [selectedKeys, setSelectedKeys] = useState<Set<string>>(new Set());
   const routedSolution = useResourceDetail("solution", selectedId, solutions, api.solution);
@@ -76,6 +68,41 @@ export function SolutionsPage({ selectedId }: { selectedId?: string }) {
     });
   };
 
+  if (selectedId) {
+    if (!activeSolution) {
+      return <div className="page-stack">
+        <PageHeader title={t("编辑方案")} />
+        <ResourceDetailState state={routedSolution} onClose={closeSolution} />
+      </div>;
+    }
+    return <ResourceEditorWorkspace
+      key={activeSolution.id}
+      title={t("编辑方案")}
+      name={activeSolution.name}
+      version={activeSolution.version}
+      saving={editor.saving}
+      actions={<DeleteResourceAction resource={{ kind: "solutions", id: activeSolution.id }} name={activeSolution.name} onDeleted={closeSolution} />}
+      contextLabel={t("固化快照")}
+      context={<SolutionDetailPanel solution={activeSolution} templates={templates.data?.items ?? []} />}
+    >
+      {templates.isLoading || tasksLoading
+        ? <LoadingState text={t("正在加载模板")} />
+        : <SolutionEditor
+          key={activeSolution.id}
+          solution={activeSolution}
+          templates={templates.data?.items ?? []}
+          tasks={tasks}
+          onSaving={editor.setSaving}
+          onCancel={closeSolution}
+          onSaved={solution => {
+            if (editor.current.current !== selectedId) return;
+            invalidateSolutions();
+            void navigate({ to: "/solutions/$solutionId", params: { solutionId: solution.id } });
+          }}
+        />}
+    </ResourceEditorWorkspace>;
+  }
+
   return (
     <div className="page-stack">
       <PageHeader
@@ -89,14 +116,14 @@ export function SolutionsPage({ selectedId }: { selectedId?: string }) {
           </HeaderCount>
         }
         actions={
-          <Button variant="primary" onClick={() => setCreateOpen(true)}>
+          <Button variant="primary" onClick={() => void navigate({ to: "/solutions/new" })}>
             <Plus size={15} />
             {t("创建 Solution")}
           </Button>
         }
       />
 
-      <WorkbenchSection title={t("实例目录")}>
+      <TableCatalog label={t("实例目录")}>
         <SelectionActionBar visible={selectedSolutions.length > 0}>
             <span>{t("已选择 {count} 项", { count: selectedSolutions.length })}</span>
             <div className="selection-bar-actions">
@@ -117,13 +144,13 @@ export function SolutionsPage({ selectedId }: { selectedId?: string }) {
         ) : solutions.length === 0 ? (
           <EmptyState text={t("还没有 Solution")} compact />
         ) : (
-          <div className="resource-table-shell">
-            <ResourceTable
+          <ResourceTable
               items={solutions}
               rowKey={(solution) => solution.id}
               onOpen={openSolution}
               selectedKeys={selectedKeys}
               onSelectedKeysChange={setSelectedKeys}
+              title={t("实例目录")}
               selectAllLabel={t("选择全部 Solution")}
               selectRowLabel={(solution) =>
                 t("选择 Solution {name}", { name: solution.name })
@@ -183,53 +210,42 @@ export function SolutionsPage({ selectedId }: { selectedId?: string }) {
                 {
                   id: "created",
                   header: t("固化时间"),
-                  align: "right",
                   sortValue: solution => solution.created_at,
                   cell: (solution) => formatDate(solution.created_at)
                 }
               ]}
-            />
-          </div>
-        )}
-      </WorkbenchSection>
-
-      <Sheet
-        open={Boolean(selectedId)}
-        onOpenChange={(open) => {
-          if (!open) closeSolution();
-        }}
-      >
-        <SheetContent side="right" className="workbench-sheet solution-detail-drawer" closeDisabled={editor.saving}>
-          <SheetHeader><SheetTitle>{activeSolution ? t("编辑方案") : t("资源详情")}</SheetTitle></SheetHeader>
-          {activeSolution ? <>
-            <ResourceEditorWorkspace key={activeSolution.id} name={activeSolution.name} version={activeSolution.version} saving={editor.saving}
-              actions={<DeleteResourceAction resource={{ kind: "solutions", id: activeSolution.id }} name={activeSolution.name} onDeleted={closeSolution} />}
-              contextLabel={t("固化快照")} context={<SolutionDetailPanel solution={activeSolution} templates={templates.data?.items ?? []} />}>
-              {templates.isLoading || tasksLoading ? <LoadingState text={t("正在加载模板")} /> : <SolutionEditor key={activeSolution.id} solution={activeSolution} templates={templates.data?.items ?? []} tasks={tasks} onSaving={editor.setSaving} onCancel={closeSolution} onSaved={solution => {
-                if (editor.current.current !== selectedId) return;
-                invalidateSolutions();
-                void navigate({ to: "/solutions/$solutionId", params: { solutionId: solution.id } });
-              }} />}
-            </ResourceEditorWorkspace>
-          </> : <ResourceDetailState state={routedSolution} onClose={closeSolution} />}
-        </SheetContent>
-      </Sheet>
-
-      <Sheet open={createOpen} onOpenChange={setCreateOpen}>
-        <SheetContent side="right" className="workbench-sheet">
-          <SheetHeader>
-            <SheetTitle>{t("创建 Solution")}</SheetTitle>
-          </SheetHeader>
-          <CreateSolutionForm
-            templates={templates.data?.items ?? []}
-            tasks={tasks}
-            onClose={() => setCreateOpen(false)}
-            onChanged={invalidateSolutions}
           />
-        </SheetContent>
-      </Sheet>
+        )}
+      </TableCatalog>
     </div>
   );
+}
+
+export function SolutionCreatePage() {
+  useI18n();
+  const { tasks, invalidateSolutions } = useWorkspaceData();
+  const navigate = useNavigate();
+  const templates = useQuery({
+    queryKey: ["solution-templates"],
+    queryFn: () => api.solutionTemplates()
+  });
+  const [saving, setSaving] = useState(false);
+  return <ResourceEditorWorkspace
+    title={t("创建 Solution")}
+    name={t("Solution")}
+    help={t("由方案模板填入参数后生成并固化。")}
+    saving={saving}
+  >
+    {templates.isLoading
+      ? <LoadingState text={t("正在加载模板")} />
+      : <CreateSolutionForm
+        templates={templates.data?.items ?? []}
+        tasks={tasks}
+        onPendingChange={setSaving}
+        onClose={() => void navigate({ to: "/solutions" })}
+        onChanged={invalidateSolutions}
+      />}
+  </ResourceEditorWorkspace>;
 }
 
 function SolutionDetailPanel({
@@ -390,11 +406,13 @@ export function SolutionDetailPage() {
 function CreateSolutionForm({
   templates,
   tasks,
+  onPendingChange,
   onClose,
   onChanged
 }: {
   templates: SolutionTemplate[];
   tasks: Task[];
+  onPendingChange: (pending: boolean) => void;
   onClose: () => void;
   onChanged: () => void;
 }) {
@@ -449,6 +467,8 @@ function CreateSolutionForm({
         template.version
       );
     },
+    onMutate: () => onPendingChange(true),
+    onSettled: () => onPendingChange(false),
     onSuccess: (solution) => {
       setError("");
       void queryClient.invalidateQueries({ queryKey: ["solutions"] });
@@ -474,41 +494,37 @@ function CreateSolutionForm({
             }
           }} />
           <div className="form-grid">
-            <Field label={t("SolutionTemplate")}>
-              <LibrarySelect
-                ariaLabel={t("SolutionTemplate")}
-                value={templateKey}
-                onChange={(nextKey) => {
-                  setTemplateKey(nextKey);
-                  const next = templates.find(
-                    (item) => `${item.id}@${item.version}` === nextKey
-                  );
-                  setParameters({ ...defaultParameters(next?.parameters ?? []), name: submittedParameters.name });
-                  setAdvanced("{}");
-                }}
-                options={templates.map((item) => ({
-                  value: `${item.id}@${item.version}`,
+            <LibraryComboBox
+              label={t("SolutionTemplate")}
+              value={templateKey}
+              onChange={(nextKey) => {
+                setTemplateKey(nextKey);
+                const next = templates.find(
+                  (item) => `${item.id}@${item.version}` === nextKey
+                );
+                setParameters({ ...defaultParameters(next?.parameters ?? []), name: submittedParameters.name });
+                setAdvanced("{}");
+              }}
+              options={templates.map((item) => ({
+                value: `${item.id}@${item.version}`,
+                label: `${item.name} · v${item.version}`,
+                textValue: item.name
+              }))}
+            />
+            <LibraryComboBox
+              label={t("Task")}
+              value={taskId}
+              onChange={setTaskID}
+              placeholder={t("请选择 Task")}
+              options={[
+                { value: "", label: t("请选择 Task") },
+                ...tasks.map((item) => ({
+                  value: item.id,
                   label: `${item.name} · v${item.version}`,
                   textValue: item.name
-                }))}
-              />
-            </Field>
-            <Field label={t("Task")}>
-              <LibrarySelect
-                ariaLabel={t("Task")}
-                value={taskId}
-                onChange={setTaskID}
-                placeholder={t("请选择 Task")}
-                options={[
-                  { value: "", label: t("请选择 Task") },
-                  ...tasks.map((item) => ({
-                    value: item.id,
-                    label: `${item.name} · v${item.version}`,
-                    textValue: item.name
-                  }))
-                ]}
-              />
-            </Field>
+                }))
+              ]}
+            />
           </div>
           </EditorSection>
           <EditorSection name="parameters" title={t("方案参数")}>

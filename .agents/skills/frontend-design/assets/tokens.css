@@ -119,9 +119,16 @@
   --shenlan-content-reading-max: 880px;
 
   --shenlan-motion-feedback: 120ms;
-  --shenlan-motion-overlay: 200ms;
+  --shenlan-motion-micro: 160ms;
+  --shenlan-motion-overlay: 240ms;
+  --shenlan-motion-page: 300ms;
   --shenlan-motion-layout: 240ms;
-  --shenlan-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --shenlan-motion-stagger: 32ms;
+  --shenlan-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --shenlan-ease-move: cubic-bezier(0.2, 0, 0, 1);
+  --shenlan-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  /* Backward-compatible alias for projects mapped to the previous preset. */
+  --shenlan-ease-standard: var(--shenlan-ease-move);
 
   --shenlan-z-sticky: 10;
   --shenlan-z-dropdown: 30;
@@ -141,6 +148,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --shenlan-motion-feedback: 0ms;
+    --shenlan-motion-micro: 0ms;
+    --shenlan-motion-overlay: 0ms;
+    --shenlan-motion-page: 0ms;
+    --shenlan-motion-layout: 0ms;
+    --shenlan-motion-stagger: 0ms;
+  }
+
   .shenlan-motion {
     animation: none;
     transition: none;
@@ -158,4 +174,35 @@
   .shenlan-motion-decoration {
     display: none;
   }
+}
+
+/*
+ * Runtime override. Keep this in sync with the media query when the app exposes
+ * an in-product reduced-motion preference or detects a system setting change.
+ */
+html[data-motion="reduced"] {
+  --shenlan-motion-feedback: 0ms;
+  --shenlan-motion-micro: 0ms;
+  --shenlan-motion-overlay: 0ms;
+  --shenlan-motion-page: 0ms;
+  --shenlan-motion-layout: 0ms;
+  --shenlan-motion-stagger: 0ms;
+}
+
+html[data-motion="reduced"] .shenlan-motion {
+  animation: none;
+  transition: none;
+  animation-delay: 0s;
+  transition-delay: 0s;
+}
+
+html[data-motion="reduced"] .shenlan-reveal {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+  filter: none;
+}
+
+html[data-motion="reduced"] .shenlan-motion-decoration {
+  display: none;
 }

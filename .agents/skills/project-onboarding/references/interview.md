@@ -43,11 +43,11 @@
 5. token、字号、整页文字与交互态颜色对、间距尺度、间距语义角色、圆角、边线和阴影的具体值。所有可见常规文字至少 `4.5:1`，placeholder、帮助、错误、caption、表头、元数据、disabled 和 readonly 不能豁免；`color.interactive_states` 必须为实际交互组件族定义 default、hover、focus、pressed、selected、disabled 和 pending 的前景与背景，并记录透明背景的实际 surface context；不能用一个前景 token 覆盖多套明暗背景。`geometry.spacing.roles` 缺失时，不能用一个笼统 `gap` 代替字段内部、字段、组和动作区间距；存在图标、前后缀、清除或展开指示时，还必须确认 `control_inline_inset`、`icon_to_text` 和复合控件内容槽。
 6. 每个端面的响应式转换。
 7. 文案、日期、金额、数量、状态词和本地化格式。
-8. motion profile 和允许的 signature 场景。
+8. motion profile（推荐 `fluent`）、intensity、surface coverage、实际 recipe 覆盖、打断、性能预算、runtime reduced motion 和允许的 signature 场景。
 
 每轮只问当前阻塞的 1 至 3 项。已有运行界面和源码能证明的值直接记为 `observed`；提供的预设只能标为候选或推荐，不能自动成为用户答案。
 
-完整合同写入 `openspec/context/frontend-design.contract.yaml`。合同至少包含 `status`、`version`、`preset`、带 `interactive_states` 的 color、typography、geometry、density、components、shell、surfaces、page_patterns、motion、copy、forbidden_patterns 和 exceptions。
+完整合同写入 `openspec/context/frontend-design.contract.yaml`。合同至少包含 `status`、`version`、`preset`、带 `interactive_states` 的 color、typography、geometry、density、components、shell、surfaces、page_patterns、完整 `motion`、copy、forbidden_patterns 和 exceptions。`motion` 必须包含 profile、intensity、coverage、grammar、duration/easing tokens、recipes、interruption、reduced_motion、performance、surface_overrides 和可选 signature moments。
 
 ## 问题模板
 

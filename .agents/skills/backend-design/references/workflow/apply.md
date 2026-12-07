@@ -5,13 +5,15 @@
 ## 开始前
 
 - 确认 Baseline ready。
-- 确认当前分支精确为 `feature/<change-id>` 或 `feature/hotfix-<change-id>`，分支名中的 change ID 与当前 active change 完全一致，且分支只有一个 active primary change；不满足时报告 `blocked`。
+- 确认当前分支是合法的 `feature/<workstream>` 或 `feature/hotfix-<workstream>`，当前 worktree 只选中一个 active primary change；分支已有其他归档 change 不构成阻塞。不满足时报告 `blocked`。
 - 确认 proposal、specs、design、verification-plan 和 tasks 足以实施。
 - 读取现有接口、数据模型、调用方、迁移和测试。
 - 检查工作区已有改动，不覆盖无关内容。
 - 确认数据库、外部服务、队列或部署依赖的测试环境。
 
 ## 实施顺序
+
+先确定最小的契约和数据改动，再按一个连贯垂直切片实现。复用现有验证、错误、事务、连接生命周期和测试模式，不预先建立未被本次规格使用的扩展点。
 
 1. 建立接口、数据类型和契约。
 2. 实现输入验证、身份、权限和边界检查。
@@ -42,7 +44,9 @@
 
 ## 自测
 
-使用项目已有命令。建议最小范围：
+使用项目已有命令，按“静态检查 -> 聚焦测试 -> 受影响集成 -> 高风险或广泛回归”的顺序执行。已通过且未被代码、依赖或环境影响覆盖的检查不重复运行。
+
+建议最小范围：
 
 - 格式化和静态检查。
 - 相关单元、集成和契约测试。
@@ -54,4 +58,4 @@
 
 自测通过不等于独立验收。tasks 中的最终验收项由新的 Subagent 执行。
 
-独立验收通过后，只能回到绑定的 feature 分支完成归档；归档后不得继续在该分支修改产品行为。普通 feature 的 `dev -> test -> main` 仅做代码晋级；hotfix 归档后通过 squash PR 进入 `main`，发布后从同一 hotfix 分支直接提 PR 同步 `test` 和 `dev`。
+独立验收通过后，只能在当前 feature 工作流分支归档，并创建一个且仅一个 delivery commit。该 commit 同时包含实现、归档、canonical specs、验证记录和唯一 `OpenSpec-Change:` trailer；不得为同一 change 再创建第二个交付 commit。一个分支可以继续用新的 change 和新的 delivery commit 处理后续工作。普通 `dev -> test -> main` 仅做代码晋级；hotfix 归档后通过 squash PR 进入 `main`，发布后从同一 hotfix 分支直接提 PR 同步 `test` 和 `dev`。

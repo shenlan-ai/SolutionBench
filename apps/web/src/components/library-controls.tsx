@@ -1,11 +1,12 @@
-import { HelpTooltip } from "./help-tooltip";
-import { SlIconButton, SlInput, SlSelect } from "@shenlan/ui";
-import { Search, Upload, X } from "lucide-react";
-import { useEffect, useRef, type ReactNode } from "react";
+import {
+  SlComboBox,
+  SlSelect,
+  type SlComboBoxProps
+} from "@shenlan/ui";
+import { useSlFieldContext } from "@shenlan/ui";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 
-import { t } from "@/i18n";
 import { cn } from "@/lib/utils";
-import { Button } from "../ui";
 
 export type LibrarySelectOption = {
   value: string;
@@ -36,144 +37,177 @@ export function LibrarySelect({
   describedBy?: string;
 }) {
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const openRef = useRef(false);
+  const openingGuard = useRef(false);
+  const openingGuardFrame = useRef<number | null>(null);
+  const scrollCloseGuard = useRef(false);
+  const scrollGuardFrame = useRef<number | null>(null);
+  const [open, setOpen] = useState(false);
+  const field = useSlFieldContext();
+  const resolvedDescribedBy =
+    describedBy || field?.descriptionId || field?.errorId || undefined;
+
+  const endOpeningGuard = useCallback(() => {
+    openingGuard.current = false;
+    scrollCloseGuard.current = false;
+    if (openingGuardFrame.current !== null) {
+      window.cancelAnimationFrame(openingGuardFrame.current);
+      openingGuardFrame.current = null;
+    }
+    if (scrollGuardFrame.current !== null) {
+      window.cancelAnimationFrame(scrollGuardFrame.current);
+      scrollGuardFrame.current = null;
+    }
+  }, []);
+
+  const beginOpeningGuard = useCallback(() => {
+    openingGuard.current = true;
+    if (openingGuardFrame.current !== null) {
+      window.cancelAnimationFrame(openingGuardFrame.current);
+    }
+    openingGuardFrame.current = window.requestAnimationFrame(() => {
+      openingGuardFrame.current = window.requestAnimationFrame(() => {
+        openingGuardFrame.current = null;
+        openingGuard.current = false;
+      });
+    });
+  }, []);
+
+  const extendScrollCloseGuard = useCallback(() => {
+    if (!openingGuard.current) return;
+    scrollCloseGuard.current = true;
+    if (scrollGuardFrame.current !== null) {
+      window.cancelAnimationFrame(scrollGuardFrame.current);
+    }
+    scrollGuardFrame.current = window.requestAnimationFrame(() => {
+      scrollGuardFrame.current = window.requestAnimationFrame(() => {
+        scrollGuardFrame.current = null;
+        scrollCloseGuard.current = false;
+      });
+    });
+  }, []);
 
   useEffect(() => {
     const trigger = triggerRef.current;
     if (!trigger) return;
 
     trigger.setAttribute("aria-label", ariaLabel);
-    if (describedBy) trigger.setAttribute("aria-describedby", describedBy);
+    if (resolvedDescribedBy) trigger.setAttribute("aria-describedby", resolvedDescribedBy);
     else trigger.removeAttribute("aria-describedby");
-  }, [ariaLabel, describedBy]);
+  }, [ariaLabel, resolvedDescribedBy]);
+
+  useEffect(() => {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+
+    const releaseOnCommand = (event: KeyboardEvent) => {
+      if (event.key === "Escape" || event.key === "Tab") endOpeningGuard();
+    };
+    const releaseOnOutsidePress = (event: PointerEvent) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      if (target.closest('[data-slot="select-popover"]')) return;
+      endOpeningGuard();
+      if (trigger.contains(target)) return;
+      if (!openRef.current) return;
+      openRef.current = false;
+      setOpen(false);
+    };
+    const closeOnTriggerPress = (event: PointerEvent) => {
+      if (!openRef.current) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      endOpeningGuard();
+      openRef.current = false;
+      setOpen(false);
+    };
+
+    trigger.addEventListener("pointerdown", closeOnTriggerPress, true);
+    window.addEventListener("scroll", extendScrollCloseGuard, true);
+    window.addEventListener("keydown", releaseOnCommand, true);
+    window.addEventListener("pointerdown", releaseOnOutsidePress, true);
+    return () => {
+      trigger.removeEventListener("pointerdown", closeOnTriggerPress, true);
+      window.removeEventListener("scroll", extendScrollCloseGuard, true);
+      window.removeEventListener("keydown", releaseOnCommand, true);
+      window.removeEventListener("pointerdown", releaseOnOutsidePress, true);
+      endOpeningGuard();
+    };
+  }, [endOpeningGuard, extendScrollCloseGuard]);
+
+  function handleOpenChange(nextOpen: boolean) {
+    if (!nextOpen) {
+      // React Aria closes a non-modal popover when focusing its first option
+      // scrolls an ancestor. Keep the pointer-open gesture stable through that
+      // layout scroll while allowing Escape, outside press and selection to close.
+      if (openingGuard.current || scrollCloseGuard.current) return;
+      openRef.current = false;
+      setOpen(false);
+      return;
+    }
+
+    if (!openRef.current) {
+      openRef.current = true;
+      beginOpeningGuard();
+    }
+    setOpen(true);
+  }
+
+  function handleValueChange(nextValue: string) {
+    endOpeningGuard();
+    openRef.current = false;
+    setOpen(false);
+    onChange(nextValue);
+  }
 
   return (
     <SlSelect
       ref={triggerRef}
       className={cn("library-select", className)}
-      disabled={disabled}
-      invalid={isInvalid}
+      disabled={disabled || Boolean(field?.disabled)}
+      invalid={isInvalid || Boolean(field?.invalid)}
       aria-label={ariaLabel}
-      aria-describedby={describedBy}
+      aria-describedby={resolvedDescribedBy}
       placeholder={placeholder}
       value={value}
       options={options}
-      onValueChange={onChange}
+      open={open}
+      onOpenChange={handleOpenChange}
+      onValueChange={handleValueChange}
     />
   );
 }
 
-export function LibrarySearchField({
+export function LibraryComboBox({
+  label,
+  options,
   value,
   onChange,
-  ariaLabel,
-  placeholder,
-  onSubmit,
-  className
-}: {
+  describedBy,
+  className,
+  ...props
+}: Omit<SlComboBoxProps, "label" | "options" | "value" | "onValueChange"> & {
+  label: string;
+  options: SlComboBoxProps["options"];
   value: string;
   onChange: (value: string) => void;
-  ariaLabel: string;
-  placeholder?: string;
-  onSubmit?: (value: string) => void;
-  className?: string;
+  describedBy?: string;
 }) {
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    inputRef.current?.setAttribute("aria-label", ariaLabel);
-  }, [ariaLabel]);
-
   return (
-    <SlInput
-      ref={inputRef}
-      label={ariaLabel}
-      className={cn("sl-compat-field", "library-search-field", className)}
+    <SlComboBox
+      {...props}
+      label={label}
+      options={options}
       value={value}
-      type="search"
-      placeholder={placeholder}
-      prefix={<Search size={15} aria-hidden="true" />}
-      suffix={
-        value ? (
-          <SlIconButton
-            label={t("清除搜索")}
-            size="sm"
-            className="library-search-clear"
-            onPress={() => onChange("")}
-          >
-            <X size={14} aria-hidden="true" />
-          </SlIconButton>
-        ) : null
-      }
       onValueChange={onChange}
-      onKeyDown={event => {
-        if (event.key === "Enter") {
-          event.preventDefault();
-          onSubmit?.(value);
-        }
-      }}
+      className={cn("library-combobox", className)}
+      {...(describedBy ? { "aria-describedby": describedBy } : {})}
     />
   );
 }
 
-export function FilePicker({
-  ariaLabel,
-  label,
-  hint,
-  accept,
-  multiple = false,
-  selectedNames = [],
-  showValue = true,
-  onFilesChange
-}: {
-  ariaLabel: string;
-  label?: string;
-  hint?: string;
-  accept?: string;
-  multiple?: boolean;
-  selectedNames?: string[];
-  showValue?: boolean;
-  onFilesChange: (files: File[]) => void;
-}) {
-  const inputRef = useRef<HTMLInputElement>(null);
 
-  return (
-    <div className="file-picker-field">
-      {label ? <div className="help-heading"><span className="file-picker-label">{label}</span>{hint ? <HelpTooltip label={label}>{hint}</HelpTooltip> : null}</div> : null}
-      <input
-        ref={inputRef}
-        className="file-picker-input"
-        type="file"
-        accept={accept}
-        multiple={multiple}
-        aria-label={ariaLabel}
-        onChange={(event) => {
-          onFilesChange(Array.from(event.target.files ?? []));
-          event.target.value = "";
-        }}
-      />
-      <div className="file-picker">
-        <Button
-          type="button"
-          variant="quiet"
-          onClick={() => inputRef.current?.click()}
-        >
-          <Upload size={15} />
-          {t("选择文件")}
-        </Button>
-        {!label && hint ? <HelpTooltip label={ariaLabel}>{hint}</HelpTooltip> : null}
-        {showValue ? (
-          <span
-            className={cn(
-              "file-picker-value",
-              selectedNames.length === 0 && "file-picker-placeholder"
-            )}
-          >
-            {selectedNames.length > 0
-              ? selectedNames.join(", ")
-              : t("未选择文件")}
-          </span>
-        ) : null}
-      </div>
-    </div>
-  );
-}
+
+
+
+
