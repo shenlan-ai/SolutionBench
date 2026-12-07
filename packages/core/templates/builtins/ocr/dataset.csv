@@ -1,4 +1,0 @@
-case_id,image_url,language,text
-ocr-1,https://example.invalid/receipt-1.png,zh,金额 128.00 元
-ocr-2,https://example.invalid/invoice-2.png,en,Invoice Total 42.00
-

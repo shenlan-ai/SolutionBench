@@ -1,7 +1,0 @@
-services:
-  api:
-    environment:
-      SOLUTIONBENCH_DEPLOYMENT_PROFILE: local-cpu
-  worker:
-    environment:
-      SOLUTIONBENCH_DEPLOYMENT_PROFILE: local-cpu

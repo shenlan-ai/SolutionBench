@@ -1,5 +1,0 @@
-{
-  "command": "go run ./packages/dev/cmd/solutionbench-dev verify",
-  "exit_code": 0,
-  "completed_at": "2026-10-14T08:33:17.0341389Z"
-}

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Backend Design"
-  short_description: "按领域拆分后端 OpenSpec、架构、连接生命周期、实现和验收交接"
-  default_prompt: "使用 $backend-design，先读取 AGENTS 和当前 change，只加载适用的后端领域参考，完成 OpenSpec 设计、连接与失败路径约束、已授权实现和独立验收交接。"

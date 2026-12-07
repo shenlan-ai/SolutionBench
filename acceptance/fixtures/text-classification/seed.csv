@@ -1,8 +1,0 @@
-case_id,text,label,channel
-seed-1,This product is excellent,positive,web
-seed-2,The result is great,positive,mobile
-seed-3,I love the workflow,positive,web
-seed-4,The response is bad,negative,mobile
-seed-5,The experience is terrible,negative,web
-seed-6,The output is awful,negative,mobile
-

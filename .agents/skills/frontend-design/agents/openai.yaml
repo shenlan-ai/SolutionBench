@@ -1,4 +1,0 @@
-interface:
-  display_name: "frontend-design"
-  short_description: "按设计合同与组件配方确定性设计 SaaS，并保证全页面文字及交互态前景背景可读"
-  default_prompt: "使用 $frontend-design，先读取 AGENTS.md、项目设计合同和全部前端端面，选择页面原型并冻结全页面文字与交互态色对，再完成 OpenSpec 设计、实现与风险确认，并交接独立前端验收。"
