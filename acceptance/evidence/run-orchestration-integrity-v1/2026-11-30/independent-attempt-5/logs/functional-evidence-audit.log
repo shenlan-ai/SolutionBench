@@ -1,0 +1,60 @@
+Independent Acceptance Attempt 5 - FUN-01..FUN-07 evidence audit
+Generated: 2026-12-01T00:13:00+08:00
+Revision: c16b9e7588d6918e2ed2b24de68567e8cf201923 plus dirty worktree
+Change: run-orchestration-integrity-v1
+
+FUN-01 OutputSchema integrity: PASS
+- Current Attempt 4 focused worker log PASS: TestExecuteCaseValidatesRawOutputWithoutMapping and TestExecuteCaseRejectsMappedOutputViolatingTaskSchema.
+- The current revision behavior is therefore covered by the latest focused tests; Attempt 5 did not rerun this unrelated path.
+
+FUN-02 Database-authoritative cancellation and Worker lifecycle: PASS
+- Current Attempt 4 API log PASS: Redis failure, blocked publish, nil bus and terminal-run conflict cases; db cancellation remains authoritative.
+- Current Attempt 4 Worker log PASS: process shutdown does not persist cancelled, cancellation race invalid-state is a normal stop, and active runs cancel without registry.
+- Current Attempt 4 PostgreSQL connection lifecycle log PASS: success, failure, timeout and cancellation each settle to in_use=0, idle=1; pg active=0, idle_in_transaction=0.
+- Historical Attempt 1 runtime evidence is referenced only as prior context and is not substituted for Attempt 4/5.
+
+FUN-03 Progress state guard: PASS
+- Current Attempt 4 PostgreSQL focused log PASS: PostgreSQL Run creation/completion integrity and worker progress-error propagation.
+- Current Attempt 4 Memory focused tests PASS: progress and checkpoint require running; terminal state produces ErrInvalidState and no progress side effect.
+
+FUN-04 Pagination fingerprint: PASS
+- Current Attempt 4 PostgreSQL focused log PASS: TestPostgresCaseResultPaginationFingerprint.
+- Current Attempt 4 Memory focused log PASS: TestPageCaseIDsFingerprintNormalizesOrderAndDuplicates; old cursor invalidates on set change and order/duplicate normalization is stable.
+
+FUN-05 Concurrent idempotent create: PASS (fresh Attempt 5 real path)
+- 20 concurrent HTTP POST /api/v1/runs requests used the same idempotency key and config.
+- All 20 returned HTTP 201, with 0 transport/protocol errors.
+- All responses have the same Run ID: run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22.
+- Response audit: 20/20 status 201, exactly 1 distinct response body.
+- PostgreSQL at creation observation: 1 Run, 1 creation run_events row, 1 Outbox row.
+- PostgreSQL schema audit: runs_idempotency_key_key is a UNIQUE btree index.
+- Evidence: logs/concurrent-create.log, concurrent-create.json, logs/concurrent-response-audit.log, logs/concurrent-db-result.log, logs/final-db-state.log.
+
+FUN-06 Real asynq Plan refresh retry: PASS (fresh Attempt 5 real path)
+- Worker was stopped, PlanExecution planexec_c0a3b737f00d99be4fd2644b24827048 was created, then a PostgreSQL trigger injected one transient failure into the first plan_executions UPDATE.
+- Asynq observation: state=completed, retried=1, last_error=ERROR: Attempt 5 independent injected transient plan_executions update failure (SQLSTATE P0001).
+- Trigger sequence observed two attempts; final PlanExecution status=succeeded; rows_with_completed_at=1 and distinct_completed_at=1.
+- Final Run run_a9dd2325ee5869a9cac60a61295874e5 status=succeeded.
+- Evidence: logs/retry-prestart.log, logs/retry-trigger-install.log, logs/retry-judge-monitor.log, logs/retry-asynq-task.json, logs/retry-final-db-result.log.
+- The trigger, function and sequence were removed; final audit shows all three residue counts 0.
+
+FUN-07 Automatic Judge failure persistence and terminal replay: PASS (fresh Attempt 5 real path)
+- Before Worker start, judge policy referenced a missing rubric (attempt5-missing-rubric).
+- Worker attempted automatic Judge; PostgreSQL persisted exactly one run_events row type=judge.failed with data={"error":"record not found"}; judge_results count=0.
+- The failure event is real database state, not a log-only inference. This remediates the prior Attempt 2 defect path.
+- A duplicate terminal run:execute task was enqueued with task ID attempt5-terminal-replay-1796054103877; asynq observed state=completed, retried=0, no error.
+- PostgreSQL snapshot hash before/after replay is identical: e22faa535bd2ea3d52e741ed454435b7fe49e83586e943d98d82bbfb24d1f5c5.
+- After replay: event_count=6 (still exactly one judge.failed), judge_result_count=0, outbox_count=1, and the Worker produced no new log lines.
+- Evidence: logs/judge-policy-inject.log, logs/judge-before-replay.log, logs/judge-replay-task.json, logs/judge-after-replay.log, logs/final-db-state.log.
+
+Gate and scope:
+- Current Attempt 4 full gate is authoritative for this Attempt 5: repository-verify.log exit 0, Playwright 472 passed/6 skipped, govulncheck reached, No vulnerabilities found.
+- Attempt 11 is implementation-stage evidence and is not treated as independent acceptance.
+- The three previously missing real-path scenarios are now present and pass.
+- No product code, config, specs, tasks, registry or traceability was changed by Attempt 5; only evidence was written and verification.md is appended after this audit.
+
+Additional robust replay confirmation: logs/judge-replay-final.log
+- task_id=attempt5-terminal-replay-final-1796055396731; asynq state=completed, retried=0, last_error empty.
+- Like-for-like PostgreSQL snapshot SHA256 before/after: aadfadbdd97719b14f854a152f7a630add02c6fd4d054e6f10a79460902b0d87.
+- state_identical=True; Worker log delta=0.
+

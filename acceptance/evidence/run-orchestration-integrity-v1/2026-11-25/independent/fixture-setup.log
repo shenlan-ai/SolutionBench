@@ -1,0 +1,9 @@
+date=2026-11-25T16:05:32.0919932+08:00
+command=go run runtime_probe.go setup --delay 20
+exit_code=0
+{
+  "task_id": "fun-task-1795593932590825300",
+  "dataset_version_id": "dsv_178e9c78-c8f0-492b-9c79-8b1c744f4df5",
+  "solution_id": "solution_5c2bd37a-9da8-4f95-8886-decbd7895f14"
+}
+

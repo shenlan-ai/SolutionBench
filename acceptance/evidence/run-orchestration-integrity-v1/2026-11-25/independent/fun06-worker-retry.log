@@ -1,0 +1,6 @@
+
+asynq: pid=1 2026/11/25 08:16:20.367877 INFO: Starting processing
+2026/11/25 08:16:24 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:389 [35;1mERROR: FUN-06 independent injected transient plan refresh failure (SQLSTATE P0001)
+[0m[33m[1.255ms] [34;1m[rows:0][0m UPDATE plan_executions SET status = 'succeeded', completed_at = '2026-11-25 08:16:24.572' WHERE id = 'planexec_d5a284c8955360b2c11bb141a9e31599'
+SINCE=2026-11-25T08:16:20Z
+EXIT_CODE=0

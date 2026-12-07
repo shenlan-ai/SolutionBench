@@ -379,23 +379,35 @@ func (app *App) startRunJudge(context *gin.Context) {
 		mapStoreError(context, app, err, "run")
 		return
 	}
-	if !model.IsTerminalRunStatus(run.Status) {
-		app.writeError(context, http.StatusConflict, "run_not_terminal", "judge requires a terminal run", nil)
+	if run.Status != model.RunSucceeded {
+		app.writeError(
+			context,
+			http.StatusConflict,
+			"run_not_succeeded",
+			"judge requires a succeeded run",
+			nil,
+		)
 		return
 	}
 	var policy model.JudgePolicy
 	if !app.bindJSON(context, &policy) {
 		return
 	}
+	policy = policy.Normalized()
 	if err := policy.Validate(); err != nil {
 		app.writeError(context, http.StatusBadRequest, "invalid_judge_policy", err.Error(), nil)
+		return
+	}
+	policyHash, err := common.HashJSON(policy)
+	if err != nil {
+		app.writeError(context, http.StatusInternalServerError, "judge_policy_hash_failed", err.Error(), nil)
 		return
 	}
 	message := model.OutboxMessage{
 		Topic:          "run:judge",
 		AggregateType:  "run",
 		AggregateID:    runID,
-		IdempotencyKey: "run-judge:" + runID + ":" + policy.RubricID,
+		IdempotencyKey: "run-judge:" + runID + ":" + policyHash,
 		Payload:        map[string]any{"run_id": runID, "policy": policy},
 	}
 	created, err := app.Repository.AppendOutbox(context, message)

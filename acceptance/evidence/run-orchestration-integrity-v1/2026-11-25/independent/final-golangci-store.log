@@ -1,0 +1,12 @@
+date=2026-11-25T16:22:05.7808113+08:00
+command=D:\Devtools\golangci-lint\golangci-lint.exe run ./packages/core/store/...
+packages\core\store\run_integrity_postgres_test.go:675:65: non-wrapping format verb for fmt.Errorf. Use `%w` to format errors (errorlint)
+					return fmt.Errorf("expected timeout, error=%v context=%v", err, operationContext.Err())
+					                                                           ^
+packages\core\store\run_integrity_postgres_test.go:689:70: non-wrapping format verb for fmt.Errorf. Use `%w` to format errors (errorlint)
+					return fmt.Errorf("expected cancellation, error=%v context=%v", err, operationContext.Err())
+					                                                                ^
+2 issues:
+* errorlint: 2
+exit_code=1
+finished=2026-11-25T16:22:06.9396137+08:00

@@ -1,0 +1,8 @@
+start=2026-12-01T00:10:50.7802700+08:00
+dev active_changes=openspec/changes
+test active_changes=openspec/changes
+main active_changes=openspec/changes
+source_worktree=HEAD c16b9e7588d6918e2ed2b24de68567e8cf201923 branch refs/heads/feature/shenlan-ui-migration-v1
+source_branch_in_second_worktree=feature/shenlan-ui-migration-v1
+source_head_matches=True
+end=2026-12-01T00:10:50.9682763+08:00

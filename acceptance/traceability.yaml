@@ -1,5 +1,5 @@
-version: 97
-updated_at: "2026-11-13"
+version: 98
+updated_at: "2026-11-25"
 
 links:
   - criterion: ACC-TABLE-NATIVE-CONTROLS-001@1
@@ -1372,7 +1372,7 @@ links:
       - runners/http/provider.go
       - runners/http/config.go
       - runners/http/catalog.go
-      - apps/api/server/providers.go
+      - apps/api/server/app.go
       - packages/cli/internal/cli/cli.go
     tests:
       - runners/http/provider_test.go
@@ -1650,7 +1650,7 @@ links:
     code:
       - packages/core/stagekits
       - packages/core/model/selection.go
-      - apps/api/server/stagekits.go
+      - apps/api/server/app.go
       - packages/cli/internal/cli/cli.go
       - apps/mcp/internal/mcp/server.go
       - apps/web/src/App.tsx
@@ -1674,7 +1674,7 @@ links:
       - runners/http/config.go
       - runners/http/catalog.go
       - runners/http/templates.go
-      - apps/api/server/providers.go
+      - apps/api/server/app.go
     tests:
       - runners/http/provider_test.go
       - apps/api/server/app_test.go
@@ -1801,7 +1801,7 @@ links:
       - packages/core/model/template.go
       - packages/core/templates/project.go
       - packages/core/migrations/000008_project_templates.up.sql
-      - apps/api/server/templates.go
+      - apps/api/server/process.go
       - packages/cli/internal/cli/cli.go
       - apps/mcp/internal/mcp/server.go
       - apps/web/src/App.tsx
@@ -1919,7 +1919,6 @@ links:
       - apps/web/src/pages/TaskDetailPage.tsx
       - apps/web/src/ui.tsx
       - apps/web/src/styles.css
-      - apps/web/src/components/ui
       - apps/web/src/pages/SolutionsPage.tsx
       - apps/web/src/pages/PlansPage.tsx
       - apps/web/src/types.ts
@@ -1952,7 +1951,6 @@ links:
       - apps/web/src/pages/DatasetsPage.tsx
       - apps/web/src/ui.tsx
       - apps/web/src/styles.css
-      - apps/web/src/components/ui
       - apps/web/vite.config.ts
     tests:
       - apps/web/src/App.test.tsx
@@ -2907,3 +2905,115 @@ links:
       - acceptance/evidence/assets/shenlan-ui-migration-v1/shenlan-search-no-match-1440x900-zh-CN.png
       - acceptance/evidence/shenlan-ui-migration-v1/comparison.md
       - openspec/changes/archive/2026-11-12-shenlan-ui-migration-v1/verification.md
+
+  - criterion: ACC-FUN-01-OUTPUT-SCHEMA-001@1
+    change: run-orchestration-integrity-v1
+    specs: [solution-execution]
+    code:
+      - packages/core/worker/service.go
+    tests:
+      - packages/core/worker/service_test.go
+      - packages/core/worker/run_integrity_test.go
+    evidence:
+      - openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1/verification.md
+
+  - criterion: ACC-FUN-02-CANCELLATION-AUTHORITY-001@1
+    change: run-orchestration-integrity-v1
+    specs: [platform-api, run-orchestration]
+    code:
+      - apps/api/server/runs.go
+      - apps/worker/main.go
+      - packages/core/worker/service.go
+    tests:
+      - apps/api/server/app_test.go
+      - apps/api/server/run_integrity_test.go
+      - packages/core/worker/service_test.go
+      - packages/core/worker/run_integrity_test.go
+      - apps/worker/config_test.go
+    evidence:
+      - openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1/verification.md
+
+  - criterion: ACC-FUN-03-PROGRESS-STATE-001@1
+    change: run-orchestration-integrity-v1
+    specs: [solution-execution]
+    code:
+      - packages/core/store/memory.go
+      - packages/core/store/postgres.go
+      - packages/core/worker/service.go
+    tests:
+      - packages/core/store/memory_test.go
+      - packages/core/store/run_integrity_memory_test.go
+      - packages/core/store/postgres_integration_test.go
+      - packages/core/store/run_integrity_postgres_test.go
+      - packages/core/worker/service_test.go
+      - packages/core/worker/run_integrity_test.go
+    evidence:
+      - openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1/verification.md
+
+  - criterion: ACC-FUN-04-PAGINATION-FINGERPRINT-001@1
+    change: run-orchestration-integrity-v1
+    specs: [platform-api]
+    code:
+      - packages/core/store/pagination.go
+    tests:
+      - packages/core/store/pagination_test.go
+      - packages/core/store/run_integrity_pagination_test.go
+      - packages/core/store/postgres_integration_test.go
+      - packages/core/store/run_integrity_postgres_test.go
+    evidence:
+      - openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1/verification.md
+
+  - criterion: ACC-FUN-05-IDEMPOTENT-RUN-CREATE-001@1
+    change: run-orchestration-integrity-v1
+    specs: [platform-api]
+    code:
+      - apps/api/server/runs.go
+      - packages/core/store/memory.go
+      - packages/core/store/postgres.go
+    tests:
+      - apps/api/server/app_test.go
+      - apps/api/server/run_integrity_test.go
+      - packages/core/store/memory_test.go
+      - packages/core/store/run_integrity_memory_test.go
+      - packages/core/store/postgres_integration_test.go
+      - packages/core/store/run_integrity_postgres_test.go
+    evidence:
+      - openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1/verification.md
+
+  - criterion: ACC-FUN-06-PLAN-REFRESH-001@1
+    change: run-orchestration-integrity-v1
+    specs: [evaluation-plans]
+    code:
+      - packages/core/store/memory_selection.go
+      - packages/core/store/postgres_selection.go
+      - packages/core/worker/service.go
+    tests:
+      - packages/core/store/memory_test.go
+      - packages/core/store/run_integrity_memory_test.go
+      - packages/core/store/postgres_integration_test.go
+      - packages/core/store/run_integrity_postgres_test.go
+      - packages/core/worker/service_test.go
+      - packages/core/worker/run_integrity_test.go
+    evidence:
+      - openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1/verification.md
+
+  - criterion: ACC-FUN-07-COMPLETE-RUN-JUDGE-001@1
+    change: run-orchestration-integrity-v1
+    specs: [run-orchestration, solution-execution]
+    code:
+      - packages/core/store/memory.go
+      - packages/core/store/postgres.go
+      - packages/core/worker/service.go
+      - packages/core/worker/judge.go
+      - apps/api/server/selection.go
+    tests:
+      - packages/core/store/memory_test.go
+      - packages/core/store/run_integrity_memory_test.go
+      - packages/core/store/postgres_integration_test.go
+      - packages/core/store/run_integrity_postgres_test.go
+      - packages/core/worker/service_test.go
+      - packages/core/worker/run_integrity_test.go
+      - apps/api/server/selection_test.go
+      - apps/api/server/run_integrity_test.go
+    evidence:
+      - openspec/changes/archive/2026-12-01-run-orchestration-integrity-v1/verification.md

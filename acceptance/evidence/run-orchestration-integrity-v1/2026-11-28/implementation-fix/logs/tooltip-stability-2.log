@@ -1,0 +1,24 @@
+[WebServer] (node:16680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:27724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 12 tests using 1 worker
+
+(node:33316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success zh-CN 1280 (4.3s)
+  ok  2 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success zh-CN 1440 (4.1s)
+  ok  3 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success zh-CN 1920 (3.9s)
+  ok  4 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.6s)
+  ok  5 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1440 (4.1s)
+  ok  6 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1920 (3.8s)
+  ok  7 [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels zh-CN 1440 (7.3s)
+  ok  8 [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels zh-CN 375 (6.8s)
+  ok  9 [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels zh-CN 320 (7.2s)
+  ok 10 [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels en 1440 (7.2s)
+  ok 11 [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels en 375 (6.1s)
+  ok 12 [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels en 320 (6.9s)
+
+  12 passed (1.1m)
+EXIT_CODE=0

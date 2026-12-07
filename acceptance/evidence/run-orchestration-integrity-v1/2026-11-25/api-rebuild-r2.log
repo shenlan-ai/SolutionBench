@@ -1,0 +1,125 @@
+STARTED_UTC=2026-11-25T07:44:02.4012797Z
+ Image solutionbench-ri-20261125/api:fun-c16b9e7-r2 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.29kB 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.api
+#2 transferring dockerfile: 702B 0.0s done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.26.9-alpine
+#3 DONE 0.1s
+
+#4 [internal] load metadata for docker.io/library/alpine:3.22
+#4 DONE 0.1s
+
+#5 [internal] load .dockerignore
+#5 transferring context: 326B done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/golang:1.26.9-alpine@sha256:3082400e369fa24d5fc60bca20edab3f6d604e0c5a690ec66b295eff4dd87ade
+#6 resolve docker.io/library/golang:1.26.9-alpine@sha256:3082400e369fa24d5fc60bca20edab3f6d604e0c5a690ec66b295eff4dd87ade 0.0s done
+#6 DONE 0.0s
+
+#7 [stage-1 1/4] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#7 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.0s done
+#7 CACHED
+
+#8 [internal] load build context
+#8 transferring context: 87.29MB 5.0s
+#8 transferring context: 119.60MB 6.8s done
+#8 DONE 6.8s
+
+#9 [build 2/6] WORKDIR /src
+#9 CACHED
+
+#10 [build 3/6] COPY go.mod go.sum ./
+#10 CACHED
+
+#11 [build 4/6] RUN GOPROXY="https://proxy.golang.org|https://goproxy.cn,direct" go mod download
+#11 0.192 go: go.mod requires go >= 1.26.10 (running go 1.26.9; GOTOOLCHAIN=local)
+#11 ERROR: process "/bin/sh -c GOPROXY=\"$GOPROXY\" go mod download" did not complete successfully: exit code: 1
+
+#12 [stage-1 2/4] RUN apk add --no-cache ca-certificates
+#12 0.260 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+#12 1.542 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+#12 5.626 (1/1) Installing ca-certificates (20261020-r0)
+#12 7.097 Executing busybox-1.37.0-r20.trigger
+#12 7.117 Executing ca-certificates-20261020-r0.trigger
+#12 7.167 OK: 8 MiB in 17 packages
+#12 CANCELED
+------
+ > [build 4/6] RUN GOPROXY="https://proxy.golang.org|https://goproxy.cn,direct" go mod download:
+0.192 go: go.mod requires go >= 1.26.10 (running go 1.26.9; GOTOOLCHAIN=local)
+------
+Dockerfile.api:7
+
+--------------------
+
+   5 |     COPY go.mod go.sum ./
+
+   6 |     ARG GOPROXY=https://proxy.golang.org|https://goproxy.cn,direct
+
+   7 | >>> RUN GOPROXY="$GOPROXY" go mod download
+
+   8 |     COPY . .
+
+   9 |     RUN CGO_ENABLED=0 GOOS=linux go build -trimpath -ldflags="-s -w" -o /out/solutionbench-api ./apps/api
+
+--------------------
+
+failed to solve: process "/bin/sh -c GOPROXY=\"$GOPROXY\" go mod download" did not complete successfully: exit code: 1
+
+EXIT_CODE=1
+RETRY_UTC=2026-11-25T07:44:46.3318457Z
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile.api
+#1 transferring dockerfile: 702B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/golang:1.26.10-alpine
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/alpine:3.22
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 326B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [stage-1 1/4] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#6 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.0s done
+#6 CACHED
+
+#7 [build 1/6] FROM docker.io/library/golang:1.26.10-alpine@sha256:87c65a688975c0b1d4585d204874c45ca78354670e3a5f11368c5a492303d696
+#7 resolve docker.io/library/golang:1.26.10-alpine@sha256:87c65a688975c0b1d4585d204874c45ca78354670e3a5f11368c5a492303d696 0.0s done
+#7 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 347.40kB 0.6s done
+#5 DONE 0.7s
+
+#8 [build 2/6] WORKDIR /src
+#8 CACHED
+
+#9 [build 3/6] COPY go.mod go.sum ./
+#9 CACHED
+
+#10 [build 4/6] RUN GOPROXY="https://proxy.golang.org|https://goproxy.cn,direct" go mod download
+#10 ...
+
+#11 [stage-1 2/4] RUN apk add --no-cache ca-certificates
+#11 0.177 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+#11 1.207 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+#11 2.027 (1/1) Installing ca-certificates (20261020-r0)
+#11 2.263 Executing busybox-1.37.0-r20.trigger
+#11 2.277 Executing ca-certificates-20261020-r0.trigger
+#11 2.330 OK: 8 MiB in 17 packages
+#11 DONE 2.4s
+
+#10 [build 4/6] RUN GOPROXY="https://proxy.golang.org|https://goproxy.cn,direct" go mod download

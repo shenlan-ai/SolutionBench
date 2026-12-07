@@ -1,0 +1,164 @@
+SCENARIO: Redis unavailable during cancel after bounded wake-up fix
+STARTED_UTC=2026-11-25T07:50:55.8713824Z
+IDEMPOTENCY_KEY=redis-down-fixed-20261125075055885
+{
+  "id": "run_21ee5b84-a570-443e-8f87-d5927fb6fc43",
+  "task_id": "fun-task-1795592311820186100",
+  "dataset_version_id": "dsv_499e2270-d8fe-4d4f-83e2-df5f31f8d89b",
+  "solution_id": "solution_1f1a76d1-c9c5-4b85-b0a7-146f1924c37d",
+  "status": "queued",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "redis-down-fixed-20261125075055885",
+  "correlation_id": "corr_3ad0dcfd-9b56-4f7e-a658-130772ec2385",
+  "total_cases": 2,
+  "completed_cases": 0,
+  "failed_cases": 0,
+  "created_at": "2026-11-25T07:50:58.834201Z",
+  "configuration_hash": "sha256:cd7488882832aacab7d9a684d8be8edd95d35ca2104186262d0872005d45794b",
+  "environment_hash": "sha256:c848592a275c1ef18c09c83ac79ae87eb74adff63d1c9ba6b8295959a6350b92",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "metrics": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 0
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_4ce758f4419ee54e36951c1215862d28",
+  "execution_policy": {}
+}
+RUN_ID=run_21ee5b84-a570-443e-8f87-d5927fb6fc43
+{
+  "id": "run_21ee5b84-a570-443e-8f87-d5927fb6fc43",
+  "task_id": "fun-task-1795592311820186100",
+  "dataset_version_id": "dsv_499e2270-d8fe-4d4f-83e2-df5f31f8d89b",
+  "solution_id": "solution_1f1a76d1-c9c5-4b85-b0a7-146f1924c37d",
+  "status": "running",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "redis-down-fixed-20261125075055885",
+  "correlation_id": "corr_3ad0dcfd-9b56-4f7e-a658-130772ec2385",
+  "total_cases": 2,
+  "completed_cases": 0,
+  "failed_cases": 0,
+  "created_at": "2026-11-25T07:50:58.834201Z",
+  "started_at": "2026-11-25T07:51:00.141397Z",
+  "configuration_hash": "sha256:cd7488882832aacab7d9a684d8be8edd95d35ca2104186262d0872005d45794b",
+  "environment_hash": "sha256:c848592a275c1ef18c09c83ac79ae87eb74adff63d1c9ba6b8295959a6350b92",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "execution": {
+      "completed_cases": 0,
+      "succeeded_cases": 0,
+      "failed_cases": 0,
+      "success_rate": null,
+      "latency_mean_ms": null
+    },
+    "metrics": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 0
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_4ce758f4419ee54e36951c1215862d28",
+  "execution_policy": {}
+}
+ Container solutionbench-run-integrity-redis-1 Stopping 
+ Container solutionbench-run-integrity-redis-1 Stopped 
+STOP_REDIS_UTC=2026-11-25T07:51:00.7596181Z
+REDIS_STATE=exited
+{
+  "id": "run_21ee5b84-a570-443e-8f87-d5927fb6fc43",
+  "task_id": "fun-task-1795592311820186100",
+  "dataset_version_id": "dsv_499e2270-d8fe-4d4f-83e2-df5f31f8d89b",
+  "solution_id": "solution_1f1a76d1-c9c5-4b85-b0a7-146f1924c37d",
+  "status": "cancelled",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "redis-down-fixed-20261125075055885",
+  "correlation_id": "corr_3ad0dcfd-9b56-4f7e-a658-130772ec2385",
+  "total_cases": 2,
+  "completed_cases": 0,
+  "failed_cases": 0,
+  "created_at": "2026-11-25T07:50:58.834201Z",
+  "started_at": "2026-11-25T07:51:00.141397Z",
+  "completed_at": "2026-11-25T07:51:01.136921Z",
+  "configuration_hash": "sha256:cd7488882832aacab7d9a684d8be8edd95d35ca2104186262d0872005d45794b",
+  "environment_hash": "sha256:c848592a275c1ef18c09c83ac79ae87eb74adff63d1c9ba6b8295959a6350b92",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "metrics": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 0
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_4ce758f4419ee54e36951c1215862d28",
+  "execution_policy": {}
+}
+CANCEL_EXIT_CODE=0 ELAPSED_MS=827
+ Container solutionbench-run-integrity-redis-1 Starting 
+ Container solutionbench-run-integrity-redis-1 Started 
+REDIS_RESTORED_HEALTH=healthy AT=2026-11-25T07:51:08.1797980Z
+DB_STATUS_CANCELLATION_EVENTS_CASE_RESULTS=cancelled|1|0
+
+{"time":"2026-11-25T07:51:01.639518782Z","level":"WARN","msg":"publish run cancellation","run_id":"run_21ee5b84-a570-443e-8f87-d5927fb6fc43","error":"context deadline exceeded"}
+
+POST_RECOVERY_STATE_AT=2026-11-25T07:51:25.7740459Z DB_STATUS_CANCELLATION_EVENTS_CASE_RESULTS=cancelled|1|0
+API_HEALTH=healthy
+WORKER_HEALTH=healthy

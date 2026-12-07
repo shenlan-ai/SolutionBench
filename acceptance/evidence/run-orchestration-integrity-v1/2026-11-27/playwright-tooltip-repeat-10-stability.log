@@ -1,0 +1,43 @@
+# Focused Playwright tooltip repeat after table-ready wait
+Command: pnpm exec playwright test e2e/run-progress-outcome.spec.ts --grep 'completion is not execution success en 1280' --repeat-each=10
+Started: 2026-11-27T20:58:18.4195607+08:00
+[WebServer] (node:24284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:23624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 4 workers
+
+(node:16276) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (4.0s)
+  ok  4 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (4.0s)
+  ok  3 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (4.1s)
+  ok  2 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (4.1s)
+(node:38340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  6 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.5s)
+  ok  5 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.6s)
+  ok  7 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.6s)
+  ok  8 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.6s)
+(node:35464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  9 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (2.9s)
+  ok 10 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.0s)
+
+  10 passed (13.3s)
+VERIFY_EXIT_CODE=0

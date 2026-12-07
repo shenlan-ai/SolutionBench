@@ -1,0 +1,50 @@
+start=2026-11-30T10:09:06.0204764Z
+database=solutionbench_ri_attempt3_20261130175242
+command=go test -v -count=1 -timeout=10m ./packages/core/store -run TestPostgres(RunCreationAndCompletionIntegrity|PlanExecutionIntegrity|CaseResultPaginationFingerprint|ConnectionPoolConfiguration|ConnectionLifecycle|AppendEventNormalizesNilData|RepositoryVerticalSlice)
+=== RUN   TestPostgresRepositoryVerticalSlice
+
+2026/11/30 18:09:06 [31;1mD:/MyProject/shenlan-ai/SolutionBench-run-integrity/packages/core/store/postgres.go:229 [35;1mrecord not found
+[0m[33m[0.524ms] [34;1m[rows:0][0m SELECT * FROM "dataset_versions" WHERE id = 'dsv_20261130100906.960301200-rollback' ORDER BY "dataset_versions"."id" LIMIT 1
+    postgres_integration_test.go:387: SQL concurrent Outbox, schedule leases, expiry recovery and execution idempotence passed
+--- PASS: TestPostgresRepositoryVerticalSlice (0.20s)
+=== RUN   TestPostgresRunCreationAndCompletionIntegrity
+
+2026/11/30 18:09:07 [31;1mD:/MyProject/shenlan-ai/SolutionBench-run-integrity/packages/core/store/postgres_selection.go:129 [35;1mrecord not found
+[0m[33m[2.111ms] [34;1m[rows:0][0m SELECT * FROM "candidate_snapshots" WHERE id = 'snapshot-replay-1796033347154614500' ORDER BY "candidate_snapshots"."id" LIMIT 1
+--- PASS: TestPostgresRunCreationAndCompletionIntegrity (0.10s)
+=== RUN   TestPostgresPlanExecutionIntegrity
+--- PASS: TestPostgresPlanExecutionIntegrity (0.06s)
+=== RUN   TestPostgresCaseResultPaginationFingerprint
+--- PASS: TestPostgresCaseResultPaginationFingerprint (0.04s)
+=== RUN   TestPostgresConnectionPoolConfiguration
+--- PASS: TestPostgresConnectionPoolConfiguration (0.01s)
+=== RUN   TestPostgresConnectionLifecycle
+    run_integrity_postgres_test.go:639: pool configuration and initial state: max_open=20 open=1 in_use=0 idle=1 wait_count=0 wait_duration=0s
+=== RUN   TestPostgresConnectionLifecycle/success
+    run_integrity_postgres_test.go:705: after success: pool open=1 in_use=0 idle=1 wait_count=0 wait_duration=0s max_idle_closed=0 max_lifetime_closed=0; pg_stat_activity active=0 idle=1 idle_in_transaction=0
+=== RUN   TestPostgresConnectionLifecycle/failure
+
+2026/11/30 18:09:07 [31;1mD:/MyProject/shenlan-ai/SolutionBench-run-integrity/packages/core/store/run_integrity_postgres_test.go:661 [35;1mERROR: division by zero (SQLSTATE 22012)
+[0m[33m[1.203ms] [34;1m[rows:0][0m SELECT 1 / 0
+    run_integrity_postgres_test.go:705: after failure: pool open=1 in_use=0 idle=1 wait_count=0 wait_duration=0s max_idle_closed=0 max_lifetime_closed=0; pg_stat_activity active=0 idle=1 idle_in_transaction=0
+=== RUN   TestPostgresConnectionLifecycle/timeout
+
+2026/11/30 18:09:07 [31;1mD:/MyProject/shenlan-ai/SolutionBench-run-integrity/packages/core/store/run_integrity_postgres_test.go:673 [35;1mtimeout: context deadline exceeded
+[0m[33m[50.474ms] [34;1m[rows:0][0m SELECT pg_sleep(2)
+    run_integrity_postgres_test.go:705: after timeout: pool open=1 in_use=0 idle=1 wait_count=0 wait_duration=0s max_idle_closed=0 max_lifetime_closed=0; pg_stat_activity active=0 idle=1 idle_in_transaction=0
+=== RUN   TestPostgresConnectionLifecycle/cancellation
+
+2026/11/30 18:09:07 [31;1mD:/MyProject/shenlan-ai/SolutionBench-run-integrity/packages/core/store/run_integrity_postgres_test.go:687 [35;1mcontext canceled
+[0m[33m[50.218ms] [34;1m[rows:0][0m SELECT pg_sleep(2)
+    run_integrity_postgres_test.go:705: after cancellation: pool open=1 in_use=0 idle=1 wait_count=0 wait_duration=0s max_idle_closed=0 max_lifetime_closed=0; pg_stat_activity active=0 idle=1 idle_in_transaction=0
+--- PASS: TestPostgresConnectionLifecycle (0.14s)
+    --- PASS: TestPostgresConnectionLifecycle/success (0.01s)
+    --- PASS: TestPostgresConnectionLifecycle/failure (0.00s)
+    --- PASS: TestPostgresConnectionLifecycle/timeout (0.06s)
+    --- PASS: TestPostgresConnectionLifecycle/cancellation (0.06s)
+=== RUN   TestPostgresAppendEventNormalizesNilData
+--- PASS: TestPostgresAppendEventNormalizesNilData (0.06s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	0.814s
+end=2026-11-30T10:09:07.6077996Z
+exit_code=0

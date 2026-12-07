@@ -2,7 +2,6 @@ package plans
 
 import (
 	"context"
-	"errors"
 	"time"
 
 	"github.com/shenlan-ai/SolutionBench/packages/core/candidate"
@@ -19,14 +18,6 @@ func (service Service) Execute(ctx context.Context, planID, idempotencyKey, corr
 	service.Repository = resource.GuardRepository(service.Repository)
 	if idempotencyKey == "" {
 		idempotencyKey = common.NewID("planexec-idem")
-	}
-	if existing, err := service.Repository.FindPlanExecutionByIdempotencyKey(ctx, idempotencyKey); err == nil {
-		if existing.PlanID != planID {
-			return model.PlanExecution{}, store.ErrConflict
-		}
-		return existing, nil
-	} else if !errors.Is(err, store.ErrNotFound) {
-		return model.PlanExecution{}, err
 	}
 	plan, err := service.Repository.GetBenchmarkPlan(ctx, planID)
 	if err != nil {

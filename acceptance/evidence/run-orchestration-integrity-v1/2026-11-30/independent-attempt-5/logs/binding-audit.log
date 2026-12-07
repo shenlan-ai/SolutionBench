@@ -1,0 +1,13 @@
+timestamp=2026-12-01T00:12:49.3780267+08:00
+branch=feature/run-orchestration-integrity-v1
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+source_worktree_branch=feature/shenlan-ui-migration-v1
+source_worktree_head_matches=True
+active_change_count=1
+active_changes=run-orchestration-integrity-v1
+archived_change_count=60
+planned_archive=openspec/changes/archive/2026-11-27-run-orchestration-integrity-v1
+planned_archive_exists=False
+change_trailer_count=0
+protected_branch_active_change_counts=dev:0,test:0,main:0
+binding_result=no conflict observed; delivery/archive not authorized by Attempt 5

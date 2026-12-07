@@ -1,0 +1,26 @@
+date=2026-11-25T16:22:44.6421164+08:00
+current_traceability_matches:
+line=1841 - criterion: ACC-WEB-ANIMATE-001@1
+line=1855 - apps/web/src/components/animate-ui
+head_traceability_matches:
+line=1841 - criterion: ACC-WEB-ANIMATE-001@1
+line=1855 - apps/web/src/components/animate-ui
+change_diff_for_blocker_path:
++    change: run-orchestration-integrity-v1
++      - openspec/changes/run-orchestration-integrity-v1/verification.md
++    change: run-orchestration-integrity-v1
++    specs: [platform-api, run-orchestration]
++      - openspec/changes/run-orchestration-integrity-v1/verification.md
++    change: run-orchestration-integrity-v1
++      - openspec/changes/run-orchestration-integrity-v1/verification.md
++    change: run-orchestration-integrity-v1
++      - openspec/changes/run-orchestration-integrity-v1/verification.md
++    change: run-orchestration-integrity-v1
++      - openspec/changes/run-orchestration-integrity-v1/verification.md
++    change: run-orchestration-integrity-v1
++      - openspec/changes/run-orchestration-integrity-v1/verification.md
++    change: run-orchestration-integrity-v1
++    specs: [run-orchestration, solution-execution]
++      - openspec/changes/run-orchestration-integrity-v1/verification.md
+tracked_status_for_path:
+ M acceptance/traceability.yaml

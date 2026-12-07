@@ -1,0 +1,7 @@
+date=2026-11-25T16:04:51.5640729+08:00
+command=go test -count=1 ./packages/core/store/... ./packages/core/worker/... ./apps/api/server/... ./apps/worker/...
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	0.816s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	0.238s
+ok  	github.com/shenlan-ai/SolutionBench/apps/api/server	0.790s
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	0.140s
+exit_code=0

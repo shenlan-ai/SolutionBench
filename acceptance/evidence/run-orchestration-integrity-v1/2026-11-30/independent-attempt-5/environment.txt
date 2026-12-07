@@ -1,0 +1,9 @@
+attempt=Independent Acceptance Attempt 5
+started_at=2026-11-30T23:44:55.8403120+08:00
+workspace=D:\MyProject\shenlan-ai\SolutionBench-run-integrity
+branch=feature/run-orchestration-integrity-v1
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+active_changes=run-orchestration-integrity-v1
+dirty_tracked_count=115
+api_health={"checks":{"artifacts":"ok","database":"ok"},"status":"ok","version":"0.1.0"}
+postgres_version=PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit

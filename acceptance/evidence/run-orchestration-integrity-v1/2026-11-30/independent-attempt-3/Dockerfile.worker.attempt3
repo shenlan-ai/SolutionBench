@@ -1,0 +1,8 @@
+FROM python:3.14-slim
+ARG VERSION=attempt3-c16b9e7-worktree
+LABEL org.opencontainers.image.version=$VERSION
+COPY bin/solutionbench-worker-linux-amd64 /usr/local/bin/solutionbench-worker
+COPY runner-src /opt/solutionbench/runners/code/src
+RUN useradd --create-home --uid 10001 solutionbench
+USER solutionbench
+ENTRYPOINT ["/usr/local/bin/solutionbench-worker"]

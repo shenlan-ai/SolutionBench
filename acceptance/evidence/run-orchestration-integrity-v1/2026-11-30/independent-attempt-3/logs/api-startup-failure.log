@@ -1,0 +1,9 @@
+{"time":"2026-11-30T09:34:14.256345851Z","level":"ERROR","msg":"initialize repository","error":"create migration runner: failed to open database: pq: password authentication failed for user \"solutionbench\""}
+{"time":"2026-11-30T09:34:14.570768021Z","level":"ERROR","msg":"initialize repository","error":"create migration runner: failed to open database: pq: password authentication failed for user \"solutionbench\""}
+{"time":"2026-11-30T09:34:14.934971551Z","level":"ERROR","msg":"initialize repository","error":"create migration runner: failed to open database: pq: password authentication failed for user \"solutionbench\""}
+{"time":"2026-11-30T09:34:15.485197654Z","level":"ERROR","msg":"initialize repository","error":"create migration runner: failed to open database: pq: password authentication failed for user \"solutionbench\""}
+{"time":"2026-11-30T09:34:16.425143496Z","level":"ERROR","msg":"initialize repository","error":"create migration runner: failed to open database: pq: password authentication failed for user \"solutionbench\""}
+{"time":"2026-11-30T09:34:18.194606145Z","level":"ERROR","msg":"initialize repository","error":"create migration runner: failed to open database: pq: password authentication failed for user \"solutionbench\""}
+{"time":"2026-11-30T09:34:21.549653426Z","level":"ERROR","msg":"initialize repository","error":"create migration runner: failed to open database: pq: password authentication failed for user \"solutionbench\""}
+{"time":"2026-11-30T09:34:28.073679571Z","level":"ERROR","msg":"initialize repository","error":"create migration runner: failed to open database: pq: password authentication failed for user \"solutionbench\""}
+{"time":"2026-11-30T09:34:40.997098784Z","level":"ERROR","msg":"initialize repository","error":"create migration runner: failed to open database: pq: password authentication failed for user \"solutionbench\""}

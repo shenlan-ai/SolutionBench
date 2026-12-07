@@ -1,0 +1,230 @@
+{
+  "id": "run_2e5e934a-6f0e-440c-a628-1733c66c13f8",
+  "task_id": "fun01-task-1795594501192690100",
+  "dataset_version_id": "dsv_1815a4b0-8368-4db4-bcaf-b7cc94ee7423",
+  "solution_id": "solution_5a16adfb-0ca3-468b-8bd2-d159dbe2b676",
+  "status": "succeeded",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "fun01-runtime-1795594505095",
+  "correlation_id": "corr_9bd51af3-50a8-412d-aed6-8e9868417380",
+  "total_cases": 1,
+  "completed_cases": 1,
+  "failed_cases": 1,
+  "created_at": "2026-11-25T08:15:05.546587Z",
+  "started_at": "2026-11-25T08:15:06.6463Z",
+  "completed_at": "2026-11-25T08:15:06.690086Z",
+  "configuration_hash": "sha256:542c03b2ff09c9450286f71121ab9263896a25017d02874a0801df4840bdc688",
+  "environment_hash": "sha256:1fd6de5e5ed05858ff5591a9d1bf5d7e2cb3f00ee2ab517abd747c8f9e215c04",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "execution": {
+      "completed_cases": 1,
+      "succeeded_cases": 0,
+      "failed_cases": 1,
+      "success_rate": 0,
+      "latency_mean_ms": 35
+    },
+    "mapping": {
+      "version": "solutionbench/mapping/v1",
+      "hash": "sha256:4b22eb5fb31d31c4b56c543847ff771539aaf4e61940272c754b32574ea69573"
+    },
+    "metrics": [
+      {
+        "name": "accuracy",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "availability",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "cost_per_successful_case",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "cost_usd_total",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "error_rate_invalid",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 1,
+        "sample_count": 1,
+        "numerator": 1,
+        "denominator": 1
+      },
+      {
+        "name": "failure_rate",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 1,
+        "sample_count": 1,
+        "numerator": 1,
+        "denominator": 1
+      },
+      {
+        "name": "invalid_output_rate",
+        "version": "classification-v1",
+        "direction": "lower",
+        "value": 1,
+        "sample_count": 1,
+        "numerator": 1,
+        "denominator": 1
+      },
+      {
+        "name": "latency_ms_average",
+        "version": "classification-v1",
+        "direction": "lower",
+        "value": 35,
+        "sample_count": 1,
+        "numerator": 35,
+        "denominator": 1
+      },
+      {
+        "name": "latency_ms_p50",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "latency_ms_p95",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "latency_ms_p99",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "macro_f1",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "macro_precision",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "macro_recall",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "quality_per_dollar",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "rate_limit_rate",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "retry_recovered_rate",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "success_rate",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "timeout_rate",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      }
+    ],
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 1
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_a2354fd48ccb02bd54d365bb9283d0db",
+  "execution_policy": {}
+}

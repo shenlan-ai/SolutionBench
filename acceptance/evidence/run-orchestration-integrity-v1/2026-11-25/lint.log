@@ -1,0 +1,136 @@
++ go.exe vet ./...
++ golangci-lint.exe run ./...
+0 issues.
++ uv.exe sync --all-packages --dev --frozen
+Using CPython 3.14.7 interpreter at: D:\DevTools\Python\python.exe
+Creating virtual environment at: .venv
+   Building solutionbench @ file:///D:/MyProject/shenlan-ai/SolutionBench-run-integrity/packages/sdk-python
+   Building solutionbench-code-runner @ file:///D:/MyProject/shenlan-ai/SolutionBench-run-integrity/runners/code
+Downloading ruff (10.1MiB)
+Downloading pyright (5.9MiB)
+ Downloaded ruff
+ Downloaded pyright
+      Built solutionbench-code-runner @ file:///D:/MyProject/shenlan-ai/SolutionBench-run-integrity/runners/code
+      Built solutionbench @ file:///D:/MyProject/shenlan-ai/SolutionBench-run-integrity/packages/sdk-python
+Prepared 10 packages in 5.26s
+warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
+         If the cache and target directories are on different filesystems, hardlinking may not be supported.
+         If this is intentional, set `export UV_LINK_MODE=copy` or use `--link-mode=copy` to suppress this warning.
+Installed 23 packages in 3.92s
+ + anyio==4.15.1
+ + attrs==25.4.0
+ + certifi==2026.7.22
+ + colorama==0.4.6
+ + grpcio==1.84.0
+ + h11==0.16.0
+ + httpcore==1.0.9
+ + httpx==0.28.1
+ + idna==3.20
+ + iniconfig==2.3.0
+ + nodeenv==1.10.0
+ + packaging==26.3
+ + pluggy==1.6.0
+ + protobuf==6.33.6
+ + pygments==2.21.0
+ + pyright==1.1.414
+ + pytest==9.1.1
+ + python-dateutil==2.9.0.post0
+ + ruff==0.16.8
+ + six==1.17.0
+ + solutionbench==0.1.0 (from file:///D:/MyProject/shenlan-ai/SolutionBench-run-integrity/packages/sdk-python)
+ + solutionbench-code-runner==0.1.0 (from file:///D:/MyProject/shenlan-ai/SolutionBench-run-integrity/runners/code)
+ + typing-extensions==4.16.0
++ uv.exe run ruff check .
+All checks passed!
++ uv.exe run ruff format --check .
+203 files already formatted
++ pnpm.cmd --dir apps/web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +349
+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+Progress: resolved 349, reused 344, downloaded 0, added 5
+Progress: resolved 349, reused 348, downloaded 0, added 53
+
+   ╭──────────────────────────────────────────╮
+   │                                          │
+   │   Update available! 10.10.0 → 12.23.0.   │
+   │   Changelog: https://pnpm.io/v/12.23.0   │
+   │     To update, run: pnpm add -g pnpm     │
+   │                                          │
+   ╰──────────────────────────────────────────╯
+
+Progress: resolved 349, reused 348, downloaded 0, added 112
+Progress: resolved 349, reused 349, downloaded 0, added 280
+Progress: resolved 349, reused 349, downloaded 0, added 333
+Progress: resolved 349, reused 349, downloaded 0, added 343
+Progress: resolved 349, reused 349, downloaded 0, added 346
+Progress: resolved 349, reused 349, downloaded 0, added 347
+Progress: resolved 349, reused 349, downloaded 0, added 348
+Progress: resolved 349, reused 349, downloaded 0, added 349
+Progress: resolved 349, reused 349, downloaded 0, added 349, done
+
+dependencies:
++ @fontsource-variable/outfit 5.3.0
++ @fontsource/ibm-plex-mono 5.3.0
++ @internationalized/date 3.12.4
++ @shenlan/ui
++ @tanstack/react-query 5.103.2
++ @tanstack/react-router 1.170.39
++ clsx 2.1.1
++ lucide-react 0.544.0
++ motion 13.4.3
++ react 19.3.0
++ react-dom 19.3.0
++ tailwind-merge 3.7.0
++ yaml 2.9.1
+
+devDependencies:
++ @eslint/js 9.39.5
++ @playwright/test 1.63.0
++ @tailwindcss/vite 4.3.3
++ @testing-library/jest-dom 6.10.0
++ @testing-library/react 16.3.3
++ @testing-library/user-event 14.6.10
++ @types/node 24.13.6
++ @types/react 19.3.0
++ @types/react-dom 19.3.0
++ @vitejs/plugin-react 5.2.0
++ eslint 9.39.5
++ eslint-plugin-react-hooks 5.2.0
++ eslint-plugin-react-refresh 0.4.26
++ globals 16.5.0
++ jsdom 27.4.0
++ openapi-typescript 7.10.1
++ tailwindcss 4.3.3
++ typescript 5.9.3
++ typescript-eslint 8.70.1
++ vite 7.3.6
++ vitest 3.2.7
+
+╭ Warning ─────────────────────────────────────────────────────────────────────╮
+│                                                                              │
+│   Ignored build scripts: esbuild.                                            │
+│   Run "pnpm approve-builds" to pick which dependencies should be allowed     │
+│   to run scripts.                                                            │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+
+Done in 12.2s using pnpm v10.10.0
++ pnpm.cmd --dir apps/web lint
+
+> @solutionbench/web@0.1.0 lint D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web
+> eslint src vite.config.ts playwright.config.ts
+
+
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\src\components\resource-table.tsx
+  468:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\src\components\shenlan-controls.tsx
+  69:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+  78:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+✖ 3 problems (0 errors, 3 warnings)
+
+
+EXIT_CODE=0

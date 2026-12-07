@@ -1,0 +1,39 @@
+timestamp=2026-11-27T22:02:24.2879812+08:00
+worktree=D:\MyProject\shenlan-ai\SolutionBench-run-integrity
+branch=feature/run-orchestration-integrity-v1
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+source_branch=feature/shenlan-ui-migration-v1
+source_head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+merge_base=c16b9e7588d6918e2ed2b24de68567e8cf201923
+worktree_active_count=1
+worktree_active_changes=run-orchestration-integrity-v1
+dev=8e0f99e93381b02e85eea6b918f1b3f536bdb383 active_count=0 active_changes=
+test=8e0f99e93381b02e85eea6b918f1b3f536bdb383 active_count=0 active_changes=
+main=8e0f99e93381b02e85eea6b918f1b3f536bdb383 active_count=0 active_changes=
+same_branch_archived_count=60
+same_branch_archived_latest=2026-11-13-shenlan-table-native-controls
+delivery_trailer_matches=0
+archive_target_exists=False
+--- reflog ---
+c16b9e7 feature/run-orchestration-integrity-v1@{2026-11-24 16:53:34 +0800}: branch: Created from c16b9e7
+--- branch containment ---
++ feature/main-integration-compatibility
+* feature/run-orchestration-integrity-v1
++ feature/shenlan-ui-migration-v1
+--- status summary ---
+porcelain_v2_entries=345
+?? apps/api/server/run_integrity_test.go
+?? openspec/changes/run-orchestration-integrity-v1/.openspec.yaml
+?? openspec/changes/run-orchestration-integrity-v1/design.md
+?? openspec/changes/run-orchestration-integrity-v1/proposal.md
+?? openspec/changes/run-orchestration-integrity-v1/specs/evaluation-plans/spec.md
+?? openspec/changes/run-orchestration-integrity-v1/specs/platform-api/spec.md
+?? openspec/changes/run-orchestration-integrity-v1/specs/run-orchestration/spec.md
+?? openspec/changes/run-orchestration-integrity-v1/specs/solution-execution/spec.md
+?? openspec/changes/run-orchestration-integrity-v1/tasks.md
+?? openspec/changes/run-orchestration-integrity-v1/verification-plan.md
+?? openspec/changes/run-orchestration-integrity-v1/verification.md
+?? packages/core/store/run_integrity_memory_test.go
+?? packages/core/store/run_integrity_pagination_test.go
+?? packages/core/store/run_integrity_postgres_test.go
+?? packages/core/worker/run_integrity_test.go

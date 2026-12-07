@@ -1,0 +1,11 @@
+timestamp=2026-11-27T21:55:01.0617976+08:00
+cwd=D:\MyProject\shenlan-ai\SolutionBench-run-integrity
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+branch=feature/run-orchestration-integrity-v1
+go=go version go1.26.11 windows/amd64
+node=v24.21.0
+pnpm=10.10.0
+python=Python 3.14.7
+docker_server=29.7.2
+compose=Docker Compose version v5.5.1
+os=Microsoft Windows 10.0.26200

@@ -1,0 +1,72 @@
+Attempt 4 mandatory gate
+Command: go run ./packages/dev/cmd/solutionbench-dev verify
+Command-level budget: 2h0m0s (enforced by solutionbench-dev verify)
+External execution timeout: at least 2h; no proactive stop
+Start: 2026-11-30T19:39:26.6131033+08:00
+
+End: 2026-11-30T19:40:08.7163293+08:00
+Elapsed: 00:00:41.3351568
+ExitCode: 1
+
+Preformat run log: repository-verify-preformat.log
+Classification: diagnostic failed attempt; not final Attempt 4 gate result.
+Cause: gofmt found ...\independent-attempt-3\probes\migrate\main.go
+
+
+Preformat probe correction:
+Command: D:\Devtools\go\bin\gofmt.exe -w -- D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\probes\migrate\main.go
+WriteExit: 0
+After gofmt -l empty: True
+
+
+Second complete Attempt 4 gate run (after exact probe gofmt):
+Command: go run ./packages/dev/cmd/solutionbench-dev verify
+Command-level budget: 2h0m0s (enforced by solutionbench-dev verify)
+External execution timeout: at least 2h; no proactive stop
+Start: 2026-11-30T19:57:29.9161466+08:00
+Log: repository-verify.log
+
+End: 2026-11-30T19:58:29.6867130+08:00
+Elapsed: 00:00:59.7436769
+ExitCode: 1
+
+
+Second-run classification:
+Log: repository-verify-second-runner-src-lint.log (renamed from repository-verify.log after preservation)
+Cause: Ruff scanned generated Python files under acceptance/evidence/run-orchestration-integrity-v1/2026-11-30/independent-attempt-3/runner-src; 9 findings.
+Result: diagnostic failed attempt; not final Attempt 4 gate result.
+Action: archive exact runner-src directory to independent-attempt-3/runner-src.zip, verify archive, then remove only the original runner-src directory as explicitly authorized; retain and keep formatted probe.
+
+Third complete Attempt 4 gate run (after runner-src archive/staging):
+Command: go run ./packages/dev/cmd/solutionbench-dev verify
+Command-level budget: 2h0m0s (enforced by solutionbench-dev verify)
+External execution timeout: at least 2h; no proactive stop
+Start: 2026-11-30T20:20:36.9576878+08:00
+Log: repository-verify.log
+GOTOOLCHAIN=go1.26.11
+PLAYWRIGHT_WORKERS=1
+PLAYWRIGHT_PORT=4192
+SOLUTIONBENCH_TEST_API_URL=http://127.0.0.1:18080
+
+End: 2026-11-30T21:21:29.5060613+08:00
+Elapsed: 01:00:52.5483735
+ExitCode: 0
+Run 3 completion:
+End: 2026-11-30T21:22:09.7418498+08:00
+Elapsed: 01:03:01.2530086
+Exit code: 0
+Playwright final summary: 472 passed, 6 skipped (57.0m)
+Reached govulncheck: yes
+No vulnerabilities found count: 1
+Final result: PASS
+
+Run 3 authoritative completion correction:
+The process exit was observed by the tool session only after the govulncheck final output.
+Start: 2026-11-30T20:20:36.9576878+08:00
+End: 2026-11-30T21:22:09.7418498+08:00
+Elapsed: 01:01:32.7841620 (3692.784162 seconds)
+ExitCode: 0
+Playwright: 472 passed, 6 skipped (57.0m)
+Govulncheck marker: == > govulncheck observed
+Vulnerability result: No vulnerabilities found.
+Note: the earlier 21:21:29.5060613 end line was written before the process-exit observation and is superseded by this authoritative completion record. It is retained, not deleted, for auditability.

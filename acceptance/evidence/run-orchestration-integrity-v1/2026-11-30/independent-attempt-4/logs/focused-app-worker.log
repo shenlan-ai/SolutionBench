@@ -1,0 +1,21 @@
+=== RUN   TestCancellationPollInterval
+=== RUN   TestCancellationPollInterval/default
+=== RUN   TestCancellationPollInterval/configured
+=== RUN   TestCancellationPollInterval/invalid
+=== RUN   TestCancellationPollInterval/zero
+=== RUN   TestCancellationPollInterval/negative
+--- PASS: TestCancellationPollInterval (0.00s)
+    --- PASS: TestCancellationPollInterval/default (0.00s)
+    --- PASS: TestCancellationPollInterval/configured (0.00s)
+    --- PASS: TestCancellationPollInterval/invalid (0.00s)
+    --- PASS: TestCancellationPollInterval/zero (0.00s)
+    --- PASS: TestCancellationPollInterval/negative (0.00s)
+=== RUN   TestWorkerRequiresDurableArtifacts
+--- PASS: TestWorkerRequiresDurableArtifacts (0.00s)
+=== RUN   TestProviderRegistrySupportsGenericHTTP
+=== PAUSE TestProviderRegistrySupportsGenericHTTP
+=== CONT  TestProviderRegistrySupportsGenericHTTP
+--- PASS: TestProviderRegistrySupportsGenericHTTP (0.00s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	0.232s
+EXIT_CODE=0

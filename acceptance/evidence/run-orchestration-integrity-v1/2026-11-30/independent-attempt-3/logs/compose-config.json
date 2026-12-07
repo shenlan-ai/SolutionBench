@@ -1,0 +1,422 @@
+{
+  "name": "solutionbench-run-integrity",
+  "networks": {
+    "default": {
+      "name": "solutionbench-run-integrity_default",
+      "ipam": {}
+    }
+  },
+  "services": {
+    "api": {
+      "build": {
+        "context": "D:\\MyProject\\shenlan-ai\\SolutionBench-run-integrity",
+        "dockerfile": "Dockerfile.api",
+        "args": {
+          "GOPROXY": "https://proxy.golang.org|https://goproxy.cn,direct",
+          "VERSION": "local"
+        }
+      },
+      "command": null,
+      "depends_on": {
+        "minio": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "mock-provider": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "postgres": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "SOLUTIONBENCH_API_ADDR": "0.0.0.0:8080",
+        "SOLUTIONBENCH_API_TOKEN": "",
+        "SOLUTIONBENCH_DATABASE_URL": "postgres://solutionbench:solutionbench-local@postgres:5432/solutionbench?sslmode=disable",
+        "SOLUTIONBENCH_DEPLOYMENT_PROFILE": "local-cpu",
+        "SOLUTIONBENCH_MINIO_ACCESS_KEY": "solutionbench",
+        "SOLUTIONBENCH_MINIO_BUCKET": "solutionbench",
+        "SOLUTIONBENCH_MINIO_ENDPOINT": "minio:9000",
+        "SOLUTIONBENCH_MINIO_SECRET_KEY": "solutionbench-minio-local",
+        "SOLUTIONBENCH_REDIS_ADDR": "redis:6379",
+        "SOLUTIONBENCH_SECRET_ROOT": "/run/secrets",
+        "SOLUTIONBENCH_TRUSTED_NETWORK": "true"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "wget",
+          "-qO-",
+          "http://127.0.0.1:8080/healthz"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20
+      },
+      "image": "solutionbench/api:local",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 8080,
+          "published": "8080",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped"
+    },
+    "minio": {
+      "command": [
+        "server",
+        "/data",
+        "--console-address",
+        ":9001"
+      ],
+      "entrypoint": null,
+      "environment": {
+        "MINIO_ROOT_PASSWORD": "solutionbench-minio-local",
+        "MINIO_ROOT_USER": "solutionbench"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "mc",
+          "ready",
+          "local"
+        ],
+        "timeout": "5s",
+        "interval": "10s",
+        "retries": 10
+      },
+      "image": "quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 9000,
+          "published": "9000",
+          "protocol": "tcp"
+        },
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 9001,
+          "published": "9001",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "minio-data",
+          "target": "/data",
+          "volume": {}
+        }
+      ]
+    },
+    "mock-provider": {
+      "build": {
+        "context": "D:\\MyProject\\shenlan-ai\\SolutionBench-run-integrity",
+        "dockerfile": "tests/mock-provider/Dockerfile"
+      },
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "MOCK_PROVIDER_ADDR": "0.0.0.0:8000"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "wget",
+          "-qO-",
+          "http://127.0.0.1:8000/healthz"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 10
+      },
+      "image": "solutionbench/mock-provider:local",
+      "networks": {
+        "default": null
+      },
+      "restart": "unless-stopped"
+    },
+    "postgres": {
+      "command": null,
+      "entrypoint": null,
+      "environment": {
+        "POSTGRES_DB": "solutionbench",
+        "POSTGRES_PASSWORD": "solutionbench-local",
+        "POSTGRES_USER": "solutionbench"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD-SHELL",
+          "pg_isready -U solutionbench -d solutionbench"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 10
+      },
+      "image": "postgres:16-alpine",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 5432,
+          "published": "5432",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "postgres-data",
+          "target": "/var/lib/postgresql/data",
+          "volume": {}
+        }
+      ]
+    },
+    "redis": {
+      "command": [
+        "redis-server",
+        "--appendonly",
+        "yes"
+      ],
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "redis-cli",
+          "ping"
+        ],
+        "timeout": "3s",
+        "interval": "5s",
+        "retries": 10
+      },
+      "image": "redis:7-alpine",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 6379,
+          "published": "6379",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "redis-data",
+          "target": "/data",
+          "volume": {}
+        }
+      ]
+    },
+    "runner-code": {
+      "build": {
+        "context": "D:\\MyProject\\shenlan-ai\\SolutionBench-run-integrity",
+        "dockerfile": "runners/code/Dockerfile",
+        "args": {
+          "VERSION": "local"
+        }
+      },
+      "cpus": 1,
+      "command": null,
+      "entrypoint": null,
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-s",
+          "-m",
+          "solutionbench_runner.healthcheck",
+          "unix:/run/solutionbench/runner.sock"
+        ],
+        "timeout": "5s",
+        "interval": "5s",
+        "retries": 20
+      },
+      "image": "solutionbench/runner-code:local",
+      "mem_limit": "536870912",
+      "network_mode": "none",
+      "pids_limit": 128,
+      "read_only": true,
+      "restart": "unless-stopped",
+      "security_opt": [
+        "no-new-privileges:true"
+      ],
+      "tmpfs": [
+        "/tmp:rw,noexec,nosuid,size=64m"
+      ],
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "runner-socket",
+          "target": "/run/solutionbench",
+          "volume": {}
+        }
+      ]
+    },
+    "web": {
+      "build": {
+        "context": "D:\\MyProject\\shenlan-ai\\SolutionBench-run-integrity",
+        "dockerfile": "apps/web/Dockerfile",
+        "args": {
+          "VERSION": "local"
+        }
+      },
+      "command": null,
+      "depends_on": {
+        "api": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "SOLUTIONBENCH_API_TOKEN": ""
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "wget",
+          "-qO-",
+          "http://127.0.0.1/"
+        ],
+        "timeout": "5s",
+        "interval": "10s",
+        "retries": 10
+      },
+      "image": "solutionbench/web:local",
+      "networks": {
+        "default": null
+      },
+      "ports": [
+        {
+          "mode": "ingress",
+          "host_ip": "127.0.0.1",
+          "target": 80,
+          "published": "5173",
+          "protocol": "tcp"
+        }
+      ],
+      "restart": "unless-stopped"
+    },
+    "worker": {
+      "build": {
+        "context": "D:\\MyProject\\shenlan-ai\\SolutionBench-run-integrity",
+        "dockerfile": "Dockerfile.worker",
+        "args": {
+          "GOPROXY": "https://proxy.golang.org|https://goproxy.cn,direct",
+          "VERSION": "local"
+        }
+      },
+      "command": null,
+      "depends_on": {
+        "api": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "mock-provider": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "postgres": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "redis": {
+          "condition": "service_healthy",
+          "required": true
+        },
+        "runner-code": {
+          "condition": "service_healthy",
+          "required": true
+        }
+      },
+      "entrypoint": null,
+      "environment": {
+        "SOLUTIONBENCH_CODE_RUNNER_MODE": "grpc",
+        "SOLUTIONBENCH_CODE_RUNNER_PATH": "/opt/solutionbench/runners/code",
+        "SOLUTIONBENCH_CODE_RUNNER_SOCKET": "/run/solutionbench/runner.sock",
+        "SOLUTIONBENCH_DATABASE_URL": "postgres://solutionbench:solutionbench-local@postgres:5432/solutionbench?sslmode=disable",
+        "SOLUTIONBENCH_MINIO_ACCESS_KEY": "solutionbench",
+        "SOLUTIONBENCH_MINIO_BUCKET": "solutionbench",
+        "SOLUTIONBENCH_MINIO_ENDPOINT": "minio:9000",
+        "SOLUTIONBENCH_MINIO_SECRET_KEY": "solutionbench-minio-local",
+        "SOLUTIONBENCH_PYTHON": "python",
+        "SOLUTIONBENCH_REDIS_ADDR": "redis:6379",
+        "SOLUTIONBENCH_SECRET_ROOT": "/run/secrets",
+        "SOLUTIONBENCH_UV_CACHE": "/home/solutionbench/.cache/uv"
+      },
+      "healthcheck": {
+        "test": [
+          "CMD",
+          "python",
+          "-c",
+          "import pathlib,sys; sys.exit(0 if b'solutionbench-worker' in pathlib.Path('/proc/1/cmdline').read_bytes() else 1)"
+        ],
+        "timeout": "5s",
+        "interval": "10s",
+        "retries": 10
+      },
+      "image": "solutionbench/worker:local",
+      "networks": {
+        "default": null
+      },
+      "restart": "unless-stopped",
+      "volumes": [
+        {
+          "type": "volume",
+          "source": "runner-socket",
+          "target": "/run/solutionbench",
+          "volume": {}
+        },
+        {
+          "type": "bind",
+          "source": "D:\\MyProject\\shenlan-ai\\SolutionBench-run-integrity\\infra\\secrets",
+          "target": "/run/secrets/service-adapter",
+          "read_only": true,
+          "bind": {}
+        }
+      ]
+    }
+  },
+  "volumes": {
+    "minio-data": {
+      "name": "solutionbench-run-integrity_minio-data"
+    },
+    "postgres-data": {
+      "name": "solutionbench-run-integrity_postgres-data"
+    },
+    "redis-data": {
+      "name": "solutionbench-run-integrity_redis-data"
+    },
+    "runner-socket": {
+      "name": "solutionbench-run-integrity_runner-socket"
+    }
+  }
+}

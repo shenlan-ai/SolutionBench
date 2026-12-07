@@ -14,12 +14,12 @@ func TestRunStatisticsDoNotUseMetricsOrRunStatus(t *testing.T) {
 	defer api.server.Close()
 	ctx := context.Background()
 	for index, id := range []string{"failed-case", "empty"} {
-		run := model.Run{ID: id, Status: model.RunSucceeded, IdempotencyKey: id, CreatedAt: time.Now().Add(time.Duration(index) * time.Second), Summary: model.RunSummary{Metrics: []model.MetricAggregate{{Name: "success_rate", Value: 1}}}}
+		run := model.Run{ID: id, Status: model.RunSucceeded, IdempotencyKey: id, ConfigurationHash: "sha256:" + id, CreatedAt: time.Now().Add(time.Duration(index) * time.Second), Summary: model.RunSummary{Metrics: []model.MetricAggregate{{Name: "success_rate", Value: 1}}}}
 		if _, err := api.repository.CreateRun(ctx, run, model.RunEvent{}, model.OutboxMessage{}); err != nil {
 			t.Fatal(err)
 		}
 	}
-	if err := api.repository.SaveCaseResults(ctx, []model.CaseResult{{ID: "result", RunID: "failed-case", Status: "failed", LatencyMS: 321}}); err != nil {
+	if err := api.repository.SaveCaseResults(ctx, []model.CaseResult{{ID: "result", RunID: "failed-case", CaseID: "case", Status: "failed", LatencyMS: 321}}); err != nil {
 		t.Fatal(err)
 	}
 	detail := getJSON(t, api.server.URL+"/api/v1/runs/failed-case", http.StatusOK)

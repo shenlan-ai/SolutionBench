@@ -1,0 +1,18 @@
+[WebServer] (node:30672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:13320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 6 tests using 1 worker
+
+(node:30636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success zh-CN 1280 (4.8s)
+  ok 2 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success zh-CN 1440 (3.9s)
+  ok 3 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success zh-CN 1920 (5.1s)
+  ok 4 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1280 (3.5s)
+  ok 5 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1440 (3.8s)
+  ok 6 [chromium] › e2e\run-progress-outcome.spec.ts:31:5 › completion is not execution success en 1920 (4.5s)
+
+  6 passed (27.9s)
+EXIT_CODE=0

@@ -101,7 +101,7 @@ function ResourceTableSurface<T extends SlTableRow>(props: ResourceTableProps<T>
     filters = [],
     pageSize = 10,
     initialSorting = null,
-    rowEntrance = "none",
+    rowEntrance = "slide-up",
     preserveRow,
     noResultsContent,
     emptyContent,

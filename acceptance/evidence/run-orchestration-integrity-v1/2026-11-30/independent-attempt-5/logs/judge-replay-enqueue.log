@@ -1,0 +1,9 @@
+start=2026-11-30T23:55:04.9181061+08:00
+run_id=run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22
+task_id=attempt5-terminal-replay-1796054103877
+command=acceptance/evidence/run-orchestration-integrity-v1/2026-11-30/independent-attempt-5/bin/asynq-redeliver.exe --run run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22 --task-id attempt5-terminal-replay-1796054103877
+output:
+ENQUEUED_TASK=attempt5-terminal-replay-1796054103877
+exit_code=0
+end=2026-11-30T23:55:05.0580313+08:00
+worker_log_since=2026-11-30T15:55:04Z

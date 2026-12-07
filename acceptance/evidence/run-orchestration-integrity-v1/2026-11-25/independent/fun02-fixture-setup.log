@@ -1,0 +1,3 @@
+date=2026-11-25T16:07:28.6735374+08:00
+command=D:\Devtools\go\bin\go.exe run runtime_probe.go setup --delay 60 --output independent\fun02-fixture.json
+exit_code=0

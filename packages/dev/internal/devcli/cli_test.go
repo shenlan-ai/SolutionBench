@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+	"time"
 )
 
 func repositoryRoot(t *testing.T) string {
@@ -54,5 +55,17 @@ func TestRunRejectsUnknownCommand(t *testing.T) {
 	exitCode := Run([]string{"unknown"}, &stdout, &stderr)
 	if exitCode != 2 {
 		t.Fatalf("Run() exit code = %d, want 2", exitCode)
+	}
+}
+
+func TestCommandTimeoutUsesLongBudgetForVerify(t *testing.T) {
+	if got := commandTimeout("verify"); got != verifyTimeout {
+		t.Fatalf("commandTimeout(verify) = %s, want %s", got, verifyTimeout)
+	}
+	if got := commandTimeout("test"); got != defaultTimeout {
+		t.Fatalf("commandTimeout(test) = %s, want %s", got, defaultTimeout)
+	}
+	if verifyTimeout <= 50*time.Minute {
+		t.Fatalf("verifyTimeout = %s, must exceed the observed full-suite runtime", verifyTimeout)
 	}
 }

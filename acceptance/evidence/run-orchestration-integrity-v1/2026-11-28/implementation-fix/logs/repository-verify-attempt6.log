@@ -1,0 +1,257 @@
+verify timeout: 2h0m0s
+
+==> doctor
+[OK] path:AGENTS.md: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\AGENTS.md
+[OK] path:VERSION: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\VERSION
+[OK] path:acceptance/registry.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\registry.yaml
+[OK] path:acceptance/traceability.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\traceability.yaml
+[OK] path:apps/api: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\api
+[OK] path:apps/mcp: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\mcp
+[OK] path:apps/web/package.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\package.json
+[OK] path:docs/decisions/technical-decision-register.md: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\docs\decisions\technical-decision-register.md
+[OK] path:infra/compose.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\infra\compose.yaml
+[OK] path:openspec/config.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\openspec\config.yaml
+[OK] path:packages/cli: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\cli
+[OK] path:packages/contracts/schemas/task.schema.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\contracts\schemas\task.schema.json
+[OK] path:packages/contracts/schemas/solution.schema.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\contracts\schemas\solution.schema.json
+[OK] path:packages/core/version: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\version
+[OK] path:packages/core/templates/builtins/ocr: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\ocr
+[OK] path:packages/core/templates/builtins/asr: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\asr
+[OK] path:packages/core/templates/builtins/tts: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\tts
+[OK] path:packages/core/templates/builtins/text-classification: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\text-classification
+[OK] path:packages/sdk-go: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-go
+[OK] path:packages/sdk-go/generated/client.gen.go: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-go\generated\client.gen.go
+[OK] path:packages/sdk-python/pyproject.toml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-python\pyproject.toml
+[OK] path:packages/sdk-python/src/solutionbench/_generated/__init__.py: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-python\src\solutionbench\_generated\__init__.py
+[OK] path:runners/code/pyproject.toml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\runners\code\pyproject.toml
+[OK] path:runners/local: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\runners\local
+[OK] path:versions.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\versions.json
+[OK] tool:go: D:\Devtools\go\bin\go.exe (go version go1.26.11 windows/amd64)
+[OK] tool:gofmt: D:\Devtools\go\bin\gofmt.exe
+[OK] tool:gcc: D:\Devtools\mingw\mingw64\bin\gcc.exe (gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r4) 16.1.0)
+[OK] tool:golangci-lint: D:\Devtools\golangci-lint\golangci-lint.exe (golangci-lint has version 2.4.0 built with go1.26.8 from (unknown, modified: ?, mod sum: "h1:qz6O6vr7kVzXJqyvHjHSz5fA3D+PM8v96QU5gxZCNWM=") on (unknown))
+[OK] tool:govulncheck: D:\Devtools\govulncheck\govulncheck.exe (Go: go1.26.11)
+[OK] tool:node: D:\Devtools\node\node.exe (v24.21.0)
+[OK] tool:pnpm: D:\Devtools\pnpm\pnpm.cmd (10.10.0)
+[OK] tool:python: D:\Devtools\python\python.exe (Python 3.14.7)
+[OK] tool:uv: D:\Devtools\uv\uv.exe (uv 0.12.18 (01cb90c1a 2026-09-22 x86_64-pc-windows-msvc))
+[OK] tool:openspec: D:\Devtools\openspec\openspec.cmd (1.13.1)
+[OK] tool:git: D:\Devtools\git\cmd\git.exe (git version 2.55.0.windows.5)
+[OK] tool:docker: D:\DevTools\DockerCLI\docker.exe (Docker version 29.8.0, build 88096ef)
+
+==> validate
++ node.exe scripts\check-web-i18n.mjs
+All 849 Web translation keys are mapped.
++ node.exe scripts\check-web-design-system.mjs
+Web design-system checks passed.
++ openspec.cmd validate --all --strict
+- Validating...
+鉁?spec/agent-access
+  鈩?[INFO] requirements[2]: Requirement text is very long (>500 characters). Consider breaking it down.
+鉁?spec/built-in-templates
+鉁?spec/candidate-snapshots
+鉁?spec/continuous-regression
+鉁?spec/dataset-import
+鉁?spec/engineering-workflow
+鉁?spec/evaluation-plans
+鉁?spec/evaluation-results
+鉁?spec/evaluation-templates
+鉁?spec/frontend-regression-guardrails
+鉁?spec/frontend-visual-system
+鉁?spec/generic-task-contract
+鉁?spec/human-review
+鉁?spec/llm-judge
+鉁?spec/local-operations
+鉁?spec/media-metrics-v2
+鉁?spec/media-transport-security
+鉁?spec/multimodal-evaluation
+鉁?spec/platform-api
+鉁?spec/platform-observability
+鉁?spec/production-realism
+鉁?spec/project-authoring
+鉁?spec/provider-pipeline
+鉁?spec/provider-protocols
+鉁?spec/run-orchestration
+鉁?change/run-orchestration-integrity-v1
+鉁?spec/run-reports
+鉁?spec/selection-decisions
+鉁?spec/solution-execution
+鉁?spec/solution-mapping
+鉁?spec/streaming-upload
+鉁?spec/task-centric-workspace
+鉁?spec/user-facing-process
+鉁?spec/user-template-library
+鉁?spec/web-evaluation-workbench
+Totals: 35 passed, 0 failed (35 items)
+
+==> lint
++ go.exe vet ./...
++ golangci-lint.exe run ./...
+0 issues.
++ uv.exe sync --all-packages --dev --frozen
+Checked 23 packages in 148ms
++ uv.exe run ruff check .
+All checks passed!
++ uv.exe run ruff format --check .
+203 files already formatted
++ pnpm.cmd --dir apps/web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1
++
+Progress: resolved 1, reused 1, downloaded 0, added 0
+Progress: resolved 1, reused 1, downloaded 0, added 1
+Progress: resolved 1, reused 1, downloaded 0, added 1, done
+
+鈺?Warning 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈺?鈹?                                                                             鈹?鈹?  Ignored build scripts: esbuild.                                            鈹?鈹?  Run "pnpm approve-builds" to pick which dependencies should be allowed     鈹?鈹?  to run scripts.                                                            鈹?鈹?                                                                             鈹?鈺扳攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈺?
+Done in 8.6s using pnpm v10.10.0
++ pnpm.cmd --dir apps/web lint
+
+> @solutionbench/web@0.1.0 lint D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web
+> eslint src vite.config.ts playwright.config.ts
+
+
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\src\components\resource-table.tsx
+  468:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\src\components\shenlan-controls.tsx
+  69:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+  78:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+鉁?3 problems (0 errors, 3 warnings)
+
+
+==> typecheck
++ go.exe test -run ^$ ./...
+?   	github.com/shenlan-ai/SolutionBench/apps/api	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/api/server	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/apps/mcp/cmd/solutionbench-mcp	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/mcp/internal/mcp	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/agent	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/cli/cmd/solutionbench	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/cli/internal/cli	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/contracts	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/contracts/gen/runner/v1	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/artifact	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cancellation	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/candidate	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cmd/solutionbench-migrate	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/common	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/dataset	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/decision	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/evaluators	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/execution	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/formula	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/judge	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/mapping	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/media	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/metrics	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/migrations	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/model	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/netpolicy	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/outbox	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/plans	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/process	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/regression	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/report	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/resource	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/schema	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/secrets	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/stagekits	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/statistics	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/telemetry	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/templates	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/core/version	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/dev/cmd/solutionbench-dev	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/dev/internal/devcli	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/sdk-go	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/sdk-go/generated	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/runners/code	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/runners/http	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/runners/local	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/runners/local/cmd/solutionbench-runner	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/tests/mock-provider	[no test files]
++ uv.exe sync --all-packages --dev --frozen
+Checked 23 packages in 2ms
++ uv.exe run pyright
+0 errors, 0 warnings, 0 informations
++ pnpm.cmd --dir apps/web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1
++
+Progress: resolved 1, reused 1, downloaded 0, added 1, done
+
+鈺?Warning 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈺?鈹?                                                                             鈹?鈹?  Ignored build scripts: esbuild.                                            鈹?鈹?  Run "pnpm approve-builds" to pick which dependencies should be allowed     鈹?鈹?  to run scripts.                                                            鈹?鈹?                                                                             鈹?鈺扳攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈺?
+Done in 1.3s using pnpm v10.10.0
++ pnpm.cmd --dir apps/web typecheck
+
+> @solutionbench/web@0.1.0 typecheck D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web
+> tsc -b --pretty false
+
+
+==> test
++ go.exe test -race ./...
+?   	github.com/shenlan-ai/SolutionBench/apps/api	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/api/server	(cached)
+?   	github.com/shenlan-ai/SolutionBench/apps/mcp/cmd/solutionbench-mcp	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/mcp/internal/mcp	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/agent	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/cli/cmd/solutionbench	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/cli/internal/cli	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/contracts	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/contracts/gen/runner/v1	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/artifact	5.149s
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cancellation	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/candidate	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cmd/solutionbench-migrate	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/common	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/dataset	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/decision	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/evaluators	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/execution	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/formula	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/judge	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/mapping	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/media	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/metrics	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/migrations	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/model	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/netpolicy	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/outbox	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/plans	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/process	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/regression	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/report	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/resource	6.170s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/schema	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/secrets	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/stagekits	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/statistics	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	3.619s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/telemetry	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/templates	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/core/version	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/dev/cmd/solutionbench-dev	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/dev/internal/devcli	6.273s
+ok  	github.com/shenlan-ai/SolutionBench/packages/sdk-go	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/sdk-go/generated	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/runners/code	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/runners/http	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/runners/local	(cached)
+?   	github.com/shenlan-ai/SolutionBench/runners/local/cmd/solutionbench-runner	[no test files]
+--- FAIL: TestComposeRuntimeSmoke (0.03s)
+    compose_runtime_test.go:31: SolutionBench API conflict: task already exists (HTTP 409)
+FAIL
+FAIL	github.com/shenlan-ai/SolutionBench/tests/integration	0.544s
+?   	github.com/shenlan-ai/SolutionBench/tests/mock-provider	[no test files]
+FAIL
+verification stopped at test: go.exe failed: exit status 1
+exit status 1
+EXIT_CODE=1

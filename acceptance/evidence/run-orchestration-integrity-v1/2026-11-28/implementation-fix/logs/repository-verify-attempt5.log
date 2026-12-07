@@ -1,0 +1,856 @@
+verify timeout: 2h0m0s
+
+==> doctor
+[OK] path:AGENTS.md: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\AGENTS.md
+[OK] path:VERSION: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\VERSION
+[OK] path:acceptance/registry.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\registry.yaml
+[OK] path:acceptance/traceability.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\traceability.yaml
+[OK] path:apps/api: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\api
+[OK] path:apps/mcp: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\mcp
+[OK] path:apps/web/package.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\package.json
+[OK] path:docs/decisions/technical-decision-register.md: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\docs\decisions\technical-decision-register.md
+[OK] path:infra/compose.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\infra\compose.yaml
+[OK] path:openspec/config.yaml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\openspec\config.yaml
+[OK] path:packages/cli: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\cli
+[OK] path:packages/contracts/schemas/task.schema.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\contracts\schemas\task.schema.json
+[OK] path:packages/contracts/schemas/solution.schema.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\contracts\schemas\solution.schema.json
+[OK] path:packages/core/version: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\version
+[OK] path:packages/core/templates/builtins/ocr: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\ocr
+[OK] path:packages/core/templates/builtins/asr: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\asr
+[OK] path:packages/core/templates/builtins/tts: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\tts
+[OK] path:packages/core/templates/builtins/text-classification: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\core\templates\builtins\text-classification
+[OK] path:packages/sdk-go: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-go
+[OK] path:packages/sdk-go/generated/client.gen.go: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-go\generated\client.gen.go
+[OK] path:packages/sdk-python/pyproject.toml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-python\pyproject.toml
+[OK] path:packages/sdk-python/src/solutionbench/_generated/__init__.py: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\packages\sdk-python\src\solutionbench\_generated\__init__.py
+[OK] path:runners/code/pyproject.toml: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\runners\code\pyproject.toml
+[OK] path:runners/local: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\runners\local
+[OK] path:versions.json: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\versions.json
+[OK] tool:go: D:\Devtools\go\bin\go.exe (go version go1.26.11 windows/amd64)
+[OK] tool:gofmt: D:\Devtools\go\bin\gofmt.exe
+[OK] tool:gcc: D:\Devtools\mingw\mingw64\bin\gcc.exe (gcc.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r4) 16.1.0)
+[OK] tool:golangci-lint: D:\Devtools\golangci-lint\golangci-lint.exe (golangci-lint has version 2.4.0 built with go1.26.8 from (unknown, modified: ?, mod sum: "h1:qz6O6vr7kVzXJqyvHjHSz5fA3D+PM8v96QU5gxZCNWM=") on (unknown))
+[OK] tool:govulncheck: D:\Devtools\govulncheck\govulncheck.exe (Go: go1.26.11)
+[OK] tool:node: D:\Devtools\node\node.exe (v24.21.0)
+[OK] tool:pnpm: D:\Devtools\pnpm\pnpm.cmd (10.10.0)
+[OK] tool:python: D:\Devtools\python\python.exe (Python 3.14.7)
+[OK] tool:uv: D:\Devtools\uv\uv.exe (uv 0.12.18 (01cb90c1a 2026-09-22 x86_64-pc-windows-msvc))
+[OK] tool:openspec: D:\Devtools\openspec\openspec.cmd (1.13.1)
+[OK] tool:git: D:\Devtools\git\cmd\git.exe (git version 2.55.0.windows.5)
+[OK] tool:docker: D:\DevTools\DockerCLI\docker.exe (Docker version 29.8.0, build 88096ef)
+
+==> validate
++ node.exe scripts\check-web-i18n.mjs
+All 849 Web translation keys are mapped.
++ node.exe scripts\check-web-design-system.mjs
+Web design-system checks passed.
++ openspec.cmd validate --all --strict
+- Validating...
+鉁?spec/agent-access
+  鈩?[INFO] requirements[2]: Requirement text is very long (>500 characters). Consider breaking it down.
+鉁?spec/built-in-templates
+鉁?spec/candidate-snapshots
+鉁?spec/continuous-regression
+鉁?spec/dataset-import
+鉁?spec/engineering-workflow
+鉁?spec/evaluation-plans
+鉁?spec/evaluation-results
+鉁?spec/evaluation-templates
+鉁?spec/frontend-regression-guardrails
+鉁?spec/frontend-visual-system
+鉁?spec/generic-task-contract
+鉁?spec/human-review
+鉁?spec/llm-judge
+鉁?spec/local-operations
+鉁?spec/media-metrics-v2
+鉁?spec/media-transport-security
+鉁?spec/multimodal-evaluation
+鉁?spec/platform-api
+鉁?spec/platform-observability
+鉁?spec/production-realism
+鉁?spec/project-authoring
+鉁?spec/provider-pipeline
+鉁?spec/provider-protocols
+鉁?spec/run-orchestration
+鉁?change/run-orchestration-integrity-v1
+鉁?spec/run-reports
+鉁?spec/selection-decisions
+鉁?spec/solution-execution
+鉁?spec/solution-mapping
+鉁?spec/streaming-upload
+鉁?spec/task-centric-workspace
+鉁?spec/user-facing-process
+鉁?spec/user-template-library
+鉁?spec/web-evaluation-workbench
+Totals: 35 passed, 0 failed (35 items)
+
+==> lint
++ go.exe vet ./...
++ golangci-lint.exe run ./...
+0 issues.
++ uv.exe sync --all-packages --dev --frozen
+Checked 23 packages in 219ms
++ uv.exe run ruff check .
+All checks passed!
++ uv.exe run ruff format --check .
+203 files already formatted
++ pnpm.cmd --dir apps/web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1
++
+Progress: resolved 1, reused 1, downloaded 0, added 1, done
+
+鈺?Warning 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈺?鈹?                                                                             鈹?鈹?  Ignored build scripts: esbuild.                                            鈹?鈹?  Run "pnpm approve-builds" to pick which dependencies should be allowed     鈹?鈹?  to run scripts.                                                            鈹?鈹?                                                                             鈹?鈺扳攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈺?
+Done in 1.3s using pnpm v10.10.0
++ pnpm.cmd --dir apps/web lint
+
+> @solutionbench/web@0.1.0 lint D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web
+> eslint src vite.config.ts playwright.config.ts
+
+
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\src\components\resource-table.tsx
+  468:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\src\components\shenlan-controls.tsx
+  69:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+  78:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+鉁?3 problems (0 errors, 3 warnings)
+
+
+==> typecheck
++ go.exe test -run ^$ ./...
+?   	github.com/shenlan-ai/SolutionBench/apps/api	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/api/server	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/apps/mcp/cmd/solutionbench-mcp	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/mcp/internal/mcp	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/agent	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/cli/cmd/solutionbench	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/cli/internal/cli	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/contracts	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/contracts/gen/runner/v1	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/artifact	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cancellation	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/candidate	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cmd/solutionbench-migrate	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/common	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/dataset	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/decision	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/evaluators	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/execution	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/formula	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/judge	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/mapping	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/media	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/metrics	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/migrations	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/model	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/netpolicy	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/outbox	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/plans	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/process	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/regression	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/report	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/resource	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/schema	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/secrets	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/stagekits	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/statistics	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/telemetry	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/templates	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/core/version	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/dev/cmd/solutionbench-dev	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/dev/internal/devcli	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/packages/sdk-go	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/packages/sdk-go/generated	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/runners/code	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/runners/http	(cached) [no tests to run]
+ok  	github.com/shenlan-ai/SolutionBench/runners/local	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/runners/local/cmd/solutionbench-runner	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	(cached) [no tests to run]
+?   	github.com/shenlan-ai/SolutionBench/tests/mock-provider	[no test files]
++ uv.exe sync --all-packages --dev --frozen
+Checked 23 packages in 1ms
++ uv.exe run pyright
+0 errors, 0 warnings, 0 informations
++ pnpm.cmd --dir apps/web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1
++
+Progress: resolved 1, reused 1, downloaded 0, added 1, done
+
+鈺?Warning 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈺?鈹?                                                                             鈹?鈹?  Ignored build scripts: esbuild.                                            鈹?鈹?  Run "pnpm approve-builds" to pick which dependencies should be allowed     鈹?鈹?  to run scripts.                                                            鈹?鈹?                                                                             鈹?鈺扳攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈺?
+Done in 623ms using pnpm v10.10.0
++ pnpm.cmd --dir apps/web typecheck
+
+> @solutionbench/web@0.1.0 typecheck D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web
+> tsc -b --pretty false
+
+
+==> test
+[SKIP] external integration: SOLUTIONBENCH_TEST_DATABASE_URL is unset; run solutionbench-dev integration for Compose coverage
+[SKIP] external integration: SOLUTIONBENCH_TEST_MINIO_ENDPOINT is unset; run solutionbench-dev integration for Compose coverage
+[SKIP] external integration: SOLUTIONBENCH_TEST_API_URL is unset; run solutionbench-dev integration for Compose coverage
++ go.exe test -race ./...
+?   	github.com/shenlan-ai/SolutionBench/apps/api	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/api/server	(cached)
+?   	github.com/shenlan-ai/SolutionBench/apps/mcp/cmd/solutionbench-mcp	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/mcp/internal/mcp	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/agent	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/cli/cmd/solutionbench	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/cli/internal/cli	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/contracts	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/contracts/gen/runner/v1	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/artifact	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cancellation	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/candidate	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cmd/solutionbench-migrate	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/common	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/dataset	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/decision	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/evaluators	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/execution	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/formula	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/judge	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/mapping	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/media	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/metrics	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/migrations	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/model	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/netpolicy	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/outbox	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/plans	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/process	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/regression	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/report	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/resource	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/schema	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/secrets	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/stagekits	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/statistics	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/telemetry	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/templates	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/core/version	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/dev/cmd/solutionbench-dev	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/dev/internal/devcli	3.357s
+ok  	github.com/shenlan-ai/SolutionBench/packages/sdk-go	(cached)
+?   	github.com/shenlan-ai/SolutionBench/packages/sdk-go/generated	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/runners/code	3.151s
+ok  	github.com/shenlan-ai/SolutionBench/runners/http	(cached)
+ok  	github.com/shenlan-ai/SolutionBench/runners/local	(cached)
+?   	github.com/shenlan-ai/SolutionBench/runners/local/cmd/solutionbench-runner	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	(cached)
+?   	github.com/shenlan-ai/SolutionBench/tests/mock-provider	[no test files]
++ uv.exe sync --all-packages --dev --frozen
+Checked 23 packages in 1ms
++ uv.exe run pytest -q
+................                                                         [100%]
+16 passed in 1.99s
++ pnpm.cmd --dir apps/web install --frozen-lockfile
+Lockfile is up to date, resolution step is skipped
+Progress: resolved 1, reused 0, downloaded 0, added 0
+Packages: +1
++
+Progress: resolved 1, reused 1, downloaded 0, added 1, done
+
+鈺?Warning 鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈺?鈹?                                                                             鈹?鈹?  Ignored build scripts: esbuild.                                            鈹?鈹?  Run "pnpm approve-builds" to pick which dependencies should be allowed     鈹?鈹?  to run scripts.                                                            鈹?鈹?                                                                             鈹?鈺扳攢鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈹€鈺?
+Done in 652ms using pnpm v10.10.0
++ pnpm.cmd --dir apps/web test -- run
+
+> @solutionbench/web@0.1.0 test D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web
+> vitest run "--" "run"
+
+
+ RUN  v3.2.7 D:/MyProject/shenlan-ai/SolutionBench-run-integrity/apps/web
+
+ 鉁?src/singleMetricFormula.test.ts (2 tests) 12ms
+ 鉁?src/runSorting.test.ts (6 tests) 19ms
+ 鉁?src/metricVariables.test.ts (3 tests) 24ms
+ 鉁?src/metricCalculation.test.ts (5 tests) 41ms
+ 鉁?src/editor-draft.test.ts (2 tests) 61ms
+ 鉁?src/solutionInstanceName.test.ts (3 tests) 42ms
+ 鉁?src/solutionTemplateFile.test.ts (3 tests) 29ms
+ 鉁?src/templateParameterEditor.test.ts (5 tests) 49ms
+ 鉁?src/configurationEditing.test.ts (2 tests) 92ms
+ 鉁?src/runStatistics.test.ts (2 tests) 234ms
+ 鉁?src/labels.test.ts (5 tests) 25ms
+ 鉁?src/planEditorSections.test.ts (5 tests) 17ms
+ 鉁?src/transport.test.ts (6 tests) 135ms
+ 鉁?src/scheduleEditing.test.ts (2 tests) 88ms
+ 鉁?src/useRunEvents.test.tsx (3 tests) 279ms
+ 鉁?src/ui.test.tsx (8 tests) 592ms
+ 鉁?src/contentDisclosure.test.tsx (3 tests) 770ms
+   鉁?content disclosure > preserves the mounted draft and user state across parent renders  323ms
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > searches and sorts through SlTable's native controls
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+ 鉁?src/planExecutionFields.test.tsx (2 tests) 1057ms
+   鉁?fixed plan execution fields > shows missing system fields without materializing defaults or structural controls  621ms
+   鉁?fixed plan execution fields > changes only the edited policy value and preserves unknown data and false  435ms
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > searches and sorts through SlTable's native controls
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > searches and sorts through SlTable's native controls
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > searches and sorts through SlTable's native controls
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > searches and sorts through SlTable's native controls
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > searches and sorts through SlTable's native controls
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > searches and sorts through SlTable's native controls
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > searches and sorts through SlTable's native controls
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > searches and sorts through SlTable's native controls
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+ 鉁?src/editorStages.test.tsx (3 tests) 3147ms
+   鉁?editor stages > changes only by buttons, preserves drafts, and excludes hidden fields from accessible queries  1574ms
+   鉁?editor stages > blocks navigation when the current stage is invalid and reveals hidden invalid stages  770ms
+   鉁?editor stages > keeps malformed JSON visible and prevents leaving its stage until corrected  801ms
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > preserves selected row identities through native filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > preserves selected row identities through native filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > preserves selected row identities through native filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > preserves selected row identities through native filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > preserves selected row identities through native filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > preserves selected row identities through native filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > preserves selected row identities through native filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > marks rows added from the table action as drafts before filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > marks rows added from the table action as drafts before filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > marks rows added from the table action as drafts before filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > marks rows added from the table action as drafts before filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > marks rows added from the table action as drafts before filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > marks rows added from the table action as drafts before filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > marks rows added from the table action as drafts before filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > marks rows added from the table action as drafts before filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > marks rows added from the table action as drafts before filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > marks rows added from the table action as drafts before filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+stderr | src/components/resource-table.test.tsx > ResourceTable native query adapter > marks rows added from the table action as drafts before filtering
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+If you do not provide a visible label, you must specify an aria-label or aria-labelledby attribute for accessibility
+
+ 鉁?src/components/resource-table.test.tsx (10 tests) 7396ms
+   鉁?ResourceTable native query adapter > searches and sorts through SlTable's native controls  1930ms
+   鉁?ResourceTable native query adapter > clamps the active page when the filtered row count shrinks  774ms
+   鉁?ResourceTable native query adapter > preserves selected row identities through native filtering  1104ms
+   鉁?ResourceTable native query adapter > applies typed conditions through SlTable's native filter popover  1879ms
+   鉁?ResourceTable native query adapter > keeps draft rows and their mounted editors through filtering  827ms
+   鉁?ResourceTable native query adapter > marks rows added from the table action as drafts before filtering  830ms
+ 鉁?src/App.test.tsx (6 tests) 8045ms
+   鉁?App > exposes the new public workflow without legacy resources  711ms
+   鉁?App > opens template authoring directly and preserves export  2294ms
+   鉁?App > opens evaluation metrics in the editor  1671ms
+   鉁?App > keeps saved Solution configuration beside the editable draft  1391ms
+   鉁?App > opens Task contracts for editing without metric configuration  1741ms
+
+ Test Files  21 passed (21)
+      Tests  86 passed (86)
+   Start at  13:22:36
+   Duration  60.34s (transform 4.97s, setup 142.43s, collect 147.62s, tests 22.15s, environment 351.90s, prepare 18.80s)
+
++ pnpm.cmd --dir apps/web run test:e2e
+
+> @solutionbench/web@0.1.0 test:e2e D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web
+> playwright test
+
+[WebServer] (node:13524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:36908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 478 tests using 4 workers
+
+(node:34944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3472) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   4 [chromium] 鈥?e2e\design-rules.spec.ts:6:1 鈥?long contextual help supports scrolling and closes without leaving the drawer (12.2s)
+  ok   3 [chromium] 鈥?e2e\dataset-catalog.spec.ts:52:5 鈥?catalog layout, keyboard and tooltip zh-CN 1280 (13.9s)
+  ok   6 [chromium] 鈥?e2e\dataset-catalog.spec.ts:52:5 鈥?catalog layout, keyboard and tooltip zh-CN 1440 (7.3s)
+  ok   2 [chromium] 鈥?e2e\case-results.spec.ts:11:3 鈥?case result table pagination, evidence and narrow content zh-CN 1440 (25.7s)
+  ok   7 [chromium] 鈥?e2e\dataset-catalog.spec.ts:52:5 鈥?catalog layout, keyboard and tooltip zh-CN 1920 (8.1s)
+  ok   9 [chromium] 鈥?e2e\dataset-catalog.spec.ts:52:5 鈥?catalog layout, keyboard and tooltip en 1280 (7.3s)
+  ok  10 [chromium] 鈥?e2e\dataset-catalog.spec.ts:52:5 鈥?catalog layout, keyboard and tooltip en 1440 (7.7s)
+  ok   8 [chromium] 鈥?e2e\case-results.spec.ts:11:3 鈥?case result table pagination, evidence and narrow content en 320 (19.3s)
+  ok  12 [chromium] 鈥?e2e\frontend-contract-readiness.spec.ts:10:1 鈥?shared action pending preserves its name, blocks repeats and recovers (4.9s)
+  ok  11 [chromium] 鈥?e2e\dataset-catalog.spec.ts:52:5 鈥?catalog layout, keyboard and tooltip en 1920 (6.2s)
+  ok   1 [chromium] 鈥?e2e\direct-editors.spec.ts:15:5 鈥?direct editors keep drafts and cancel without writes zh-CN 1440 (52.2s)
+  ok  13 [chromium] 鈥?e2e\frontend-contract-readiness.spec.ts:70:1 鈥?semantic status text remains readable in the desktop run catalog (2.7s)
+  ok  14 [chromium] 鈥?e2e\dataset-catalog.spec.ts:131:1 鈥?maximum numeric version comes from all pages and is not a sum (2.4s)
+  ok  17 [chromium] 鈥?e2e\dataset-catalog.spec.ts:151:1 鈥?version loading, failure and retry are independent and use the library button (4.8s)
+  ok  18 [chromium] 鈥?e2e\dataset-catalog.spec.ts:191:1 鈥?selection and export survive search, empty results and editor navigation (8.8s)
+  ok  19 [chromium] 鈥?e2e\dataset-catalog.spec.ts:233:1 鈥?an empty catalog differs from filtered empty results (1.8s)
+  ok  16 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:62:3 鈥?compact design conformance at 1280x720 (18.0s)
+  ok  20 [chromium] 鈥?e2e\dataset-catalog.spec.ts:244:1 鈥?search typing reuses cached queries and a late response cannot change row identity (3.8s)
+  ok  22 [chromium] 鈥?e2e\dataset-catalog.spec.ts:270:1 鈥?mock creation refreshes catalog summaries without a page reload (4.7s)
+  ok   5 [chromium] 鈥?e2e\design-rules.spec.ts:53:5 鈥?global design rules zh-CN 1440 (1.2m)
+  ok  23 [chromium] 鈥?e2e\dataset-catalog.spec.ts:295:1 鈥?mock save updates the searchable dataset and preserves the version summary (6.8s)
+  ok  15 [chromium] 鈥?e2e\direct-editors.spec.ts:15:5 鈥?direct editors keep drafts and cancel without writes zh-CN 1024 (33.2s)
+  ok  25 [chromium] 鈥?e2e\dataset-catalog.spec.ts:320:1 鈥?mock import invalidates the catalog and shows the newly confirmed version only (6.4s)
+  ok  21 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:62:3 鈥?compact design conformance at 1440x900 (20.0s)
+  ok  27 [chromium] 鈥?e2e\overview-recent-plans.spec.ts:23:5 鈥?overview shows newest four plans before slicing zh-CN 1280 (4.9s)
+  ok  29 [chromium] 鈥?e2e\overview-recent-plans.spec.ts:23:5 鈥?overview shows newest four plans before slicing zh-CN 1440 (6.0s)
+  ok  30 [chromium] 鈥?e2e\overview-recent-plans.spec.ts:23:5 鈥?overview shows newest four plans before slicing zh-CN 1920 (6.3s)
+  ok  28 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:62:3 鈥?compact design conformance at 1920x1080 (18.8s)
+  ok  24 [chromium] 鈥?e2e\design-rules.spec.ts:117:5 鈥?creator stages zh-CN 1440 (26.4s)
+  ok  31 [chromium] 鈥?e2e\overview-recent-plans.spec.ts:23:5 鈥?overview shows newest four plans before slicing en 1280 (4.8s)
+  ok  32 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:93:1 鈥?representative drawer, tabs, fields and states retain compact geometry (4.8s)
+  ok  26 [chromium] 鈥?e2e\direct-editors.spec.ts:15:5 鈥?direct editors keep drafts and cancel without writes zh-CN 390 (30.4s)
+  ok  34 [chromium] 鈥?e2e\overview-recent-plans.spec.ts:23:5 鈥?overview shows newest four plans before slicing en 1440 (6.1s)
+  ok  35 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:134:1 鈥?shared fields and actions preserve compact control heights (5.3s)
+  ok  37 [chromium] 鈥?e2e\overview-recent-plans.spec.ts:23:5 鈥?overview shows newest four plans before slicing en 1920 (6.0s)
+  ok  39 [chromium] 鈥?e2e\overview-recent-plans.spec.ts:57:1 鈥?unknown dates follow known dates and equal dates keep their input order (1.7s)
+  ok  40 [chromium] 鈥?e2e\overview-recent-plans.spec.ts:70:1 鈥?an empty plan collection retains its existing empty state (1.7s)
+  ok  41 [chromium] 鈥?e2e\overview-recent-plans.spec.ts:80:1 鈥?fewer than four plans with unknown times remain readable (1.7s)
+  ok  38 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:193:1 鈥?pointer focus adds no frame while keyboard focus remains visible (14.3s)
+  ok  42 [chromium] 鈥?e2e\plan-execution-fields.spec.ts:6:5 鈥?fixed execution values preserve policy zh-CN 1440 (7.2s)
+  ok  43 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:330:1 鈥?icon actions remain circular and labels remain inside compact actions while pending (3.0s)
+  ok  45 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:390:1 鈥?results cancellation and report exports use the shared pending lifecycle (4.5s)
+  ok  44 [chromium] 鈥?e2e\plan-execution-fields.spec.ts:6:5 鈥?fixed execution values preserve policy zh-CN 960 (7.2s)
+  ok  36 [chromium] 鈥?e2e\direct-editors.spec.ts:15:5 鈥?direct editors keep drafts and cancel without writes zh-CN 320 (30.7s)
+  ok  47 [chromium] 鈥?e2e\plan-execution-fields.spec.ts:6:5 鈥?fixed execution values preserve policy zh-CN 390 (6.9s)
+  ok  46 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:467:1 鈥?retry, refresh and deletion recheck actions preserve pending state (11.4s)
+  ok  33 [chromium] 鈥?e2e\design-rules.spec.ts:53:5 鈥?global design rules zh-CN 960 (46.8s)
+  ok  49 [chromium] 鈥?e2e\plan-execution-fields.spec.ts:6:5 鈥?fixed execution values preserve policy zh-CN 320 (6.7s)
+  ok  52 [chromium] 鈥?e2e\plan-execution-fields.spec.ts:6:5 鈥?fixed execution values preserve policy en 1440 (6.9s)
+  ok  50 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:595:3 鈥?six resource editors retain field, slot and action geometry at 1280x720 (17.8s)
+  ok  53 [chromium] 鈥?e2e\plan-execution-fields.spec.ts:6:5 鈥?fixed execution values preserve policy en 960 (7.1s)
+  ok  48 [chromium] 鈥?e2e\direct-editors.spec.ts:15:5 鈥?direct editors keep drafts and cancel without writes en 1440 (28.8s)
+  ok  55 [chromium] 鈥?e2e\plan-execution-fields.spec.ts:6:5 鈥?fixed execution values preserve policy en 390 (6.6s)
+  ok  51 [chromium] 鈥?e2e\design-rules.spec.ts:117:5 鈥?creator stages zh-CN 960 (25.2s)
+  ok  57 [chromium] 鈥?e2e\plan-execution-fields.spec.ts:6:5 鈥?fixed execution values preserve policy en 320 (6.9s)
+  ok  59 [chromium] 鈥?e2e\plan-execution-fields.spec.ts:55:1 鈥?new plans use the same fixed execution fields (3.2s)
+  -   60 [chromium] 鈥?e2e\real-stack-readonly.manual.spec.ts:7:1 鈥?real stack read-only schedules and runs desktop QA
+  ok  54 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:595:3 鈥?six resource editors retain field, slot and action geometry at 1440x900 (17.9s)
+  ok  62 [chromium] 鈥?e2e\resource-detail-state.spec.ts:14:1 鈥?closing a catalog-opened drawer restores the source action (5.5s)
+  ok  63 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes tasks zh-CN (7.2s)
+  ok  56 [chromium] 鈥?e2e\direct-editors.spec.ts:15:5 鈥?direct editors keep drafts and cancel without writes en 1024 (30.6s)
+  ok  61 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:595:3 鈥?six resource editors retain field, slot and action geometry at 1920x1080 (17.6s)
+  ok  64 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes datasets zh-CN (5.9s)
+  ok  67 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes solutions zh-CN (6.5s)
+  ok  66 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:643:1 鈥?search, select, input and tabs expose stable content slots and readable states (13.5s)
+  ok  68 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes plans zh-CN (7.0s)
+  ok  69 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:712:1 鈥?hover, pressed and selected states preserve readable foregrounds (4.6s)
+  ok  70 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes runs zh-CN (6.1s)
+  ok  58 [chromium] 鈥?e2e\design-rules.spec.ts:53:5 鈥?global design rules zh-CN 620 (46.1s)
+  ok  72 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes solution-templates zh-CN (7.2s)
+  ok  65 [chromium] 鈥?e2e\direct-editors.spec.ts:15:5 鈥?direct editors keep drafts and cancel without writes en 390 (30.4s)
+  ok  71 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:755:1 鈥?result evidence, review, formula and risk dialogs retain conformance (14.8s)
+  ok  74 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes evaluation-templates zh-CN (6.8s)
+  ok  76 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:988:1 鈥?decision evidence remains contained and readable (4.5s)
+  ok  77 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes tasks en (6.3s)
+  ok  73 [chromium] 鈥?e2e\design-rules.spec.ts:117:5 鈥?creator stages zh-CN 620 (23.0s)
+  ok  79 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes datasets en (5.9s)
+  ok  81 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes solutions en (6.7s)
+  ok  75 [chromium] 鈥?e2e\direct-editors.spec.ts:15:5 鈥?direct editors keep drafts and cancel without writes en 320 (28.5s)
+  ok  82 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes plans en (7.9s)
+  ok  83 [chromium] 鈥?e2e\direct-editors.spec.ts:61:1 鈥?catalog, refresh and history open configuration directly while results remain read-only (8.3s)
+  ok  84 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes runs en (6.3s)
+  ok  85 [chromium] 鈥?e2e\direct-editors.spec.ts:76:1 鈥?saving locks context and delete, failure retains the draft and success unlocks the same dataset (6.1s)
+  ok  86 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes solution-templates en (7.9s)
+  ok  88 [chromium] 鈥?e2e\resource-detail-state.spec.ts:37:5 鈥?detail states recover without writes evaluation-templates en (7.0s)
+  ok  89 [chromium] 鈥?e2e\resource-detail-state.spec.ts:112:3 鈥?detail failure classification network (3.1s)
+  ok  90 [chromium] 鈥?e2e\resource-detail-state.spec.ts:112:3 鈥?detail failure classification 401 (3.2s)
+  ok  80 [chromium] 鈥?e2e\design-rules.spec.ts:53:5 鈥?global design rules zh-CN 375 (47.9s)
+  ok  91 [chromium] 鈥?e2e\resource-detail-state.spec.ts:112:3 鈥?detail failure classification 403 (3.3s)
+  ok  93 [chromium] 鈥?e2e\resource-detail-state.spec.ts:112:3 鈥?detail failure classification 503 (3.4s)
+  ok  94 [chromium] 鈥?e2e\resource-detail-state.spec.ts:112:3 鈥?detail failure classification 404-without-body (3.1s)
+  ok  95 [chromium] 鈥?e2e\resource-detail-state.spec.ts:112:3 鈥?detail failure classification identity (3.2s)
+  ok  96 [chromium] 鈥?e2e\resource-detail-state.spec.ts:134:3 鈥?legacy template waits for the catalog before choosing its revision solution-templates (3.7s)
+  ok  87 [chromium] 鈥?e2e\resource-save-dirty.spec.ts:15:5 鈥?six resource editors disable unchanged and restored saves zh-CN 1280 (39.2s)
+  ok  97 [chromium] 鈥?e2e\resource-detail-state.spec.ts:163:3 鈥?template link preserves exact version and legacy identity solution-templates (6.8s)
+  ok  99 [chromium] 鈥?e2e\resource-detail-state.spec.ts:134:3 鈥?legacy template waits for the catalog before choosing its revision evaluation-templates (4.4s)
+  ok  92 [chromium] 鈥?e2e\design-rules.spec.ts:117:5 鈥?creator stages zh-CN 375 (25.5s)
+  ok  78 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:1080:1 鈥?retained compatibility widths keep routes and editors reachable (1.4m)
+  ok 100 [chromium] 鈥?e2e\resource-detail-state.spec.ts:163:3 鈥?template link preserves exact version and legacy identity evaluation-templates (8.4s)
+  ok 102 [chromium] 鈥?e2e\frontend-design-conformance.spec.ts:1118:1 鈥?reduced motion reaches the complete editor and overlay state immediately (4.5s)
+  ok 103 [chromium] 鈥?e2e\resource-detail-state.spec.ts:193:1 鈥?leaving a pending detail and opening another resource ignores the late response (4.7s)
+  ok 104 [chromium] 鈥?e2e\run-progress-outcome.spec.ts:31:5 鈥?completion is not execution success zh-CN 1280 (6.9s)
+  ok 105 [chromium] 鈥?e2e\run-system-statistics.spec.ts:7:5 鈥?system run statistics independent of metrics zh-CN 1440 (6.1s)
+  ok 106 [chromium] 鈥?e2e\run-progress-outcome.spec.ts:31:5 鈥?completion is not execution success zh-CN 1440 (6.3s)
+  ok 107 [chromium] 鈥?e2e\run-system-statistics.spec.ts:7:5 鈥?system run statistics independent of metrics zh-CN 960 (5.9s)
+  ok 108 [chromium] 鈥?e2e\run-progress-outcome.spec.ts:31:5 鈥?completion is not execution success zh-CN 1920 (6.3s)
+  ok 109 [chromium] 鈥?e2e\run-system-statistics.spec.ts:7:5 鈥?system run statistics independent of metrics zh-CN 320 (5.4s)
+  ok 111 [chromium] 鈥?e2e\run-system-statistics.spec.ts:7:5 鈥?system run statistics independent of metrics en 1440 (5.7s)
+  ok  98 [chromium] 鈥?e2e\resource-save-dirty.spec.ts:15:5 鈥?six resource editors disable unchanged and restored saves zh-CN 1440 (41.7s)
+  ok 110 [chromium] 鈥?e2e\run-progress-outcome.spec.ts:31:5 鈥?completion is not execution success en 1280 (6.5s)
+  ok 112 [chromium] 鈥?e2e\run-system-statistics.spec.ts:7:5 鈥?system run statistics independent of metrics en 960 (5.8s)
+  ok 114 [chromium] 鈥?e2e\run-progress-outcome.spec.ts:31:5 鈥?completion is not execution success en 1440 (6.1s)
+  ok 115 [chromium] 鈥?e2e\run-system-statistics.spec.ts:7:5 鈥?system run statistics independent of metrics en 320 (5.0s)
+  ok 116 [chromium] 鈥?e2e\run-progress-outcome.spec.ts:31:5 鈥?completion is not execution success en 1920 (6.3s)
+  ok 101 [chromium] 鈥?e2e\design-rules.spec.ts:53:5 鈥?global design rules zh-CN 320 (53.1s)
+  ok 117 [chromium] 鈥?e2e\schedules-and-run-sorting.spec.ts:92:3 鈥?schedule create validation, draft preservation and save zh-CN (6.8s)
+  ok 120 [chromium] 鈥?e2e\schedules-and-run-sorting.spec.ts:142:3 鈥?schedule edit, run-now outcomes and disable zh-CN (7.3s)
+  ok 118 [chromium] 鈥?e2e\run-progress-outcome.spec.ts:103:1 鈥?pending, interrupted, empty and legacy results keep independent progress (13.8s)
+  ok 122 [chromium] 鈥?e2e\run-progress-outcome.spec.ts:127:1 鈥?polling updates completion and success independently when the workflow completes (5.5s)
+  -  123 [chromium] 鈥?e2e\shenlan-ui-comparison.spec.ts:39:1 鈥?capture matched legacy and target component library states
+  ok 124 [chromium] 鈥?e2e\shenlan-ui-regressions.spec.ts:38:1 鈥?schedules empty-state primary action keeps its button foreground (1.7s)
+  ok 121 [chromium] 鈥?e2e\schedules-and-run-sorting.spec.ts:190:5 鈥?run native filter, search and deterministic sorts zh-CN 1280 (13.5s)
+  ok 125 [chromium] 鈥?e2e\shenlan-ui-regressions.spec.ts:58:1 鈥?switching directly to JSON commits the focused inline field (4.6s)
+  ok 113 [chromium] 鈥?e2e\resource-save-dirty.spec.ts:15:5 鈥?six resource editors disable unchanged and restored saves zh-CN 1920 (41.0s)
+  ok 127 [chromium] 鈥?e2e\shenlan-ui-regressions.spec.ts:75:1 鈥?delete confirmation keeps the danger action recipe readable while pending (3.8s)
+  ok 119 [chromium] 鈥?e2e\design-rules.spec.ts:117:5 鈥?creator stages zh-CN 320 (25.2s)
+  ok 129 [chromium] 鈥?e2e\shenlan-ui-regressions.spec.ts:145:3 鈥?closing a routed drawer with escape never strands focus on body (3.4s)
+  ok 131 [chromium] 鈥?e2e\shenlan-ui-regressions.spec.ts:145:3 鈥?closing a routed drawer with button never strands focus on body (3.4s)
+  -  132 [chromium] 鈥?e2e\table-native-controls-evidence.spec.ts:26:1 鈥?capture native SlTable data controls across desktop viewports
+  ok 126 [chromium] 鈥?e2e\schedules-and-run-sorting.spec.ts:190:5 鈥?run native filter, search and deterministic sorts zh-CN 1440 (12.8s)
+  ok 133 [chromium] 鈥?e2e\task-draft-guard.spec.ts:5:3 鈥?save and leave saves exactly one revision before continuing catalog (5.4s)
+  ok 135 [chromium] 鈥?e2e\task-draft-guard.spec.ts:5:3 鈥?save and leave saves exactly one revision before continuing plans (5.3s)
+  ok 136 [chromium] 鈥?e2e\task-draft-guard.spec.ts:5:3 鈥?save and leave saves exactly one revision before continuing history (5.2s)
+  ok 134 [chromium] 鈥?e2e\schedules-and-run-sorting.spec.ts:190:5 鈥?run native filter, search and deterministic sorts zh-CN 1920 (13.9s)
+  ok 137 [chromium] 鈥?e2e\task-draft-guard.spec.ts:38:1 鈥?save and leave retains a failed draft and retries successfully in English (6.0s)
+  ok 138 [chromium] 鈥?e2e\schedules-and-run-sorting.spec.ts:92:3 鈥?schedule create validation, draft preservation and save en (7.1s)
+  ok 140 [chromium] 鈥?e2e\schedules-and-run-sorting.spec.ts:142:3 鈥?schedule edit, run-now outcomes and disable en (7.2s)
+  ok 128 [chromium] 鈥?e2e\resource-save-dirty.spec.ts:15:5 鈥?six resource editors disable unchanged and restored saves en 1280 (39.6s)
+  ok 139 [chromium] 鈥?e2e\task-draft-guard.spec.ts:63:1 鈥?save and leave validates hidden stages and preserves invalid JSON without a write (10.1s)
+  ok 130 [chromium] 鈥?e2e\design-rules.spec.ts:53:5 鈥?global design rules en 1440 (49.2s)
+  ok 143 [chromium] 鈥?e2e\task-draft-guard.spec.ts:93:5 鈥?task draft leave confirmation preserves input and focus zh-CN 1280 (11.3s)
+  ok 141 [chromium] 鈥?e2e\schedules-and-run-sorting.spec.ts:190:5 鈥?run native filter, search and deterministic sorts en 1280 (13.4s)
+  ok 145 [chromium] 鈥?e2e\task-draft-guard.spec.ts:93:5 鈥?task draft leave confirmation preserves input and focus zh-CN 1440 (10.5s)
+  ok 146 [chromium] 鈥?e2e\schedules-and-run-sorting.spec.ts:190:5 鈥?run native filter, search and deterministic sorts en 1440 (13.6s)
+  ok 147 [chromium] 鈥?e2e\task-draft-guard.spec.ts:93:5 鈥?task draft leave confirmation preserves input and focus zh-CN 1920 (12.0s)
+  ok 144 [chromium] 鈥?e2e\design-rules.spec.ts:117:5 鈥?creator stages en 1440 (25.6s)
+  ok 148 [chromium] 鈥?e2e\schedules-and-run-sorting.spec.ts:190:5 鈥?run native filter, search and deterministic sorts en 1920 (13.3s)
+  ok 142 [chromium] 鈥?e2e\resource-save-dirty.spec.ts:15:5 鈥?six resource editors disable unchanged and restored saves en 1440 (41.5s)
+  ok 149 [chromium] 鈥?e2e\task-draft-guard.spec.ts:93:5 鈥?task draft leave confirmation preserves input and focus en 1280 (10.6s)
+  ok 151 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:9:1 鈥?new plan metric JSON rejects removed settings and keeps variable mapping (6.3s)
+  ok 153 [chromium] 鈥?e2e\task-draft-guard.spec.ts:93:5 鈥?task draft leave confirmation preserves input and focus en 1440 (10.8s)
+  ok 154 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:41:3 鈥?template variables add rename delete drag and preserve formula zh-CN 1440 (13.3s)
+  ok 156 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:99:3 鈥?template revision save enables only for a changed configuration zh-CN 1440 (5.6s)
+  ok 155 [chromium] 鈥?e2e\task-draft-guard.spec.ts:93:5 鈥?task draft leave confirmation preserves input and focus en 1920 (11.1s)
+  ok 158 [chromium] 鈥?e2e\task-draft-guard.spec.ts:142:1 鈥?history and internal navigation protect a task draft (8.7s)
+  ok 157 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:121:3 鈥?plan maps variables and clears stale mappings on template change zh-CN 1440 (13.2s)
+  ok 159 [chromium] 鈥?e2e\task-draft-guard.spec.ts:169:1 鈥?contract edits and invalid JSON remain protected without losing the stage (5.3s)
+  ok 152 [chromium] 鈥?e2e\resource-save-dirty.spec.ts:15:5 鈥?six resource editors disable unchanged and restored saves en 1920 (42.8s)
+  ok 150 [chromium] 鈥?e2e\design-rules.spec.ts:53:5 鈥?global design rules en 960 (49.6s)
+  ok 160 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:41:3 鈥?template variables add rename delete drag and preserve formula zh-CN 390 (12.9s)
+  ok 161 [chromium] 鈥?e2e\task-draft-guard.spec.ts:184:1 鈥?save failure keeps protection and a successful revision bypasses it (9.6s)
+  ok 162 [chromium] 鈥?e2e\resource-save-dirty.spec.ts:58:1 鈥?JSON formatting and key order alone do not enable dataset or plan saves (7.4s)
+  ok 166 [chromium] 鈥?e2e\resource-save-dirty.spec.ts:75:1 鈥?new task creation still accepts its first valid configuration (3.7s)
+  ok 165 [chromium] 鈥?e2e\task-draft-guard.spec.ts:213:1 鈥?refresh warns about dirty task changes and clean close does not (4.5s)
+  ok 164 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:99:3 鈥?template revision save enables only for a changed configuration zh-CN 390 (5.4s)
+  ok 167 [chromium] 鈥?e2e\task-draft-guard.spec.ts:228:1 鈥?a confirmed successful deletion does not ask to discard the deleted task (4.1s)
+(node:34692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 168 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:121:3 鈥?plan maps variables and clears stale mappings on template change zh-CN 390 (12.6s)
+  ok 163 [chromium] 鈥?e2e\design-rules.spec.ts:117:5 鈥?creator stages en 960 (26.5s)
+  ok 169 [chromium] 鈥?e2e\workspace.spec.ts:53:5 鈥?concise evaluation methods preserve legacy and plugin saves zh-CN 1440 (18.8s)
+  ok 170 [chromium] 鈥?e2e\disclosure.spec.ts:19:5 鈥?unified disclosures preserve drafts and keyboard state zh-CN 1440 (12.4s)
+  ok 171 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:41:3 鈥?template variables add rename delete drag and preserve formula zh-CN 375 (12.7s)
+  ok 175 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:99:3 鈥?template revision save enables only for a changed configuration zh-CN 375 (4.8s)
+  ok 174 [chromium] 鈥?e2e\disclosure.spec.ts:19:5 鈥?unified disclosures preserve drafts and keyboard state zh-CN 960 (11.4s)
+  ok 173 [chromium] 鈥?e2e\workspace.spec.ts:53:5 鈥?concise evaluation methods preserve legacy and plugin saves zh-CN 375 (19.5s)
+  ok 176 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:121:3 鈥?plan maps variables and clears stale mappings on template change zh-CN 375 (12.6s)
+  ok 177 [chromium] 鈥?e2e\disclosure.spec.ts:19:5 鈥?unified disclosures preserve drafts and keyboard state zh-CN 320 (11.0s)
+  ok 178 [chromium] 鈥?e2e\workspace.spec.ts:53:5 鈥?concise evaluation methods preserve legacy and plugin saves zh-CN 320 (18.2s)
+  ok 180 [chromium] 鈥?e2e\disclosure.spec.ts:19:5 鈥?unified disclosures preserve drafts and keyboard state en 1440 (11.2s)
+  ok 179 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:41:3 鈥?template variables add rename delete drag and preserve formula zh-CN 320 (14.7s)
+  ok 183 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:99:3 鈥?template revision save enables only for a changed configuration zh-CN 320 (5.0s)
+  ok 172 [chromium] 鈥?e2e\design-rules.spec.ts:53:5 鈥?global design rules en 620 (46.7s)
+  ok 182 [chromium] 鈥?e2e\disclosure.spec.ts:19:5 鈥?unified disclosures preserve drafts and keyboard state en 960 (11.5s)
+  ok 181 [chromium] 鈥?e2e\workspace.spec.ts:53:5 鈥?concise evaluation methods preserve legacy and plugin saves en 1440 (17.4s)
+  ok 184 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:121:3 鈥?plan maps variables and clears stale mappings on template change zh-CN 320 (14.4s)
+  ok 186 [chromium] 鈥?e2e\disclosure.spec.ts:19:5 鈥?unified disclosures preserve drafts and keyboard state en 320 (10.0s)
+  ok 189 [chromium] 鈥?e2e\disclosure.spec.ts:95:3 鈥?readonly computation disclosure wraps long titles 1440 (2.8s)
+  ok 190 [chromium] 鈥?e2e\disclosure.spec.ts:95:3 鈥?readonly computation disclosure wraps long titles 320 (3.0s)
+  ok 185 [chromium] 鈥?e2e\design-rules.spec.ts:117:5 鈥?creator stages en 620 (24.0s)
+  ok 188 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:41:3 鈥?template variables add rename delete drag and preserve formula en 1440 (11.9s)
+  ok 187 [chromium] 鈥?e2e\workspace.spec.ts:53:5 鈥?concise evaluation methods preserve legacy and plugin saves en 375 (18.6s)
+  ok 193 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:99:3 鈥?template revision save enables only for a changed configuration en 1440 (4.5s)
+  ok 191 [chromium] 鈥?e2e\editable-lists.spec.ts:23:5 鈥?editable list add and drag interactions zh-CN 1440 (9.0s)
+  ok 196 [chromium] 鈥?e2e\editable-lists.spec.ts:23:5 鈥?editable list add and drag interactions zh-CN 1024 (9.4s)
+  ok 195 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:121:3 鈥?plan maps variables and clears stale mappings on template change en 1440 (12.2s)
+  ok 197 [chromium] 鈥?e2e\editable-lists.spec.ts:23:5 鈥?editable list add and drag interactions zh-CN 390 (9.6s)
+  ok 198 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:41:3 鈥?template variables add rename delete drag and preserve formula en 390 (11.7s)
+  ok 199 [chromium] 鈥?e2e\editable-lists.spec.ts:23:5 鈥?editable list add and drag interactions zh-CN 320 (9.2s)
+  ok 200 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:99:3 鈥?template revision save enables only for a changed configuration en 390 (4.5s)
+  x  194 [chromium] 鈥?e2e\workspace.spec.ts:53:5 鈥?concise evaluation methods preserve legacy and plugin saves en 320 (34.3s)
+  ok 201 [chromium] 鈥?e2e\editable-lists.spec.ts:72:3 鈥?plan collection add and method drag zh-CN (6.8s)
+(node:37928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 192 [chromium] 鈥?e2e\design-rules.spec.ts:53:5 鈥?global design rules en 375 (45.5s)
+  ok 203 [chromium] 鈥?e2e\editable-lists.spec.ts:110:3 鈥?nested drag affects only its owning list zh-CN (6.6s)
+  ok 204 [chromium] 鈥?e2e\workspace.spec.ts:139:1 鈥?metric field types reject invalid numeric drafts and keep nested tryout isolated (9.4s)
+  ok 206 [chromium] 鈥?e2e\editable-lists.spec.ts:23:5 鈥?editable list add and drag interactions en 1440 (8.6s)
+  x  202 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:121:3 鈥?plan maps variables and clears stale mappings on template change en 390 (22.5s)
+(node:11696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 208 [chromium] 鈥?e2e\editable-lists.spec.ts:23:5 鈥?editable list add and drag interactions en 1024 (9.2s)
+  ok 207 [chromium] 鈥?e2e\workspace.spec.ts:186:1 鈥?metric dialog validates names and discards close and Escape drafts before saving a revision (11.6s)
+  ok 205 [chromium] 鈥?e2e\design-rules.spec.ts:117:5 鈥?creator stages en 375 (23.2s)
+  ok 209 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:41:3 鈥?template variables add rename delete drag and preserve formula en 375 (12.4s)
+  ok 210 [chromium] 鈥?e2e\editable-lists.spec.ts:23:5 鈥?editable list add and drag interactions en 390 (9.4s)
+  ok 213 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:99:3 鈥?template revision save enables only for a changed configuration en 375 (5.0s)
+  ok 214 [chromium] 鈥?e2e\editable-lists.spec.ts:23:5 鈥?editable list add and drag interactions en 320 (8.3s)
+  ok 211 [chromium] 鈥?e2e\workspace.spec.ts:235:5 鈥?inline template metric field list zh-CN 1440 (21.6s)
+  ok 215 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:121:3 鈥?plan maps variables and clears stale mappings on template change en 375 (10.8s)
+  ok 216 [chromium] 鈥?e2e\editable-lists.spec.ts:72:3 鈥?plan collection add and method drag en (7.0s)
+  ok 219 [chromium] 鈥?e2e\editable-lists.spec.ts:110:3 鈥?nested drag affects only its owning list en (6.6s)
+  ok 218 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:41:3 鈥?template variables add rename delete drag and preserve formula en 320 (12.5s)
+  ok 220 [chromium] 鈥?e2e\workbench-motion.spec.ts:11:1 鈥?Plan execution acknowledgement follows the accepted request (5.9s)
+  ok 222 [chromium] 鈥?e2e\workbench-motion.spec.ts:39:1 鈥?reduced motion renders complete content without an entrance delay (1.5s)
+  ok 221 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:99:3 鈥?template revision save enables only for a changed configuration en 320 (4.1s)
+  ok 223 [chromium] 鈥?e2e\workbench-motion.spec.ts:50:1 鈥?changing the motion preference while navigating lands on the real page (2.8s)
+  ok 217 [chromium] 鈥?e2e\workspace.spec.ts:235:5 鈥?inline template metric field list zh-CN 960 (20.5s)
+  ok 225 [chromium] 鈥?e2e\workbench-motion.spec.ts:60:1 鈥?workbench sections enter in hierarchy and keyboard focus is immediate (1.8s)
+  ok 227 [chromium] 鈥?e2e\workbench-motion.spec.ts:80:1 鈥?navigation choreography remains interruptible across consecutive destinations (4.1s)
+  -  228 [chromium] 鈥?e2e\workbench-motion.spec.ts:105:3 鈥?production navigation has no long task above 50ms at 1280x720
+  -  229 [chromium] 鈥?e2e\workbench-motion.spec.ts:105:3 鈥?production navigation has no long task above 50ms at 1440x900
+  -  230 [chromium] 鈥?e2e\workbench-motion.spec.ts:105:3 鈥?production navigation has no long task above 50ms at 1920x1080
+  ok 231 [chromium] 鈥?e2e\workbench-motion.spec.ts:154:1 鈥?runtime reduced motion settles in-progress entrance animation immediately (1.5s)
+  ok 212 [chromium] 鈥?e2e\design-rules.spec.ts:53:5 鈥?global design rules en 320 (47.5s)
+  ok 224 [chromium] 鈥?e2e\template-variable-bindings.spec.ts:121:3 鈥?plan maps variables and clears stale mappings on template change en 320 (10.9s)
+  ok 226 [chromium] 鈥?e2e\workspace.spec.ts:235:5 鈥?inline template metric field list zh-CN 620 (18.2s)
+  x  232 [chromium] 鈥?e2e\workbench-motion.spec.ts:194:1 鈥?resource tables and plan detail groups use capped entrance choreography (17.3s)
+(node:40804) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 233 [chromium] 鈥?e2e\design-rules.spec.ts:117:5 鈥?creator stages en 320 (18.2s)
+  ok 235 [chromium] 鈥?e2e\workbench-motion.spec.ts:213:1 鈥?selection actions and resource context panels animate from their real state changes (5.7s)
+  ok 234 [chromium] 鈥?e2e\workspace.spec.ts:235:5 鈥?inline template metric field list zh-CN 375 (16.1s)
+  ok 236 [chromium] 鈥?e2e\workspace.spec.ts:235:5 鈥?inline template metric field list zh-CN 320 (10.6s)
+  ok 237 [chromium] 鈥?e2e\workspace.spec.ts:235:5 鈥?inline template metric field list en 1440 (10.5s)
+  ok 238 [chromium] 鈥?e2e\workspace.spec.ts:235:5 鈥?inline template metric field list en 960 (9.7s)
+  ok 239 [chromium] 鈥?e2e\workspace.spec.ts:235:5 鈥?inline template metric field list en 620 (11.7s)
+  ok 240 [chromium] 鈥?e2e\workspace.spec.ts:235:5 鈥?inline template metric field list en 375 (11.8s)
+  ok 241 [chromium] 鈥?e2e\workspace.spec.ts:235:5 鈥?inline template metric field list en 320 (10.1s)
+  ok 242 [chromium] 鈥?e2e\workspace.spec.ts:343:5 鈥?inline nested array and output mapping zh-CN 1440 (6.7s)
+  ok 243 [chromium] 鈥?e2e\workspace.spec.ts:343:5 鈥?inline nested array and output mapping zh-CN 320 (7.6s)
+  ok 244 [chromium] 鈥?e2e\workspace.spec.ts:343:5 鈥?inline nested array and output mapping en 1440 (6.8s)
+  ok 245 [chromium] 鈥?e2e\workspace.spec.ts:343:5 鈥?inline nested array and output mapping en 320 (7.4s)
+  ok 246 [chromium] 鈥?e2e\workspace.spec.ts:391:1 鈥?legacy template keeps its formula entry last without creating a calculation (3.3s)
+  ok 247 [chromium] 鈥?e2e\workspace.spec.ts:412:5 鈥?configuration mode toolbar zh-CN 1440 (2.3s)
+  ok 248 [chromium] 鈥?e2e\workspace.spec.ts:484:5 鈥?refined sidebar editors zh-CN 1440 (17.8s)
+  ok 249 [chromium] 鈥?e2e\workspace.spec.ts:412:5 鈥?configuration mode toolbar zh-CN 960 (2.4s)
+  ok 250 [chromium] 鈥?e2e\workspace.spec.ts:484:5 鈥?refined sidebar editors zh-CN 960 (16.8s)
+  ok 251 [chromium] 鈥?e2e\workspace.spec.ts:412:5 鈥?configuration mode toolbar zh-CN 620 (2.1s)
+  ok 252 [chromium] 鈥?e2e\workspace.spec.ts:484:5 鈥?refined sidebar editors zh-CN 620 (16.8s)
+  ok 253 [chromium] 鈥?e2e\workspace.spec.ts:412:5 鈥?configuration mode toolbar zh-CN 375 (2.4s)
+  ok 254 [chromium] 鈥?e2e\workspace.spec.ts:484:5 鈥?refined sidebar editors zh-CN 375 (16.2s)
+  ok 255 [chromium] 鈥?e2e\workspace.spec.ts:412:5 鈥?configuration mode toolbar zh-CN 320 (2.4s)
+  ok 256 [chromium] 鈥?e2e\workspace.spec.ts:484:5 鈥?refined sidebar editors zh-CN 320 (13.2s)
+  ok 257 [chromium] 鈥?e2e\workspace.spec.ts:412:5 鈥?configuration mode toolbar en 1440 (2.1s)
+  ok 258 [chromium] 鈥?e2e\workspace.spec.ts:484:5 鈥?refined sidebar editors en 1440 (16.8s)
+  ok 259 [chromium] 鈥?e2e\workspace.spec.ts:412:5 鈥?configuration mode toolbar en 960 (2.2s)
+  ok 260 [chromium] 鈥?e2e\workspace.spec.ts:484:5 鈥?refined sidebar editors en 960 (16.3s)
+  ok 261 [chromium] 鈥?e2e\workspace.spec.ts:412:5 鈥?configuration mode toolbar en 620 (2.1s)
+  ok 262 [chromium] 鈥?e2e\workspace.spec.ts:484:5 鈥?refined sidebar editors en 620 (15.6s)
+  ok 263 [chromium] 鈥?e2e\workspace.spec.ts:412:5 鈥?configuration mode toolbar en 375 (2.0s)
+  ok 264 [chromium] 鈥?e2e\workspace.spec.ts:484:5 鈥?refined sidebar editors en 375 (16.6s)
+  ok 265 [chromium] 鈥?e2e\workspace.spec.ts:412:5 鈥?configuration mode toolbar en 320 (2.5s)
+  ok 266 [chromium] 鈥?e2e\workspace.spec.ts:484:5 鈥?refined sidebar editors en 320 (13.2s)
+  ok 267 [chromium] 鈥?e2e\workspace.spec.ts:576:1 鈥?plan editor navigation follows editing mode without losing drafts (2.7s)
+  ok 268 [chromium] 鈥?e2e\workspace.spec.ts:606:1 鈥?plan metric selection preserves calculations when disabled (3.9s)
+  ok 269 [chromium] 鈥?e2e\workspace.spec.ts:644:1 鈥?legacy OCR formula converts to independent variables without changing historical definition (5.9s)
+  ok 270 [chromium] 鈥?e2e\workspace.spec.ts:692:1 鈥?field and function suggestions insert at the formula caret (6.0s)
+  ok 271 [chromium] 鈥?e2e\workspace.spec.ts:732:1 鈥?custom formulas survive visual JSON round trips (4.5s)
+  ok 272 [chromium] 鈥?e2e\workspace.spec.ts:754:1 鈥?field sample preview submits typed values and hides stale results (4.3s)
+  ok 273 [chromium] 鈥?e2e\workspace.spec.ts:782:5 鈥?single formula editor zh-CN 1440 (6.8s)
+  ok 274 [chromium] 鈥?e2e\workspace.spec.ts:782:5 鈥?single formula editor zh-CN 960 (6.4s)
+  ok 275 [chromium] 鈥?e2e\workspace.spec.ts:782:5 鈥?single formula editor zh-CN 375 (6.6s)
+  ok 276 [chromium] 鈥?e2e\workspace.spec.ts:782:5 鈥?single formula editor zh-CN 320 (6.5s)
+  ok 277 [chromium] 鈥?e2e\workspace.spec.ts:782:5 鈥?single formula editor en 1440 (7.1s)
+  ok 278 [chromium] 鈥?e2e\workspace.spec.ts:782:5 鈥?single formula editor en 960 (6.5s)
+  ok 279 [chromium] 鈥?e2e\workspace.spec.ts:782:5 鈥?single formula editor en 375 (7.4s)
+  ok 280 [chromium] 鈥?e2e\workspace.spec.ts:782:5 鈥?single formula editor en 320 (6.3s)
+  ok 281 [chromium] 鈥?e2e\workspace.spec.ts:858:5 鈥?readable Task schema labels zh-CN 1440 (6.6s)
+  ok 282 [chromium] 鈥?e2e\workspace.spec.ts:858:5 鈥?readable Task schema labels zh-CN 375 (6.5s)
+  ok 283 [chromium] 鈥?e2e\workspace.spec.ts:858:5 鈥?readable Task schema labels zh-CN 320 (5.8s)
+  ok 284 [chromium] 鈥?e2e\workspace.spec.ts:858:5 鈥?readable Task schema labels en 1440 (6.2s)
+  ok 285 [chromium] 鈥?e2e\workspace.spec.ts:858:5 鈥?readable Task schema labels en 375 (5.9s)
+  ok 286 [chromium] 鈥?e2e\workspace.spec.ts:858:5 鈥?readable Task schema labels en 320 (6.0s)
+  x  287 [chromium] 鈥?e2e\workspace.spec.ts:906:5 鈥?deep solution template parameter editing zh-CN 1440 (19.6s)
+  x  288 [chromium] 鈥?e2e\workspace.spec.ts:906:5 鈥?deep solution template parameter editing zh-CN 960 (20.0s)
+  x  289 [chromium] 鈥?e2e\workspace.spec.ts:906:5 鈥?deep solution template parameter editing zh-CN 375 (20.5s)
+(node:43660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  290 [chromium] 鈥?e2e\workspace.spec.ts:906:5 鈥?deep solution template parameter editing zh-CN 320 (19.2s)
+(node:37268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  291 [chromium] 鈥?e2e\workspace.spec.ts:906:5 鈥?deep solution template parameter editing en 1440 (20.0s)
+(node:32924) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  292 [chromium] 鈥?e2e\workspace.spec.ts:906:5 鈥?deep solution template parameter editing en 960 (20.1s)
+(node:39960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  293 [chromium] 鈥?e2e\workspace.spec.ts:906:5 鈥?deep solution template parameter editing en 375 (20.3s)
+(node:39564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  294 [chromium] 鈥?e2e\workspace.spec.ts:906:5 鈥?deep solution template parameter editing en 320 (19.4s)
+(node:39536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 295 [chromium] 鈥?e2e\workspace.spec.ts:1042:5 鈥?required solution instance name zh-CN 1440 (10.0s)
+  ok 296 [chromium] 鈥?e2e\workspace.spec.ts:1143:5 鈥?required template instance name zh-CN 1440 (7.6s)
+  ok 297 [chromium] 鈥?e2e\workspace.spec.ts:1042:5 鈥?required solution instance name zh-CN 960 (9.6s)
+  ok 298 [chromium] 鈥?e2e\workspace.spec.ts:1143:5 鈥?required template instance name zh-CN 960 (7.3s)
+  ok 299 [chromium] 鈥?e2e\workspace.spec.ts:1042:5 鈥?required solution instance name zh-CN 375 (9.2s)
+  ok 300 [chromium] 鈥?e2e\workspace.spec.ts:1143:5 鈥?required template instance name zh-CN 375 (8.6s)
+  ok 301 [chromium] 鈥?e2e\workspace.spec.ts:1042:5 鈥?required solution instance name zh-CN 320 (9.2s)
+  ok 302 [chromium] 鈥?e2e\workspace.spec.ts:1143:5 鈥?required template instance name zh-CN 320 (8.7s)
+  ok 303 [chromium] 鈥?e2e\workspace.spec.ts:1042:5 鈥?required solution instance name en 1440 (10.5s)
+  ok 304 [chromium] 鈥?e2e\workspace.spec.ts:1143:5 鈥?required template instance name en 1440 (8.2s)
+  ok 305 [chromium] 鈥?e2e\workspace.spec.ts:1042:5 鈥?required solution instance name en 960 (9.9s)
+  ok 306 [chromium] 鈥?e2e\workspace.spec.ts:1143:5 鈥?required template instance name en 960 (7.9s)
+  ok 307 [chromium] 鈥?e2e\workspace.spec.ts:1042:5 鈥?required solution instance name en 375 (10.4s)
+  ok 308 [chromium] 鈥?e2e\workspace.spec.ts:1143:5 鈥?required template instance name en 375 (8.4s)
+  ok 309 [chromium] 鈥?e2e\workspace.spec.ts:1042:5 鈥?required solution instance name en 320 (10.2s)
+  ok 310 [chromium] 鈥?e2e\workspace.spec.ts:1143:5 鈥?required template instance name en 320 (6.7s)
+  ok 311 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion datasets zh-CN 1440 (3.2s)
+  ok 312 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion tasks zh-CN 1440 (4.1s)
+  ok 313 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solutions zh-CN 1440 (3.4s)
+  ok 314 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion plans zh-CN 1440 (4.0s)
+  ok 315 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solution-templates zh-CN 1440 (3.2s)
+  ok 316 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion evaluation-templates zh-CN 1440 (3.6s)
+  ok 317 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion datasets zh-CN 375 (2.8s)
+  ok 318 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion tasks zh-CN 375 (3.6s)
+  ok 319 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solutions zh-CN 375 (2.7s)
+  ok 320 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion plans zh-CN 375 (3.3s)
+  ok 321 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solution-templates zh-CN 375 (3.1s)
+  ok 322 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion evaluation-templates zh-CN 375 (3.0s)
+  ok 323 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion datasets zh-CN 320 (2.7s)
+  ok 324 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion tasks zh-CN 320 (3.5s)
+  ok 325 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solutions zh-CN 320 (2.8s)
+  ok 326 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion plans zh-CN 320 (3.0s)
+  ok 327 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solution-templates zh-CN 320 (3.0s)
+  ok 328 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion evaluation-templates zh-CN 320 (3.0s)
+  ok 329 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion datasets en 1440 (3.0s)
+  ok 330 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion tasks en 1440 (3.8s)
+  ok 331 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solutions en 1440 (3.0s)
+  ok 332 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion plans en 1440 (3.2s)
+  ok 333 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solution-templates en 1440 (3.1s)
+  ok 334 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion evaluation-templates en 1440 (3.0s)
+  ok 335 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion datasets en 375 (2.5s)
+  ok 336 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion tasks en 375 (3.6s)
+  ok 337 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solutions en 375 (2.7s)
+  ok 338 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion plans en 375 (2.7s)
+  ok 339 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solution-templates en 375 (3.0s)
+  ok 340 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion evaluation-templates en 375 (2.8s)
+  ok 341 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion datasets en 320 (2.5s)
+  ok 342 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion tasks en 320 (3.4s)
+  ok 343 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solutions en 320 (2.6s)
+  ok 344 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion plans en 320 (2.8s)
+  ok 345 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion solution-templates en 320 (2.7s)
+  ok 346 [chromium] 鈥?e2e\workspace.spec.ts:1192:7 鈥?resource deletion evaluation-templates en 320 (2.8s)
+  ok 347 [chromium] 鈥?e2e\workspace.spec.ts:1270:1 鈥?resource deletion cancellation restores focus when parent dialog refocuses during exit (2.2s)
+  ok 348 [chromium] 鈥?e2e\workspace.spec.ts:1300:1 鈥?successful resource deletion moves focus from the removed drawer to the catalog heading (1.8s)
+  ok 349 [chromium] 鈥?e2e\workspace.spec.ts:1324:1 鈥?resource deletion preview failure empty impact and route isolation (1.7s)
+  ok 350 [chromium] 鈥?e2e\workspace.spec.ts:1357:1 鈥?deleted plan dependency explains disabled execution (1.8s)
+  ok 351 [chromium] 鈥?e2e\workspace.spec.ts:1366:1 鈥?resource deletion loading cancellation and failed apply stay recoverable (2.6s)

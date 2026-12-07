@@ -1,0 +1,53 @@
+STARTED_AT=2026-11-28T17:11:39.8498833+08:00
+ATTEMPT=5
+[WebServer] (node:34536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+[WebServer] (node:21112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+
+Running 2 tests using 1 worker
+
+(node:24720) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1/2] [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels zh-CN 1440
+  1) [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels zh-CN 1440 ─────────────
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog').getByRole('button', { name: '帮助：资源附件结构', exact: true })
+
+
+      870 |       await expect(page.locator(".help-tooltip-content")).toContainText(en ? /Actual reference outputs belong/ : /实际参考输出保存在数据集中/);
+      871 |       await page.keyboard.press("Escape");
+    > 872 |       await dialog.getByRole("button", { name: en ? `Help: ${attachment}` : "帮助：资源附件结构", exact: true }).click();
+          |                                                                                                         ^
+      873 |       await expect(page.locator(".help-tooltip-content").filter({ hasText: en ? /Files are linked through/ : /此处不上传文件/ })).toContainText(en ? /Files are linked through/ : /此处不上传文件/);
+      874 |       await page.keyboard.press("Escape");
+      875 |       await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+        at D:\MyProject\shenlan-ai\SolutionBench-run-integrity\apps\web\e2e\workspace.spec.ts:872:105
+
+    Error Context: test-results\workspace-readable-Task-schema-labels-zh-CN-1440-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\workspace-readable-Task-schema-labels-zh-CN-1440-chromium\trace.zip
+    Usage:
+
+        pnpm exec playwright show-trace test-results\workspace-readable-Task-schema-labels-zh-CN-1440-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+(node:36412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+[2/2] [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels zh-CN 320
+  1 failed
+    [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels zh-CN 1440 ──────────────
+  1 passed (35.6s)
+EXIT_CODE=1
+FINISHED_AT=2026-11-28T17:12:16.9906254+08:00

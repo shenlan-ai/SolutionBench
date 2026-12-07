@@ -1,0 +1,14 @@
+timestamp=2026-11-30T17:40:35.7194972+08:00
+status_code=200
+body={"checks":{"artifacts":"ok","database":"ok"},"status":"ok","version":"0.1.0"}
+solutionbench-run-integrity-worker-1|solutionbench-ri-20261130/worker:attempt3-c16b9e7-worktree|Up About a minute (healthy)|
+solutionbench-run-integrity-api-1|solutionbench-ri-20261130/api:attempt3-c16b9e7-worktree|Up About a minute (healthy)|127.0.0.1:18080->8080/tcp
+solutionbench-run-integrity-runner-code-1|solutionbench/runner-code:local|Up 3 hours (healthy)|
+solutionbench-run-integrity-mock-provider-1|solutionbench/mock-provider:local|Up 3 hours (healthy)|8000/tcp
+solutionbench-run-integrity-postgres-1|postgres:16-alpine|Up 3 hours (healthy)|127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1|redis:7-alpine|Up 3 hours (healthy)|127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-minio-1|quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z|Up 3 hours (healthy)|127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+0dea64344bec1acff40d675c5c5ddeeb53e4e58d66283b829bff3b483697c02c  /usr/local/bin/solutionbench-api
+d84d9686ae0fb00931f51c4c60221a44457eb575cc539d2778d172605b7af95c  /usr/local/bin/solutionbench-worker
+/solutionbench-run-integrity-api-1|image=solutionbench-ri-20261130/api:attempt3-c16b9e7-worktree|image_id=sha256:988d406621fd49568c5e42b220dd537860801559d20bcbdb551c75014965b653|status=running|health=healthy|started=2026-11-30T09:39:19.801066045Z
+/solutionbench-run-integrity-worker-1|image=solutionbench-ri-20261130/worker:attempt3-c16b9e7-worktree|image_id=sha256:dc1febfeac19fd0822dfbdfa181eec121ffd47502202ca15b14536eade293435|status=running|health=healthy|started=2026-11-30T09:39:25.486106133Z

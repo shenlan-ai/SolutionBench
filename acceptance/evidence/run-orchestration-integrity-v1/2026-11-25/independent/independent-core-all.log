@@ -1,0 +1,36 @@
+date=2026-11-25T16:19:44.1893315+08:00
+command=go.exe test -count=1 ./packages/core/...
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/artifact	0.292s
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cancellation	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/candidate	1.349s
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cmd/solutionbench-migrate	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/common	1.332s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/dataset	0.224s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/decision	1.147s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/evaluators	1.453s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/execution	0.830s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/formula	1.494s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/judge	0.833s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/mapping	1.490s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/media	0.806s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/metrics	1.440s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/migrations	0.888s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/model	1.417s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/netpolicy	0.589s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/outbox	1.274s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/plans	0.239s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/process	0.177s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/regression	0.193s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/report	0.139s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/resource	1.566s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/schema	0.842s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/secrets	0.434s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/stagekits	1.293s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/statistics	1.158s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	1.101s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/telemetry	0.142s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/templates	1.126s
+?   	github.com/shenlan-ai/SolutionBench/packages/core/version	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	0.178s
+exit_code=0
+finished=2026-11-25T16:19:48.1551758+08:00

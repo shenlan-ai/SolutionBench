@@ -1,0 +1,8 @@
+FROM solutionbench/worker:local
+ARG VERSION=attempt3-c16b9e7-worktree
+LABEL org.opencontainers.image.version=$VERSION
+USER root
+COPY --chmod=0755 bin/solutionbench-worker-linux-amd64 /usr/local/bin/solutionbench-worker
+COPY --chown=solutionbench:solutionbench runner-src /opt/solutionbench/runners/code/src
+USER solutionbench
+ENTRYPOINT ["/usr/local/bin/solutionbench-worker"]

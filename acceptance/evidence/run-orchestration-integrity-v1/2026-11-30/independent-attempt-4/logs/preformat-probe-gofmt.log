@@ -1,0 +1,5 @@
+Target: D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\probes\migrate\main.go
+Before gofmt -l:
+D:\MyProject\shenlan-ai\SolutionBench-run-integrity\acceptance\evidence\run-orchestration-integrity-v1\2026-11-30\independent-attempt-3\probes\migrate\main.go
+After gofmt -l:
+BeforeExit=0 WriteExit=0 AfterExit=0 AfterIsEmpty=True

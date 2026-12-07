@@ -1,0 +1,661 @@
+date=2026-11-27T23:02:17.0339295+08:00
+
+-- mapped create key=independent-fun01-mapped-1795791737042 --
+{
+  "id": "run_3ae0e5cc-a92b-4ddb-bef6-b04a89882aa2",
+  "task_id": "fun01-task-1795791558202434400",
+  "dataset_version_id": "dsv_5afc9ea0-88be-4f38-bbcf-a9cf03c7521d",
+  "solution_id": "solution_586b5900-1504-4eb2-b32b-8f800734a291",
+  "status": "queued",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "independent-fun01-mapped-1795791737042",
+  "correlation_id": "corr_3a16e141-cc8f-4c4f-abf4-78ad84f66137",
+  "total_cases": 1,
+  "completed_cases": 0,
+  "failed_cases": 0,
+  "created_at": "2026-11-27T15:02:18.181761Z",
+  "configuration_hash": "sha256:ed6ca7091e4b8bd558b52c8732699a6de38f5c200b7ee236ce1641ddbe209d82",
+  "environment_hash": "sha256:1fd6de5e5ed05858ff5591a9d1bf5d7e2cb3f00ee2ab517abd747c8f9e215c04",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "metrics": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 0
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_e38f3a40f4980f226e4fa8bf5b2f0121",
+  "execution_policy": {}
+}
+create_exit=0
+run_id=run_3ae0e5cc-a92b-4ddb-bef6-b04a89882aa2
+{
+  "id": "run_3ae0e5cc-a92b-4ddb-bef6-b04a89882aa2",
+  "task_id": "fun01-task-1795791558202434400",
+  "dataset_version_id": "dsv_5afc9ea0-88be-4f38-bbcf-a9cf03c7521d",
+  "solution_id": "solution_586b5900-1504-4eb2-b32b-8f800734a291",
+  "status": "succeeded",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "independent-fun01-mapped-1795791737042",
+  "correlation_id": "corr_3a16e141-cc8f-4c4f-abf4-78ad84f66137",
+  "total_cases": 1,
+  "completed_cases": 1,
+  "failed_cases": 1,
+  "created_at": "2026-11-27T15:02:18.181761Z",
+  "started_at": "2026-11-27T15:02:18.580871Z",
+  "completed_at": "2026-11-27T15:02:18.649654Z",
+  "configuration_hash": "sha256:ed6ca7091e4b8bd558b52c8732699a6de38f5c200b7ee236ce1641ddbe209d82",
+  "environment_hash": "sha256:1fd6de5e5ed05858ff5591a9d1bf5d7e2cb3f00ee2ab517abd747c8f9e215c04",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "execution": {
+      "completed_cases": 1,
+      "succeeded_cases": 0,
+      "failed_cases": 1,
+      "success_rate": 0,
+      "latency_mean_ms": 52
+    },
+    "mapping": {
+      "version": "solutionbench/mapping/v1",
+      "hash": "sha256:4b22eb5fb31d31c4b56c543847ff771539aaf4e61940272c754b32574ea69573"
+    },
+    "metrics": [
+      {
+        "name": "accuracy",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "availability",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "cost_per_successful_case",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "cost_usd_total",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "error_rate_invalid",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 1,
+        "sample_count": 1,
+        "numerator": 1,
+        "denominator": 1
+      },
+      {
+        "name": "failure_rate",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 1,
+        "sample_count": 1,
+        "numerator": 1,
+        "denominator": 1
+      },
+      {
+        "name": "invalid_output_rate",
+        "version": "classification-v1",
+        "direction": "lower",
+        "value": 1,
+        "sample_count": 1,
+        "numerator": 1,
+        "denominator": 1
+      },
+      {
+        "name": "latency_ms_average",
+        "version": "classification-v1",
+        "direction": "lower",
+        "value": 52,
+        "sample_count": 1,
+        "numerator": 52,
+        "denominator": 1
+      },
+      {
+        "name": "latency_ms_p50",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "latency_ms_p95",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "latency_ms_p99",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "macro_f1",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "macro_precision",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "macro_recall",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "quality_per_dollar",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "rate_limit_rate",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "retry_recovered_rate",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "success_rate",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "timeout_rate",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      }
+    ],
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 1
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_e38f3a40f4980f226e4fa8bf5b2f0121",
+  "execution_policy": {}
+}
+wait_exit=0
+[
+  {
+    "id": "result_83c0baa23e8d5f63ec1efe8f5f032e6c",
+    "run_id": "run_3ae0e5cc-a92b-4ddb-bef6-b04a89882aa2",
+    "case_id": "case_7a837a35ab661d92a9109387e3feb32c",
+    "status": "failed",
+    "raw_output": {
+      "label": "other"
+    },
+    "error": {
+      "class": "invalid",
+      "code": "output_schema_failed",
+      "message": "validate output schema: jsonschema: '/label' does not validate with inline://task-output.json#/properties/label/enum: value must be one of \"positive\", \"negative\"",
+      "retryable": false
+    },
+    "latency_ms": 52,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "cost_usd": 0,
+    "environment_hash": "sha256:a80d507729deb59828fa68acaa62a069aa7c6ee478c14b801de5693806e768d5",
+    "attempt": 1,
+    "attempts": 1,
+    "retry_count": 0,
+    "error_phase": "provider",
+    "queue_latency_ms": 410,
+    "total_latency_ms": 462,
+    "timeout": false,
+    "rate_limited": false,
+    "cold_start": false,
+    "created_at": "2026-11-27T15:02:18.644906Z"
+  }
+]
+list_exit=0
+
+DB mapped:
+-[ RECORD 1 ]--------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id                   | run_3ae0e5cc-a92b-4ddb-bef6-b04a89882aa2
+status               | succeeded
+completed_cases      | 1
+failed_cases         | 1
+case_id              | case_7a837a35ab661d92a9109387e3feb32c
+case_status          | failed
+error                | {"code": "output_schema_failed", "class": "invalid", "message": "validate output schema: jsonschema: '/label' does not validate with inline://task-output.json#/properties/label/enum: value must be one of \"positive\", \"negative\"", "retryable": false}
+raw_output           | {"label": "other"}
+normalized_output    | null
+normalized_json_type | null
+normalized_sql_null  | f
+
+
+-- unmapped create key=independent-fun01-unmapped-1795791739303 --
+{
+  "id": "run_b3e4e7ac-f54c-4938-842e-b57c5a5451d4",
+  "task_id": "fun01-task-1795791670833462300",
+  "dataset_version_id": "dsv_3bc5f4b7-e552-4322-b3f3-8fcca05c237a",
+  "solution_id": "solution_916f4f89-2d48-4583-9a6d-05430a977f74",
+  "status": "queued",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "independent-fun01-unmapped-1795791739303",
+  "correlation_id": "corr_5746c01d-eb1f-43bd-8f0c-3a732a62208f",
+  "total_cases": 1,
+  "completed_cases": 0,
+  "failed_cases": 0,
+  "created_at": "2026-11-27T15:02:19.618953Z",
+  "configuration_hash": "sha256:fcde896fb9b3f1dc4f620bd50c02f41253762a1eb2132a53d20f8b3f55ff44a7",
+  "environment_hash": "sha256:1fd6de5e5ed05858ff5591a9d1bf5d7e2cb3f00ee2ab517abd747c8f9e215c04",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "metrics": null,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 0
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_25a76d8432a1a2ba38ee7b8a54c64d3c",
+  "execution_policy": {}
+}
+create_exit=0
+run_id=run_b3e4e7ac-f54c-4938-842e-b57c5a5451d4
+{
+  "id": "run_b3e4e7ac-f54c-4938-842e-b57c5a5451d4",
+  "task_id": "fun01-task-1795791670833462300",
+  "dataset_version_id": "dsv_3bc5f4b7-e552-4322-b3f3-8fcca05c237a",
+  "solution_id": "solution_916f4f89-2d48-4583-9a6d-05430a977f74",
+  "status": "succeeded",
+  "tags": {},
+  "baseline": false,
+  "idempotency_key": "independent-fun01-unmapped-1795791739303",
+  "correlation_id": "corr_5746c01d-eb1f-43bd-8f0c-3a732a62208f",
+  "total_cases": 1,
+  "completed_cases": 1,
+  "failed_cases": 1,
+  "created_at": "2026-11-27T15:02:19.618953Z",
+  "started_at": "2026-11-27T15:02:20.255232Z",
+  "completed_at": "2026-11-27T15:02:20.299248Z",
+  "configuration_hash": "sha256:fcde896fb9b3f1dc4f620bd50c02f41253762a1eb2132a53d20f8b3f55ff44a7",
+  "environment_hash": "sha256:1fd6de5e5ed05858ff5591a9d1bf5d7e2cb3f00ee2ab517abd747c8f9e215c04",
+  "priority": "batch",
+  "queue_name": "runs",
+  "max_duration_seconds": 0,
+  "max_cost_usd": 0,
+  "max_tokens": 0,
+  "budget": {
+    "elapsed_ms": 0,
+    "cost_usd": 0,
+    "total_tokens": 0,
+    "budget_exceeded": false
+  },
+  "summary": {
+    "execution": {
+      "completed_cases": 1,
+      "succeeded_cases": 0,
+      "failed_cases": 1,
+      "success_rate": 0,
+      "latency_mean_ms": 37
+    },
+    "metrics": [
+      {
+        "name": "accuracy",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "availability",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "cost_per_successful_case",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "cost_usd_total",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "error_rate_invalid",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 1,
+        "sample_count": 1,
+        "numerator": 1,
+        "denominator": 1
+      },
+      {
+        "name": "failure_rate",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 1,
+        "sample_count": 1,
+        "numerator": 1,
+        "denominator": 1
+      },
+      {
+        "name": "invalid_output_rate",
+        "version": "classification-v1",
+        "direction": "lower",
+        "value": 1,
+        "sample_count": 1,
+        "numerator": 1,
+        "denominator": 1
+      },
+      {
+        "name": "latency_ms_average",
+        "version": "classification-v1",
+        "direction": "lower",
+        "value": 37,
+        "sample_count": 1,
+        "numerator": 37,
+        "denominator": 1
+      },
+      {
+        "name": "latency_ms_p50",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "latency_ms_p95",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "latency_ms_p99",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "macro_f1",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "macro_precision",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "macro_recall",
+        "version": "classification-v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "quality_per_dollar",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 0,
+        "numerator": 0,
+        "denominator": 0
+      },
+      {
+        "name": "rate_limit_rate",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "retry_recovered_rate",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "success_rate",
+        "version": "production-realism/v1",
+        "direction": "higher",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      },
+      {
+        "name": "timeout_rate",
+        "version": "production-realism/v1",
+        "direction": "lower",
+        "value": 0,
+        "sample_count": 1,
+        "numerator": 0,
+        "denominator": 1
+      }
+    ],
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0,
+      "cases_with_usage": 0,
+      "cases_missing_usage": 1
+    },
+    "cost": {
+      "total_usd": 0,
+      "average_usd": 0,
+      "cases_with_cost": 0
+    }
+  },
+  "candidate_snapshot_id": "snapshot_25a76d8432a1a2ba38ee7b8a54c64d3c",
+  "execution_policy": {}
+}
+wait_exit=0
+[
+  {
+    "id": "result_b8274d0641f197e09ffffa0ccdbac740",
+    "run_id": "run_b3e4e7ac-f54c-4938-842e-b57c5a5451d4",
+    "case_id": "case_f453b8966066c6f8a72fbcb25489e52c",
+    "status": "failed",
+    "raw_output": {
+      "label": "other"
+    },
+    "error": {
+      "class": "invalid",
+      "code": "output_schema_failed",
+      "message": "validate output schema: jsonschema: '/label' does not validate with inline://task-output.json#/properties/label/enum: value must be one of \"positive\", \"negative\"",
+      "retryable": false
+    },
+    "latency_ms": 37,
+    "usage": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "cost_usd": 0,
+    "environment_hash": "sha256:a80d507729deb59828fa68acaa62a069aa7c6ee478c14b801de5693806e768d5",
+    "attempt": 1,
+    "attempts": 1,
+    "retry_count": 0,
+    "error_phase": "provider",
+    "queue_latency_ms": 639,
+    "total_latency_ms": 677,
+    "timeout": false,
+    "rate_limited": false,
+    "cold_start": false,
+    "created_at": "2026-11-27T15:02:20.296817Z"
+  }
+]
+list_exit=0
+
+DB unmapped:
+-[ RECORD 1 ]--------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+id                   | run_b3e4e7ac-f54c-4938-842e-b57c5a5451d4
+status               | succeeded
+completed_cases      | 1
+failed_cases         | 1
+case_id              | case_f453b8966066c6f8a72fbcb25489e52c
+case_status          | failed
+error                | {"code": "output_schema_failed", "class": "invalid", "message": "validate output schema: jsonschema: '/label' does not validate with inline://task-output.json#/properties/label/enum: value must be one of \"positive\", \"negative\"", "retryable": false}
+raw_output           | {"label": "other"}
+normalized_output    | null
+normalized_json_type | null
+normalized_sql_null  | f
+
+
+EXIT_CODE=0

@@ -4,7 +4,7 @@
 
 ## 执行与一致性
 
-- Go 固定到 1.26.9，升级 x/net 和 OpenTelemetry；安全门禁不添加漏洞忽略规则。
+- Go 固定到 1.26.11，升级 x/net 和 OpenTelemetry；安全门禁不添加漏洞忽略规则。
 - Judge 的 rubric 硬失败优先于模型 verdict；共识平票返回 uncertain。
 - Worker 在部署模式使用与 API 相同的 MinIO；缺少必要配置时拒绝启动。进程内存存储只允许显式开发模式。
 - 计划执行前检查评测执行器；缺少 LLM Judge 或 Python plugin 执行器时返回 422 `evaluation_method_unavailable`。已有独立 Judge 链保持可用。

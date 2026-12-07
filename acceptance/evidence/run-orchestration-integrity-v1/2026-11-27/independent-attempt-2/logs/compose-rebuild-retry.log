@@ -1,0 +1,248 @@
+date=2026-11-27T22:46:41.7221606+08:00
+ Image solutionbench-ri-20261127/runner-code:attempt2-c16b9e7 Building 
+ Image solutionbench-ri-20261127/worker:attempt2-c16b9e7 Building 
+ Image solutionbench-ri-20261127/web:attempt2-c16b9e7 Building 
+ Image solutionbench-ri-20261127/mock-provider:attempt2-c16b9e7 Building 
+ Image solutionbench-ri-20261127/api:attempt2-c16b9e7 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 3.21kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile.api
+#2 transferring dockerfile: 703B done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from Dockerfile
+#3 transferring dockerfile: 540B done
+#3 DONE 0.1s
+
+#4 [runner-code internal] load build definition from Dockerfile
+#4 transferring dockerfile: 495B done
+#4 DONE 0.1s
+
+#5 [worker internal] load build definition from Dockerfile.worker
+#5 transferring dockerfile: 710B done
+#5 DONE 0.1s
+
+#6 [mock-provider internal] load build definition from Dockerfile
+#6 transferring dockerfile: 554B done
+#6 DONE 0.1s
+
+#7 [api internal] load .dockerignore
+#7 transferring context: 33B
+#7 transferring context: 326B done
+#7 DONE 0.0s
+
+#8 [web internal] load metadata for docker.io/library/nginx:1.29-alpine
+#8 DONE 0.0s
+
+#9 [web internal] load metadata for docker.io/library/node:24.21.0-alpine
+#9 DONE 0.0s
+
+#10 [runner-code internal] load metadata for docker.io/library/python:3.14-slim
+#10 DONE 0.0s
+
+#11 [runner-code internal] load build context
+#11 DONE 0.0s
+
+#12 [mock-provider internal] load metadata for docker.io/library/golang:1.26.11-alpine
+#12 DONE 0.1s
+
+#13 [mock-provider internal] load metadata for docker.io/library/alpine:3.22
+#13 DONE 0.1s
+
+#14 [runner-code 1/8] FROM docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+#14 resolve docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b 0.0s done
+#14 DONE 0.0s
+
+#15 [mock-provider stage-1 1/4] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#15 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.0s done
+#15 DONE 0.1s
+
+#16 [worker build 1/6] FROM docker.io/library/golang:1.26.11-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#16 resolve docker.io/library/golang:1.26.11-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab 0.0s done
+#16 ...
+
+#17 [mock-provider internal] load build context
+#17 transferring context: 139.30kB 0.0s done
+#17 DONE 0.2s
+
+#14 [runner-code 1/8] FROM docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+#14 CACHED
+
+#18 [worker internal] load build context
+#18 ...
+
+#19 [web build 1/7] FROM docker.io/library/node:24.21.0-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1
+#19 resolve docker.io/library/node:24.21.0-alpine@sha256:ebfe2f90462722a7a4de65e91990e97fe0d401c70e0e762c5b53302f905ec1c1 0.0s done
+#19 DONE 0.5s
+
+#11 [runner-code internal] load build context
+#11 transferring context: 43.56kB 0.0s done
+#11 DONE 0.2s
+
+#16 [api build 1/6] FROM docker.io/library/golang:1.26.11-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#16 DONE 0.5s
+
+#20 [web stage-1 1/3] FROM docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+#20 resolve docker.io/library/nginx:1.29-alpine@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de 0.0s done
+#20 DONE 0.9s
+
+#21 [web build 2/7] WORKDIR /app
+#21 DONE 0.3s
+
+#22 [runner-code 5/8] COPY runners/code/README.md /app/README.md
+#22 CACHED
+
+#23 [runner-code 4/8] COPY runners/code/pyproject.toml /app/pyproject.toml
+#23 CACHED
+
+#24 [runner-code 2/8] RUN useradd --create-home --uid 10001 runner
+#24 CACHED
+
+#25 [runner-code 3/8] WORKDIR /app
+#25 CACHED
+
+#26 [runner-code 6/8] COPY runners/code/src /app/src
+#26 CACHED
+
+#18 [worker internal] load build context
+#18 ...
+
+#27 [mock-provider build 2/6] WORKDIR /src
+#27 DONE 0.1s
+
+#28 [mock-provider build 3/6] COPY go.mod go.sum ./
+#28 DONE 0.1s
+
+#18 [worker internal] load build context
+#18 ...
+
+#29 [web internal] load build context
+#29 transferring context: 6.69MB 2.6s done
+#29 DONE 2.8s
+
+#18 [worker internal] load build context
+#18 ...
+
+#30 [web stage-1 2/3] COPY apps/web/nginx.conf /etc/nginx/templates/default.conf.template
+#30 DONE 0.1s
+
+#18 [worker internal] load build context
+#18 transferring context: 105.66MB 7.6s
+#18 ...
+
+#31 [api stage-1 2/4] RUN apk add --no-cache ca-certificates
+#31 0.505 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+#31 3.428 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+#31 ...
+
+#32 [mock-provider stage-1 2/4] RUN apk add --no-cache ca-certificates
+#32 0.505 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+#32 3.422 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+#32 ...
+
+#18 [worker internal] load build context
+#18 ...
+
+#33 [web build 3/7] RUN corepack enable && corepack prepare pnpm@10.10.0 --activate
+#33 0.528 Preparing pnpm@10.10.0 for immediate activation...
+#33 ...
+
+#34 [runner-code 7/8] RUN pip install --no-cache-dir /app
+#34 4.003 Processing ./.
+#34 4.006   Installing build dependencies: started
+#34 ...
+
+#35 [mock-provider build 4/6] RUN go mod download
+#35 ...
+
+#18 [worker internal] load build context
+#18 transferring context: 123.73MB 11.3s done
+#18 DONE 11.5s
+
+#28 [worker build 3/6] COPY go.mod go.sum ./
+#28 DONE 0.1s
+
+#36 [worker build 3/6] COPY go.mod go.sum ./
+#36 CACHED
+
+#37 [worker build 4/6] RUN GOPROXY="https://proxy.golang.org|https://goproxy.cn,direct" go mod download
+#37 ...
+
+#32 [mock-provider stage-1 2/4] RUN apk add --no-cache ca-certificates
+#32 10.66 (1/1) Installing ca-certificates (20261020-r0)
+#32 11.92 Executing busybox-1.37.0-r20.trigger
+#32 11.93 Executing ca-certificates-20261020-r0.trigger
+#32 11.97 OK: 8 MiB in 17 packages
+#32 DONE 12.1s
+
+#31 [api stage-1 2/4] RUN apk add --no-cache ca-certificates
+#31 10.61 (1/1) Installing ca-certificates (20261020-r0)
+#31 11.98 Executing busybox-1.37.0-r20.trigger
+#31 11.99 Executing ca-certificates-20261020-r0.trigger
+#31 12.02 OK: 8 MiB in 17 packages
+#31 DONE 12.2s
+
+#33 [web build 3/7] RUN corepack enable && corepack prepare pnpm@10.10.0 --activate
+#33 DONE 12.5s
+
+#37 [worker build 4/6] RUN GOPROXY="https://proxy.golang.org|https://goproxy.cn,direct" go mod download
+#37 ...
+
+#38 [web build 4/7] COPY apps/web/package.json apps/web/pnpm-lock.yaml ./
+#38 DONE 0.0s
+
+#39 [web build 5/7] RUN pnpm install --frozen-lockfile
+#39 0.617 (node:1) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+#39 0.617 (Use `node --trace-deprecation ...` to show where the warning was created)
+#39 0.661 Lockfile is up to date, resolution step is skipped
+#39 0.694 Progress: resolved 1, reused 0, downloaded 0, added 0
+#39 0.810 Packages: +352
+#39 0.810 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+#39 1.248  ENOENT  ENOENT: no such file or directory, scandir '/shenlan-UI-library/packages/ui'
+#39 1.248 
+#39 1.248 
+#39 1.248 
+#39 ERROR: process "/bin/sh -c pnpm install --frozen-lockfile" did not complete successfully: exit code: 254
+
+#34 [runner-code 7/8] RUN pip install --no-cache-dir /app
+#34 CANCELED
+
+#37 [worker build 4/6] RUN GOPROXY="https://proxy.golang.org|https://goproxy.cn,direct" go mod download
+#37 CANCELED
+
+#35 [mock-provider build 4/6] RUN go mod download
+#35 CANCELED
+------
+ > [web build 5/7] RUN pnpm install --frozen-lockfile:
+0.617 (node:1) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+0.617 (Use `node --trace-deprecation ...` to show where the warning was created)
+0.661 Lockfile is up to date, resolution step is skipped
+0.694 Progress: resolved 1, reused 0, downloaded 0, added 0
+0.810 Packages: +352
+0.810 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+1.248  ENOENT  ENOENT: no such file or directory, scandir '/shenlan-UI-library/packages/ui'
+1.248 
+1.248 
+1.248 
+------
+Dockerfile:6
+
+--------------------
+
+   4 |     RUN corepack enable && corepack prepare pnpm@10.10.0 --activate
+
+   5 |     COPY apps/web/package.json apps/web/pnpm-lock.yaml ./
+
+   6 | >>> RUN pnpm install --frozen-lockfile
+
+   7 |     COPY apps/web ./
+
+   8 |     RUN pnpm build
+
+--------------------
+
+target web: failed to solve: process "/bin/sh -c pnpm install --frozen-lockfile" did not complete successfully: exit code: 254
+
+EXIT_CODE=1

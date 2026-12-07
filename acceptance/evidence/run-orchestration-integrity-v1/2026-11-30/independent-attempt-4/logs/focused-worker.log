@@ -1,0 +1,68 @@
+=== RUN   TestCheckpointRestartSkipsSuccessfulCases
+    checkpoint_test.go:56: restart retained the successful Case and called Provider only for the unfinished Case
+--- PASS: TestCheckpointRestartSkipsSuccessfulCases (0.00s)
+=== RUN   TestUnavailableEvaluationNeverCallsProvider
+--- PASS: TestUnavailableEvaluationNeverCallsProvider (0.00s)
+=== RUN   TestExecuteCaseValidatesRawOutputWithoutMapping
+--- PASS: TestExecuteCaseValidatesRawOutputWithoutMapping (0.00s)
+=== RUN   TestProcessRunProcessShutdownDoesNotCancelPersistedRun
+--- PASS: TestProcessRunProcessShutdownDoesNotCancelPersistedRun (0.00s)
+=== RUN   TestProcessRunPropagatesCheckpointErrors
+=== RUN   TestProcessRunPropagatesCheckpointErrors/ordinary_error
+=== RUN   TestProcessRunPropagatesCheckpointErrors/non-cancel_invalid_state
+--- PASS: TestProcessRunPropagatesCheckpointErrors (0.00s)
+    --- PASS: TestProcessRunPropagatesCheckpointErrors/ordinary_error (0.00s)
+    --- PASS: TestProcessRunPropagatesCheckpointErrors/non-cancel_invalid_state (0.00s)
+=== RUN   TestProcessRunTreatsCancellationRaceInvalidStateAsNormalStop
+--- PASS: TestProcessRunTreatsCancellationRaceInvalidStateAsNormalStop (0.00s)
+=== RUN   TestRefreshPlanExecutionValidatesJoinedMatrix
+=== RUN   TestRefreshPlanExecutionValidatesJoinedMatrix/count_mismatch
+=== RUN   TestRefreshPlanExecutionValidatesJoinedMatrix/missing_run_id
+=== RUN   TestRefreshPlanExecutionValidatesJoinedMatrix/missing_run_status
+=== RUN   TestRefreshPlanExecutionValidatesJoinedMatrix/terminal_persistence_failure
+--- PASS: TestRefreshPlanExecutionValidatesJoinedMatrix (0.00s)
+    --- PASS: TestRefreshPlanExecutionValidatesJoinedMatrix/count_mismatch (0.00s)
+    --- PASS: TestRefreshPlanExecutionValidatesJoinedMatrix/missing_run_id (0.00s)
+    --- PASS: TestRefreshPlanExecutionValidatesJoinedMatrix/missing_run_status (0.00s)
+    --- PASS: TestRefreshPlanExecutionValidatesJoinedMatrix/terminal_persistence_failure (0.00s)
+=== RUN   TestRefreshPlanExecutionUsesJoinedMatrixWithoutRunReads
+--- PASS: TestRefreshPlanExecutionUsesJoinedMatrixWithoutRunReads (0.00s)
+=== RUN   TestProcessRunTerminalReplayRefreshesPlanWithoutJudge
+--- PASS: TestProcessRunTerminalReplayRefreshesPlanWithoutJudge (0.00s)
+=== RUN   TestExecuteJudgeRejectsNonSucceededRun
+--- PASS: TestExecuteJudgeRejectsNonSucceededRun (0.00s)
+=== RUN   TestProcessRunJudgeFailureEventSuccessRefreshesPlan
+--- PASS: TestProcessRunJudgeFailureEventSuccessRefreshesPlan (0.00s)
+=== RUN   TestProcessRunJudgeAndFailureEventErrorsStillRefreshPlan
+--- PASS: TestProcessRunJudgeAndFailureEventErrorsStillRefreshPlan (0.00s)
+=== RUN   TestPlanEvaluationMethodDispatch
+=== PAUSE TestPlanEvaluationMethodDispatch
+=== RUN   TestWorkerCompletesRunAndComputesMetrics
+=== PAUSE TestWorkerCompletesRunAndComputesMetrics
+=== RUN   TestCreateReviewForBindingUsesResolvedConfiguration
+=== PAUSE TestCreateReviewForBindingUsesResolvedConfiguration
+=== RUN   TestWorkerCancelsAnActiveRun
+=== PAUSE TestWorkerCancelsAnActiveRun
+=== RUN   TestWorkerCancelsAnActiveRunWithoutRegistry
+=== PAUSE TestWorkerCancelsAnActiveRunWithoutRegistry
+=== RUN   TestWorkerCleansMediaAfterFailure
+=== PAUSE TestWorkerCleansMediaAfterFailure
+=== RUN   TestExecuteCaseRejectsMappedOutputViolatingTaskSchema
+=== PAUSE TestExecuteCaseRejectsMappedOutputViolatingTaskSchema
+=== CONT  TestPlanEvaluationMethodDispatch
+--- PASS: TestPlanEvaluationMethodDispatch (0.00s)
+=== CONT  TestExecuteCaseRejectsMappedOutputViolatingTaskSchema
+=== CONT  TestWorkerCancelsAnActiveRun
+=== CONT  TestWorkerCompletesRunAndComputesMetrics
+=== CONT  TestCreateReviewForBindingUsesResolvedConfiguration
+=== CONT  TestWorkerCleansMediaAfterFailure
+--- PASS: TestCreateReviewForBindingUsesResolvedConfiguration (0.00s)
+=== CONT  TestWorkerCancelsAnActiveRunWithoutRegistry
+--- PASS: TestExecuteCaseRejectsMappedOutputViolatingTaskSchema (0.00s)
+--- PASS: TestWorkerCleansMediaAfterFailure (0.00s)
+--- PASS: TestWorkerCompletesRunAndComputesMetrics (0.00s)
+--- PASS: TestWorkerCancelsAnActiveRun (0.01s)
+--- PASS: TestWorkerCancelsAnActiveRunWithoutRegistry (0.01s)
+PASS
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	0.241s
+EXIT_CODE=0

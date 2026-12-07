@@ -1,0 +1,69 @@
+date=2026-11-27T22:55:10.1459835+08:00
+
+-- compose ps --
+NAME                                          IMAGE                                                      COMMAND                  SERVICE         CREATED          STATUS                       PORTS
+solutionbench-run-integrity-api-1             solutionbench-ri-20261127/api:attempt2-c16b9e7             "/usr/local/bin/solu…"   api             45 seconds ago   Up 32 seconds (healthy)      127.0.0.1:18080->8080/tcp
+solutionbench-run-integrity-minio-1           quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z           "/usr/bin/docker-ent…"   minio           2 days ago       Up About an hour (healthy)   127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+solutionbench-run-integrity-mock-provider-1   solutionbench-ri-20261127/mock-provider:attempt2-c16b9e7   "/usr/local/bin/mock…"   mock-provider   46 seconds ago   Up 38 seconds (healthy)      8000/tcp
+solutionbench-run-integrity-postgres-1        postgres:16-alpine                                         "docker-entrypoint.s…"   postgres        2 days ago       Up About an hour (healthy)   127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1           redis:7-alpine                                             "docker-entrypoint.s…"   redis           2 days ago       Up About an hour (healthy)   127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-runner-code-1     solutionbench-ri-20261127/runner-code:attempt2-c16b9e7     "python -s -m soluti…"   runner-code     46 seconds ago   Up 38 seconds (healthy)      
+solutionbench-run-integrity-worker-1          solutionbench-ri-20261127/worker:attempt2-c16b9e7          "/usr/local/bin/solu…"   worker          42 seconds ago   Up 26 seconds (healthy)      
+
+-- image ids --
+service=api id=5cfc4677087ec06f6a916d6496f7cc379a6e0b4f39b10f5335f960ae7725cb86 image=sha256:395962c49438732722b9b5d331e2570fd9dc3ce5eb2878672e40a13735a855d6 health=healthy status=running
+service=worker id=a682107a654cba1e825a2021b104fc8f6711e7891802edd5261c3d2f5752f069 image=sha256:95e11d865c454932e8e6f4ab1d22fc2acc551d8deec324ad5a76a0b91f29c9f4 health=healthy status=running
+service=mock-provider id=c0d403f79c5ebd90a0b8ce534f07ac4987d8a95eedc79c895826977064acad42 image=sha256:596ced58c85df9a2519eb37dcf75040e5502e8e88c915ebb0e02661f14577a55 health=healthy status=running
+service=runner-code id=9162d0e55638c512372b59e5ba8e04bc57729b63e73d021e648ddba1e3e2a242 image=sha256:a220ae9195c42eb45f55dd47ded706cf76440c6772cf9d1c3e6fbb15633ef3b9 health=healthy status=running
+service=postgres id=4d820e85a499edca2da709b03c1788eb1712d50cf264f7033acf27de67e1f779 image=sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea health=healthy status=running
+service=redis id=8e7db15f4f6a7863d04c47a86d25edff96a8a4c82679e57ad1aac7370b17fc01 image=sha256:ff02b58f971e7d7d156a1267e283fcbbeee91773b6aa36c49dac28ecfe28eadf health=healthy status=running
+service=minio id=990d0d862017b0bc82c70ae3834a51181ef177c3ff692f1447838666d561245e image=sha256:14cea493d9a34af32f524e538b8346cf79f3321eff8e708c1e2960462bd8936e health=healthy status=running
+
+-- api /health --
+ERROR: Response status code does not indicate success: 404 (Not Found).
+
+===== retry runtime probes 2026-11-27T22:56:26.6037643+08:00 =====
+
+-- api /healthz --
+HTTP 200
+{"checks":{"artifacts":"ok","database":"ok"},"status":"ok","version":"0.1.0"}
+
+-- api /version --
+VERSION_ENDPOINT_ERROR: Response status code does not indicate success: 404 (Not Found).
+
+-- migration/schema --
+                                         version                                          
+------------------------------------------------------------------------------------------
+ PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+(1 row)
+
+ max_connections 
+-----------------
+ 100
+(1 row)
+
+ version | dirty 
+---------+-------
+      15 | f
+(1 row)
+
+   column_name   | is_nullable | data_type 
+-----------------+-------------+-----------
+ idempotency_key | NO          | text
+(1 row)
+
+        indexname         |                                         indexdef                                          
+--------------------------+-------------------------------------------------------------------------------------------
+ runs_idempotency_key_key | CREATE UNIQUE INDEX runs_idempotency_key_key ON public.runs USING btree (idempotency_key)
+(1 row)
+
+ state  | count 
+--------+-------
+ active |     1
+ idle   |     3
+(2 rows)
+
+
+-- shared redis --
+name=/solutionbench-redis-1 id=89d8a96e2b7e35322a05b793bda272d7db9f960052d609e3c7108ac7103e2c57 status=running health=healthy image=redis:7-alpine started=2026-11-27T13:45:57.906580561Z
+EXIT_CODE=0

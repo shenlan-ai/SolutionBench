@@ -1,0 +1,23 @@
+timestamp=2026-11-30T17:54:53.7408177+08:00
+database=solutionbench_ri_attempt3_20261130175242
+create migration runner: failed to open database: pq: SSL is not enabled on the server
+exit status 1
+migration_exit_code=1
+ERROR:  relation "schema_migrations" does not exist
+LINE 1: SELECT version, dirty FROM schema_migrations; SELECT count(*...
+                                   ^
+db_inspection_exit_code=1
+retry_timestamp=2026-11-30T17:55:58.8090374+08:00
+migrations applied
+migration_retry_exit_code=0
+ version | dirty 
+---------+-------
+      15 | f
+(1 row)
+
+ public_tables 
+---------------
+            34
+(1 row)
+
+db_inspection_exit_code=0

@@ -1,0 +1,24 @@
+{
+  "queue": {
+    "active": 0,
+    "archived": 0,
+    "completed": 15,
+    "failed": 12,
+    "name": "runs",
+    "paused": false,
+    "pending": 0,
+    "retry": 2,
+    "scheduled": 0,
+    "size": 17
+  },
+  "task": {
+    "completed_at": "2026-11-25T15:58:46+08:00",
+    "id": "fun-terminal-replay-1795593523680",
+    "last_error": "",
+    "last_failed_at": "0001-01-01T00:00:00Z",
+    "max_retry": 25,
+    "retried": 0,
+    "state": "completed",
+    "type": "run:execute"
+  }
+}

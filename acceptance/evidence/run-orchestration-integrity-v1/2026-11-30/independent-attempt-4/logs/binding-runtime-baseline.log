@@ -1,0 +1,41 @@
+$branch=feature/run-orchestration-integrity-v1
+$head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+$statusEntries=115
+== active changes worktree ==
+run-orchestration-integrity-v1
+== active changes dev ==
+count=0
+== active changes test ==
+count=0
+== active changes main ==
+count=0
+== reflog ==
+c16b9e7 HEAD@{2026-11-24 16:53:38 +0800}: reset: moving to HEAD
+c16b9e7 HEAD@{2026-11-24 16:53:34 +0800}: 
+== branch contains source sha ==
+* feature/run-orchestration-integrity-v1
++ feature/shenlan-ui-migration-v1
+  main
+== change trailer count ==
+count=0
+== docker ps ==
+solutionbench-run-integrity-worker-1	solutionbench-ri-20261130/worker:attempt3-c16b9e7-worktree	Up 4 hours (healthy)	
+solutionbench-run-integrity-api-1	solutionbench-ri-20261130/api:attempt3-c16b9e7-worktree	Up 4 hours (healthy)	127.0.0.1:18080->8080/tcp
+solutionbench-run-integrity-runner-code-1	solutionbench/runner-code:local	Up 7 hours (healthy)	
+solutionbench-run-integrity-mock-provider-1	solutionbench/mock-provider:local	Up 7 hours (healthy)	8000/tcp
+solutionbench-run-integrity-postgres-1	postgres:16-alpine	Up 7 hours (healthy)	127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1	redis:7-alpine	Up 7 hours (healthy)	127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-minio-1	quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z	Up 7 hours (healthy)	127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+plasmic-plasmic-db-1	postgres:18	Up 7 hours (healthy)	0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+solutionbench-worker-1	solutionbench/worker:channel-evaluation	Up 7 hours (healthy)	
+solutionbench-runner-code-1	1db23e9d3f78	Up 7 hours (healthy)	
+solutionbench-postgres-1	postgres:16-alpine	Up 7 hours (healthy)	127.0.0.1:5432->5432/tcp
+solutionbench-redis-1	redis:7-alpine	Up 7 hours (healthy)	127.0.0.1:6379->6379/tcp
+solutionbench-minio-1	quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z	Up 7 hours (healthy)	127.0.0.1:9000-9001->9000-9001/tcp
+solutionbench-mock-provider-1	e4c4b2d7634c	Up 7 hours (healthy)	8000/tcp
+== health ==
+{"checks":{"artifacts":"ok","database":"ok"},"status":"ok","version":"0.1.0"}
+== change files modified check ==
+ M acceptance/registry.yaml
+ M acceptance/traceability.yaml
+?? openspec/changes/run-orchestration-integrity-v1/

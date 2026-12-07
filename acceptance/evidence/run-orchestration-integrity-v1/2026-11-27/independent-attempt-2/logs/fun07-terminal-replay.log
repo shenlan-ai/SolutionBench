@@ -1,0 +1,65 @@
+START=2026-11-27T23:55:13.5707433+08:00
+RUN_ID=run_5a8e7c30-e111-4c21-8d37-ccf5f154801e
+TASK_ID=terminal-replay-attempt2-1795794913509
+WORKER_LOG_LINES_BEFORE=52
+--- BEFORE DB ---
+                    id                    |  status   |         completed_at          | completed_cases | failed_cases | event_count | judge_result_count | judge_failed_event_count 
+------------------------------------------+-----------+-------------------------------+-----------------+--------------+-------------+--------------------+--------------------------
+ run_5a8e7c30-e111-4c21-8d37-ccf5f154801e | succeeded | 2026-11-27 15:48:03.179475+00 |               2 |            0 |           5 |                  0 |                        0
+(1 row)
+
+     type      |  status   |          created_at           
+---------------+-----------+-------------------------------
+ run.queued    | queued    | 2026-11-27 15:42:19.213438+00
+ run.started   | running   | 2026-11-27 15:47:03.126661+00
+ run.progress  | running   | 2026-11-27 15:48:03.176579+00
+ run.progress  | running   | 2026-11-27 15:48:03.178674+00
+ run.succeeded | succeeded | 2026-11-27 15:48:03.183814+00
+(5 rows)
+
+--- ENQUEUE ---
+ENQUEUED_TASK=terminal-replay-attempt2-1795794913509
+--- ASYNQ PROBE (attempt 1) ---
+{
+  "queue": {
+    "active": 0,
+    "archived": 0,
+    "completed": 14,
+    "failed": 30,
+    "name": "runs",
+    "paused": false,
+    "pending": 0,
+    "retry": 13,
+    "scheduled": 0,
+    "size": 27
+  },
+  "task": {
+    "completed_at": "2026-11-27T23:55:16+08:00",
+    "id": "terminal-replay-attempt2-1795794913509",
+    "last_error": "",
+    "last_failed_at": "0001-01-01T00:00:00Z",
+    "max_retry": 25,
+    "retried": 0,
+    "state": "completed",
+    "type": "run:execute"
+  }
+}
+
+WORKER_LOG_LINES_AFTER=52
+--- NEW WORKER LOG LINES ---
+--- AFTER DB ---
+                    id                    |  status   |         completed_at          | completed_cases | failed_cases | event_count | judge_result_count | judge_failed_event_count 
+------------------------------------------+-----------+-------------------------------+-----------------+--------------+-------------+--------------------+--------------------------
+ run_5a8e7c30-e111-4c21-8d37-ccf5f154801e | succeeded | 2026-11-27 15:48:03.179475+00 |               2 |            0 |           5 |                  0 |                        0
+(1 row)
+
+     type      |  status   |          created_at           
+---------------+-----------+-------------------------------
+ run.queued    | queued    | 2026-11-27 15:42:19.213438+00
+ run.started   | running   | 2026-11-27 15:47:03.126661+00
+ run.progress  | running   | 2026-11-27 15:48:03.176579+00
+ run.progress  | running   | 2026-11-27 15:48:03.178674+00
+ run.succeeded | succeeded | 2026-11-27 15:48:03.183814+00
+(5 rows)
+
+END=2026-11-27T23:55:18.8440322+08:00

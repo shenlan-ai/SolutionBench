@@ -1,0 +1,7 @@
+
+2026/11/30 15:51:33 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:490 [35;1mrecord not found
+[0m[33m[1.981ms] [34;1m[rows:0][0m SELECT * FROM "rubrics" WHERE id = 'attempt5-missing-rubric' ORDER BY "rubrics"."id" LIMIT 1
+
+2026/11/30 15:51:34 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:389 [35;1mERROR: Attempt 5 independent injected transient plan_executions update failure (SQLSTATE P0001)
+[0m[33m[1.154ms] [34;1m[rows:0][0m UPDATE plan_executions SET status = 'succeeded', completed_at = '2026-11-30 15:51:34.053' WHERE id = 'planexec_c0a3b737f00d99be4fd2644b24827048'
+asynq: pid=1 2026/11/30 15:51:31.839072 INFO: Starting processing

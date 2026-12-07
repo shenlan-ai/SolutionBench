@@ -11,6 +11,7 @@ import (
 	"github.com/shenlan-ai/SolutionBench/packages/core/judge"
 	"github.com/shenlan-ai/SolutionBench/packages/core/mapping"
 	"github.com/shenlan-ai/SolutionBench/packages/core/model"
+	"github.com/shenlan-ai/SolutionBench/packages/core/store"
 )
 
 func (service *Service) ExecuteJudge(
@@ -18,11 +19,15 @@ func (service *Service) ExecuteJudge(
 	runID string,
 	policy model.JudgePolicy,
 ) error {
-	if err := policy.Validate(); err != nil {
-		return err
-	}
 	run, err := service.Repository.GetRun(ctx, runID)
 	if err != nil {
+		return err
+	}
+	if run.Status != model.RunSucceeded {
+		return fmt.Errorf("%w: judge requires succeeded run", store.ErrInvalidState)
+	}
+	policy = policy.Normalized()
+	if err := policy.Validate(); err != nil {
 		return err
 	}
 	rubric, err := service.Repository.GetRubric(ctx, policy.RubricID)

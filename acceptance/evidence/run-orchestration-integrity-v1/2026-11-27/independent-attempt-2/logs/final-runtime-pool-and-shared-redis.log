@@ -1,0 +1,59 @@
+timestamp=2026-11-27T23:56:39.0959427+08:00
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+branch=feature/run-orchestration-integrity-v1
+--- postgres final snapshot ---
+ server_version |     database     | max_connections 
+----------------+------------------+-----------------
+ 16.15          | solutionbench_ri | 100
+(1 row)
+
+ version | dirty 
+---------+-------
+      15 | f
+(1 row)
+
+ total_sessions | active | idle | idle_in_transaction 
+----------------+--------+------+---------------------
+              4 |      1 |    3 |                   0
+(1 row)
+
+ application_name | client_addr | state  | sessions 
+------------------+-------------+--------+----------
+                  | 172.24.0.4  | idle   |        2
+                  | 172.24.0.7  | idle   |        1
+ psql             |             | active |        1
+(3 rows)
+
+ cleanup_trigger_count 
+-----------------------
+                     0
+(1 row)
+
+ cleanup_function_count 
+------------------------
+                      0
+(1 row)
+
+ cleanup_sequence_count 
+------------------------
+                      0
+(1 row)
+
+--- isolated redis ---
+name=/solutionbench-run-integrity-redis-1 id=8e7db15f4f6a7863d04c47a86d25edff96a8a4c82679e57ad1aac7370b17fc01 status=running health=healthy image=redis:7-alpine started=2026-11-27T15:10:38.132780081Z
+PONG
+--- shared redis ---
+name=/solutionbench-redis-1 id=89d8a96e2b7e35322a05b793bda272d7db9f960052d609e3c7108ac7103e2c57 status=running health=healthy image=redis:7-alpine started=2026-11-27T13:45:57.906580561Z
+PONG
+--- api health ---
+{"checks":{"artifacts":"ok","database":"ok"},"status":"ok","version":"0.1.0"}
+--- compose services ---
+NAME                                          SERVICE         STATUS
+solutionbench-run-integrity-api-1             api             Up About an hour (healthy)
+solutionbench-run-integrity-minio-1           minio           Up 2 hours (healthy)
+solutionbench-run-integrity-mock-provider-1   mock-provider   Up About an hour (healthy)
+solutionbench-run-integrity-postgres-1        postgres        Up 2 hours (healthy)
+solutionbench-run-integrity-redis-1           redis           Up 46 minutes (healthy)
+solutionbench-run-integrity-runner-code-1     runner-code     Up About an hour (healthy)
+solutionbench-run-integrity-worker-1          worker          Up 9 minutes (healthy)
+END=2026-11-27T23:56:39.7398684+08:00

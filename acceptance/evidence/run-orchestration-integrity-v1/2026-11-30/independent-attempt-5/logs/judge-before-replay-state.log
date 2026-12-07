@@ -1,0 +1,5 @@
+command=docker exec -i ... psql -f judge-state-snapshot.sql
+run_id=run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22
+snapshot_sha256=e22faa535bd2ea3d52e741ed454435b7fe49e83586e943d98d82bbfb24d1f5c5
+exit_code=0
+worker_log_line_count_before=10

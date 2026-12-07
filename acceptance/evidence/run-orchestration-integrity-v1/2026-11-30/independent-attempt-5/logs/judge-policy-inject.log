@@ -1,0 +1,7 @@
+start=2026-11-30T23:48:02.0310913+08:00
+run_id=run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22
+command=docker exec -i ... psql -f judge-policy-inject.sql
+output:
+Pager usage is off.                     id                    | status |                                                                           judge_policy                                                                             ------------------------------------------+--------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------  run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22 | queued | {"mode": "pointwise", "version": "llm-judge/v1", "rubric_id": "attempt5-missing-rubric", "judge_solution_ids": ["solution_bc362846-3f73-4dc4-9b60-f83c9957b4b6"]} (1 row)  UPDATE 1                     id                    | status |    type    |                   idempotency_key                     ------------------------------------------+--------+------------+------------------------------------------------------  run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22 | queued | run.queued | run-execute:run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22 (1 row) 
+exit_code=0
+end=2026-11-30T23:48:02.1408252+08:00

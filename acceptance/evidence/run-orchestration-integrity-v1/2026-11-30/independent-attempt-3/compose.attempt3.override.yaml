@@ -1,0 +1,5 @@
+services:
+  api:
+    image: solutionbench-ri-20261130/api:attempt3-c16b9e7-worktree
+  worker:
+    image: solutionbench-ri-20261130/worker:attempt3-c16b9e7-worktree

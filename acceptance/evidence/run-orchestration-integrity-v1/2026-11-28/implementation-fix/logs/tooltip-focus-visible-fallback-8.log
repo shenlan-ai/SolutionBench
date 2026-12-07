@@ -1,0 +1,17 @@
+STARTED_AT=2026-11-28T17:20:07.2877413+08:00
+ATTEMPT=8
+[WebServer] (node:35292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:23668) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 2 tests using 1 worker
+
+(node:31984) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels zh-CN 1440 (7.8s)
+  ok 2 [chromium] › e2e\workspace.spec.ts:858:5 › readable Task schema labels zh-CN 320 (5.6s)
+
+  2 passed (15.7s)
+EXIT_CODE=0
+FINISHED_AT=2026-11-28T17:20:23.9700787+08:00

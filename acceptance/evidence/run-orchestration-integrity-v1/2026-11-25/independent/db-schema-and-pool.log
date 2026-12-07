@@ -1,0 +1,10 @@
+date=2026-11-25T16:22:46.3843730+08:00
+command=psql catalog/session snapshot
+migration_version=15
+idempotency_key_is_nullable=NO
+unique_index=CREATE UNIQUE INDEX runs_idempotency_key_key ON public.runs USING btree (idempotency_key)
+max_connections=100
+activity_active=1
+activity_idle=11
+idle_in_transaction=0
+exit_code=0

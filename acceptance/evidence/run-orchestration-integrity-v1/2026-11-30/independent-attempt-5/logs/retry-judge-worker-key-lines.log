@@ -1,0 +1,3 @@
+2026/11/30 15:51:33 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:490 [35;1mrecord not found
+[0m[33m[1.981ms] [34;1m[rows:0][0m SELECT * FROM "rubrics" WHERE id = 'attempt5-missing-rubric' ORDER BY "rubrics"."id" LIMIT 1
+2026/11/30 15:51:34 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:389 [35;1mERROR: Attempt 5 independent injected transient plan_executions update failure (SQLSTATE P0001)

@@ -1,0 +1,11 @@
+start=2026-11-30T23:52:07.1975651+08:00
+plan_execution=planexec_c0a3b737f00d99be4fd2644b24827048
+plan_run=run_a9dd2325ee5869a9cac60a61295874e5
+plan_task=run-execute:run_a9dd2325ee5869a9cac60a61295874e5
+judge_run=run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22
+judge_task=run-execute:run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22
+poll=1 time=2026-11-30T23:52:07.2070187+08:00 plan_state=retry plan_retried=1 plan_db=queued|NULL judge_state=completed judge_retried=0 judge_error=
+poll=2 time=2026-11-30T23:52:12.4614369+08:00 plan_state=retry plan_retried=1 plan_db=queued|NULL judge_state=completed judge_retried=0 judge_error=
+poll=3 time=2026-11-30T23:52:17.6444381+08:00 plan_state=retry plan_retried=1 plan_db=queued|NULL judge_state=completed judge_retried=0 judge_error=
+poll=4 time=2026-11-30T23:52:22.8486532+08:00 plan_state=completed plan_retried=1 plan_db=succeeded|2026-11-30 15:52:22.198724+00 judge_state=completed judge_retried=0 judge_error=
+end=2026-11-30T23:52:23.0092028+08:00

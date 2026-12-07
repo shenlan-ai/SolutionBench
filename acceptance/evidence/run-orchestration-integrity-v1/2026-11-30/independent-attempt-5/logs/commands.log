@@ -1,0 +1,66 @@
+Attempt 5 command history (successful scenario commands unless noted)
+started_at=2026-11-30T23:44:55.8403120+08:00
+workspace=D:\MyProject\shenlan-ai\SolutionBench-run-integrity
+branch=feature/run-orchestration-integrity-v1
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+
+[00] docker ps / GET http://127.0.0.1:18080/healthz
+result=API, PostgreSQL, Redis, Worker, MinIO, mock-provider and runner-code healthy; API health database/artifacts ok
+
+[01] go run .../probes/runtime/main.go setup --delay 1 --output .../fixtures/runtime-fixture.json
+start=2026-11-30T23:45:14.0355282+08:00 exit_code=0
+
+[02] docker stop solutionbench-run-integrity-worker-1
+start=2026-11-30T23:46:35.3581333+08:00 exit_code=0
+
+[03] go run .../probes/runtime/main.go concurrent-create --fixture .../fixtures/runtime-fixture.json --key attempt5-concurrent-1796053598877 --count 20
+start=2026-11-30T23:46:38.8875722+08:00 exit_code=0; statuses=201:20; distinct_run_ids=1; errors=0
+
+[04] psql -f fixtures/concurrent-db-query.sql
+start=2026-11-30T23:47:21.8374203+08:00 exit_code=0; runs=1; creation run_events=1; outbox=1
+
+[05] psql -f fixtures/judge-policy-inject.sql
+start=2026-11-30T23:48:02.0310913+08:00 exit_code=0; run judge_policy points at missing rubric attempt5-missing-rubric
+
+[06] go run .../probes/runtime/main.go create-plan --fixture .../fixtures/runtime-fixture.json --key attempt5-plan-1796053724013
+start=2026-11-30T23:48:44.1426486+08:00 exit_code=0; planexec_c0a3b737f00d99be4fd2644b24827048 queued
+
+[07] psql -f fixtures/retry-prestart-query.sql
+start=2026-11-30T23:49:57.6007864+08:00 exit_code=0; plan execution queued; run queued
+
+[08] psql -f fixtures/retry-trigger-install.sql
+start=2026-11-30T23:50:44.7648594+08:00 exit_code=0; first plan_executions UPDATE raises SQLSTATE P0001
+
+[09] go build -o .../bin/asynq-probe.exe .../probes/asynq/main.go
+start=2026-11-30T23:51:26.1004476+08:00 exit_code=0
+
+[10] docker start solutionbench-run-integrity-worker-1
+start=2026-11-30T23:51:31.6035034+08:00 exit_code=0
+
+[11] .../bin/asynq-probe.exe --queue runs --task run-execute:run_a9dd2325ee5869a9cac60a61295874e5 (repeated polling)
+start=2026-11-30T23:52:07.1975651+08:00; observed state=retry retried=1, then state=completed retried=1
+
+[12] psql -f fixtures/retry-final-query.sql; psql -f fixtures/judge-before-replay-query.sql
+start=2026-11-30T23:52:07.1975651+08:00 and later; exit_code=0; PlanExecution succeeded with one non-null CompletedAt; Judge failure event present
+
+[13] go build -o .../bin/asynq-redeliver.exe .../probes/asynq-redeliver/main.go
+start=2026-11-30T23:55:03.8883775+08:00 exit_code=0
+
+[14] .../bin/asynq-redeliver.exe --run run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22 --task-id attempt5-terminal-replay-1796054103877
+start=2026-11-30T23:55:04.9181061+08:00 exit_code=0
+
+[15] psql -f fixtures/judge-state-snapshot.sql before/after replay; psql -f fixtures/judge-before-replay-query.sql after replay
+exit_code=0; before_sha256=after_sha256=e22faa535bd2ea3d52e741ed454435b7fe49e83586e943d98d82bbfb24d1f5c5; worker log delta=0
+
+[16] psql -f fixtures/retry-trigger-cleanup.sql
+start=2026-12-01T00:02:17.3629672+08:00 exit_code=0; trigger/function/sequence residue all zero
+
+[17] psql -f fixtures/final-acceptance-audit.sql
+start=2026-12-01T00:09:45.9876452+08:00 exit_code=0; final state audit recorded
+
+[18] GET /healthz and docker ps
+start=2026-12-01T00:10:19.2894836+08:00; all services healthy
+
+[19] .../bin/asynq-redeliver.exe --run run_1bbb4d4c-0144-4d1b-9634-b3901fb85d22 --task-id attempt5-terminal-replay-final-1796055396731; then asynq-probe and like-for-like PostgreSQL snapshots
+start=2026-12-01T00:16:36.5400389+08:00 exit_code=0; state_identical=True; task completed retried=0; worker log delta=0
+

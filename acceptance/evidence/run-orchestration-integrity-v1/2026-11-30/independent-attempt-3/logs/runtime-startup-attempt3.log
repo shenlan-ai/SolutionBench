@@ -1,0 +1,41 @@
+2026/11/30 09:37:08 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.244ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261128055929.382881600:1795931940' ORDER BY "plan_executions"."id" LIMIT 1
+{"time":"2026-11-30T09:37:08.869621291Z","level":"ERROR","msg":"regression scheduler","error":"benchmark plan requires at least one candidate solution"}
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.291ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261125073725.695861200:1795678620' ORDER BY "plan_executions"."id" LIMIT 1
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.387ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261125075611.736882800:1795679760' ORDER BY "plan_executions"."id" LIMIT 1
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.381ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261125075926.466058600:1795679940' ORDER BY "plan_executions"."id" LIMIT 1
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.472ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261125075959.538561900:1795679940' ORDER BY "plan_executions"."id" LIMIT 1
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.223ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261125080106.858457200:1795680060' ORDER BY "plan_executions"."id" LIMIT 1
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.255ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261125080452.775798800:1795680240' ORDER BY "plan_executions"."id" LIMIT 1
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.262ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261125080500.880577600:1795680300' ORDER BY "plan_executions"."id" LIMIT 1
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.244ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261125081946.900919300:1795681140' ORDER BY "plan_executions"."id" LIMIT 1
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.208ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261125082738.950793200:1795681620' ORDER BY "plan_executions"."id" LIMIT 1
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.362ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261125082759.304910800:1795681620' ORDER BY "plan_executions"."id" LIMIT 1
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.189ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261127162036.694977800:1795882800' ORDER BY "plan_executions"."id" LIMIT 1
+
+2026/11/30 09:37:23 [31;1mgithub.com/shenlan-ai/SolutionBench/packages/core/store/postgres_selection.go:403 [35;1mrecord not found
+[0m[33m[0.204ms] [34;1m[rows:0][0m SELECT * FROM "plan_executions" WHERE idempotency_key = 'schedule:schedule-20261128055929.382881600:1795931940' ORDER BY "plan_executions"."id" LIMIT 1
+{"time":"2026-11-30T09:37:23.875065823Z","level":"ERROR","msg":"regression scheduler","error":"benchmark plan requires at least one candidate solution"}
+asynq: pid=1 2026/11/30 09:36:59.467135 INFO: Starting processing

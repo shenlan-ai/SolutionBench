@@ -1,0 +1,63 @@
+[SKIP] external integration: SOLUTIONBENCH_TEST_MINIO_ENDPOINT is unset; run solutionbench-dev integration for Compose coverage
+[SKIP] external integration: SOLUTIONBENCH_TEST_API_URL is unset; run solutionbench-dev integration for Compose coverage
++ go.exe test -race ./...
+?   	github.com/shenlan-ai/SolutionBench/apps/api	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/api/server	1.615s
+?   	github.com/shenlan-ai/SolutionBench/apps/mcp/cmd/solutionbench-mcp	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/apps/mcp/internal/mcp	4.512s
+ok  	github.com/shenlan-ai/SolutionBench/apps/worker	1.211s
+ok  	github.com/shenlan-ai/SolutionBench/packages/agent	1.874s
+?   	github.com/shenlan-ai/SolutionBench/packages/cli/cmd/solutionbench	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/cli/internal/cli	1.465s
+ok  	github.com/shenlan-ai/SolutionBench/packages/contracts	2.215s
+?   	github.com/shenlan-ai/SolutionBench/packages/contracts/gen/runner/v1	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/artifact	2.729s
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cancellation	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/candidate	2.136s
+?   	github.com/shenlan-ai/SolutionBench/packages/core/cmd/solutionbench-migrate	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/common	1.904s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/dataset	2.669s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/decision	2.148s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/evaluators	2.087s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/execution	2.212s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/formula	1.575s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/judge	2.045s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/mapping	2.106s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/media	1.857s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/metrics	1.667s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/migrations	1.873s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/model	2.149s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/netpolicy	1.455s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/outbox	2.273s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/plans	1.222s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/process	1.138s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/regression	1.192s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/report	2.926s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/resource	6.113s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/schema	2.010s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/secrets	1.889s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/stagekits	1.745s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/statistics	1.599s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/store	2.556s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/telemetry	2.417s
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/templates	1.682s
+?   	github.com/shenlan-ai/SolutionBench/packages/core/version	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/packages/core/worker	1.168s
+?   	github.com/shenlan-ai/SolutionBench/packages/dev/cmd/solutionbench-dev	[no test files]
+--- FAIL: TestRepositoryArtifactsValidate (0.41s)
+    cli_test.go:29: validateRepositoryArtifacts() error = acceptance criterion ACC-WEB-ANIMATE-001@1: traceability path apps/web/src/components/animate-ui does not exist
+FAIL
+FAIL	github.com/shenlan-ai/SolutionBench/packages/dev/internal/devcli	3.026s
+ok  	github.com/shenlan-ai/SolutionBench/packages/sdk-go	2.366s
+?   	github.com/shenlan-ai/SolutionBench/packages/sdk-go/generated	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/runners/code	3.017s
+ok  	github.com/shenlan-ai/SolutionBench/runners/http	2.821s
+ok  	github.com/shenlan-ai/SolutionBench/runners/local	2.206s
+?   	github.com/shenlan-ai/SolutionBench/runners/local/cmd/solutionbench-runner	[no test files]
+ok  	github.com/shenlan-ai/SolutionBench/tests/integration	1.313s
+?   	github.com/shenlan-ai/SolutionBench/tests/mock-provider	[no test files]
+FAIL
+go.exe failed: exit status 1
+exit status 1
+
+EXIT_CODE=1

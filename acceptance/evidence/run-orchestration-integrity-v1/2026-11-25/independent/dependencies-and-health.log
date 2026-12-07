@@ -1,0 +1,18 @@
+date=2026-11-25T16:05:10.1839545+08:00
+api_health_body={"checks":{"artifacts":"ok","database":"ok"},"status":"ok","version":"0.1.0"}
+PostgreSQL 16.15 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+solutionbench_ri|solutionbench
+100
+128MB
+15|f
+postgres_exit=0
+Redis server v=7.4.11 sha=00000000:0 malloc=jemalloc-5.3.0 bits=64 build=fbf7a7d03c2e9219
+PONG
+solutionbench-run-integrity-api-1|solutionbench-ri-20261125/api:fun-c16b9e7-r2|Up 14 minutes (healthy)|127.0.0.1:18080->8080/tcp
+solutionbench-run-integrity-minio-1|quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z|Up 31 minutes (healthy)|127.0.0.1:19000->9000/tcp, 127.0.0.1:19001->9001/tcp
+solutionbench-run-integrity-mock-provider-1|solutionbench-ri-20261125/mock-provider:fun-c16b9e7|Up 31 minutes (healthy)|8000/tcp
+solutionbench-run-integrity-postgres-1|postgres:16-alpine|Up 31 minutes (healthy)|127.0.0.1:15432->5432/tcp
+solutionbench-run-integrity-redis-1|redis:7-alpine|Up 14 minutes (healthy)|127.0.0.1:16379->6379/tcp
+solutionbench-run-integrity-runner-code-1|solutionbench-ri-20261125/runner-code:fun-c16b9e7|Up 31 minutes (healthy)|
+solutionbench-run-integrity-worker-1|solutionbench-ri-20261125/worker:fun-c16b9e7|Up 8 minutes (healthy)|
+exit_code=0

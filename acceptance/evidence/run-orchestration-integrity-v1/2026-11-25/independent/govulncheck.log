@@ -1,0 +1,86 @@
+=== Symbol Results ===
+
+Vulnerability #1: GO-2026-6974
+    AttributeValueLengthLimit bypass via U+FFFD runes in
+    go.opentelemetry.io/otel/sdk
+  More info: https://pkg.go.dev/vuln/GO-2026-6974
+  Module: go.opentelemetry.io/otel/sdk
+    Found in: go.opentelemetry.io/otel/sdk@v1.45.0
+    Fixed in: go.opentelemetry.io/otel/sdk@v1.47.0
+    Example traces found:
+      #1: packages/core/worker/service.go:97:20: worker.Service.ProcessRun calls trace.recordingSpan.SetAttributes, which calls attrnorm.Truncate
+
+  Module: go.opentelemetry.io/otel/trace
+    Found in: go.opentelemetry.io/otel/trace@v1.45.0
+    Fixed in: go.opentelemetry.io/otel/trace@v1.47.0
+    Example traces found:
+      #1: packages/core/worker/service.go:97:20: worker.Service.ProcessRun calls trace.autoSpan.SetAttributes
+
+Vulnerability #2: GO-2026-6859
+    HTTP/1 server crash due to MaxBytesReader header race in net/http
+  More info: https://pkg.go.dev/vuln/GO-2026-6859
+  Standard library
+    Found in: net/http@go1.26.10
+    Fixed in: net/http@go1.26.11
+    Example traces found:
+      #1: packages/core/artifact/store.go:240:29: artifact.MinIOStore.OpenRange calls minio.GetObjectOptions.SetRange, which eventually calls http.CanonicalHeaderKey
+      #2: packages/sdk-go/client.go:906:41: sdk.Client.RunEvents calls http.Client.Do
+      #3: runners/code/adapter.go:169:13: code.adapterBroker.ServeHTTP calls http.Error
+      #4: runners/local/server.go:12:2: local.init calls grpc.init, which eventually calls http.HandleFunc
+      #5: packages/sdk-go/generated/client.gen.go:9069:16: generated.NewUploadChunkRequestWithBody calls http.Header.Add
+      #6: packages/core/artifact/store.go:181:37: artifact.MinIOStore.Put calls minio.Client.PutObject, which eventually calls http.Header.Del
+      #7: packages/sdk-go/generated/client.gen.go:15884:38: generated.ParseGetOpenAPIResponse calls http.Header.Get
+      #8: packages/sdk-go/generated/client.gen.go:9081:18: generated.NewUploadChunkRequestWithBody calls http.Header.Set
+      #9: packages/sdk-go/generated/client.gen.go:9169:29: generated.NewGetOpenAPIRequest calls http.NewRequest
+      #10: runners/code/adapter.go:206:45: code.adapterBroker.ServeHTTP calls http.NewRequestWithContext
+      #11: runners/code/adapter.go:193:16: code.adapterBroker.ServeHTTP calls http.NotFound
+      #12: runners/http/provider.go:799:35: http.parseRetryAfter calls http.ParseTime
+      #13: packages/core/artifact/store.go:259:37: artifact.MinIOStore.Health calls minio.Client.BucketExists, which eventually calls http.ReadRequest
+      #14: packages/core/media/workspace.go:71:22: media.Workspace.Cleanup calls sync.Once.Do, which eventually calls http.ReadResponse
+      #15: packages/core/media/workspace.go:71:22: media.Workspace.Cleanup calls sync.Once.Do, which eventually calls http.Request.Write
+      #16: packages/core/artifact/store.go:259:37: artifact.MinIOStore.Health calls minio.Client.BucketExists, which eventually calls http.Response.Write
+      #17: tests/mock-provider/main.go:37:16: mock.routes calls http.ServeMux.HandleFunc
+      #18: runners/code/adapter.go:137:25: code.adapterBroker.close calls http.Server.Close
+      #19: tests/mock-provider/main.go:29:33: mock.main calls http.Server.ListenAndServe
+      #20: runners/code/adapter.go:131:37: code.startAdapter calls http.Server.Serve
+      #21: apps/api/main.go:146:31: api.main calls http.Server.Shutdown
+      #22: runners/http/provider.go:48:60: http.NewHTTPProvider calls http.Transport.Clone
+      #23: runners/code/adapter.go:138:39: code.adapterBroker.close calls http.Transport.CloseIdleConnections
+      #24: runners/code/adapter.go:230:45: code.adapterBroker.ServeHTTP calls http.Transport.RoundTrip
+      #25: packages/sdk-go/client.go:910:2: sdk.Client.RunEvents calls http.body.Close
+      #26: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls http.body.Read
+      #27: packages/sdk-go/client.go:910:2: sdk.Client.RunEvents calls http.bodyEOFSignal.Close
+      #28: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls http.bodyEOFSignal.Read
+      #29: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls io.LimitedReader.Read, which calls http.bodyLocked.Read
+      #30: packages/sdk-go/client.go:140:23: sdk.Client.ImportDataset calls io.Copy, which eventually calls http.bufioFlushWriter.Write
+      #31: packages/sdk-go/client.go:910:2: sdk.Client.RunEvents calls http.cancelTimerBody.Close
+      #32: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls http.cancelTimerBody.Read
+      #33: packages/dev/internal/devcli/cli.go:130:14: devcli.Run calls fmt.Fprintf, which eventually calls http.checkConnErrorWriter.Write
+      #34: packages/dev/internal/devcli/cli.go:130:14: devcli.Run calls fmt.Fprintf, which eventually calls http.chunkWriter.Write
+      #35: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls io.LimitedReader.Read, which calls http.connReader.Read
+      #36: packages/sdk-go/client.go:910:2: sdk.Client.RunEvents calls http.expectContinueReader.Close
+      #37: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls http.expectContinueReader.Read
+      #38: packages/sdk-go/client.go:910:2: sdk.Client.RunEvents calls http.gzipReader.Close
+      #39: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls http.gzipReader.Read
+      #40: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls io.LimitedReader.Read, which calls http.loggingConn.Read
+      #41: packages/dev/internal/devcli/cli.go:130:14: devcli.Run calls fmt.Fprintf, which calls http.loggingConn.Write
+      #42: packages/sdk-go/client.go:910:2: sdk.Client.RunEvents calls http.maxBytesReader.Close
+      #43: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls http.maxBytesReader.Read
+      #44: packages/core/media/workspace.go:71:22: media.Workspace.Cleanup calls sync.Once.Do, which eventually calls http.onceCloseListener.Close
+      #45: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls io.LimitedReader.Read, which calls http.persistConn.Read
+      #46: packages/sdk-go/client.go:140:23: sdk.Client.ImportDataset calls io.Copy, which eventually calls http.persistConnWriter.ReadFrom
+      #47: packages/dev/internal/devcli/cli.go:130:14: devcli.Run calls fmt.Fprintf, which eventually calls http.persistConnWriter.Write
+      #48: packages/sdk-go/client.go:910:2: sdk.Client.RunEvents calls http.readTrackingBody.Close
+      #49: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls http.readTrackingBody.Read
+      #50: runners/http/provider.go:633:38: http.sizeLimitedReadCloser.Read calls http.readWriteCloserBody.Read
+      #51: packages/dev/internal/devcli/cli.go:97:15: devcli.Run calls fmt.Fprintln, which calls http.response.Write
+      #52: packages/dev/internal/devcli/cli.go:97:15: devcli.Run calls fmt.Fprintln, which eventually calls http.response.WriteHeader
+      #53: packages/core/outbox/dispatcher.go:12:2: outbox.init calls asynq.init, which eventually calls http.response.WriteString
+      #54: packages/core/worker/service.go:485:34: worker.Service.ProcessRun calls http.transportReadFromServerError.Error
+
+Your code is affected by 2 vulnerabilities from 1 module and the Go standard library.
+This scan also found 1 vulnerability in packages you import and 3
+vulnerabilities in modules you require, but your code doesn't appear to call
+these vulnerabilities.
+Use '-show verbose' for more details.
+EXIT_CODE=3

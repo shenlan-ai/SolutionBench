@@ -1,0 +1,9 @@
+FROM alpine:3.22
+ARG VERSION=attempt3-c16b9e7-worktree
+LABEL org.opencontainers.image.version=$VERSION
+RUN apk add --no-cache ca-certificates
+COPY bin/solutionbench-api-linux-amd64 /usr/local/bin/solutionbench-api
+RUN addgroup -S solutionbench && adduser -S -G solutionbench solutionbench
+USER solutionbench
+EXPOSE 8080
+ENTRYPOINT ["/usr/local/bin/solutionbench-api"]

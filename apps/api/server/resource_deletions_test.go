@@ -41,7 +41,7 @@ func TestResourceDeletionAPI(t *testing.T) {
 			plan := model.BenchmarkPlan{ID: "plan-delete", Name: "Affected plan", Version: "1", TaskID: "task-delete", DatasetVersionID: "version-delete", CandidateSolutionIDs: []string{"sol-delete"}, EvaluationBindings: []model.EvaluationBinding{{TemplateID: "classification-evaluation", TemplateVersion: "1"}}}
 			_, err = api.repository.CreateBenchmarkPlan(ctx, plan)
 			must(err)
-			_, err = api.repository.CreateRun(ctx, model.Run{ID: "run-delete", TaskID: plan.TaskID, DatasetVersionID: plan.DatasetVersionID, SolutionID: "sol-delete", PlanID: plan.ID, Status: model.RunSucceeded, CreatedAt: now, IdempotencyKey: "delete-history"}, model.RunEvent{}, model.OutboxMessage{})
+			_, err = api.repository.CreateRun(ctx, model.Run{ID: "run-delete", TaskID: plan.TaskID, DatasetVersionID: plan.DatasetVersionID, SolutionID: "sol-delete", PlanID: plan.ID, Status: model.RunSucceeded, CreatedAt: now, IdempotencyKey: "delete-history", ConfigurationHash: "sha256:delete-history"}, model.RunEvent{}, model.OutboxMessage{})
 			must(err)
 			before := getJSON(t, api.server.URL+"/api/v1/runs/run-delete", http.StatusOK)
 			preview := postJSON(t, api.server.URL+"/api/v1/resource-deletions/plan", map[string]any{"resource": ref}, http.StatusOK)

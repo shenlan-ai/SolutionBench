@@ -1,0 +1,65 @@
+date=2026-11-25T16:22:08.9401148+08:00
+workdir=D:\MyProject\shenlan-ai\SolutionBench-run-integrity
+branch=feature/run-orchestration-integrity-v1
+head=c16b9e7588d6918e2ed2b24de68567e8cf201923
+merge_base_dev=8e0f99e93381b02e85eea6b918f1b3f536bdb383
+branch_reflog:
+c16b9e7 branch: Created from c16b9e7
+active_worktree_changes:
+run-orchestration-integrity-v1
+active_worktree_count=1
+branch_dev_ref=8e0f99e93381b02e85eea6b918f1b3f536bdb383
+branch_dev_active_count=0
+branch_dev_active=
+branch_test_ref=8e0f99e93381b02e85eea6b918f1b3f536bdb383
+branch_test_active_count=0
+branch_test_active=
+branch_main_ref=8e0f99e93381b02e85eea6b918f1b3f536bdb383
+branch_main_active_count=0
+branch_main_active=
+same_branch_archive_commits:
+c16b9e7588d6918e2ed2b24de68567e8cf201923 feat(web): use native SlTable data controls [shenlan-table-native-controls]
+beba4e5255a0dfa8b84e1f7d22de5061f3e5e3d0 feat(web): migrate workbench to shenlan ui [shenlan-ui-migration-v1]
+c7a438e423013e56fdcb916c2eabb565b44bfa2b feat(web): enforce circular-first design [frontend-design-conformance-v1]
+delivery_binding_occurrences:
+status:
+## feature/run-orchestration-integrity-v1
+ M acceptance/registry.yaml
+ M acceptance/traceability.yaml
+ M apps/api/server/app_test.go
+ M apps/api/server/operations_test.go
+ M apps/api/server/resource_deletions_test.go
+ M apps/api/server/run_statistics_test.go
+ M apps/api/server/runs.go
+ M apps/api/server/selection.go
+ M apps/api/server/selection_test.go
+ M apps/worker/config_test.go
+ M apps/worker/main.go
+ M go.mod
+ M packages/core/model/selection.go
+ M packages/core/outbox/dispatcher_test.go
+ M packages/core/plans/service.go
+ M packages/core/process/review_publication_test.go
+ M packages/core/resource/repository.go
+ M packages/core/resource/service_test.go
+ M packages/core/store/checkpoint.go
+ M packages/core/store/memory.go
+ M packages/core/store/memory_selection.go
+ M packages/core/store/memory_test.go
+ M packages/core/store/pagination.go
+ M packages/core/store/postgres.go
+ M packages/core/store/postgres_integration_test.go
+ M packages/core/store/postgres_selection.go
+ M packages/core/store/result_pages.go
+ M packages/core/store/store.go
+ M packages/core/worker/checkpoint_test.go
+ M packages/core/worker/judge.go
+ M packages/core/worker/service.go
+ M packages/core/worker/service_test.go
+?? acceptance/evidence/run-orchestration-integrity-v1/
+?? apps/api/server/run_integrity_test.go
+?? openspec/changes/run-orchestration-integrity-v1/
+?? packages/core/store/run_integrity_memory_test.go
+?? packages/core/store/run_integrity_pagination_test.go
+?? packages/core/store/run_integrity_postgres_test.go
+?? packages/core/worker/run_integrity_test.go

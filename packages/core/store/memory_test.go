@@ -14,13 +14,14 @@ func TestMemoryRunLifecycle(t *testing.T) {
 
 	repository := NewMemoryRepository()
 	run := model.Run{
-		ID:               "run_1",
-		TaskID:           "task_1",
-		DatasetVersionID: "dsv_1",
-		SolutionID:       "sol_1",
-		Status:           model.RunQueued,
-		IdempotencyKey:   "idem-1",
-		TotalCases:       2,
+		ID:                "run_1",
+		TaskID:            "task_1",
+		DatasetVersionID:  "dsv_1",
+		SolutionID:        "sol_1",
+		Status:            model.RunQueued,
+		IdempotencyKey:    "idem-1",
+		ConfigurationHash: "sha256:same",
+		TotalCases:        2,
 	}
 	created, err := repository.CreateRun(
 		context.Background(),
@@ -36,7 +37,7 @@ func TestMemoryRunLifecycle(t *testing.T) {
 	}
 	duplicate, err := repository.CreateRun(
 		context.Background(),
-		model.Run{ID: "run_2", IdempotencyKey: "idem-1"},
+		model.Run{ID: "run_2", IdempotencyKey: "idem-1", ConfigurationHash: "sha256:same"},
 		model.RunEvent{},
 		model.OutboxMessage{},
 	)
@@ -75,14 +76,18 @@ func TestMemoryRunLifecycle(t *testing.T) {
 	finished := running
 	finished.Status = model.RunSucceeded
 	finished.CompletedAt = &completedAt
-	if err := repository.CompleteRun(
+	completed, err := repository.CompleteRun(
 		context.Background(),
 		finished,
 		[]model.CaseResult{{ID: "result_1", RunID: run.ID, CaseID: "case_1", Status: "succeeded"}},
 		[]model.MetricResult{{ID: "metric_1", RunID: run.ID, MetricName: "accuracy", MetricVersion: "v1", Value: 1}},
 		model.RunEvent{Type: "run.succeeded", Status: model.RunSucceeded},
-	); err != nil {
+	)
+	if err != nil {
 		t.Fatalf("CompleteRun() error = %v", err)
+	}
+	if !completed {
+		t.Fatal("CompleteRun() reported replay")
 	}
 	results, err := repository.ListCaseResults(context.Background(), run.ID)
 	if err != nil || len(results) != 1 {

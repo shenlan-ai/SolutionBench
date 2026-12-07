@@ -1,0 +1,71 @@
+timestamp=2026-11-30T16:45:02.8130449+08:00
+ Image solutionbench/api:local Building 
+ Image solutionbench/worker:local Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 2.45kB done
+#1 DONE 0.0s
+
+#2 [worker internal] load build definition from Dockerfile.worker
+#2 transferring dockerfile: 710B 0.0s done
+#2 DONE 0.1s
+
+#3 [api internal] load build definition from Dockerfile.api
+#3 transferring dockerfile: 703B done
+#3 DONE 0.1s
+
+#4 [api internal] load metadata for docker.io/library/golang:1.26.11-alpine
+#4 DONE 1.2s
+
+#5 [api internal] load metadata for docker.io/library/alpine:3.22
+#5 DONE 1.2s
+
+#6 [worker internal] load metadata for docker.io/library/python:3.14-slim
+#6 DONE 1.2s
+
+#7 [api internal] load .dockerignore
+#7 transferring context: 326B 0.0s done
+#7 DONE 0.1s
+
+#8 [api stage-1 1/4] FROM docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+#8 resolve docker.io/library/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f 0.0s done
+#8 DONE 0.0s
+
+#9 [api build 1/6] FROM docker.io/library/golang:1.26.11-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab
+#9 resolve docker.io/library/golang:1.26.11-alpine@sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab 0.0s done
+#9 DONE 0.3s
+
+#10 [worker stage-1 1/4] FROM docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b
+#10 resolve docker.io/library/python:3.14-slim@sha256:22eafb370920ad8b429e0aec3fff433e0669968519f5d60469d83729c138b28b 0.0s done
+#10 DONE 0.2s
+
+#11 [worker build 2/6] WORKDIR /src
+#11 DONE 0.0s
+
+#12 [api internal] load build context
+#12 transferring context: 65.54MB 5.0s
+#12 transferring context: 126.92MB 10.0s
+#12 ...
+
+#13 [api stage-1 2/4] RUN apk add --no-cache ca-certificates
+#13 0.356 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+#13 ...
+
+#12 [api internal] load build context
+#12 transferring context: 131.54MB 11.7s done
+#12 DONE 11.8s
+
+#14 [api build 3/6] COPY go.mod go.sum ./
+#14 DONE 0.4s
+
+#15 [api build 4/6] RUN GOPROXY="https://proxy.golang.org|https://goproxy.cn,direct" go mod download
+#15 ...
+
+#13 [api stage-1 2/4] RUN apk add --no-cache ca-certificates
+#13 121.1 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+#13 823.1 (1/1) Installing ca-certificates (20261020-r0)
+#13 859.4 Executing busybox-1.37.0-r20.trigger
+#13 859.5 Executing ca-certificates-20261020-r0.trigger
+#13 859.5 OK: 8 MiB in 17 packages
+#13 DONE 859.6s
+
+#15 [api build 4/6] RUN GOPROXY="https://proxy.golang.org|https://goproxy.cn,direct" go mod download

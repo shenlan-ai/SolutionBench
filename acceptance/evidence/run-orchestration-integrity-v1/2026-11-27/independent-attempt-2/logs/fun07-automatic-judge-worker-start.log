@@ -1,0 +1,32 @@
+START=2026-11-27T23:47:01.8304691+08:00
+ Container solutionbench-run-integrity-postgres-1 Waiting 
+ Container solutionbench-run-integrity-redis-1 Waiting 
+ Container solutionbench-run-integrity-minio-1 Waiting 
+ Container solutionbench-run-integrity-mock-provider-1 Waiting 
+ Container solutionbench-run-integrity-minio-1 Healthy 
+ Container solutionbench-run-integrity-mock-provider-1 Healthy 
+ Container solutionbench-run-integrity-postgres-1 Healthy 
+ Container solutionbench-run-integrity-redis-1 Healthy 
+ Container solutionbench-run-integrity-api-1 Waiting 
+ Container solutionbench-run-integrity-mock-provider-1 Waiting 
+ Container solutionbench-run-integrity-runner-code-1 Waiting 
+ Container solutionbench-run-integrity-postgres-1 Waiting 
+ Container solutionbench-run-integrity-redis-1 Waiting 
+ Container solutionbench-run-integrity-redis-1 Healthy 
+ Container solutionbench-run-integrity-api-1 Healthy 
+ Container solutionbench-run-integrity-runner-code-1 Healthy 
+ Container solutionbench-run-integrity-postgres-1 Healthy 
+ Container solutionbench-run-integrity-mock-provider-1 Healthy 
+ Container solutionbench-run-integrity-worker-1 Starting 
+ Container solutionbench-run-integrity-worker-1 Started 
+START_EXIT=0
+ERROR:  column "event_type" does not exist
+LINE 1: ...run_5a8e7c30-e111-4c21-8d37-ccf5f154801e'; SELECT event_type...
+                                                             ^
+                    id                    | status  | completed_at |                                                                    judge_policy                                                                     
+------------------------------------------+---------+--------------+-----------------------------------------------------------------------------------------------------------------------------------------------------
+ run_5a8e7c30-e111-4c21-8d37-ccf5f154801e | running |              | {"mode": "pointwise", "version": "llm-judge/v1", "rubric_id": "missing-rubric-attempt2", "judge_solution_ids": ["missing-judge-solution-attempt2"]}
+(1 row)
+
+DB_EXIT=1
+END=2026-11-27T23:47:03.2095017+08:00

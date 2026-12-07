@@ -33,12 +33,13 @@ func TestRunGroupBaselineAndSavedComparison(t *testing.T) {
 	now := time.Now().UTC()
 	for _, id := range []string{"run_base", "run_candidate"} {
 		if _, err := api.repository.CreateRun(t.Context(), model.Run{
-			ID:             id,
-			TaskID:         task["id"].(string),
-			Status:         model.RunSucceeded,
-			IdempotencyKey: "idem-" + id,
-			CreatedAt:      now,
-			Summary:        model.RunSummary{Metrics: []model.MetricAggregate{}},
+			ID:                id,
+			TaskID:            task["id"].(string),
+			Status:            model.RunSucceeded,
+			IdempotencyKey:    "idem-" + id,
+			ConfigurationHash: "sha256:" + id,
+			CreatedAt:         now,
+			Summary:           model.RunSummary{Metrics: []model.MetricAggregate{}},
 		}, model.RunEvent{}, model.OutboxMessage{}); err != nil {
 			t.Fatal(err)
 		}

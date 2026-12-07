@@ -1,0 +1,27 @@
+date=2026-11-25T16:09:00.2958127+08:00
+create_exit=0
+run_id=run_86a26272-daa5-4e95-96a5-815658e066e2
+wait_running_exit=0
+cancel_http=200
+solutionbench-run-integrity-worker-1
+worker_restart_exit=0
+get_after_exit=0
+                    id                    |  status   | completed_cases | failed_cases |         completed_at          
+------------------------------------------+-----------+-----------------+--------------+-------------------------------
+ run_86a26272-daa5-4e95-96a5-815658e066e2 | cancelled |               0 |            0 | 2026-11-25 08:09:01.410382+00
+(1 row)
+
+ case_results 
+--------------
+            0
+(1 row)
+
+     type      |  status   
+---------------+-----------
+ run.queued    | queued
+ run.started   | running
+ run.cancelled | cancelled
+(3 rows)
+
+db_exit=0
+solutionbench-run-integrity-worker-1|Up 5 seconds (health: starting)
