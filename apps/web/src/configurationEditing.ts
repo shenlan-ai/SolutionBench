@@ -14,15 +14,12 @@ export type ConfigurationField = {
   initial?: unknown;
   multiline?: boolean;
   width?: "compact" | "standard" | "full";
-  step?: number;
-  formatOptions?: Intl.NumberFormatOptions;
   fixed?: boolean;
   removable?: boolean;
   closed?: boolean;
   defaultExpanded?: boolean;
   readOnly?: boolean;
   displayValue?: string;
-  presentation?: "form" | "schema" | "contract";
   onValueChange?: (record: Record<string, unknown>, value: unknown) => Record<string, unknown>;
 };
 
@@ -48,11 +45,7 @@ export function validateEditorFields(element: HTMLElement | null) {
     const section = configuration.closest<HTMLElement>("[data-editor-section]");
     if (section?.dataset.editorSection) configuration.dispatchEvent(new CustomEvent("editor:reveal-section", { bubbles: true, detail: section.dataset.editorSection }));
     configuration.dispatchEvent(new CustomEvent("editor:reveal-disclosure", { bubbles: true }));
-    const control = configuration.matches("input, textarea")
-      ? configuration
-      : configuration.querySelector<HTMLElement>(
-          'input, textarea, [role=tab][aria-selected="true"]'
-        );
+    const control = configuration.matches("input, textarea") ? configuration : configuration.querySelector<HTMLElement>("textarea, [role=tab][aria-selected=true]");
     if (!configuration.closest("[hidden]")) control?.focus();
     throw new Error(configuration.dataset.editorError);
   }

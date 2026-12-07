@@ -37,56 +37,10 @@ export function formulaFieldBindings(source: string): Record<string, string> {
   return Object.fromEntries(paths.map((path, index) => [`field_${index}`, path]));
 }
 
-const variableNamePattern = /^[A-Za-z_][A-Za-z0-9_]{0,63}$/;
-
-export function metricVariableName(path: string, used = new Set<string>()): string {
-  const normalized = path.trim().replace(/[^A-Za-z0-9_]+/g, "_").replace(/^_+|_+$/g, "");
-  let base = normalized || "variable";
-  if (!/^[A-Za-z_]/.test(base)) base = `variable_${base}`;
-  base = base.slice(0, 64);
-  if (!used.has(base)) {
-    used.add(base);
-    return base;
-  }
-  for (let index = 2; ; index += 1) {
-    const suffix = `_${index}`;
-    const candidate = `${base.slice(0, 64 - suffix.length)}${suffix}`;
-    if (!used.has(candidate)) {
-      used.add(candidate);
-      return candidate;
-    }
-  }
-}
-
-export function normalizeV3Calculation(value: MetricCalculation, expression = value.expression): MetricCalculation {
-  const used = new Set<string>();
-  const originalNames = new Set<string>();
-  const replacements: Record<string, string> = {};
-  const variables = (value.variables ?? []).map(variable => {
-    const isFirstOriginal = !originalNames.has(variable.name);
-    originalNames.add(variable.name);
-    const name = variableNamePattern.test(variable.name) && !used.has(variable.name)
-      ? variable.name
-      : metricVariableName(variable.name, used);
-    used.add(name);
-    if (isFirstOriginal && name !== variable.name) replacements[variable.name] = name;
-    return name === variable.name ? variable : { ...variable, name };
-  });
-  const nextExpression = replaceFormulaReferences(expression, replacements);
-  for (const reference of Object.values(formulaFieldBindings(nextExpression))) {
-    if (used.has(reference)) continue;
-    const name = metricVariableName(reference, used);
-    variables.push({ name });
-  }
-  return { ...value, engine: "metric-formula/v3", expression: nextExpression, variables };
-}
-
 export function singleMetricCalculation(value: MetricCalculation, expression: string): MetricCalculation {
   const next = { ...value };
   delete next.bindings; delete next.aggregation; delete next.denominator; delete next.percentile;
-  return value.engine === "metric-formula/v3"
-    ? normalizeV3Calculation(next, expression)
-    : { ...next, engine: "metric-formula/v2", expression };
+  return { ...next, engine: value.engine === "metric-formula/v3" ? value.engine : "metric-formula/v2", expression };
 }
 
 export function replaceFormulaReferences(source: string, replacements: Record<string, string>): string {

@@ -2,21 +2,15 @@
 import clsx from "clsx";
 import React from "react";
 import { HelpTooltip } from "./components/help-tooltip";
-import { AlertCircle, Rows3 } from "lucide-react";
+import { AlertCircle, LoaderCircle, Rows3 } from "lucide-react";
 
 import {
   SlAlert,
   SlBadge,
   SlButton,
-  SlDescriptionList,
   SlEmptyState,
-  SlField,
-  SlFieldDescription,
-  SlFieldError,
-  SlFieldLabel,
   SlProgress,
-  SlSeparator,
-  SlSpinner
+  SlSeparator
 } from "@shenlan/ui";
 import { getLanguage, t } from "./i18n";
 import { metricDirectionLabel, metricLabel } from "./labels";
@@ -113,28 +107,23 @@ export function InlineError({ children }: { children: React.ReactNode }) {
 
 export function LoadingState({ text = t("正在加载") }: { text?: string }) {
   return (
-    <div className="loading-state">
-      <SlSpinner label={text} size="sm" />
+    <div className="loading-state" role="status">
+      <LoaderCircle className="spin" size={17} />
       <span>{text === t("正在加载") ? t(text) : text}</span>
     </div>
   );
 }
 
-export function DefinitionGrid({
-  values,
-  columns = 2
-}: {
-  values: Record<string, React.ReactNode>;
-  columns?: 1 | 2 | 3;
-}) {
+export function DefinitionGrid({ values }: { values: Record<string, string | number> }) {
   return (
-    <SlDescriptionList
-      columns={columns}
-      items={Object.entries(values).map(([label, value]) => ({
-        term: t(label),
-        description: value
-      }))}
-    />
+    <dl className="definition-grid">
+      {Object.entries(values).map(([label, value]) => (
+        <div key={label}>
+          <dt>{t(label)}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -176,25 +165,19 @@ type SharedButtonProps = Omit<
   "onClick" | "children" | "disabled"
 > & {
   variant?: ButtonVariant;
-  size?: "sm" | "md" | "lg";
   pending?: boolean;
   onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void | Promise<unknown>;
   children?: React.ReactNode;
-  iconStart?: React.ReactNode;
-  iconEnd?: React.ReactNode;
   disabled?: boolean;
 };
 
 export function Button({
   variant = "quiet",
-  size = "sm",
   className,
   pending = false,
   disabled = false,
   onClick,
   children,
-  iconStart,
-  iconEnd,
   ...props
 }: SharedButtonProps) {
   const buttonRef = React.useRef<HTMLButtonElement>(null);
@@ -219,8 +202,7 @@ export function Button({
     ...dataProps
   } = props;
   const isPending = pending || localPending;
-  const hasText = hasVisibleButtonText(children);
-  const pendingMode = hasText ? "text" : "icon";
+  const pendingMode = hasVisibleButtonText(children) ? "text" : "icon";
 
   React.useEffect(() => {
     mountedRef.current = true;
@@ -233,7 +215,7 @@ export function Button({
     <SlButton
       ref={buttonRef}
       variant={buttonVariantMap[variant]}
-      size={size}
+      size="sm"
       interaction="press"
       {...dataProps}
       disabled={disabled || isPending}
@@ -282,18 +264,16 @@ export function Button({
       name={name}
       title={title}
       type={type}
-      iconStart={iconStart}
-      iconEnd={iconEnd}
       {...(value !== undefined ? { value: String(value) } : {})}
       style={style}
       data-pending={isPending ? "true" : undefined}
       data-pending-mode={pendingMode}
       className={clsx(
         "motion-button",
-        hasText && variant === "primary" && "primary-button",
-        hasText && variant === "quiet" && "quiet-button",
-        hasText && variant === "danger" && "danger-button",
-        hasText && variant === "ghost" && "ghost-button",
+        variant === "primary" && "primary-button",
+        variant === "quiet" && "quiet-button",
+        variant === "danger" && "danger-button",
+        variant === "ghost" && "ghost-button",
         className
       )}
     >
@@ -329,36 +309,24 @@ export function StatusBadge({ status }: { status: RunStatus | string }) {
 export function Field({
   label,
   hint,
-  error,
   children,
   wide = false,
-  required = false,
-  invalid = false,
-  disabled = false,
   width = wide ? "full" : "standard"
 }: {
   label: string;
   hint?: string;
-  error?: React.ReactNode;
   children: React.ReactNode;
   wide?: boolean;
-  required?: boolean;
-  invalid?: boolean;
-  disabled?: boolean;
   width?: "compact" | "standard" | "long" | "full";
 }) {
   return (
-    <SlField
-      className={clsx("sl-form-field", `field-size-${width}`, wide && "field-wide")}
-      required={required}
-      invalid={invalid || Boolean(error)}
-      disabled={disabled}
-    >
-      <SlFieldLabel>{label}</SlFieldLabel>
-      <FieldLabelContext.Provider value={label}>{children}</FieldLabelContext.Provider>
-      {hint ? <SlFieldDescription>{hint}</SlFieldDescription> : null}
-      <SlFieldError>{error}</SlFieldError>
-    </SlField>
+    <div className={clsx("field-label", `field-size-${width}`, wide && "field-wide")}>
+      <div className="field-control">
+        <span>{label}</span>
+        <FieldLabelContext.Provider value={label}>{children}</FieldLabelContext.Provider>
+      </div>
+      {hint ? <HelpTooltip label={label}>{hint}</HelpTooltip> : null}
+    </div>
   );
 }
 

@@ -51,16 +51,7 @@ export function MetricFormulaTryout({ calculation, source, text, fields }: { cal
     }
   }
   return <>
-    <Button
-      type="button"
-      variant="ghost"
-      size="md"
-      className="metric-tryout-trigger icon-button"
-      aria-label={t("试算公式")}
-      title={t("试算公式")}
-      onClick={() => changeOpen(true)}
-      iconStart={<Play size={14} aria-hidden="true" />}
-    />
+    <Button type="button" variant="quiet" className="metric-tryout-trigger" onClick={() => changeOpen(true)}><Play size={14} aria-hidden="true" />{t("试算公式")}</Button>
     <SlDialog
       open={open}
       onOpenChange={changeOpen}

@@ -3,7 +3,16 @@ import { SlIconButton, SlInput, SlSelect } from "@shenlan/ui";
 import { Search, Upload, X } from "lucide-react";
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 
+import { t } from "@/i18n";
+import { cn } from "@/lib/utils";
+import { Button } from "../ui";
 
+export type LibrarySelectOption = {
+  value: string;
+  label: ReactNode;
+  textValue?: string;
+  disabled?: boolean;
+};
 
 export function LibrarySelect({
   value,
@@ -111,6 +120,9 @@ export function LibrarySelect({
     };
   }, []);
 
+  useEffect(() => {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
 
     trigger.setAttribute("aria-label", ariaLabel);
     if (describedBy) trigger.setAttribute("aria-describedby", describedBy);

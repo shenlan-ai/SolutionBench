@@ -1272,8 +1272,7 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         SolutionTemplateCreate: {
-            /** @description Optional explicit identity. When omitted or blank, the server generates a lowercase kebab-case template ID with a Snowflake suffix. */
-            id?: string;
+            id: string;
             version: string;
             name: string;
             description?: string;
@@ -1285,8 +1284,7 @@ export interface components {
             source?: "user";
         };
         EvaluationTemplateCreate: {
-            /** @description Optional explicit identity. When omitted or blank, the server generates a lowercase kebab-case evaluation template ID with a Snowflake suffix. */
-            id?: string;
+            id: string;
             version: string;
             name: string;
             description?: string;
@@ -2498,8 +2496,7 @@ export interface components {
             asset_schema?: {
                 [key: string]: unknown;
             };
-            /** @description Optional explicit identity. When omitted or blank, the server generates a task ID with a Snowflake suffix. */
-            id?: string;
+            id: string;
             input_schema: {
                 [key: string]: unknown;
             };

@@ -1,5 +1,4 @@
 import {
-  SlSkeleton,
   SlTable,
   type SlFilterCondition,
   type SlFilterField,
@@ -15,11 +14,13 @@ import {
   startTransition,
   memo,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
   type ReactNode
 } from "react";
+import { createPortal } from "react-dom";
 
 import { t, translate, useI18n, type Language } from "../i18n";
 import { Button } from "../ui";
@@ -29,9 +30,11 @@ import { HelpTooltip } from "./help-tooltip";
 export type ResourceTableColumn<T> = {
   id: string;
   header: string;
+  headerHelp?: string;
   cell: (item: T) => ReactNode;
   mobileCell?: (item: T) => ReactNode;
   className?: string;
+  align?: "left" | "right";
   primary?: boolean;
   help?: (item: T) => { label: string; text: string } | undefined;
   sortValue?: (item: T) => SortValue;
@@ -78,7 +81,6 @@ export function ResourceTable<T extends SlTableRow>(props: ResourceTableProps<T>
       columnCount={props.columns.length}
       selectable={Boolean(props.selectedKeys && props.onSelectedKeysChange)}
       selectAllLabel={props.selectAllLabel}
-      title={props.title}
     />
   );
 }
@@ -105,10 +107,7 @@ function ResourceTableSurface<T extends SlTableRow>(props: ResourceTableProps<T>
     emptyContent,
     rowClassName,
     rowAttributes,
-    rowActions,
-    query: controlledQuery,
-    onQueryChange,
-    title
+    rowActions
   } = props;
   const selectable = Boolean(selectedKeys && onSelectedKeysChange);
   const { language } = useI18n();
@@ -116,7 +115,7 @@ function ResourceTableSurface<T extends SlTableRow>(props: ResourceTableProps<T>
     () => !shouldDeferResourceTableMount()
   );
   const [query, setQuery] = useState<SlTableQuery>(() =>
-    controlledQuery ?? createInitialQuery(pageSize, initialSorting)
+    createInitialQuery(pageSize, initialSorting)
   );
   const tableRef = useRef<HTMLDivElement>(null);
   const filterFields = useMemo(
@@ -162,10 +161,6 @@ function ResourceTableSurface<T extends SlTableRow>(props: ResourceTableProps<T>
       setQuery(current => ({ ...current, page: activePage }));
     }
   }, [activePage, query.page]);
-
-  useEffect(() => {
-    if (controlledQuery) setQuery(controlledQuery);
-  }, [controlledQuery]);
 
   useEffect(() => {
     setQuery(current =>
@@ -261,7 +256,15 @@ function ResourceTableSurface<T extends SlTableRow>(props: ResourceTableProps<T>
   const tableColumns = useMemo<Array<SlTableColumn<T>>>(() => {
     return columns.map(column => ({
       id: column.id,
-      header: column.header,
+      header:
+        column.headerHelp ? (
+          <span className="help-heading">
+            {column.header}
+            <TableHeaderHelp label={column.header}>{column.headerHelp}</TableHeaderHelp>
+          </span>
+        ) : (
+          column.header
+        ),
       cell: item => (
         <ResourceTableCell
           item={item}
@@ -271,7 +274,7 @@ function ResourceTableSurface<T extends SlTableRow>(props: ResourceTableProps<T>
           openRowLabel={openRowLabel}
         />
       ),
-      align: "center",
+      align: column.align === "right" ? "end" : "start",
       sortable: column.sortable !== false
     }));
   }, [columns, onOpen, openRowLabel]);
@@ -282,7 +285,6 @@ function ResourceTableSurface<T extends SlTableRow>(props: ResourceTableProps<T>
       mode="remote"
       className={[
         "resource-data-table",
-        title === null ? "resource-table-title-omitted" : "",
         columns.some(column => column.primary) ? "has-primary-column" : ""
       ]
         .filter(Boolean)
@@ -290,8 +292,8 @@ function ResourceTableSurface<T extends SlTableRow>(props: ResourceTableProps<T>
       rowEntrance={rowEntrance}
       motionPreset="precision"
       loading={!contentReady}
-      aria-label={title ?? selectAllLabel}
-      caption={title ?? selectAllLabel}
+      aria-label={selectAllLabel}
+      caption={selectAllLabel}
       data={contentReady ? pageItems : []}
       columns={tableColumns}
       rowKey={item => rowKey(item)}
@@ -304,7 +306,6 @@ function ResourceTableSurface<T extends SlTableRow>(props: ResourceTableProps<T>
       filterFields={filterFields}
       onQueryChange={next => {
         startTransition(() => setQuery(next));
-        onQueryChange?.(next);
       }}
       onSelectedRowIdsChange={ids => onSelectedKeysChange?.(new Set(ids))}
       noResultsContent={noResultsContent ?? t("没有匹配的结果")}
@@ -374,28 +375,58 @@ const ResourceTableCell = memo(ResourceTableCellInner) as typeof ResourceTableCe
 function ResourceTableDeferred({
   columnCount,
   selectable,
-  selectAllLabel,
-  title
+  selectAllLabel
 }: {
   columnCount: number;
   selectable: boolean;
   selectAllLabel: string;
-  title?: string | null;
 }) {
+  const gridTemplateColumns = `repeat(${Math.max(1, columnCount + Number(selectable))}, minmax(0, 1fr))`;
   return (
     <div
-      className={[
-        "resource-table-deferred",
-        title === null ? "resource-table-title-omitted" : ""
-      ].filter(Boolean).join(" ")}
+      className="resource-table-deferred"
+      role="status"
+      aria-label={selectAllLabel}
+      aria-busy="true"
       data-slot="table-deferred"
     >
-      <SlSkeleton
-        label={title ?? selectAllLabel}
-        lines={Math.max(4, Math.min(6, columnCount + Number(selectable)))}
-        height="56px"
-      />
+      <div className="resource-table-deferred-toolbar" aria-hidden="true" />
+      <div
+        className="resource-table-deferred-grid"
+        style={{ gridTemplateColumns }}
+        aria-hidden="true"
+      >
+        {Array.from({ length: columnCount + Number(selectable) }, (_, index) => (
+          <span className="resource-table-deferred-head" key={`head-${index}`} />
+        ))}
+        {Array.from({ length: 3 }, (_, rowIndex) =>
+          Array.from({ length: columnCount + Number(selectable) }, (_, columnIndex) => (
+            <span
+              className="resource-table-deferred-cell"
+              key={`cell-${rowIndex}-${columnIndex}`}
+            />
+          ))
+        )}
+      </div>
     </div>
+  );
+}
+
+function TableHeaderHelp({ label, children }: { label: string; children: ReactNode }) {
+  const markerRef = useRef<HTMLSpanElement>(null);
+  const [portalTarget, setPortalTarget] = useState<HTMLTableCellElement | null>(null);
+
+  useLayoutEffect(() => {
+    setPortalTarget(markerRef.current?.closest("th") ?? null);
+  }, []);
+
+  return (
+    <>
+      <span ref={markerRef} hidden aria-hidden="true" />
+      {portalTarget
+        ? createPortal(<HelpTooltip label={label}>{children}</HelpTooltip>, portalTarget)
+        : null}
+    </>
   );
 }
 
@@ -403,7 +434,6 @@ type ResourceTableProps<T> = {
   items: T[];
   columns: Array<ResourceTableColumn<T>>;
   rowKey: (item: T) => string;
-  title: string | null;
   onOpen?: (item: T, trigger?: HTMLElement) => void;
   selectedKeys?: Set<string>;
   onSelectedKeysChange?: (keys: Set<string>) => void;
@@ -424,8 +454,6 @@ type ResourceTableProps<T> = {
     item: T
   ) => Record<string, string | number | boolean | null | undefined>;
   rowActions?: (item: T) => ReactNode;
-  query?: SlTableQuery;
-  onQueryChange?: (query: SlTableQuery) => void;
 };
 
 type ApplyResourceTableQueryOptions<T> = {

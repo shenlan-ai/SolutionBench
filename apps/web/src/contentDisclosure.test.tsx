@@ -16,36 +16,6 @@ function Fixture({ valid = true }: { valid?: boolean }) {
 }
 
 describe("content disclosure", () => {
-  it("uses the provided expand and collapse labels", () => {
-    render(<ContentDisclosure title="Advanced" expandLabel="Expand Advanced" collapseLabel="Collapse Advanced"><p>Body</p></ContentDisclosure>);
-    fireEvent.click(screen.getByRole("button", { name: "Expand Advanced" }));
-    const collapse = screen.getByRole("button", { name: "Collapse Advanced" });
-    expect(collapse).toHaveAttribute("aria-expanded", "true");
-    fireEvent.click(collapse);
-    expect(screen.getByRole("button", { name: "Expand Advanced" })).toHaveAttribute("aria-expanded", "false");
-  });
-
-  it("keeps the title outside an independent icon trigger", () => {
-    const { container } = render(<ContentDisclosure title="Accuracy" triggerMode="icon" defaultOpen expandLabel="Expand Accuracy" collapseLabel="Collapse Accuracy"><p>Body</p></ContentDisclosure>);
-    const trigger = screen.getByRole("button", { name: "Collapse Accuracy" });
-    expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(trigger.contains(container.querySelector(".content-disclosure-title"))).toBe(false);
-    expect(container.querySelector(".content-disclosure-title")).toHaveTextContent("Accuracy");
-    const iconTrigger = container.querySelector(".content-disclosure-trigger-icon");
-    expect(iconTrigger).not.toBeNull();
-    expect(iconTrigger?.querySelector("button")).toBe(trigger);
-    expect(iconTrigger?.contains(container.querySelector(".content-disclosure-title"))).toBe(false);
-    fireEvent.click(trigger);
-    expect(screen.getByRole("button", { name: "Expand Accuracy" })).toHaveAttribute("aria-expanded", "false");
-  });
-
-  it("renders leading actions before the heading", () => {
-    const { container } = render(<ContentDisclosure title="Accuracy" leadingActions={<input aria-label="Enable Accuracy" type="checkbox" />}><p>Body</p></ContentDisclosure>);
-    const checkbox = screen.getByLabelText("Enable Accuracy");
-    const title = container.querySelector(".content-disclosure-title");
-    expect(checkbox.compareDocumentPosition(title!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-  });
-
   it("preserves the mounted draft and user state across parent renders", () => {
     const { container, rerender } = render(<Fixture />);
     const trigger = screen.getByRole("button", { name: "Advanced" });

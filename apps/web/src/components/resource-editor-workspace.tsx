@@ -2,11 +2,11 @@ import { useRef, useState, type ReactNode } from "react";
 import { validateEditorFields } from "../configurationEditing";
 import { t } from "../i18n";
 import { formatError, InlineError } from "../ui";
-import { PageHeader } from "../workbench";
+import { HelpTooltip } from "./help-tooltip";
 import { PersistentTabs } from "./shenlan-controls";
 
-export function ResourceEditorWorkspace({ title, name, version, help, actions, saving, contextLabel, context, children }: {
-  title: string; name: string; version?: string; help?: string; actions?: ReactNode; saving: boolean; contextLabel?: string; context?: ReactNode; children: ReactNode;
+export function ResourceEditorWorkspace({ name, version, help, actions, saving, contextLabel, context, children }: {
+  name: string; version?: string; help?: string; actions: ReactNode; saving: boolean; contextLabel?: string; context?: ReactNode; children: ReactNode;
 }) {
   const [panel, setPanel] = useState("configuration");
   const [error, setError] = useState("");
@@ -18,18 +18,13 @@ export function ResourceEditorWorkspace({ title, name, version, help, actions, s
       setError(""); setPanel(next);
     } catch (reason) { setError(formatError(reason)); }
   };
-  const meta = <span className="resource-editor-identity">
-    <strong>{name}</strong>
-    {version ? <span>v{version}</span> : null}
-  </span>;
-  const pageActions = actions ? <fieldset disabled={saving} className="resource-editor-actions">{actions}</fieldset> : undefined;
-  if (!context || !contextLabel) return <div className="page-stack routed-resource-editor resource-editor-workspace">
-    <PageHeader title={title} meta={meta} description={help} actions={pageActions} />
-    {error ? <InlineError>{error}</InlineError> : null}
-    <div ref={configuration} className="resource-editor-panel">{children}</div>
+  const toolbar = <div className="resource-editor-toolbar">
+    <div className="resource-editor-identity"><div className="help-heading"><strong>{name}</strong>{help ? <HelpTooltip label={name}>{help}</HelpTooltip> : null}</div>{version ? <span>v{version}</span> : null}</div>
+    <fieldset disabled={saving} className="resource-editor-actions">{actions}</fieldset>
   </div>;
-  return <div className="page-stack routed-resource-editor resource-editor-workspace">
-    <PageHeader title={title} meta={meta} description={help} actions={pageActions} />
+  if (!context || !contextLabel) return <div className="resource-editor-workspace">{toolbar}{children}</div>;
+  return <div className="resource-editor-workspace">
+    {toolbar}
     {error ? <InlineError>{error}</InlineError> : null}
     <PersistentTabs
       className="resource-editor-tabs"

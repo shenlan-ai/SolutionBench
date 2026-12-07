@@ -1,41 +1,25 @@
 /* eslint-disable react-refresh/only-export-components */
-import { SlInlineEdit } from "@shenlan/ui";
 import { LockKeyhole, Trash2 } from "lucide-react";
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-  type HTMLAttributes
-} from "react";
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode, type HTMLAttributes } from "react";
 import { t } from "../i18n";
 import { Button } from "../ui";
-import { ContentDisclosure } from "./content-disclosure";
+import { ResourceTable, type ResourceTableColumn } from "./resource-table";
+import { Input } from "./shenlan-controls";
 import { ListAddButton, ListDragHandle, useListReorder } from "./editable-list-controls";
 
 export type EditableFieldRow = {
   id: string;
   summaryLabel?: string;
   name: ReactNode;
-  nameText?: string;
-  value?: ReactNode;
-  flag?: ReactNode;
+  value: ReactNode;
   details?: ReactNode;
   edit?: ReactNode;
-  content?: ReactNode;
-  defaultOpen?: boolean;
-  headerMeta?: ReactNode;
-  dataAttributes?: Record<`data-${string}`, string | number | boolean | undefined>;
   removeLabel?: string;
   onRemove?: () => void;
   reorderLabel?: string;
   reorderable?: boolean;
   draft?: boolean;
 };
-
-const EditableFieldDraftContext = createContext(false);
 
 // Form controls own focus and text keys, independently of the surrounding grid.
 const fieldEvents: HTMLAttributes<HTMLDivElement> = {
@@ -44,13 +28,19 @@ const fieldEvents: HTMLAttributes<HTMLDivElement> = {
   onKeyDown: event => { if (event.key !== "Escape") event.stopPropagation(); }
 };
 
-export function EditableFieldList({ label, title = label, rows, nameLabel = t("字段名称"), valueLabel = t("值"), flagLabel = t("选项"), detailsLabel = t("详情"), editLabel = t("编辑"), actionLabel = t("操作"), className = "", valueColumn = true, editColumn = false, actionColumn = true, defaultOpen = true, layout = "columns", onAdd, addLabel = t("添加字段"), onReorder }: {
-  label: string; title?: string | null; rows: EditableFieldRow[]; nameLabel?: string; valueLabel?: string; flagLabel?: string; detailsLabel?: string; editLabel?: string; actionLabel?: string; className?: string; valueColumn?: boolean; editColumn?: boolean; actionColumn?: boolean; defaultOpen?: boolean;
-  layout?: "columns" | "stacked"; onAdd?: () => void; addLabel?: string; onReorder?: (from: number, to: number) => void;
+export function EditableFieldList({ label, rows, nameLabel = t("字段名称"), valueLabel = t("值"), className = "", valueColumn = true, editColumn = false, onAdd, addLabel = t("添加字段"), onReorder }: {
+  label: string; rows: EditableFieldRow[]; nameLabel?: string; valueLabel?: string; className?: string; valueColumn?: boolean; editColumn?: boolean;
+  onAdd?: () => void; addLabel?: string; onReorder?: (from: number, to: number) => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const pendingAdd = useRef<Set<string> | null>(null);
   const [addedRowIDs, setAddedRowIDs] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    const element = root.current;
+    const restore = (event: Event) => event.stopPropagation();
+    element?.addEventListener("react-aria-focus-scope-restore", restore, true);
+    return () => element?.removeEventListener("react-aria-focus-scope-restore", restore, true);
+  }, []);
   useEffect(() => {
     const previous = pendingAdd.current;
     if (!previous) return;
@@ -150,7 +140,9 @@ export function EditableFieldList({ label, title = label, rows, nameLabel = t("�
         "data-field-list-main-row": true,
         "data-list-reorder-index": entry.canReorder ? entry.index : undefined
       })}
-    </div>
+      pageSize={Math.max(1, entries.length)}
+      noResultsContent={t("没有匹配的字段")}
+    />
     {onAdd ? <ListAddButton label={addLabel} onAdd={addRow} /> : null}
   </div>;
 }
@@ -164,90 +156,47 @@ function reactNodeText(node: ReactNode): string {
   }
   return "";
 }
-export function InlineFieldName({ value, onCommit, validate, draft = false, hideLabel = false, label = t("字段名称"), placeholder = t("新字段名称") }: {
+
+export function InlineFieldName({ value, onCommit, validate, draft = false, label = t("字段名称"), placeholder = t("新字段名称") }: {
   value: string; onCommit: (name: string) => void; validate?: (name: string) => string;
-  draft?: boolean; hideLabel?: boolean; label?: string; placeholder?: string;
+  draft?: boolean; label?: string; placeholder?: string;
 }) {
-  const listDraft = useContext(EditableFieldDraftContext);
-  const rowDraft = draft || listDraft;
+  const [text, setText] = useState(value);
   const [error, setError] = useState("");
-  const [editing, setEditing] = useState(rowDraft);
-  const editor = useRef<HTMLDivElement>(null);
-  const canceling = useRef(false);
-  useEffect(() => { setError(""); }, [value]);
+  const input = useRef<HTMLInputElement>(null);
+  const errorID = useId();
+  useEffect(() => { setText(value); setError(""); input.current?.setCustomValidity(""); }, [value]);
   useEffect(() => {
-    if (rowDraft) setEditing(true);
-  }, [rowDraft]);
-  useEffect(() => {
-    if (editing) canceling.current = false;
-  }, [editing]);
-  useEffect(() => {
-    if (!error || editing) return;
-    const frame = window.requestAnimationFrame(() => setEditing(true));
+    const sync = () => input.current?.setCustomValidity(error);
+    sync();
+    const frame = window.requestAnimationFrame(sync);
     return () => window.cancelAnimationFrame(frame);
-  }, [editing, error]);
+  }, [error]);
   function message(next: string) {
     return draft && next === "" ? "" : !next.trim() ? t("字段名不能为空或重复。") : validate?.(next.trim()) ?? "";
   }
-  function commit(text: string) {
-    const reason = message(text);
-    setError(reason);
-    if (reason || (draft && text === "")) return false;
-    const next = text.trim();
+  function commit() {
+    const reason = message(text); input.current?.setCustomValidity(reason); setError(reason);
+    if (reason || (draft && text === "")) return;
+    const next = text.trim(); setText(next);
     if (draft || next !== value) onCommit(next);
-    return true;
   }
-  return <div
-    ref={editor}
-    className="field-list-name-editor"
-    onKeyDown={event => {
-      if (event.key === "Escape" && event.defaultPrevented) { canceling.current = true; event.stopPropagation(); }
-    }}
-    onBlur={event => {
-      if (!editing || !(event.target instanceof HTMLInputElement)) return;
-      if (canceling.current) { canceling.current = false; return; }
-      const nextTarget = event.relatedTarget;
-      if (nextTarget instanceof Node && event.currentTarget.contains(nextTarget)) return;
-      if (commit(event.target.value)) {
-        setEditing(false);
-        return;
-      }
-      window.requestAnimationFrame(() => editor.current?.querySelector<HTMLInputElement>("input")?.focus({ preventScroll: true }));
-    }}
-    onInputCapture={event => {
-      if (!(event.target instanceof HTMLInputElement)) return;
-      const input = event.target;
-      const reason = message(input.value);
-      input.setCustomValidity(reason);
-      if (reason) {
-        input.setAttribute("aria-invalid", "true");
-      } else {
-        input.removeAttribute("aria-invalid");
-        setError("");
-      }
-    }}
-  >
-    <SlInlineEdit
-      className={hideLabel ? "field-list-name-editor-compact" : undefined}
-      label={label}
-      value={value}
-      placeholder={placeholder}
-      // Project validation owns empty and duplicate messages; the library's
-      // required state intercepts before custom validation can run.
-      required={false}
-      error={error || undefined}
-      editing={editing}
-      onEditingChange={setEditing}
-      onSaveIntent={text => {
-        canceling.current = false;
-        if (!commit(text)) setEditing(true);
-      }}
-      onCancelIntent={() => {
-        canceling.current = true;
-        setError("");
-        setEditing(false);
-      }}
-    />
+  return <div className="field-list-name-editor">
+    <Input ref={input} aria-label={label} placeholder={placeholder} value={text} aria-invalid={!!error} aria-describedby={error ? errorID : undefined}
+      onChange={event => { const next = event.target.value; const reason = message(next); setText(next); setError(reason); event.target.setCustomValidity(reason); }}
+      onBlur={commit} onKeyDown={event => {
+        if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+          event.preventDefault(); event.stopPropagation();
+          const table = event.currentTarget.closest("table"), key = event.currentTarget.closest("tr")?.dataset.key;
+          commit();
+          requestAnimationFrame(() => {
+            const row = Array.from(table?.tBodies[0]?.rows ?? []).find(row => row.dataset.key === key);
+            row?.querySelector<HTMLInputElement>(".field-list-name input")?.focus();
+          });
+        }
+        if (event.key === "Escape" && text !== value) { event.preventDefault(); event.stopPropagation(); setText(value); setError(""); input.current?.setCustomValidity(""); }
+      }} />
+    {error ? <span id={errorID} className="workbench-field-error">{error}</span> : null}
   </div>;
 }
 
@@ -266,4 +215,3 @@ export function useFieldListKeys(count: number) {
     }
   };
 }
-

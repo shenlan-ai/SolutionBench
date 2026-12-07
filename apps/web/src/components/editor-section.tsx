@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useId, useRef, useState, type HTMLAttributes, type ReactNode, type Ref } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { SlDot } from "@shenlan/ui";
 import { t } from "../i18n";
 import { Button, InlineError, formatError } from "../ui";
 import { editorFieldHasError, validateEditorFields } from "../configurationEditing";
@@ -109,5 +108,5 @@ export function EditorSaveStatus({ value, pending = false, dirty: explicitDirty 
   const snapshot = editorDraftSnapshot(value);
   const [initial] = useState(snapshot);
   const dirty = explicitDirty ?? snapshot !== initial;
-  return <span className={`editor-save-status${dirty ? " is-dirty" : ""}`} role="status">{pending || dirty ? <SlDot decorative size="sm" tone={pending ? "brand" : "warning"} /> : null}{pending ? t("保存中") : dirty ? t("有未保存修改") : null}</span>;
+  return <span className={`editor-save-status${dirty ? " is-dirty" : ""}`} role="status">{pending || dirty ? <span className="editor-save-status-dot" aria-hidden="true" /> : null}{pending ? t("保存中") : dirty ? t("有未保存修改") : null}</span>;
 }

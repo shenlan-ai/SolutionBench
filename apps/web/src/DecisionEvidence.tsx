@@ -36,7 +36,6 @@ export function DecisionEvidence({ executionId }: { executionId?: string }) {
       {report.recommendation && <p>{t(report.recommendation.status)} · {decisionMessage(report.recommendation.reason)}</p>}
       {(report.candidates ?? []).length === 0 ? <EmptyState text={t("没有候选证据")} compact /> : <ResourceTable items={report.candidates ?? []} rowKey={(item) => item.run_id}
         onOpen={(item) => { void navigate({ to: "/runs/$runId", params: { runId: item.run_id } }); }}
-        title={t("候选决策")}
         selectAllLabel={t("候选决策")} selectRowLabel={(item) => item.run_id}
         searchText={(item) => [
           item.run_id,

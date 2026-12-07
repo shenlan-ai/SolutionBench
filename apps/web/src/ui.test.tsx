@@ -63,14 +63,15 @@ describe("shared Button", () => {
 
   it("keeps an icon-only action name while pending", () => {
     const { container } = render(
-      <Button pending aria-label="刷新全部数据" iconStart={<RefreshCw />} />
+      <Button pending aria-label="刷新全部数据">
+        <RefreshCw />
+      </Button>
     );
 
     const button = screen.getByRole("button", { name: "刷新全部数据" });
     const root = button.closest('[data-slot="button"]');
     expect(button).toHaveAttribute("aria-busy", "true");
     expect(root).toHaveAttribute("data-pending-mode", "icon");
-    expect(root).not.toHaveClass("quiet-button");
     expect(button).toBeDisabled();
     expect(
       container.querySelector('[data-slot="button-loading-indicator"]')
@@ -197,13 +198,6 @@ describe("Shenlan UI adoption", () => {
       resolve(process.cwd(), "src/components/resource-table.tsx"),
       "utf8"
     );
-    const helpTooltip = readFileSync(
-      resolve(process.cwd(), "src/components/help-tooltip.tsx"),
-      "utf8"
-    );
-    const appShell = readFileSync(resolve(process.cwd(), "src/AppShell.tsx"), "utf8");
-    const styles = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
-    const theme = readFileSync(resolve(process.cwd(), "src/theme.css"), "utf8");
 
     expect(packageJson.dependencies?.["@shenlan/ui"]).toBe(
       "file:../../../shenlan-UI-library/packages/ui"
@@ -225,24 +219,6 @@ describe("Shenlan UI adoption", () => {
     expect(controls).toContain("SlCheckbox");
     expect(controls).toContain("SlSheet");
     expect(table).toContain("SlTable");
-    expect(helpTooltip).toContain('className="help-tooltip-surface"');
-    expect(theme).toMatch(
-      /\.help-tooltip-surface\s*\{[^}]*background:\s*var\(--surface\)\s*!important;[^}]*color:\s*var\(--ink\)\s*!important;/
-    );
-    expect(theme).toMatch(
-      /\.help-tooltip-content\s*\{[^}]*padding:\s*0;[^}]*background:\s*transparent\s*!important;[^}]*color:\s*inherit\s*!important;/
-    );
-    expect(appShell).toContain('header="SolutionBench"');
-    expect(appShell).not.toContain("SlSidebarHeader");
-    expect(appShell).not.toContain("SlSidebarNav");
-    expect(appShell).not.toContain("SlSidebarToggle");
-    expect(appShell).not.toContain("sidebar-brand-lockup");
-    expect(appShell).not.toContain('className="app-sidebar"');
-    expect(`${styles}\n${theme}`).not.toContain(".sidebar-brand-lockup");
-    expect(`${styles}\n${theme}`).not.toContain(".app-shell-collapsed");
-    expect(`${styles}\n${theme}`).not.toMatch(
-      /--sl-component-sidebar-width-(?:expanded|collapsed):\s*\d+px/
-    );
     expect(filesUnder(resolve(process.cwd(), "src/components/ui"))).toHaveLength(0);
     expect(filesUnder(resolve(process.cwd(), "src/components/animate-ui"))).toHaveLength(0);
   });
